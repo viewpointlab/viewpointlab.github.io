@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0E1B33">
-<title>2027 정미년 · 4050 재물·사업·이직운 1:1 맞춤 리포트 | 뷰포인트랩</title>
-<meta name="description" content="생년월일시(음·양력)로 사주 여덟 글자를 계산해 2027년 재물·사업·이직 흐름을 10쪽 PDF로 정리합니다. 오픈 테스트 특가 5,900원, 신청 후 24시간 이내 안내·제작.">
+<title>2027 정미년 맞춤 사주 리포트 · 4050 재물·사업운 / 분양인 전용 | 뷰포인트랩</title>
+<meta name="description" content="생년월일시(음·양력)로 사주 여덟 글자를 계산해 2027년 재물·사업·이직 흐름과 분양인 전용 계약·현장운을 10쪽 PDF로 정리합니다. 단건 5,900원 · 3개월 12,900원 · 1년 39,000원, 신청 후 24시간 이내 안내.">
 <link rel="canonical" href="https://viewpointlab.github.io/saju/">
 <meta name="robots" content="index,follow">
 
@@ -13,16 +13,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="뷰포인트랩 · Viewpoint Lab">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="2027 정미년 · 4050 재물·사업·이직운 1:1 맞춤 리포트">
-<meta property="og:description" content="생년월일시로 계산한 2027년 재물·사업·이직 흐름, 10쪽 맞춤 PDF. 오픈 테스트 특가 5,900원 · 신청 후 24시간 이내 제작.">
+<meta property="og:title" content="2027 정미년 맞춤 사주 리포트 — 4050 재물·사업운 · 분양인 전용">
+<meta property="og:description" content="생년월일시로 계산한 2027년 재물·사업·계약 흐름, 10쪽 맞춤 PDF. 단건 5,900원 · 3개월 12,900원 · 1년 39,000원.">
 <meta property="og:url" content="https://viewpointlab.github.io/saju/">
 <meta property="og:image" content="https://viewpointlab.github.io/saju/og-saju.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="2027 정미년 4050 재물·사업·이직운 1:1 맞춤 리포트 — 뷰포인트랩">
+<meta property="og:image:alt" content="2027 정미년 맞춤 사주 리포트 — 4050 재물·사업운 · 분양인 전용 · 뷰포인트랩">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="2027 정미년 · 4050 재물·사업·이직운 1:1 맞춤 리포트">
-<meta name="twitter:description" content="생년월일시로 계산한 2027년 재물·사업·이직 흐름, 10쪽 맞춤 PDF. 오픈 테스트 특가 5,900원.">
+<meta name="twitter:title" content="2027 정미년 맞춤 사주 리포트 — 4050 재물·사업운 · 분양인 전용">
+<meta name="twitter:description" content="생년월일시로 계산한 2027년 재물·사업·계약 흐름, 10쪽 맞춤 PDF. 단건 5,900원부터.">
 <meta name="twitter:image" content="https://viewpointlab.github.io/saju/og-saju.png">
 
 <style>
@@ -216,6 +216,43 @@
     .seg span{min-width:128px;padding:0 20px}
   }
 
+  /* 상품 선택 카드 */
+  .plans{display:grid;gap:10px}
+  @media (min-width:760px){.plans{grid-template-columns:repeat(3,1fr)}}
+  .plan{position:relative;display:block;cursor:pointer}
+  .plan input{position:absolute;opacity:0;width:1px;height:1px}
+  .plan-in{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 15px;border-radius:13px;
+    border:1px solid rgba(255,255,255,.13);background:rgba(6,14,26,.6);transition:all .16s ease}
+  .plan-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .plan-top b{font-size:14.5px;font-weight:800;color:#E7E2D7;letter-spacing:-.01em}
+  .plan-top em{font-style:normal;font-size:15px;font-weight:800;color:var(--gold-light);white-space:nowrap}
+  .plan-desc{font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .plan input:checked + .plan-in{border-color:var(--gold);background:rgba(185,145,84,.14);
+    box-shadow:inset 0 0 0 1px rgba(185,145,84,.35)}
+  .plan input:checked + .plan-in .plan-top b{color:var(--cream)}
+  .plan input:checked + .plan-in .plan-desc{color:#C9BCA2}
+  .plan input:focus-visible + .plan-in{outline:2px solid var(--gold-light);outline-offset:2px}
+  .plan-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;
+    letter-spacing:.02em;color:#231803;background:linear-gradient(180deg,#D9BC8A,#B99154);vertical-align:2px}
+
+  /* 리포트 유형 */
+  .types{display:grid;gap:10px;margin-top:2px}
+  @media (min-width:720px){.types{grid-template-columns:1fr 1fr}}
+  .type{position:relative;display:block;cursor:pointer}
+  .type input{position:absolute;opacity:0;width:1px;height:1px}
+  .type-in{display:flex;flex-direction:column;gap:5px;height:100%;padding:14px 15px;border-radius:13px;
+    border:1px solid rgba(255,255,255,.13);background:rgba(6,14,26,.6);transition:all .16s ease}
+  .type-in b{font-size:14.5px;font-weight:800;color:#E7E2D7;letter-spacing:-.01em}
+  .type-in span{font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .type input:checked + .type-in{border-color:var(--gold);background:rgba(185,145,84,.14);
+    box-shadow:inset 0 0 0 1px rgba(185,145,84,.35)}
+  .type input:checked + .type-in b{color:var(--cream)}
+  .type input:checked + .type-in span{color:#C9BCA2}
+  .type input:focus-visible + .type-in{outline:2px solid var(--gold-light);outline-offset:2px}
+  .site-field{margin-top:12px;padding:13px 14px;border-radius:12px;
+    border:1px dashed rgba(217,188,138,.4);background:rgba(217,188,138,.055)}
+  .site-field[hidden]{display:none}
+
   .time-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
   .time-row input[type=time]{flex:1 1 160px}
   .check{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#C9D1DE;cursor:pointer;user-select:none}
@@ -304,18 +341,20 @@
       <p class="lead">
         흔한 띠별 운세가 아닙니다. <strong>생년월일시(음·양력)</strong>로 사주 여덟 글자를 먼저 계산하고,
         내년 한 해 <strong>돈이 들어오는 때와 지켜야 할 때</strong>만 골라 10쪽으로 정리해 드립니다.
+        분양·중개 일을 하시면 <strong>계약운·현장 위치 궁합</strong>을 담은 분양인 전용 리포트도 있습니다.
       </p>
 
       <div class="chips">
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>가명으로 신청 가능</span>
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>태어난 시간 몰라도 가능</span>
+        <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>분양인 전용 계약운</span>
         <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>카톡·이메일로 PDF 전달</span>
       </div>
 
       <div class="price-card">
         <div>
-          <div class="price-now"><span class="num">5,900</span><span class="unit">원</span></div>
-          <div class="price-note">오픈 테스트 특가 · 10쪽 PDF · 수정 1회 포함</div>
+          <div class="price-now"><span class="num">5,900</span><span class="unit">원부터</span></div>
+          <div class="price-note">단건 5,900 · 3개월 12,900 · 1년 39,000 · 10쪽 PDF + 월간 브리핑</div>
         </div>
         <a class="btn btn-gold" href="#apply">1분 만에 신청하기</a>
       </div>
@@ -364,6 +403,53 @@
     </div>
   </section>
 
+  <!-- PLANS -->
+  <section class="sec" id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Plans · 상품 3종</p>
+        <h2>한 부로 끝내도 되고, 매달 챙겨도 됩니다</h2>
+        <p class="sub">모든 상품에 2027 정미년 10쪽 맞춤 리포트가 들어갑니다. 구독 상품은 매달 1일에 그 달의 브리핑을 따로 보내 드립니다.</p>
+      </div>
+      <div class="plans">
+        <div class="plan-in">
+          <span class="plan-top"><b>1회성 단건</b><em>5,900원</em></span>
+          <span class="plan-desc">2027 정미년 10쪽 맞춤 리포트 1부. 한 번 보고 끝.</span>
+        </div>
+        <div class="plan-in">
+          <span class="plan-top"><b>3개월 월간 브리핑</b><em>12,900원</em></span>
+          <span class="plan-desc">10쪽 리포트 + 매달 1일 월간 브리핑 3회.</span>
+        </div>
+        <div class="plan-in">
+          <span class="plan-top"><b>1년 풀 구독</b><em>39,000원</em></span>
+          <span class="plan-desc">10쪽 리포트 + 매달 1일 월간 브리핑 12회. (월 3,250원꼴)</span>
+        </div>
+      </div>
+      <p class="cap" style="margin-top:14px">월간 브리핑은 두 번째 달부터 매달 1일, 그 달에 움직일 날과 미룰 날을 반 페이지로 정리해 보내 드립니다.</p>
+    </div>
+  </section>
+
+  <!-- TYPES -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Report · 리포트 유형</p>
+        <h2>같은 사주, 보는 곳만 달라집니다</h2>
+        <p class="sub">두 유형 모두 사주 여덟 글자를 같은 공식으로 계산하고, 해석의 초점만 바꿉니다.</p>
+      </div>
+      <div class="types">
+        <div class="type-in">
+          <b>4050 재물·사업·이직운</b>
+          <span>돈이 들어오는 달과 새는 달, 사업·직장 상하반기 흐름, 이직·확장 타이밍, 4050 현실 액션 체크리스트.</span>
+        </div>
+        <div class="type-in">
+          <b>분양인 전용 · 계약운·현장 궁합</b>
+          <span>계약이 터지는 달과 미룰 달, 현장 이동·인복(팀·고객) 흐름, 현재·예정 현장 위치와 내 사주의 방위 궁합.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- STEPS -->
   <section class="sec">
     <div class="wrap">
@@ -372,7 +458,7 @@
         <h2>신청은 1분, 나머지는 저희가 합니다</h2>
       </div>
       <div class="steps">
-        <div class="step"><b>STEP 01</b><h3>신청서 작성</h3><p>표기 이름(가명 가능), 생년월일시, 양력·음력, 가장 궁금한 한 가지만 적어 주세요.</p></div>
+        <div class="step"><b>STEP 01</b><h3>신청서 작성</h3><p>상품·리포트 유형을 고르고, 표기 이름(가명 가능)·생년월일시·양력·음력을 적어 주세요.</p></div>
         <div class="step"><b>STEP 02</b><h3>확인 후 안내</h3><p>24시간 이내에 신청 내용을 확인하고 결제·제작 일정을 안내드립니다.</p></div>
         <div class="step"><b>STEP 03</b><h3>맞춤 제작·전달</h3><p>사주를 계산해 10쪽 PDF로 제작하고, 적어 주신 카톡 또는 이메일로 보내 드립니다.</p></div>
       </div>
@@ -385,19 +471,55 @@
       <div class="sec-head">
         <p class="kicker">Apply · 신청서</p>
         <h2>1분 맞춤 신청</h2>
-        <p class="sub">적어 주신 내용은 리포트 제작과 전달에만 사용합니다. 이름은 가명이어도 됩니다.</p>
-      </div>
+        <p class="sub">적어 주신 내용은 리포트 제작과 전달에만 사용합니다. 이름은 가명이어도 됩니다.</p>      </div>
 
       <form class="card" id="sajuForm" novalidate autocomplete="on">
         <div class="field">
-          <label for="f-name">① 표기 이름 <span class="req">*</span><span class="opt">가명 가능</span></label>
+          <span class="lab" id="l-plan">① 상품 선택 <span class="req">*</span></span>
+          <div class="plans" role="radiogroup" aria-labelledby="l-plan">
+            <label class="plan">
+              <input type="radio" name="plan" value="1회성 단건" data-price="5,900" checked>
+              <span class="plan-in"><span class="plan-top"><b>1회성 단건</b><em>5,900원</em></span><span class="plan-desc">2027 정미년 10쪽 맞춤 리포트</span></span>
+            </label>
+            <label class="plan">
+              <input type="radio" name="plan" value="3개월 월간 브리핑 구독" data-price="12,900">
+              <span class="plan-in"><span class="plan-top"><b>3개월 구독</b><em>12,900원</em></span><span class="plan-desc">10쪽 리포트 + 매달 1일 브리핑 3회</span></span>
+            </label>
+            <label class="plan">
+              <input type="radio" name="plan" value="1년 풀 구독" data-price="39,000">
+              <span class="plan-in"><span class="plan-top"><b>1년 풀 구독</b><em>39,000원</em></span><span class="plan-desc">10쪽 리포트 + 매달 1일 브리핑 12회</span></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="lab" id="l-report">② 리포트 유형 <span class="req">*</span></span>
+          <div class="types" role="radiogroup" aria-labelledby="l-report">
+            <label class="type">
+              <input type="radio" name="report" value="4050 재물·사업·이직운" checked>
+              <span class="type-in"><b>4050 재물·사업·이직운</b><span>재물·사업·이직 흐름 중심</span></span>
+            </label>
+            <label class="type">
+              <input type="radio" name="report" value="분양인 전용 (계약운·현장 위치 궁합)">
+              <span class="type-in"><b>분양인 전용</b><span>계약운·현장 위치 궁합 중심</span></span>
+            </label>
+          </div>
+          <div class="site-field" id="siteField" hidden>
+            <label for="f-site">현재·예정 분양 현장 지역/위치 <span class="opt">선택</span></label>
+            <input id="f-site" name="site" type="text" maxlength="60" placeholder="예: 서울 서대문구 아현동 / 경기 화성 동탄" aria-describedby="h-site">
+            <p class="hint" id="h-site">적어 주시면 그 현장의 방위와 내 사주를 함께 봅니다. 아직 정해지지 않았다면 비워 두셔도 됩니다.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-name">③ 표기 이름 <span class="req">*</span><span class="opt">가명 가능</span></label>
           <input id="f-name" name="name" type="text" inputmode="text" maxlength="20" placeholder="예: 김OO, 지인들에게 불리는 이름" required aria-describedby="h-name">
           <p class="hint" id="h-name">리포트 표지와 본문에 이 이름으로 표기됩니다.</p>
           <p class="err" id="e-name">이름을 한 글자 이상 적어 주세요.</p>
         </div>
 
         <div class="field">
-          <span class="lab" id="l-birth">② 생년월일 <span class="req">*</span></span>
+          <span class="lab" id="l-birth">④ 생년월일 <span class="req">*</span></span>
           <div class="row3" role="group" aria-labelledby="l-birth">
             <input id="f-year" class="y" type="text" inputmode="numeric" maxlength="4" placeholder="연도 (예: 1975)" aria-label="출생 연도" autocomplete="bday-year">
             <select id="f-month" aria-label="출생 월"><option value="">월</option></select>
@@ -407,7 +529,7 @@
         </div>
 
         <div class="field">
-          <label for="f-time">③ 태어난 시간<span class="opt">모르면 아래를 체크</span></label>
+          <label for="f-time">⑤ 태어난 시간<span class="opt">모르면 아래를 체크</span></label>
           <div class="time-row">
             <input id="f-time" name="time" type="time" step="600" aria-describedby="h-time">
             <label class="check"><input type="checkbox" id="f-unknown-time"> 태어난 시간을 몰라요</label>
@@ -416,7 +538,7 @@
         </div>
 
         <div class="field">
-          <span class="lab" id="l-cal">④ 양력 / 음력 <span class="req">*</span></span>
+          <span class="lab" id="l-cal">⑥ 양력 / 음력 <span class="req">*</span></span>
           <div class="seg" role="radiogroup" aria-labelledby="l-cal">
             <label><input type="radio" name="calendar" value="양력" checked><span>양력</span></label>
             <label><input type="radio" name="calendar" value="음력"><span>음력</span></label>
@@ -426,7 +548,7 @@
         </div>
 
         <div class="field">
-          <span class="lab" id="l-gender">⑤ 성별 <span class="req">*</span></span>
+          <span class="lab" id="l-gender">⑦ 성별 <span class="req">*</span></span>
           <div class="seg" role="radiogroup" aria-labelledby="l-gender">
             <label><input type="radio" name="gender" value="남성"><span>남성</span></label>
             <label><input type="radio" name="gender" value="여성"><span>여성</span></label>
@@ -435,7 +557,7 @@
         </div>
 
         <div class="field">
-          <label for="f-q">⑥ 가장 궁금한 1가지<span class="opt">선택</span></label>
+          <label for="f-q">⑧ 가장 궁금한 1가지<span class="opt">선택</span></label>
           <div class="example-chips" id="q-chips">
             <button type="button" data-q="내년에 돈이 들어오는 때와 지켜야 할 때가 궁금합니다.">재물·돈</button>
             <button type="button" data-q="내년에 이직·사업 확장을 해도 될지 궁금합니다.">사업·이직</button>
@@ -443,10 +565,11 @@
             <button type="button" data-q="가족과 건강, 생활의 안정이 궁금합니다.">건강·가족</button>
           </div>
           <textarea id="f-q" name="question" maxlength="300" placeholder="예: 내년 상반기에 이직해도 될까요? 돈은 언제 들어오나요?"></textarea>
+          <p class="hint">고른 상품·유형·현장 위치는 앞에 자동으로 붙어 함께 저장됩니다.</p>
         </div>
 
         <div class="field">
-          <label for="f-contact">⑦ 리포트 받을 연락처 <span class="req">*</span><span class="opt">카톡 ID 또는 이메일</span></label>
+          <label for="f-contact">⑨ 리포트 받을 연락처 <span class="req">*</span><span class="opt">카톡 ID 또는 이메일</span></label>
           <input id="f-contact" name="contact" type="text" inputmode="email" maxlength="80" placeholder="예: viewlab123 또는 name@email.com" required aria-describedby="h-contact">
           <p class="hint" id="h-contact">완성된 PDF를 보내 드릴 곳입니다. 카톡 ID는 카카오톡에서 검색되는 ID로 적어 주세요.</p>
           <p class="err" id="e-contact">카톡 ID 또는 이메일을 적어 주세요.</p>
@@ -512,6 +635,14 @@
           <p>신청서만으로는 결제되지 않습니다. 접수 내용을 확인한 뒤 24시간 이내에 결제 방법과 제작 일정을 안내드리고, 완성된 10쪽 PDF를 카톡 또는 이메일로 보내 드립니다.</p>
         </details>
         <details>
+          <summary>3개월·1년 구독은 결제를 어떻게 하나요?</summary>
+          <p>자동 카드 결제가 아니라 기간 패키지입니다. 신청 내용을 확인한 뒤 24시간 이내에 금액과 입금 계좌를 안내드리고, 입금이 확인되면 10쪽 리포트를 보내 드립니다. 이후 매달 1일에 그 달의 월간 브리핑을 같은 연락처로 보내 드립니다(3개월 3회 · 1년 12회).</p>
+        </details>
+        <details>
+          <summary>분양인 전용 리포트는 뭐가 다른가요?</summary>
+          <p>같은 사주를 계산하되 해석의 초점을 계약운·현장운·인복에 둡니다. 계약이 터지는 달과 미룰 달, 현장을 옮기는 타이밍, 팀·고객 인복, 현재·예정 현장 위치와 내 사주의 방위 궁합을 10쪽에 담습니다. 신청서에 현장 지역을 적어 주시면 그 위치로 함께 봅니다.</p>
+        </details>
+        <details>
           <summary>수정도 되나요?</summary>
           <p>이름·생년월일시 등 입력 정보의 오탈자나 누락은 1회 수정해 드립니다. 풀이 방향 자체를 바꾸는 재작성은 별도로 안내드립니다.</p>
         </details>
@@ -530,7 +661,7 @@
     <div class="foot-top">
       <div class="foot-brand">
         <b>VIEWPOINT LAB</b><i>뷰포인트랩</i>
-        <p>2027 정미년 · 4050 재물·사업·이직운 1:1 맞춤 리포트</p>
+        <p>2027 정미년 · 4050 재물·사업·이직운 / 분양인 전용 계약운 1:1 맞춤 리포트</p>
       </div>
       <div class="foot-links">
         문의 <a href="mailto:badarogan33@gmail.com">badarogan33@gmail.com</a>
@@ -569,6 +700,10 @@
   var qEl = document.getElementById("f-q");
   var agreeEl = document.getElementById("f-agree");
   var honeypot = document.getElementById("f-company");
+  var siteField = document.getElementById("siteField");
+  var siteEl = document.getElementById("f-site");
+  var planInputs = document.querySelectorAll('input[name="plan"]');
+  var reportInputs = document.querySelectorAll('input[name="report"]');
 
   /* ── 연·월·일 채우기 ─────────────────────────── */
   var thisYear = new Date().getFullYear();
@@ -617,6 +752,33 @@
     qEl.value = b.getAttribute("data-q");
     qEl.focus();
   });
+
+  /* ── 상품·유형 선택 ─────────────────────────── */
+  function pickedPlan() {
+    var el = document.querySelector('input[name="plan"]:checked');
+    return el ? { name: el.value, price: el.getAttribute("data-price") || "" } : { name: "", price: "" };
+  }
+  function pickedReport() {
+    var el = document.querySelector('input[name="report"]:checked');
+    return el ? el.value : "";
+  }
+  function syncPlan() {
+    var p = pickedPlan();
+    if (p.price) submitBtn.textContent = p.price + "원 신청하기";
+  }
+  function syncReport() {
+    var isBunyang = pickedReport().indexOf("분양인") === 0;
+    siteField.hidden = !isBunyang;
+    if (!isBunyang) siteEl.value = "";
+  }
+  Array.prototype.forEach.call(planInputs, function (r) {
+    r.addEventListener("change", syncPlan);
+  });
+  Array.prototype.forEach.call(reportInputs, function (r) {
+    r.addEventListener("change", syncReport);
+  });
+  syncPlan();
+  syncReport();
 
   /* ── 오류 표시 ──────────────────────────────── */
   var errs = {
@@ -676,13 +838,22 @@
     var genderEl = document.querySelector('input[name="gender"]:checked');
     var calEl = document.querySelector('input[name="calendar"]:checked');
     var time = unknownEl.checked ? "모름" : (timeEl.value || "모름");
+    var plan = pickedPlan();
+    var report = pickedReport();
+    var site = (siteField.hidden ? "" : siteEl.value.trim()) || "-";
+    var head = "[" + plan.name + " " + plan.price + "원 | " + report + " | " + site + "]";
+    var note = qEl.value.trim();
     return {
       name: nameEl.value.trim(),
       birth: yEl.value.trim() + "-" + mEl.value + "-" + dEl.value,
       time: time,
       calendar: calEl ? calEl.value : "양력",
       gender: genderEl ? genderEl.value : "",
-      question: qEl.value.trim(),
+      plan: plan.name,
+      price: plan.price,
+      report: report,
+      site: site,
+      question: note ? head + " " + note : head,
       contact: contactEl.value.trim(),
       consent: agreeEl.checked ? "동의" : ""
     };
@@ -691,7 +862,7 @@
   function succeed(payload) {
     form.style.display = "none";
     done.classList.add("on");
-    doneMeta.textContent = "접수 시각 " + stamp() + " · " + payload.name + " / " + payload.birth;
+    doneMeta.textContent = "접수 시각 " + stamp() + " · " + payload.name + " / " + payload.birth + " · " + payload.plan + " · " + payload.report;
     done.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
@@ -751,7 +922,7 @@
     }).catch(function (err) {
       if (window.console) console.error(err);
       submitBtn.disabled = false;
-      submitBtn.textContent = "5,900원 리포트 신청하기";
+      syncPlan();
       showToast("접수 중 문제가 생겼습니다. 잠시 후 다시 시도하시거나 badarogan33@gmail.com 으로 알려 주세요.");
     });
   });
