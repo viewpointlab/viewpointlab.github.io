@@ -120,6 +120,21 @@
   .price-now .unit{font-size:15px;font-weight:700;color:var(--gold-light)}
   .price-note{font-size:12.5px;color:var(--muted);line-height:1.55}
   .price-card .btn{flex:1 1 200px}
+  @media (min-width:720px){
+    .price-card{gap:16px 28px}
+    .price-card .btn{flex:0 0 auto;min-width:250px;margin-left:auto}
+  }
+  .hero-grid{display:grid;gap:30px}
+  @media (min-width:980px){
+    .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:52px}
+  }
+  .hero-cover{display:none}
+  @media (min-width:980px){
+    .hero-cover{display:block;margin:0;justify-self:end;width:100%;max-width:392px}
+    .hero-cover img{border-radius:12px;border:1px solid rgba(185,145,84,.38);
+      box-shadow:0 46px 96px -46px rgba(0,0,0,.95)}
+    .hero-cover figcaption{margin-top:12px;font-size:12px;color:var(--muted);text-align:right;letter-spacing:.02em}
+  }
   .hero-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:12.5px;color:var(--muted)}
   .hero-meta span{display:inline-flex;align-items:center;gap:6px}
   .dot{width:4px;height:4px;border-radius:50%;background:var(--gold-dim);display:inline-block}
@@ -278,6 +293,8 @@
   <!-- HERO -->
   <section class="hero">
     <div class="wrap">
+      <div class="hero-grid">
+      <div class="hero-copy">
       <span class="eyebrow">2027 정미년 · 1:1 맞춤 리포트</span>
       <h1><span class="yr serif">2027 정미년</span>4050 재물·사업·이직운</h1>
       <p class="lead">
@@ -303,6 +320,13 @@
         <span><span class="dot"></span>신청 후 24시간 이내 안내·제작</span>
         <span><span class="dot"></span>결제는 안내받은 뒤 진행</span>
         <span><span class="dot"></span>2026년 12월 한정 특가</span>
+      </div>
+      </div>
+
+      <figure class="hero-cover">
+        <img src="cover.png" alt="2027 정미년 4050 리포트 표지 미리보기" width="760" height="1074" loading="lazy" decoding="async">
+        <figcaption>표지 · 본문 10쪽 · A4 PDF</figcaption>
+      </figure>
       </div>
     </div>
   </section>
@@ -371,7 +395,7 @@
         <div class="field">
           <span class="lab" id="l-birth">② 생년월일 <span class="req">*</span></span>
           <div class="row3" role="group" aria-labelledby="l-birth">
-            <select id="f-year" class="y" aria-label="출생 연도"><option value="">연도</option></select>
+            <input id="f-year" class="y" type="text" inputmode="numeric" maxlength="4" placeholder="연도 (예: 1975)" aria-label="출생 연도" autocomplete="bday-year">
             <select id="f-month" aria-label="출생 월"><option value="">월</option></select>
             <select id="f-day" aria-label="출생 일"><option value="">일</option></select>
           </div>
@@ -544,9 +568,6 @@
 
   /* ── 연·월·일 채우기 ─────────────────────────── */
   var thisYear = new Date().getFullYear();
-  for (var y = thisYear - 8; y >= 1940; y--) {
-    yEl.add(new Option(y + "년", String(y)));
-  }
   for (var m = 1; m <= 12; m++) {
     mEl.add(new Option(m + "월", (m < 10 ? "0" : "") + m));
   }
@@ -555,7 +576,7 @@
     var yv = parseInt(yEl.value, 10);
     var mv = parseInt(mEl.value, 10);
     var max = 31;
-    if (yv && mv) max = new Date(yv, mv, 0).getDate();
+    if (yv >= 1900 && yv <= thisYear && mv) max = new Date(yv, mv, 0).getDate();
     dEl.innerHTML = '<option value="">일</option>';
     for (var d = 1; d <= max; d++) {
       dEl.add(new Option(d + "일", (d < 10 ? "0" : "") + d));
@@ -563,8 +584,16 @@
     if (keep && parseInt(keep, 10) <= max) dEl.value = keep;
   }
   fillDays();
-  yEl.addEventListener("change", fillDays);
+  yEl.addEventListener("input", fillDays);
   mEl.addEventListener("change", fillDays);
+
+  function yearOk() {
+    var yv = parseInt(yEl.value, 10);
+    return yEl.value.trim().length === 4 && yv >= 1900 && yv <= thisYear;
+  }
+  function birthOk() {
+    return yearOk() && !!mEl.value && !!dEl.value;
+  }
 
   /* ── 태어난 시간 모름 ───────────────────────── */
   unknownEl.addEventListener("change", function () {
@@ -624,8 +653,10 @@
     r.addEventListener("change", function () { setErr("gender", false); });
   });
   [yEl, mEl, dEl].forEach(function (el) {
-    el.addEventListener("change", function () {
-      if (yEl.value && mEl.value && dEl.value) setErr("birth", false);
+    ["change", "input"].forEach(function (evt) {
+      el.addEventListener(evt, function () {
+        if (birthOk()) setErr("birth", false);
+      });
     });
   });
 
@@ -643,7 +674,7 @@
     var time = unknownEl.checked ? "모름" : (timeEl.value || "모름");
     return {
       name: nameEl.value.trim(),
-      birth: yEl.value + "-" + mEl.value + "-" + dEl.value,
+      birth: yEl.value.trim() + "-" + mEl.value + "-" + dEl.value,
       time: time,
       calendar: calEl ? calEl.value : "양력",
       gender: genderEl ? genderEl.value : "",
@@ -666,21 +697,20 @@
     if (honeypot && honeypot.value) { succeed(collect()); return; } /* 봇 */
 
     var payload = collect();
-    var ok = true;
 
     var nameOk = payload.name.length >= 1;
-    var birthOk = !!(yEl.value && mEl.value && dEl.value);
+    var birthFilled = birthOk();
     var genderOk = !!payload.gender;
     var contactOk = payload.contact.length >= 2;
     var agreeOk = !!payload.consent;
 
     setErr("name", !nameOk);
-    setErr("birth", !birthOk);
+    setErr("birth", !birthFilled);
     setErr("gender", !genderOk);
     setErr("contact", !contactOk);
     setErr("agree", !agreeOk);
 
-    if (!nameOk || !birthOk || !genderOk || !contactOk || !agreeOk) {
+    if (!nameOk || !birthFilled || !genderOk || !contactOk || !agreeOk) {
       showToast("아직 채우지 않은 항목이 있습니다.");
       var bad = form.querySelector('[aria-invalid="true"]');
       if (bad && bad.focus) bad.focus();
