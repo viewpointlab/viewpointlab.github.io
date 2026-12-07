@@ -95,6 +95,17 @@
       linear-gradient(180deg,var(--navy) 0%, #0A1529 62%, var(--navy-deep) 100%)}
   .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(240,186,92,.5),transparent)}
   .hero .wrap{padding-top:44px;padding-bottom:48px}
+  .hero-grid{display:grid;gap:30px}
+  @media (min-width:980px){
+    .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:52px}
+  }
+  .hero-cover{display:none}
+  @media (min-width:980px){
+    .hero-cover{display:block;margin:0;justify-self:end;width:100%;max-width:340px}
+    .hero-cover img{border-radius:12px;border:1px solid rgba(240,186,92,.38);
+      box-shadow:0 46px 96px -46px rgba(0,0,0,.95)}
+    .hero-cover figcaption{margin-top:12px;font-size:12px;color:var(--muted);text-align:right;letter-spacing:.02em}
+  }
   .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;
     letter-spacing:.2em;color:var(--amber-light);text-transform:uppercase}
   .eyebrow::before{content:"";width:26px;height:1px;background:var(--amber)}
@@ -267,7 +278,8 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
       <span class="eyebrow">전자책 · 33쪽 PDF · 10,000원</span>
       <h1>일본어 몰라도, 15분<span class="sub-line">AI 일본 쇼츠 키트</span></h1>
       <p class="lead">
@@ -295,6 +307,12 @@
         <span><span class="dot"></span>입금 확인 후 메일로 PDF 발송</span>
         <span><span class="dot"></span>모바일·PC 어디서나 열람</span>
       </div>
+      </div>
+
+      <figure class="hero-cover">
+        <img src="cover.png" alt="일본어 몰라도 15분 AI 일본 쇼츠 키트 표지" width="760" height="1074" loading="lazy" decoding="async">
+        <figcaption>표지 · 본문 33쪽 · A4 PDF</figcaption>
+      </figure>
     </div>
   </section>
 
