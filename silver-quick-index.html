@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f7a4c" />
+  <meta name="description" content="꽃집·소형 화물을 어르신 기사님이 지하철로 배송합니다. 가게는 1분 접수, 배차·어르신 수령액·중개 수수료 정산까지 한 화면에서." />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="canonical" href="https://viewpointlab.github.io/silver-quick/" />
+  <!-- ── 카카오톡·문자 링크 미리보기 (Open Graph) ── -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="뷰포인트랩" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="지하철 실버퀵 | 꽃집·소형 화물 어르신 지하철 배송" />
+  <meta property="og:description" content="꽃집·소형 화물을 어르신 기사님이 지하철로 배송합니다. 가게는 1분 접수, 배차·어르신 수령액·중개 수수료 정산까지 한 화면에서." />
+  <meta property="og:url" content="https://viewpointlab.github.io/silver-quick/" />
+  <meta property="og:image" content="https://viewpointlab.github.io/silver-quick/og-silver-quick.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="지하철 실버퀵 — 꽃집·소형 화물 어르신 지하철 배송" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="지하철 실버퀵 | 꽃집·소형 화물 어르신 지하철 배송" />
+  <meta name="twitter:description" content="꽃집·소형 화물을 어르신 기사님이 지하철로 배송합니다. 가게는 1분 접수, 배차·어르신 수령액·중개 수수료 정산까지 한 화면에서." />
+  <meta name="twitter:image" content="https://viewpointlab.github.io/silver-quick/og-silver-quick.png" />
+  <title>지하철 실버퀵 | 꽃집·소형 화물 어르신 지하철 배송</title>
+  <style>
+    :root {
+      --bg: #f6f7f4;
+      --surface: #ffffff;
+      --surface-alt: #eef2ea;
+      --text: #161b14;
+      --text-muted: #586354;
+      --border: #dce3d5;
+      --accent: #1f7a4c;
+      --accent-strong: #155c38;
+      --accent-soft: #e3f3ea;
+      --warm: #d97706;
+      --warm-soft: #fef3c7;
+      --danger: #c83e37;
+      --shadow: 0 4px 14px rgba(22, 27, 20, 0.06);
+      --radius: 16px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111510;
+        --surface: #1a2018;
+        --surface-alt: #232b20;
+        --text: #eff3ec;
+        --text-muted: #a3b09d;
+        --border: #2f3a2b;
+        --accent: #34a86b;
+        --accent-strong: #268955;
+        --accent-soft: #173424;
+        --warm: #f59e0b;
+        --warm-soft: #36260b;
+        --danger: #ef6a63;
+        --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.45;
+    }
+    .app {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+      font-size: 22px;
+      letter-spacing: -0.3px;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .demo-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--warm-soft);
+      color: var(--warm);
+      white-space: nowrap;
+    }
+    nav.tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--surface-alt);
+      padding: 6px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    nav.tabs button {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav.tabs button.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    label.field {
+      display: block;
+      margin-bottom: 10px;
+    }
+    label.field span {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    input, select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+    .fee-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 12px 0;
+    }
+    .fee-box strong {
+      font-size: 20px;
+      color: var(--accent);
+    }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn:active { background: var(--accent-strong); transform: scale(0.99); }
+    .btn-ghost {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    /* 어르신용 큰 글씨 카드 */
+    .senior-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-strong);
+    }
+    @media (prefers-color-scheme: dark) {
+      .senior-banner { color: #8ee5b4; }
+    }
+    .job-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .job-card.mine {
+      border-color: var(--accent);
+    }
+    .route-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 21px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .line-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .l2 { background: #3cb44a; }
+    .l3 { background: #ef7c1c; }
+    .l5 { background: #996cac; }
+    .l7 { background: #697215; }
+    .job-meta {
+      font-size: 16px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .job-pay {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .job-pay .big-won {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .btn-senior {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 17px;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 900;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-senior.step { background: var(--warm); }
+    .btn-senior.done { background: var(--surface-alt); color: var(--text-muted); cursor: default; }
+
+    /* 정산 요약 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+    .kpi .num {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+    .kpi .lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .order-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    .order-row:last-child { border-bottom: 0; }
+    .status-tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      white-space: nowrap;
+    }
+    .status-tag.open { background: var(--warm-soft); color: var(--warm); }
+    .status-tag.doing { background: var(--accent-soft); color: var(--accent); }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      background: #161b14;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 99;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="brand-badge">실버</div>
+        <div>
+          <h1>지하철 실버퀵</h1>
+          <p>꽃집·소형 화물 × 어르신 지하철 배송</p>
+        </div>
+      </div>
+      <span class="demo-pill">시안 테스트</span>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="active" data-tab="shop">🏪 가게 접수</button>
+      <button data-tab="senior">👴 어르신 기사</button>
+      <button data-tab="admin">💼 중개·정산</button>
+    </nav>
+
+    <!-- 1. 가게 접수 -->
+    <section id="tab-shop" class="panel active">
+      <div class="card">
+        <h2 class="card-title">🌸 1분 지하철 퀵 접수</h2>
+        <div class="grid-2">
+          <label class="field">
+            <span>보내는 가게</span>
+            <input id="f-shop" type="text" value="서초 화원 (지인 1호점)" />
+          </label>
+          <label class="field">
+            <span>물품 종류</span>
+            <select id="f-item">
+              <option value="소형 축하 화분">소형 축하 화분 (한 손 들기)</option>
+              <option value="꽃바구니 · 부고 리본">꽃바구니 · 부고 리본</option>
+              <option value="소형 서류 · 선물">소형 서류 · 선물</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>출발역</span>
+            <select id="f-from">
+              <option value="2|강남역">2호선 강남역</option>
+              <option value="3|고속터미널역">3호선 고속터미널역</option>
+              <option value="5|종로3가역">5호선 종로3가역</option>
+              <option value="7|건대입구역">7호선 건대입구역</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>도착역</span>
+            <select id="f-to">
+              <option value="2|삼성역 (서울의료원)">2호선 삼성역 (서울의료원)</option>
+              <option value="3|양재역">3호선 양재역</option>
+              <option value="2|시청역">2호선 시청역</option>
+              <option value="5|여의도역">5호선 여의도역</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>예상 요금 선택</span>
+            <select id="f-price">
+              <option value="9000">근거리 기본 (9,000원)</option>
+              <option value="11000" selected>환승 1회 (11,000원)</option>
+              <option value="13000">장거리 · 장례식장 (13,000원)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>특이사항</span>
+            <input id="f-note" type="text" placeholder="예: 물 새지 않게 세워서 이동" value="세워서 이동 · 도착 후 사진" />
+          </label>
+        </div>
+        <div class="fee-box">
+          <div>
+            <div style="font-size:13px;color:var(--text-muted);font-weight:700;">어르신 수령액(82%) · 중개 수수료(18%)</div>
+            <div id="fee-split" style="font-size:13px;font-weight:700;margin-top:2px;">기사 9,020원 · 중개 1,980원</div>
+          </div>
+          <strong id="fee-total">11,000원</strong>
+        </div>
+        <button class="btn" id="btn-submit-order">배차 콜 올리기</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">📋 우리 가게 접수 현황</h2>
+        <div id="shop-order-list"></div>
+      </div>
+    </section>
+
+    <!-- 2. 어르신 기사 -->
+    <section id="tab-senior" class="panel">
+      <div class="senior-banner">
+        👴 박영철 기사님 (2·3호선 활동 중) — 큰 버튼 한 번만 누르면 바로 연결돼요!
+      </div>
+      <div id="senior-job-list"></div>
+    </section>
+
+    <!-- 3. 중개·정산 -->
+    <section id="tab-admin" class="panel">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="lbl">전체 콜</div>
+          <div class="num" id="kpi-count">0건</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">총 거래액</div>
+          <div class="num" id="kpi-gmv">0원</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">중개 수익(18%)</div>
+          <div class="num" id="kpi-fee">0원</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">
+          <span>전체 배차 · 정산 내역</span>
+          <button id="btn-reset" style="border:0;background:var(--surface-alt);color:var(--text-muted);padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">초기화</button>
+        </h2>
+        <div id="admin-order-list"></div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const INITIAL_IDS = ['ord_101', 'ord_102', 'ord_103'];
+    const DEFAULT_ORDERS = {
+      ord_101: {
+        id: 'ord_101',
+        shop: '서초 화원 (지인 1호점)',
+        item: '꽃바구니 · 부고 리본',
+        fromLine: '3', fromName: '고속터미널역',
+        toLine: '2', toName: '삼성역 (서울의료원)',
+        price: 12000,
+        note: '세워서 이동 · 빈소 앞 전달',
+        status: 'open', // open | picked | riding | done
+        driver: '',
+        createdAt: '오늘 17:40'
+      },
+      ord_102: {
+        id: 'ord_102',
+        shop: '종로 플라워',
+        item: '소형 축하 화분',
+        fromLine: '5', fromName: '종로3가역',
+        toLine: '5', toName: '여의도역',
+        price: 10000,
+        note: '개업 축하 · 안내데스크 전달',
+        status: 'riding',
+        driver: '박영철 기사님',
+        createdAt: '오늘 17:15'
+      },
+      ord_103: {
+        id: 'ord_103',
+        shop: '서초 화원 (지인 1호점)',
+        item: '소형 서류 · 리본',
+        fromLine: '2', fromName: '강남역',
+        toLine: '2', toName: '시청역',
+        price: 9000,
+        note: '도착 후 문자',
+        status: 'done',
+        driver: '박영철 기사님',
+        createdAt: '오늘 15:50'
+      }
+    };
+
+    function getOrderIds() {
+      const raw = localStorage.getItem('ssq_order_ids');
+      if (!raw) return [...INITIAL_IDS];
+      try { return JSON.parse(raw); } catch { return [...INITIAL_IDS]; }
+    }
+    function setOrderIds(ids) {
+      localStorage.setItem('ssq_order_ids', JSON.stringify(ids));
+    }
+    function getOrder(id) {
+      const raw = localStorage.getItem('ssq_order_' + id);
+      if (raw) { try { return JSON.parse(raw); } catch {} }
+      return DEFAULT_ORDERS[id] || null;
+    }
+    function saveOrder(ord) {
+      localStorage.setItem('ssq_order_' + ord.id, JSON.stringify(ord));
+    }
+    function getAllOrders() {
+      return getOrderIds().map(getOrder).filter(Boolean);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    const STATUS_LABEL = {
+      open: '배차 대기',
+      picked: '픽업 완료',
+      riding: '지하철 이동 중',
+      done: '전달 완료'
+    };
+
+    function renderFeePreview() {
+      const p = Number(document.getElementById('f-price').value);
+      const fee = Math.round(p * 0.18);
+      const driver = p - fee;
+      document.getElementById('fee-total').textContent = p.toLocaleString() + '원';
+      document.getElementById('fee-split').textContent =
+        `기사 ${driver.toLocaleString()}원 · 중개 ${fee.toLocaleString()}원`;
+    }
+
+    function renderAll() {
+      const orders = getAllOrders();
+
+      // 1. 가게 접수 현황
+      const shopList = document.getElementById('shop-order-list');
+      shopList.innerHTML = orders.map(o => `
+        <div class="order-row">
+          <div>
+            <strong>${o.fromName} → ${o.toName}</strong>
+            <div style="font-size:12px;color:var(--text-muted);">${o.shop} · ${o.item} · ${o.price.toLocaleString()}원</div>
+          </div>
+          <span class="status-tag ${o.status === 'open' ? 'open' : (o.status === 'done' ? '' : 'doing')}">${STATUS_LABEL[o.status]}</span>
+        </div>
+      `).join('');
+
+      // 2. 어르신 기사 화면
+      const seniorList = document.getElementById('senior-job-list');
+      seniorList.innerHTML = orders.map(o => {
+        const pay = o.price - Math.round(o.price * 0.18);
+        let btnHtml = '';
+        if (o.status === 'open') {
+          btnHtml = `<button class="btn-senior" onclick="advanceOrder('${o.id}', 'picked')">이 콜 받기</button>`;
+        } else if (o.status === 'picked') {
+          btnHtml = `<button class="btn-senior step" onclick="advanceOrder('${o.id}', 'riding')">지하철 탔어요 (이동 중)</button>`;
+        } else if (o.status === 'riding') {
+          btnHtml = `<button class="btn-senior step" onclick="advanceOrder('${o.id}', 'done')">전달 끝났어요 (완료)</button>`;
+        } else {
+          btnHtml = `<button class="btn-senior done" disabled>전달 완료 (${pay.toLocaleString()}원 적립)</button>`;
+        }
+        return `
+          <div class="job-card ${o.status !== 'open' && o.status !== 'done' ? 'mine' : ''}">
+            <div class="route-row">
+              <span class="line-dot l${o.fromLine}">${o.fromLine}호선</span>
+              <span>${o.fromName}</span>
+              <span>→</span>
+              <span class="line-dot l${o.toLine}">${o.toLine}호선</span>
+              <span>${o.toName}</span>
+            </div>
+            <div class="job-meta">
+              📦 ${o.item} · 🏪 ${o.shop}<br/>
+              📝 ${o.note || '특이사항 없음'}
+            </div>
+            <div class="job-pay">
+              <span style="font-size:15px;font-weight:700;color:var(--text-muted);">어르신 수령액</span>
+              <span class="big-won">${pay.toLocaleString()}원</span>
+            </div>
+            ${btnHtml}
+          </div>
+        `;
+      }).join('');
+
+      // 3. 정산·관리
+      const totalGmv = orders.reduce((s, o) => s + o.price, 0);
+      const totalFee = orders.reduce((s, o) => s + Math.round(o.price * 0.18), 0);
+      document.getElementById('kpi-count').textContent = orders.length + '건';
+      document.getElementById('kpi-gmv').textContent = totalGmv.toLocaleString() + '원';
+      document.getElementById('kpi-fee').textContent = totalFee.toLocaleString() + '원';
+
+      const adminList = document.getElementById('admin-order-list');
+      adminList.innerHTML = orders.map(o => {
+        const fee = Math.round(o.price * 0.18);
+        return `
+          <div class="order-row">
+            <div>
+              <strong>${o.fromName} → ${o.toName}</strong> (${o.shop})
+              <div style="font-size:12px;color:var(--text-muted);">${o.driver || '기사 배정 중'} · 총 ${o.price.toLocaleString()}원 (수수료 ${fee.toLocaleString()}원)</div>
+            </div>
+            <span class="status-tag ${o.status === 'open' ? 'open' : (o.status === 'done' ? '' : 'doing')}">${STATUS_LABEL[o.status]}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.advanceOrder = function(id, nextStatus) {
+      const o = getOrder(id);
+      if (!o) return;
+      o.status = nextStatus;
+      o.driver = '박영철 기사님';
+      saveOrder(o);
+      renderAll();
+      showToast('상태 변경: ' + STATUS_LABEL[nextStatus]);
+    };
+
+    document.getElementById('f-price').addEventListener('change', renderFeePreview);
+
+    document.getElementById('btn-submit-order').addEventListener('click', () => {
+      const [fromLine, fromName] = document.getElementById('f-from').value.split('|');
+      const [toLine, toName] = document.getElementById('f-to').value.split('|');
+      const id = 'ord_' + Date.now();
+      const ord = {
+        id,
+        shop: document.getElementById('f-shop').value.trim() || '지인 꽃집',
+        item: document.getElementById('f-item').value,
+        fromLine, fromName,
+        toLine, toName,
+        price: Number(document.getElementById('f-price').value),
+        note: document.getElementById('f-note').value.trim(),
+        status: 'open',
+        driver: '',
+        createdAt: '방금'
+      };
+      saveOrder(ord);
+      const ids = getOrderIds();
+      setOrderIds([id, ...ids]);
+      renderAll();
+      showToast('배차 콜이 올라갔어요! 어르신 기사 탭에서 확인해 보세요');
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      getOrderIds().forEach(id => localStorage.removeItem('ssq_order_' + id));
+      localStorage.removeItem('ssq_order_ids');
+      renderAll();
+      showToast('시안 데이터를 초기화했어요');
+    });
+
+    document.querySelectorAll('nav.tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    renderFeePreview();
+    renderAll();
+  </script>
+</body>
+</html>
