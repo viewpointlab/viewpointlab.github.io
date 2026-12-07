@@ -121,8 +121,9 @@
   .price-note{font-size:12.5px;color:var(--muted);line-height:1.55}
   .price-card .btn{flex:1 1 200px}
   @media (min-width:720px){
-    .price-card{gap:16px 28px}
-    .price-card .btn{flex:0 0 auto;min-width:250px;margin-left:auto}
+    .price-card{gap:16px 26px}
+    .price-card .btn{flex:0 1 auto;min-width:186px;margin-left:auto}
+    .price-note{max-width:16em}
   }
   .hero-grid{display:grid;gap:30px}
   @media (min-width:980px){
@@ -177,7 +178,7 @@
   .form-sec{background:
     radial-gradient(680px 300px at 88% 0%, rgba(185,145,84,.14), transparent 70%),
     linear-gradient(180deg,#0B1628,#0A1424)}
-  .card{margin-top:26px;padding:22px;border-radius:var(--radius);
+  .card{margin-top:26px;max-width:780px;padding:22px;border-radius:var(--radius);
     border:1px solid var(--line);
     background:linear-gradient(170deg,rgba(22,38,64,.96),rgba(13,24,43,.98));
     box-shadow:0 34px 80px -52px #000}
@@ -186,7 +187,7 @@
   .field:last-of-type{margin-bottom:14px}
   .field > label,.field > .lab{display:block;font-size:13.5px;font-weight:700;color:#EDE7DA;margin-bottom:8px}
   .lab .req{color:var(--gold-light);margin-left:4px}
-  .lab .opt{font-weight:500;color:var(--muted);font-size:12px;margin-left:6px}
+  .field label .opt,.field .lab .opt{font-weight:500;color:var(--muted);font-size:12px;margin-left:8px}
   input[type=text],input[type=email],input[type=time],textarea,select{
     width:100%;background:rgba(6,14,26,.72);color:var(--cream);
     border:1px solid rgba(255,255,255,.14);border-radius:11px;
@@ -211,6 +212,10 @@
   .seg input:checked + span{border-color:var(--gold);background:rgba(185,145,84,.16);color:var(--cream);
     box-shadow:inset 0 0 0 1px rgba(185,145,84,.35)}
   .seg input:focus-visible + span{outline:2px solid var(--gold-light);outline-offset:2px}
+  @media (min-width:720px){
+    .seg label{flex:0 0 auto}
+    .seg span{min-width:128px;padding:0 20px}
+  }
 
   .time-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
   .time-row input[type=time]{flex:1 1 160px}
