@@ -218,8 +218,8 @@
 
   /* 상품 선택 카드 */
   .plans{display:grid;gap:10px;grid-template-columns:1fr}
-  @media (min-width:560px){.plans{grid-template-columns:repeat(2,1fr)}}
-  @media (min-width:980px){.plans{grid-template-columns:repeat(4,1fr)}}
+  @media (min-width:520px){.plans{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:980px){.plans.wide{grid-template-columns:repeat(4,1fr)}}
   .plan-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;
     letter-spacing:.02em;color:#231803;background:linear-gradient(180deg,#D9BC8A,#B99154);vertical-align:2px}
   .plan-note{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--gold-light);line-height:1.5}
@@ -412,7 +412,7 @@
         <h2>한 부로 끝내도 되고, 매달 챙겨도 됩니다</h2>
         <p class="sub">모든 상품에 2027 정미년 10쪽 맞춤 리포트가 들어갑니다. 구독 상품은 매달 1일에 그 달의 브리핑을 따로 보내 드립니다.</p>
       </div>
-      <div class="plans">
+      <div class="plans wide">
         <div class="plan-in">
           <span class="plan-top"><b>1회성 단건</b><em>5,900원</em></span>
           <span class="plan-desc">2027 정미년 10쪽 맞춤 리포트 1부. 한 번 보고 끝.</span>
