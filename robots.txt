@@ -1,4 +1,23 @@
 User-agent: *
 Allow: /
 
+# AI 검색·답변 엔진 (수집·인용 허용)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://viewpointlab.github.io/sitemap.xml

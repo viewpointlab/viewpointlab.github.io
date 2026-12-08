@@ -645,7 +645,201 @@
   }
   .btn-demo{background:#fff;color:var(--blue-dark);border-color:rgba(27,79,216,.45)}
   .btn-demo:hover{border-color:var(--blue);background:#F3F7FF;transform:translateY(-2px)}
+  /* ── FAQ (AI 검색 인용용, 구조화 데이터와 같은 문장) ── */
+  .faq-list{margin-top:30px;display:flex;flex-direction:column;gap:12px;max-width:860px}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;transition:border-color .2s ease,box-shadow .2s ease}
+  .faq-item[open]{border-color:#C9D6EE;box-shadow:var(--shadow-sm)}
+  .faq-item summary{display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;list-style:none;font-weight:700;font-size:15.5px;line-height:1.5;color:var(--navy);letter-spacing:-.02em}
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary::after{content:"+";flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--blue-050);color:var(--blue-dark);display:grid;place-items:center;font-weight:700;font-size:14px}
+  .faq-item[open] summary::after{content:"\2212"}
+  .faq-a{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+  .faq-a p{font-size:14.5px;line-height:1.78;color:var(--body)}
+  .faq-a a{color:var(--blue-dark);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .faq-more{margin-top:18px;font-size:13.5px;color:var(--muted)}
+  .faq-more a{color:var(--blue-dark);font-weight:700}
 </style>
+<!-- ── AI 검색·리치 결과용 구조화 데이터 (JSON-LD) ── -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://viewpointlab.github.io/#org",
+      "name": "뷰포인트랩",
+      "alternateName": "Viewpoint Lab",
+      "url": "https://viewpointlab.github.io/",
+      "logo": "https://viewpointlab.github.io/og-home.png",
+      "image": "https://viewpointlab.github.io/og-home.png",
+      "description": "분양현장·공인중개사무소를 위한 홍보 홈페이지 제작과 24시간 AI 문의 응대, 스마트 명함 세팅을 한 흐름으로 제공하는 대한민국 1인 사업자.",
+      "email": "i_fmc@naver.com",
+      "taxID": "480-04-03803",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "KR"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "대한민국"
+      },
+      "knowsLanguage": "ko-KR",
+      "sameAs": [
+        "https://viewpointlab.tistory.com/",
+        "https://viewpointlab.blogspot.com/",
+        "https://www.instagram.com/viewpointlap33/",
+        "https://www.threads.com/@viewpointlap33",
+        "https://github.com/viewpointlab"
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "부동산·분양 현장 홍보 홈페이지 제작",
+            "serviceType": "부동산·분양 현장 홍보 홈페이지(랜딩페이지) 제작",
+            "description": "평면도·분양가·입지·교통·상담 접수 폼을 한 페이지에 담은 반응형 홈페이지. PC·모바일 동시 대응, 제작 시 직원용 스마트 명함 포함.",
+            "url": "https://viewpointlab.github.io/",
+            "provider": {
+              "@id": "https://viewpointlab.github.io/#org"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "대한민국"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "24시간 AI 문의 응대",
+            "serviceType": "부동산 상담 문의 자동 정리·답장 초안",
+            "description": "야간·상담 중 접수된 문의를 AI가 1차 안내하고 답장 초안을 준비하며, 아침 9시에 한 장 브리핑으로 전달.",
+            "url": "https://viewpointlab.github.io/demo/",
+            "provider": {
+              "@id": "https://viewpointlab.github.io/#org"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "분양 스마트 명함",
+            "serviceType": "명함 링크·방문 예약 접수·구글 시트 자동 저장",
+            "description": "명함 이미지 대신 링크로 보내는 스마트 명함. 고객 예약은 관리자 구글 시트에 자동 저장되고 담당자에게 알림이 가며, 홈페이지 제작 시 무료.",
+            "url": "https://viewpointlab.github.io/card/",
+            "provider": {
+              "@id": "https://viewpointlab.github.io/#org"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://viewpointlab.github.io/#website",
+      "url": "https://viewpointlab.github.io/",
+      "name": "뷰포인트랩",
+      "alternateName": "Viewpoint Lab",
+      "inLanguage": "ko-KR",
+      "publisher": {
+        "@id": "https://viewpointlab.github.io/#org"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://viewpointlab.github.io/saju/#product",
+      "name": "2027 정미년 맞춤 사주 리포트",
+      "description": "생년월일시(음·양력)로 사주 여덟 글자를 계산해 2027년 재물·사업·이직 흐름을 10쪽 PDF로 정리한 1:1 맞춤 리포트. 분양·중개 종사자는 계약운·현장 위치 궁합을 담은 분양인 전용으로 받을 수 있고, 가명 신청이 가능하다.",
+      "brand": {
+        "@type": "Brand",
+        "name": "뷰포인트랩"
+      },
+      "url": "https://viewpointlab.github.io/saju/",
+      "image": "https://viewpointlab.github.io/saju/og-saju.png",
+      "offers": {
+        "@type": "AggregateOffer",
+        "priceCurrency": "KRW",
+        "lowPrice": "5900",
+        "highPrice": "149000",
+        "offerCount": "5",
+        "availability": "https://schema.org/InStock",
+        "url": "https://viewpointlab.github.io/saju/"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://viewpointlab.github.io/ebook/#product",
+      "name": "일본어 몰라도 15분 AI 일본 쇼츠 키트",
+      "description": "복붙 프롬프트 7종과 복사용 txt, 업로드 15분 세팅, 14일 캘린더와 판정 기준을 담은 33쪽 PDF. 하루 15분으로 일본 유튜브 쇼츠 1편을 완성하는 실무 키트.",
+      "brand": {
+        "@type": "Brand",
+        "name": "뷰포인트랩"
+      },
+      "url": "https://viewpointlab.github.io/ebook/",
+      "image": "https://viewpointlab.github.io/ebook/og-ebook.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "10000",
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock",
+        "url": "https://viewpointlab.github.io/ebook/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://viewpointlab.github.io/#faq",
+      "isPartOf": {
+        "@id": "https://viewpointlab.github.io/#website"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "분양 홈페이지 제작 비용은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "현장 규모와 필요한 범위(페이지 구성, 평면도·분양가 정리, 상담 접수 폼 등)에 따라 맞춤 견적으로 안내합니다. 상담은 무료이고, 현장 상황을 알려주시면 맞는 구성을 제안드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 응대 데모는 어떻게 체험할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AI 응대 데모 페이지에서 직접 눌러 보실 수 있습니다. 야간·상담 중 접수된 문의를 정리해 답장 초안과 아침 9시 브리핑으로 보여주는 흐름을 그대로 확인하실 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "스마트 명함도 따로 사야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 홈페이지 제작을 맡기시면 직원용 분양 스마트 명함을 무료로 세팅해 드립니다. 고객이 남긴 방문·분양가·자료 요청은 관리자 구글 시트에 자동 저장되고 담당자에게 알림이 갑니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027 사주 리포트는 어떤 상품이 있고 가격은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "단건 5,900원, 3개월 월간 12,900원, 1년 풀 39,000원, 3개월 주간 VIP 49,000원, 1년 주간 VIP 149,000원 다섯 가지입니다. 10쪽 PDF로 카톡·이메일로 전달되며, 가명으로 신청할 수 있고 태어난 시간을 몰라도 신청할 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 일본 쇼츠 전자책은 어떤 내용이고 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "일본어를 몰라도 하루 15분에 일본 유튜브 쇼츠 1편을 만드는 33쪽 PDF입니다. 복붙 프롬프트 7종과 복사용 txt, 업로드 15분 세팅, 14일 캘린더와 판정 기준이 담겨 있고, 가격은 10,000원 1회 결제입니다. 신청서 제출만으로는 결제되지 않습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">본문 바로가기</a>
@@ -659,6 +853,7 @@
     <nav class="navlinks" aria-label="주요 메뉴">
       <a href="#services">서비스</a>
       <a href="#bonus">무료 특전</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">문의하기</a>
       <a href="/demo/" target="_top">AI 응대 데모</a>
       <a href="/card/" target="_top">스마트 명함</a>
@@ -943,6 +1138,40 @@
       </div>
 
       <p class="bonus-note">※ 위 화면은 실제 제작 화면을 예시로 재구성한 시안입니다. 현장명·담당자 정보는 샘플로 표시했습니다.</p>
+    </div>
+  </section>
+
+  <!-- ── FAQ ──────────────────────────────── -->
+  <section class="section section-tint" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2>자주 묻는 질문</h2>
+        <p>상담 전에 가장 많이 확인하시는 다섯 가지를 먼저 정리했습니다.</p>
+      </div>
+      <div class="faq-list reveal">
+        <details class="faq-item" open>
+          <summary>분양 홈페이지 제작 비용은 얼마인가요?</summary>
+          <div class="faq-a"><p>현장 규모와 필요한 범위(페이지 구성, 평면도·분양가 정리, 상담 접수 폼 등)에 따라 맞춤 견적으로 안내합니다. 상담은 무료이고, 현장 상황을 알려주시면 맞는 구성을 제안드립니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>AI 응대 데모는 어떻게 체험할 수 있나요?</summary>
+          <div class="faq-a"><p><a href="/demo/" target="_top">AI 응대 데모 페이지</a>에서 직접 눌러 보실 수 있습니다. 야간·상담 중 접수된 문의를 정리해 답장 초안과 아침 9시 브리핑으로 보여주는 흐름을 그대로 확인하실 수 있습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>스마트 명함도 따로 사야 하나요?</summary>
+          <div class="faq-a"><p>아닙니다. 홈페이지 제작을 맡기시면 직원용 분양 스마트 명함을 무료로 세팅해 드립니다. 고객이 남긴 방문·분양가·자료 요청은 관리자 구글 시트에 자동 저장되고 담당자에게 알림이 갑니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>2027 사주 리포트는 어떤 상품이 있고 가격은 얼마인가요?</summary>
+          <div class="faq-a"><p>단건 5,900원, 3개월 월간 12,900원, 1년 풀 39,000원, 3개월 주간 VIP 49,000원, 1년 주간 VIP 149,000원 다섯 가지입니다. 10쪽 PDF로 카톡·이메일로 전달되며, 가명으로 신청할 수 있고 태어난 시간을 몰라도 신청할 수 있습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>AI 일본 쇼츠 전자책은 어떤 내용이고 얼마인가요?</summary>
+          <div class="faq-a"><p>일본어를 몰라도 하루 15분에 일본 유튜브 쇼츠 1편을 만드는 33쪽 PDF입니다. 복붙 프롬프트 7종과 복사용 txt, 업로드 15분 세팅, 14일 캘린더와 판정 기준이 담겨 있고, 가격은 10,000원 1회 결제입니다. 신청서 제출만으로는 결제되지 않습니다.</p></div>
+        </details>
+      </div>
+      <p class="faq-more">더 궁금한 점은 <a href="#contact">상담 문의</a>로 남겨 주시면 확인 후 연락드립니다.</p>
     </div>
   </section>
 

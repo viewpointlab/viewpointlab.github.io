@@ -13,12 +13,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://viewpointlab.github.io/card/</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://viewpointlab.github.io/saju/</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
