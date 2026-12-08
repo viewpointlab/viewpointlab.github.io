@@ -29,15 +29,17 @@ ebook/index.html      전자책 키트 (커버·미리보기·OG 이미지 포�
 og-home.png           홈페이지 링크 미리보기 이미지 (1200×630)
 og-card.png           명함 링크 미리보기 이미지
 og-demo.png           데모 링크 미리보기 이미지
-robots.txt            검색 로봇 정책 (전체 허용 + sitemap 안내)
-sitemap.xml           색인용 URL 목록 (위 5개 페이지)
+robots.txt            검색 로봇 정책 (전체 허용 + AI 크롤러 허용 + sitemap 안내)
+sitemap.xml           색인용 URL 목록 (공개 4개 페이지, noindex 인 /card/ 제외)
+llms.txt              AI 검색·답변 엔진용 사이트 요약 (서비스 3축·가격·공식 채널)
 ```
 
 ## 동작 방식
 
 - **접수(상담·예약·신청)**: Google Apps Script 웹앱에 `fetch(..., {mode:'no-cors'})` 로 POST하고, 스크립트가 Google 스프레드시트에 행을 저장합니다. CORS 헤더가 없어 응답 본문은 읽지 않으며, 화면의 접수 번호는 참고용으로 화면에서 생성합니다.
 - **링크 미리보기**: 카카오톡·문자 공유를 위해 모든 페이지에 OG / Twitter 카드 태그를 넣었습니다. 이미지를 바꾸면 카카오 디벨로퍼스의 OG 캐시 삭제가 필요합니다.
-- **검색 노출**: `robots.txt` 는 전체 허용, `sitemap.xml` 에 주요 5개 페이지를 등록했습니다.
+- **검색 노출**: `robots.txt` 는 전체 허용에 더해 GPTBot·OAI-SearchBot·ChatGPT-User·PerplexityBot·ClaudeBot·Google-Extended 를 명시 허용하고, `sitemap.xml` 에 공개 4개 페이지(`/`, `/demo/`, `/saju/`, `/ebook/`)를 등록했습니다(noindex 인 `/card/` 제외).
+- **AI 검색 최적화(GEO)**: 홈페이지 `<head>` 에 Organization·WebSite·Service·Product·FAQPage JSON-LD 를 넣고, 본문 하단에 같은 문장의 FAQ 5문항을 두었습니다. `llms.txt` 에 서비스·가격·공식 채널을 요약해 두었습니다.
 
 ## 수정할 때
 
