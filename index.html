@@ -700,7 +700,8 @@
     content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;
     background:radial-gradient(circle,rgba(200,164,92,.26),rgba(200,164,92,0) 68%);pointer-events:none;
   }
-  .pkg.is-best > *{position:relative;z-index:1}
+  .pkg.is-best > *:not(.pkg-tag){position:relative;z-index:1}
+  .pkg-tag{z-index:2}
   .pkg.is-best .pkg-name{color:var(--gold-light)}
   .pkg.is-best .pkg-price{color:#fff}
   .pkg.is-best .pkg-lead{color:#9DAED6}
