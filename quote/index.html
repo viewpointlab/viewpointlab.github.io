@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>인테리어 평당 견적 계산기 · 공사비 원가 자가진단 | 뷰포인트랩</title>
+  <meta name="description" content="아파트·상가 평수와 시공 등급(실속·표준·고급), 샷시·확장 포함 여부를 선택하면 예상 인테리어 총 공사비와 평당 단가를 10초 만에 계산해 줍니다." />
+  <link rel="canonical" href="https://viewpointlab.github.io/quote/" />
+  <meta property="og:title" content="인테리어 평당 견적 계산기 | 뷰포인트랩" />
+  <meta property="og:description" content="평수·시공 등급·샷시 포함 여부로 예상 인테리어 공사비 즉시 계산." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://viewpointlab.github.io/quote/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "뷰포인트랩 인테리어 평당 견적 계산기",
+    "url": "https://viewpointlab.github.io/quote/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "description": "평수와 시공 등급, 샷시·발코니 확장 옵션을 입력하면 예상 인테리어 총 공사비와 공정별 비중을 계산해 주는 무료 웹 계산기",
+    "provider": {
+      "@type": "Organization",
+      "name": "뷰포인트랩 (Viewpoint Lab)",
+      "url": "https://viewpointlab.github.io/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --line: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 60px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .field { margin-bottom: 18px; }
+    .field:last-child { margin-bottom: 0; }
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    input[type="number"], select {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+    }
+    input[type="number"]:focus, select:focus { border-color: var(--accent); }
+    .chk-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .chk-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .chk-item input { width: 18px; height: 18px; accent-color: var(--accent); }
+    .result-box {
+      background: linear-gradient(135deg, #0f2942 0%, #132038 100%);
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .total-price {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--gold);
+      margin: 8px 0;
+    }
+    .per-py { font-size: 14px; color: #e2e8f0; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .mini {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid #26354d;
+      border-radius: 10px;
+      padding: 10px 8px;
+    }
+    .mini .k { font-size: 12px; color: var(--muted); }
+    .mini .v { font-size: 15px; font-weight: 800; margin-top: 2px; }
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .promo {
+      display: block;
+      text-decoration: none;
+      background: #172033;
+      border: 1px solid #2a3954;
+      border-radius: 14px;
+      padding: 15px 16px;
+      color: var(--text);
+    }
+    .promo:hover { border-color: var(--accent); }
+    .promo .tag { font-size: 11px; font-weight: 800; color: var(--green); margin-bottom: 4px; }
+    .promo .t { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .promo .d { font-size: 13px; color: var(--muted); }
+    .nav-links { text-align: center; margin-top: 20px; font-size: 13px; color: var(--muted); }
+    .nav-links a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+    footer { text-align: center; font-size: 12px; color: #64748b; margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">VIEWPOINT LAB · 무료 시공 견적 도구</div>
+      <h1>인테리어 평당 견적 계산기</h1>
+      <p>공급 평수와 시공 등급·샷시 옵션을 고르면 예상 공사비를 바로 계산합니다</p>
+    </header>
+
+    <div class="card">
+      <div class="field">
+        <label>1. 전용/공급 평수 (평)</label>
+        <input type="number" id="py" value="34" min="5" max="150" oninput="calc()" />
+      </div>
+
+      <div class="field">
+        <label>2. 시공 등급</label>
+        <select id="grade" onchange="calc()">
+          <option value="120">실속형 (도배·장판·필름·부분 도장 · 평당 약 120만 원)</option>
+          <option value="180" selected>표준형 (전체 올수리·강마루·주방/욕실 · 평당 약 180만 원)</option>
+          <option value="250">고급형 (포세린타일·무몰딩·시스템에어컨 · 평당 약 250만 원)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>3. 추가 옵션</label>
+        <div class="chk-row">
+          <label class="chk-item">
+            <input type="checkbox" id="opt-sash" checked onchange="calc()" />
+            전체 샷시(창호) 교체 포함 (+평당 약 35만 원)
+          </label>
+          <label class="chk-item">
+            <input type="checkbox" id="opt-ext" onchange="calc()" />
+            발코니 확장 공사 포함 (+450만 원 정액)
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-box">
+      <div style="font-size:13px; color:#93c5fd; font-weight:700;">예상 총 인테리어 공사비 (참고 범위)</div>
+      <div class="total-price" id="total-won">7,310만 원</div>
+      <div class="per-py" id="per-py">평당 약 215만 원 기준 (부가세·철거 변수 제외)</div>
+      <div class="grid-3">
+        <div class="mini"><div class="k">기본 올수리</div><div class="v" id="v-base">6,120만</div></div>
+        <div class="mini"><div class="k">샷시·확장</div><div class="v" id="v-opt">1,190만</div></div>
+        <div class="mini"><div class="k">예비비(10%)</div><div class="v" id="v-buf">731만</div></div>
+      </div>
+    </div>
+
+    <div class="promo-grid">
+      <a class="promo" href="https://viewpointlab.gumroad.com/l/contractor-job-costing-os" target="_blank" rel="noopener">
+        <div class="tag">시공·인테리어 사장님 전용 · $39</div>
+        <div class="t">🛠️ 시공·인테리어 현장별 공사 원가 &amp; 수익관리 엑셀 OS</div>
+        <div class="d">견적만 냈다가 적자 보지 마세요 — 공정별 실행원가·미수금·마진율 자동 집계</div>
+      </a>
+      <a class="promo" href="https://viewpointlab.github.io/calc/">
+        <div class="tag">함께 계산하기</div>
+        <div class="t">🧮 부동산 취득세 · 복비 · 대출이자 한방 계산기</div>
+        <div class="d">매매·이사 시 들어가는 취득세와 중개보수까지 한 번에 확인하세요</div>
+      </a>
+      <a class="promo" href="https://viewpointlab.github.io/saju/">
+        <div class="tag">2027 정미년 운세 · 5,900원~</div>
+        <div class="t">🔮 2027 이사운 · 사업운 · 재물운 1:1 맞춤 사주 리포트</div>
+        <div class="d">공사·이사·개업 전 길한 달과 주의할 달을 10쪽 PDF로 짚어드립니다</div>
+      </a>
+    </div>
+
+    <div class="nav-links">
+      <a href="https://viewpointlab.github.io/">뷰포인트랩 홈</a> ·
+      <a href="https://viewpointlab.github.io/calc/">취득세 계산기</a> ·
+      <a href="https://viewpointlab.github.io/score/">청약 가점 계산기</a>
+    </div>
+
+    <footer>
+      본 계산기는 시장 평균 단가 기준의 참고용 추정치이며, 현장 철거 상태 및 자재 선택에 따라 달라집니다. · Viewpoint Lab
+    </footer>
+  </div>
+
+  <script>
+    function fmt(n) {
+      return Math.round(n).toLocaleString("ko-KR") + "만 원";
+    }
+    function calc() {
+      const py = Math.max(1, Number(document.getElementById("py").value || 0));
+      const grade = Number(document.getElementById("grade").value);
+      const sash = document.getElementById("opt-sash").checked ? py * 35 : 0;
+      const ext = document.getElementById("opt-ext").checked ? 450 : 0;
+
+      const base = py * grade;
+      const opt = sash + ext;
+      const total = base + opt;
+      const buf = total * 0.1;
+
+      document.getElementById("total-won").textContent = fmt(total);
+      document.getElementById("per-py").textContent = "평당 약 " + Math.round(total / py) + "만 원 기준 (부가세·철거 변수 제외)";
+      document.getElementById("v-base").textContent = Math.round(base).toLocaleString("ko-KR") + "만";
+      document.getElementById("v-opt").textContent = Math.round(opt).toLocaleString("ko-KR") + "만";
+      document.getElementById("v-buf").textContent = Math.round(buf).toLocaleString("ko-KR") + "만";
+    }
+    calc();
+  </script>
+</body>
+</html>
