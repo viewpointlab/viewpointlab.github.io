@@ -781,9 +781,14 @@
 
   /* AI 상담 */
   var panel=document.getElementById('chatPanel'), body=document.getElementById('chatBody');
-  function openChat(){panel.classList.add('open');document.getElementById('chatInput').focus();}
-  document.getElementById('chatOpen').addEventListener('click',function(){panel.classList.toggle('open');});
-  document.getElementById('chatClose').addEventListener('click',function(){panel.classList.remove('open');});
+  var floaters=document.querySelector('.floaters');
+  function setChat(open){
+    panel.classList.toggle('open',open);
+    floaters.style.display=open?'none':'flex';
+    if(open)document.getElementById('chatInput').focus();
+  }
+  document.getElementById('chatOpen').addEventListener('click',function(){setChat(!panel.classList.contains('open'));});
+  document.getElementById('chatClose').addEventListener('click',function(){setChat(false);});
 
   var ANSWERS=[
     {k:['임플란트','비용','가격','얼마','금액'],a:'임플란트는 1치 기준 <strong>120만 원부터</strong> 시작합니다. 뼈 상태에 따라 뼈이식이 더해질 수 있고, 정확한 금액은 CT 촬영 후 상담에서 확정됩니다. 상담 시 기간과 총 비용을 서면으로 적어 드립니다.'},
@@ -827,7 +832,7 @@
   document.getElementById('cardClose').addEventListener('click',function(){modal.classList.remove('open');});
   document.getElementById('cardBook').addEventListener('click',function(){modal.classList.remove('open');});
   modal.addEventListener('click',function(e){if(e.target===modal)modal.classList.remove('open');});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){modal.classList.remove('open');panel.classList.remove('open');}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){modal.classList.remove('open');setChat(false);}});
   document.getElementById('saveVcf').addEventListener('click',function(){
     var v=['BEGIN:VCARD','VERSION:3.0','N:김;도현;;;','FN:김도현','ORG:청담 더봄 치과의원','TITLE:대표원장 · 구강악안면외과','TEL;TYPE=WORK,VOICE:02-0000-0000','ADR;TYPE=WORK:;;도산대로 000, 3층;강남구;서울;;','NOTE:뷰포인트랩 포트폴리오용 가상 명함','END:VCARD'].join('\r\n');
     var blob=new Blob([v],{type:'text/vcard;charset=utf-8'});
