@@ -1,1 +1,606 @@
-calc directory
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>부동산 취득세·중개보수·대출이자 한방 계산기 | 뷰포인트랩</title>
+  <meta name="description" content="매매·전세·월세 중개보수(복비), 주택 수별 취득세·생애최초 감면, 주담대 월 상환금까지 한 번에 계산해 보세요. 모바일·PC 무료 제공." />
+  <link rel="canonical" href="https://viewpointlab.github.io/calc/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="부동산 취득세·중개보수·대출이자 한방 계산기 | 뷰포인트랩" />
+  <meta property="og:description" content="집 계약 전 꼭 확인해야 할 취득세, 복비, 월 상환금을 3초 만에 무료 계산하세요." />
+  <meta property="og:url" content="https://viewpointlab.github.io/calc/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "부동산 취득세·중개보수·대출이자 한방 계산기",
+    "url": "https://viewpointlab.github.io/calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "뷰포인트랩 (Viewpoint Lab)",
+      "url": "https://viewpointlab.github.io/"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card: #ffffff;
+      --navy: #0f1b33;
+      --navy-2: #1c2e4f;
+      --accent: #2563eb;
+      --gold: #d97706;
+      --emerald: #059669;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 48px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      padding: 28px 16px 24px;
+      text-align: center;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      color: #fde68a;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .container {
+      max-width: 720px;
+      margin: -14px auto 0;
+      padding: 0 14px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--card);
+      padding: 8px;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(15, 27, 51, 0.08);
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 11px 6px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px 18px;
+      box-shadow: 0 2px 12px rgba(15, 27, 51, 0.05);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .card h2 {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--navy);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0 12px;
+      background: #fafafa;
+    }
+    .input-wrap:focus-within {
+      border-color: var(--accent);
+      background: #fff;
+    }
+    .input-wrap input, .field select {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 11px 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      outline: none;
+      color: var(--text);
+    }
+    .field select {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      background: #fafafa;
+    }
+    .unit {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: 6px;
+      white-space: nowrap;
+    }
+    .quick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+    .quick-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #4b5563;
+      cursor: pointer;
+    }
+    .quick-btn:hover { background: #eff6ff; border-color: var(--accent); color: var(--accent); }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 10px 0 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #374151;
+      cursor: pointer;
+    }
+    .check-row input { width: 17px; height: 17px; accent-color: var(--navy); }
+    .calc-btn {
+      width: 100%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 13px;
+      border-radius: 11px;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .calc-btn:hover { background: #1d4ed8; }
+    .result-box {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1.5px solid #dbeafe;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .result-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .result-main .label { font-size: 14px; font-weight: 700; color: #334155; }
+    .result-main .val { font-size: 22px; font-weight: 800; color: var(--accent); }
+    .result-sub {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #475569;
+      margin-top: 5px;
+    }
+    .notice {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .cta-section {
+      margin-top: 20px;
+    }
+    .cta-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .cta-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px 15px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .cta-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 27, 51, 0.08);
+    }
+    .cta-card .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .tag-blue { background: #eff6ff; color: #1d4ed8; }
+    .tag-amber { background: #fef3c7; color: #b45309; }
+    .tag-green { background: #ecfdf5; color: #047857; }
+    .cta-card h3 { font-size: 14.5px; font-weight: 800; color: var(--navy); }
+    .cta-card p { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .cta-arrow {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+    footer a { color: var(--navy); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">VIEWPOINT LAB · 무료 부동산 계산기</div>
+    <h1>취득세 · 중개보수 · 대출이자 한방 계산기</h1>
+    <p>계약 전 꼭 확인해야 할 세금, 복비, 월 상환금을 한 화면에서 바로 계산해 보세요.</p>
+  </header>
+
+  <main class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tax', this)">🏠 취득세</button>
+      <button class="tab-btn" onclick="switchTab('fee', this)">🤝 중개보수</button>
+      <button class="tab-btn" onclick="switchTab('loan', this)">💳 대출이자</button>
+    </div>
+
+    <!-- 1. 취득세 -->
+    <section id="panel-tax" class="card panel active">
+      <h2>주택 취득세 계산기</h2>
+      <div class="field">
+        <label>매매가 (취득가액, 만원)</label>
+        <div class="input-wrap">
+          <input type="number" id="tax-price" value="50000" min="0" />
+          <span class="unit">만원</span>
+        </div>
+        <div class="quick-row">
+          <button class="quick-btn" onclick="setVal('tax-price', 30000)">3억</button>
+          <button class="quick-btn" onclick="setVal('tax-price', 50000)">5억</button>
+          <button class="quick-btn" onclick="setVal('tax-price', 75000)">7.5억</button>
+          <button class="quick-btn" onclick="setVal('tax-price', 90000)">9억</button>
+          <button class="quick-btn" onclick="setVal('tax-price', 120000)">12억</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>보유 주택 수 (취득 후 기준)</label>
+        <select id="tax-houses">
+          <option value="1">1주택 (비규제/일반)</option>
+          <option value="2_non">2주택 (비조정대상지역)</option>
+          <option value="2_reg">2주택 (조정대상지역 · 8%)</option>
+          <option value="3">3주택 이상 / 법인 (비조정 8% · 조정 12%)</option>
+        </select>
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="tax-over85" />
+        전용면적 85㎡ 초과 (농어촌특별세 0.2% 추가)
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="tax-first" />
+        생애최초 주택 구입 감면 적용 (12억 이하 최대 200만원 감면)
+      </label>
+      <button class="calc-btn" onclick="calcTax()">취득세 계산하기</button>
+      <div id="tax-result" class="result-box"></div>
+    </section>
+
+    <!-- 2. 중개보수 -->
+    <section id="panel-fee" class="card panel">
+      <h2>중개보수(복비) 법정 상한 계산기</h2>
+      <div class="field">
+        <label>거래 종류</label>
+        <select id="fee-type" onchange="toggleRent()">
+          <option value="sale">매매 · 분양권</option>
+          <option value="jeonse">전세</option>
+          <option value="monthly">월세 (보증금 + 월세)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label id="fee-deposit-label">거래금액 / 보증금 (만원)</label>
+        <div class="input-wrap">
+          <input type="number" id="fee-amount" value="50000" min="0" />
+          <span class="unit">만원</span>
+        </div>
+        <div class="quick-row">
+          <button class="quick-btn" onclick="setVal('fee-amount', 10000)">1억</button>
+          <button class="quick-btn" onclick="setVal('fee-amount', 30000)">3억</button>
+          <button class="quick-btn" onclick="setVal('fee-amount', 50000)">5억</button>
+          <button class="quick-btn" onclick="setVal('fee-amount', 90000)">9억</button>
+        </div>
+      </div>
+      <div class="field" id="fee-monthly-wrap" style="display:none;">
+        <label>월세 (만원)</label>
+        <div class="input-wrap">
+          <input type="number" id="fee-monthly" value="100" min="0" />
+          <span class="unit">만원</span>
+        </div>
+      </div>
+      <button class="calc-btn" onclick="calcFee()">중개보수 계산하기</button>
+      <div id="fee-result" class="result-box"></div>
+    </section>
+
+    <!-- 3. 대출이자 -->
+    <section id="panel-loan" class="card panel">
+      <h2>주택담보대출 월 상환금 계산기</h2>
+      <div class="field">
+        <label>대출 금액 (만원)</label>
+        <div class="input-wrap">
+          <input type="number" id="loan-amount" value="30000" min="0" />
+          <span class="unit">만원</span>
+        </div>
+        <div class="quick-row">
+          <button class="quick-btn" onclick="setVal('loan-amount', 10000)">1억</button>
+          <button class="quick-btn" onclick="setVal('loan-amount', 20000)">2억</button>
+          <button class="quick-btn" onclick="setVal('loan-amount', 30000)">3억</button>
+          <button class="quick-btn" onclick="setVal('loan-amount', 50000)">5억</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>연 이자율 (%)</label>
+        <div class="input-wrap">
+          <input type="number" id="loan-rate" value="4.2" step="0.1" min="0" />
+          <span class="unit">%</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>상환 기간 (년)</label>
+        <div class="input-wrap">
+          <input type="number" id="loan-years" value="30" min="1" max="50" />
+          <span class="unit">년</span>
+        </div>
+      </div>
+      <div class="field">
+        <label>상환 방식</label>
+        <select id="loan-method">
+          <option value="equal_pi">원리금균등상환 (매달 같은 금액)</option>
+          <option value="equal_p">원금균등상환 (갈수록 이자 감소)</option>
+        </select>
+      </div>
+      <button class="calc-btn" onclick="calcLoan()">월 상환금 계산하기</button>
+      <div id="loan-result" class="result-box"></div>
+    </section>
+
+    <!-- 수익 전환 배너 -->
+    <section class="cta-section">
+      <div class="cta-title">📌 이 계산기를 쓰신 분들이 함께 본 서비스</div>
+      <div class="cta-grid">
+        <a class="cta-card" href="https://viewpointlab.github.io/saju/" target="_blank" rel="noopener">
+          <div>
+            <span class="tag tag-amber">1:1 맞춤 PDF · 5,900원~</span>
+            <h3>내 올해 부동산·재물·계약운 사주 리포트</h3>
+            <p>이사·분양·투자 타이밍, 내 사주에 맞는 시기를 PDF 10쪽으로 받아보세요.</p>
+          </div>
+          <span class="cta-arrow">확인하기 →</span>
+        </a>
+
+        <a class="cta-card" href="https://viewpointlab.gumroad.com/l/contractor-and-sales-os-bundle" target="_blank" rel="noopener">
+          <div>
+            <span class="tag tag-blue">현업 영업·시공 OS</span>
+            <h3>부동산·분양 영업 파이프라인 엑셀 OS</h3>
+            <p>가망고객·일정·수수료·계약 정산을 한 시트로 관리하는 실무 템플릿.</p>
+          </div>
+          <span class="cta-arrow">구경하기 →</span>
+        </a>
+
+        <a class="cta-card" href="https://viewpointlab.github.io/#pricing" target="_blank" rel="noopener">
+          <div>
+            <span class="tag tag-green">선착순 50% 특가</span>
+            <h3>분양 현장 전용 홈페이지 · AI 자동응대 제작</h3>
+            <p>서버비 0원 평생 유지, 담당자 스마트 명함 + 24시간 AI 응대 챗봇 포함.</p>
+          </div>
+          <span class="cta-arrow">문의하기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 <a href="https://viewpointlab.github.io/">뷰포인트랩 (Viewpoint Lab)</a> · 참고용 모의 계산 결과이며 실제 세액·보수는 관할 지자체 및 중개사 협의 기준을 따릅니다.
+    </footer>
+  </main>
+
+  <script>
+    function fmt(n) {
+      return Math.round(n).toLocaleString("ko-KR");
+    }
+    function setVal(id, val) {
+      document.getElementById(id).value = val;
+    }
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("panel-" + name).classList.add("active");
+    }
+    function toggleRent() {
+      const t = document.getElementById("fee-type").value;
+      document.getElementById("fee-monthly-wrap").style.display = t === "monthly" ? "block" : "none";
+      document.getElementById("fee-deposit-label").textContent = t === "sale" ? "매매·분양가 (만원)" : "보증금 (만원)";
+    }
+
+    function calcTax() {
+      const man = Number(document.getElementById("tax-price").value) || 0;
+      const won = man * 10000;
+      const houses = document.getElementById("tax-houses").value;
+      const over85 = document.getElementById("tax-over85").checked;
+      const first = document.getElementById("tax-first").checked;
+
+      let baseRate = 0.01;
+      if (houses === "1" || houses === "2_non") {
+        if (won <= 600000000) baseRate = 0.01;
+        else if (won <= 900000000) {
+          const eok = won / 100000000;
+          baseRate = ((eok * (2 / 3)) - 3) / 100;
+        } else {
+          baseRate = 0.03;
+        }
+      } else if (houses === "2_reg") {
+        baseRate = 0.08;
+      } else {
+        baseRate = 0.08;
+      }
+
+      let acqTax = won * baseRate;
+      if (first && houses === "1" && won <= 1200000000) {
+        acqTax = Math.max(0, acqTax - 2000000);
+      }
+      const eduTax = acqTax * 0.1;
+      const ruralTax = over85 ? won * 0.002 : 0;
+      const total = acqTax + eduTax + ruralTax;
+
+      document.getElementById("tax-result").innerHTML = `
+        <div class="result-main">
+          <span class="label">예상 총 납부세액</span>
+          <span class="val">${fmt(total)}원</span>
+        </div>
+        <div class="result-sub"><span>취득세 (${(baseRate * 100).toFixed(2)}%)</span><span>${fmt(acqTax)}원</span></div>
+        <div class="result-sub"><span>지방교육세</span><span>${fmt(eduTax)}원</span></div>
+        <div class="result-sub"><span>농어촌특별세</span><span>${fmt(ruralTax)}원</span></div>
+        <p class="notice">* 일반 과세 기준 모의 계산이며, 일시적 2주택·생애최초 세부 요건에 따라 달라질 수 있습니다.</p>
+      `;
+    }
+
+    function calcFee() {
+      const t = document.getElementById("fee-type").value;
+      const dep = (Number(document.getElementById("fee-amount").value) || 0) * 10000;
+      const mon = t === "monthly" ? (Number(document.getElementById("fee-monthly").value) || 0) * 10000 : 0;
+
+      let base = dep;
+      if (t === "monthly") {
+        base = dep + mon * 100;
+        if (base < 50000000) base = dep + mon * 70;
+      }
+
+      let rate = 0.004, limit = Infinity;
+      if (t === "sale") {
+        if (base < 50000000) { rate = 0.006; limit = 250000; }
+        else if (base < 200000000) { rate = 0.005; limit = 800000; }
+        else if (base < 900000000) { rate = 0.004; }
+        else if (base < 1200000000) { rate = 0.005; }
+        else if (base < 1500000000) { rate = 0.006; }
+        else { rate = 0.007; }
+      } else {
+        if (base < 50000000) { rate = 0.005; limit = 200000; }
+        else if (base < 100000000) { rate = 0.004; limit = 300000; }
+        else if (base < 600000000) { rate = 0.003; }
+        else if (base < 1200000000) { rate = 0.004; }
+        else if (base < 1500000000) { rate = 0.005; }
+        else { rate = 0.006; }
+      }
+
+      const fee = Math.min(base * rate, limit);
+      const vat = fee * 0.1;
+
+      document.getElementById("fee-result").innerHTML = `
+        <div class="result-main">
+          <span class="label">법정 상한 보수 (부가세 별도)</span>
+          <span class="val">${fmt(fee)}원</span>
+        </div>
+        <div class="result-sub"><span>적용 상한요율</span><span>${(rate * 100).toFixed(2)}%</span></div>
+        <div class="result-sub"><span>일반과세자 부가세 10% 포함 시</span><span>${fmt(fee + vat)}원</span></div>
+        <p class="notice">* 법정 최고 상한선이며 실제 보수는 한도 내에서 중개사와 협의 가능합니다.</p>
+      `;
+    }
+
+    function calcLoan() {
+      const p = (Number(document.getElementById("loan-amount").value) || 0) * 10000;
+      const annual = (Number(document.getElementById("loan-rate").value) || 0) / 100;
+      const n = (Number(document.getElementById("loan-years").value) || 1) * 12;
+      const method = document.getElementById("loan-method").value;
+      const r = annual / 12;
+
+      let firstMonth = 0, totalInterest = 0;
+      if (r === 0) {
+        firstMonth = p / n;
+        totalInterest = 0;
+      } else if (method === "equal_pi") {
+        const pow = Math.pow(1 + r, n);
+        firstMonth = p * r * pow / (pow - 1);
+        totalInterest = firstMonth * n - p;
+      } else {
+        const principal = p / n;
+        firstMonth = principal + p * r;
+        totalInterest = (p * r * (n + 1)) / 2;
+      }
+
+      document.getElementById("loan-result").innerHTML = `
+        <div class="result-main">
+          <span class="label">${method === "equal_pi" ? "매달 납입액" : "첫 달 납입액"}</span>
+          <span class="val">${fmt(firstMonth)}원</span>
+        </div>
+        <div class="result-sub"><span>총 대출 원금</span><span>${fmt(p)}원</span></div>
+        <div class="result-sub"><span>만기까지 총 이자</span><span>${fmt(totalInterest)}원</span></div>
+      `;
+    }
+
+    calcTax();
+    calcFee();
+    calcLoan();
+  </script>
+</body>
+</html>
