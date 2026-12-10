@@ -665,18 +665,24 @@ footer .fmeta{font-size:12px;letter-spacing:.14em;text-align:right}
   var panel = document.getElementById("vpPanel");
   var body = document.getElementById("vpBody");
   var modal = document.getElementById("vpModal");
+  var floaters = document.querySelector(".vp-floaters");
+
+  function setChat(open){
+    panel.classList.toggle("open", open);
+    floaters.style.display = open ? "none" : "flex";
+    if (open) { document.getElementById("vpInput").focus(); }
+  }
 
   document.getElementById("vpChatOpen").addEventListener("click", function(){
-    panel.classList.toggle("open");
-    if (panel.classList.contains("open")) { document.getElementById("vpInput").focus(); }
+    setChat(!panel.classList.contains("open"));
   });
-  document.getElementById("vpChatClose").addEventListener("click", function(){ panel.classList.remove("open"); });
+  document.getElementById("vpChatClose").addEventListener("click", function(){ setChat(false); });
   document.getElementById("vpCardOpen").addEventListener("click", function(){ modal.classList.add("open"); });
   document.getElementById("vpCardClose").addEventListener("click", function(){ modal.classList.remove("open"); });
   document.getElementById("vpCardReserve").addEventListener("click", function(){ modal.classList.remove("open"); });
   modal.addEventListener("click", function(e){ if (e.target === modal) modal.classList.remove("open"); });
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape") { modal.classList.remove("open"); panel.classList.remove("open"); }
+    if (e.key === "Escape") { modal.classList.remove("open"); setChat(false); }
   });
 
   var ANSWERS = [
