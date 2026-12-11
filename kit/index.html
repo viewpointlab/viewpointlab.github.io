@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1730">
+<title>사장님 AI 실전 키트 · 응대·영업 40문장 복붙 프롬프트 (A4 56쪽 PDF) | 뷰포인트랩</title>
+<meta name="description" content="&quot;비싸요&quot; &quot;생각해볼게요&quot; 견적 후 무응답 — 사장님이 매일 마주치는 40가지 상황의 Before/After 문장과 복붙 프롬프트. 30일 실행 플래너·성과 기록표·FAQ 11문까지 담은 A4 56쪽 PDF, 39,000원. 1:1 개별 상담 없음, 매출 보장 없음.">
+<link rel="canonical" href="https://viewpointlab.github.io/kit/">
+<meta name="robots" content="index,follow">
+
+<!-- 카카오톡·문자 링크 미리보기 -->
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="뷰포인트랩 · Viewpoint Lab">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사장님 AI 실전 키트 · 현장에서 바로 통하는 응대·영업 40문장">
+<meta property="og:description" content="40가지 상황의 Before/After 문장 + 복붙 프롬프트 + 30일 플래너. A4 56쪽 PDF, 39,000원. AI 초안 + 사람 검수, 매출 보장 없음, 1:1 상담 없음.">
+<meta property="og:url" content="https://viewpointlab.github.io/kit/">
+<meta property="og:image" content="https://viewpointlab.github.io/kit/og-kit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="사장님 AI 실전 키트 — 현장에서 바로 통하는 응대·영업 40문장">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="사장님 AI 실전 키트 · 응대·영업 40문장">
+<meta name="twitter:description" content="Before/After 40쌍 + 복붙 프롬프트 40종 + 30일 플래너. A4 56쪽 PDF, 39,000원.">
+<meta name="twitter:image" content="https://viewpointlab.github.io/kit/og-kit.png">
+
+<style>
+  :root{
+    color-scheme: dark;
+    --navy:#0B1730;
+    --navy-deep:#060D1C;
+    --navy-soft:#122344;
+    --amber:#F0BA5C;
+    --amber-light:#FAD696;
+    --amber-dim:#A87A2C;
+    --cream:#F4F1E9;
+    --body:#C4CDDE;
+    --muted:#8A96AE;
+    --line:rgba(240,186,92,.26);
+    --line-soft:rgba(255,255,255,.08);
+    --ok:#7FBF9B;
+    --no:#C9776A;
+    --radius:18px;
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--navy);color:var(--body);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:16px;line-height:1.72;letter-spacing:-.01em;word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  img{max-width:100%;display:block;height:auto}
+  a{color:inherit}
+  h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0;padding:0}
+  ul,ol{list-style:none}
+  button{font:inherit;color:inherit}
+  ::selection{background:rgba(240,186,92,.3);color:#fff}
+  :focus-visible{outline:2px solid var(--amber-light);outline-offset:3px;border-radius:8px}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+
+  /* top bar */
+  .top{position:sticky;top:0;z-index:40;background:rgba(6,13,28,.86);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(240,186,92,.18)}
+  .top .wrap{display:flex;align-items:center;gap:12px;height:60px}
+  .brand{display:flex;flex-direction:column;text-decoration:none;line-height:1.15}
+  .brand b{font-size:13px;font-weight:800;letter-spacing:.26em;color:var(--cream)}
+  .brand i{font-style:normal;font-size:10px;letter-spacing:.2em;color:var(--amber);margin-top:5px}
+  .top .btn{margin-left:auto}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    height:50px;padding:0 22px;border:1px solid transparent;border-radius:12px;
+    font-size:15px;font-weight:700;letter-spacing:-.01em;text-decoration:none;cursor:pointer;
+    transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .btn-amber{background:linear-gradient(180deg,#F6C975,#DFA342);color:#20160A;
+    box-shadow:0 14px 30px -16px rgba(240,186,92,.8)}
+  .btn-amber:hover{transform:translateY(-2px);box-shadow:0 18px 34px -16px rgba(240,186,92,.9)}
+  .btn-line{background:transparent;border-color:rgba(250,214,150,.45);color:var(--cream)}
+  .btn-line:hover{border-color:var(--amber-light);background:rgba(250,214,150,.07)}
+  .btn-sm{height:40px;padding:0 16px;font-size:13.5px;border-radius:10px}
+  .btn-block{width:100%}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;
+    background:
+      radial-gradient(760px 420px at 84% -10%, rgba(240,186,92,.20), transparent 70%),
+      radial-gradient(560px 380px at 6% 112%, rgba(38,74,150,.38), transparent 72%),
+      linear-gradient(180deg,var(--navy) 0%, #0A1529 62%, var(--navy-deep) 100%)}
+  .hero::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(240,186,92,.5),transparent)}
+  .hero .wrap{padding-top:44px;padding-bottom:48px}
+  .hero-grid{display:grid;gap:30px}
+  @media (min-width:980px){
+    .hero-grid{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);align-items:center;gap:52px}
+  }
+  .hero-cover{display:none}
+  @media (min-width:980px){
+    .hero-cover{display:block;margin:0;justify-self:end;width:100%;max-width:330px}
+    .hero-cover img{border-radius:10px;border:1px solid rgba(240,186,92,.38);
+      box-shadow:0 46px 96px -46px rgba(0,0,0,.95)}
+    .hero-cover figcaption{margin-top:12px;font-size:12px;color:var(--muted);text-align:right;letter-spacing:.02em}
+  }
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:700;
+    letter-spacing:.2em;color:var(--amber-light);text-transform:uppercase}
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--amber)}
+  h1{margin-top:18px;color:var(--cream);font-weight:700;
+    font-size:clamp(30px,7.4vw,52px);line-height:1.24;letter-spacing:-.03em}
+  h1 .sub-line{display:block;font-size:.52em;color:var(--amber-light);letter-spacing:-.01em;margin-top:12px;font-weight:600;line-height:1.35}
+  .hero p.lead{margin-top:16px;max-width:34em;font-size:15.5px;color:#C3CBDA}
+  .hero p.lead strong{color:var(--cream);font-weight:700}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;
+    border:1px solid rgba(250,214,150,.28);background:rgba(250,214,150,.06);
+    font-size:12.5px;color:#E9E2D2;font-weight:600}
+  .chip svg{width:13px;height:13px;flex:0 0 auto;stroke:var(--amber-light)}
+
+  .price-card{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;
+    padding:20px;border-radius:var(--radius);
+    border:1px solid var(--line);
+    background:linear-gradient(160deg,rgba(18,35,68,.92),rgba(8,18,37,.92));
+    box-shadow:0 26px 60px -40px rgba(0,0,0,.9)}
+  .price-now{display:flex;align-items:baseline;gap:8px;color:var(--cream)}
+  .price-now .num{font-size:clamp(30px,8vw,40px);font-weight:800;letter-spacing:-.03em;line-height:1}
+  .price-now .unit{font-size:15px;font-weight:700;color:var(--amber-light)}
+  .price-note{font-size:12.5px;color:var(--muted);line-height:1.55}
+  .price-card .btn{flex:1 1 220px}
+  @media (min-width:720px){
+    .price-card{gap:16px 26px}
+    .price-card .btn{flex:0 1 auto;min-width:196px;margin-left:auto}
+  }
+  .hero-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .hero-meta span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:4px;height:4px;border-radius:50%;background:var(--amber-dim);display:inline-block}
+
+  /* sections */
+  .sec{padding:56px 0}
+  .sec + .sec{border-top:1px solid var(--line-soft)}
+  .sec-head{max-width:44em}
+  .kicker{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--amber);text-transform:uppercase}
+  h2{margin-top:12px;color:var(--cream);font-size:clamp(22px,5.2vw,30px);line-height:1.35;letter-spacing:-.022em;font-weight:700}
+  .sub{margin-top:10px;font-size:14.5px;color:var(--muted)}
+
+  /* pain */
+  .pain{display:grid;gap:12px;margin-top:26px}
+  @media (min-width:760px){.pain{grid-template-columns:1fr 1fr}}
+  .qcard{padding:18px 18px 16px;border-radius:14px;border:1px solid var(--line-soft);
+    background:linear-gradient(165deg,rgba(18,35,68,.55),rgba(9,18,36,.6));position:relative}
+  .qcard::before{content:"“";position:absolute;right:16px;top:8px;font-size:38px;line-height:1;
+    color:rgba(240,186,92,.22);font-weight:700}
+  .qcard p{font-size:14px;color:#C7D0E0;line-height:1.7;padding-right:26px}
+  .qcard p b{color:var(--cream);font-weight:700}
+  .pain-tail{margin-top:18px;padding:16px 18px;border-radius:14px;
+    border:1px solid rgba(240,186,92,.3);background:rgba(240,186,92,.06);
+    font-size:14.5px;color:#EDE6D6}
+  .pain-tail b{color:var(--amber-light)}
+
+  /* before / after */
+  .ba{display:grid;gap:16px;margin-top:26px}
+  .ba-card{padding:20px;border-radius:16px;border:1px solid var(--line-soft);
+    background:linear-gradient(170deg,rgba(18,35,68,.6),rgba(8,18,37,.75))}
+  .ba-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .ba-num{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--amber);
+    padding:2px 8px;border-radius:6px;border:1px solid rgba(240,186,92,.34);background:rgba(240,186,92,.09)}
+  .ba-head h3{font-size:16px;color:var(--cream);font-weight:700}
+  .ba-row + .ba-row{margin-top:12px}
+  .ba-label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .ba-label.before{color:#E0A196}
+  .ba-label.after{color:#9BD9BD}
+  .ba-text{padding:13px 15px;border-radius:12px;font-size:13.8px;line-height:1.72}
+  .ba-text.before{border:1px solid rgba(201,119,106,.28);background:rgba(48,22,22,.32);color:#D9C9C6}
+  .ba-text.after{border:1px solid rgba(127,191,155,.28);background:rgba(16,42,36,.32);color:#DDE7E1}
+  .ba-text p + p{margin-top:8px}
+  .ba-why{margin-top:12px;font-size:13px;color:var(--muted);line-height:1.7;
+    border-left:2px solid rgba(240,186,92,.45);padding-left:12px}
+  .ba-why b{color:#E7DFCE;font-weight:700}
+
+  /* parts */
+  .parts{display:grid;gap:12px;margin-top:26px}
+  @media (min-width:760px){.parts{grid-template-columns:1fr 1fr}}
+  .part{padding:20px;border-radius:14px;border:1px solid var(--line-soft);
+    background:rgba(255,255,255,.025)}
+  .part .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--amber);
+    padding:1px 8px;border-radius:6px;border:1px solid rgba(240,186,92,.3);background:rgba(240,186,92,.08);margin-bottom:10px}
+  .part h3{font-size:16px;color:var(--cream);margin-bottom:4px}
+  .part .desc{font-size:13px;color:var(--muted);margin-bottom:12px;line-height:1.6}
+  .part ol{display:grid;gap:4px}
+  .part ol li{font-size:13.2px;color:#B9C3D6;line-height:1.6;display:flex;gap:8px}
+  .part ol li span{flex:0 0 22px;color:var(--amber-dim);font-variant-numeric:tabular-nums;font-weight:700;font-size:12px;padding-top:2px}
+
+  .extras{display:grid;gap:12px;margin-top:12px}
+  @media (min-width:760px){.extras{grid-template-columns:repeat(3,1fr)}}
+  .extra{padding:18px;border-radius:14px;border:1px solid var(--line-soft);
+    background:linear-gradient(165deg,rgba(18,35,68,.5),rgba(10,20,38,.55))}
+  .extra b{display:block;color:var(--amber-light);font-size:11.5px;letter-spacing:.14em;margin-bottom:8px}
+  .extra h3{color:var(--cream);font-size:15.5px;margin-bottom:6px}
+  .extra p{font-size:13.2px;color:var(--muted);line-height:1.65}
+
+  /* gallery */
+  .gallery{display:grid;gap:14px;margin-top:26px}
+  @media (min-width:820px){.gallery{grid-template-columns:1fr 1fr}}
+  .shot{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+    background:#081124;box-shadow:0 26px 60px -44px #000}
+  .shot a{display:block}
+  .shot img{width:100%}
+  .shot figcaption{padding:10px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid rgba(255,255,255,.06)}
+  .cap{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.65}
+
+  /* notice */
+  .notices{display:grid;gap:12px;margin-top:26px}
+  @media (min-width:820px){.notices{grid-template-columns:repeat(3,1fr)}}
+  .notice{padding:20px;border-radius:14px;border:1px solid var(--line-soft);background:rgba(255,255,255,.025)}
+  .notice h3{font-size:15px;color:var(--cream);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .notice h3 em{font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:2px 8px;border-radius:999px;
+    color:#F0D9B4;background:rgba(240,186,92,.14)}
+  .notice li{position:relative;padding-left:15px;font-size:13.2px;line-height:1.65;color:#B9C3D6}
+  .notice li + li{margin-top:7px}
+  .notice li::before{content:"";position:absolute;left:0;top:.66em;width:5px;height:1px;background:var(--amber-dim)}
+  .notice li b{color:#E7E2D7}
+
+  /* honesty */
+  .honest{display:grid;gap:14px;margin-top:26px}
+  @media (min-width:760px){.honest{grid-template-columns:1fr 1fr}}
+  .hcard{padding:20px 20px 18px;border-radius:14px;border:1px solid var(--line-soft);
+    background:linear-gradient(165deg,rgba(18,35,68,.6),rgba(9,18,36,.6))}
+  .hcard.no{border-color:rgba(201,119,106,.32);background:linear-gradient(165deg,rgba(48,22,22,.35),rgba(12,20,36,.7))}
+  .hcard.yes{border-color:rgba(127,191,155,.28);background:linear-gradient(165deg,rgba(16,42,36,.35),rgba(12,20,36,.7))}
+  .hcard h3{font-size:15px;color:var(--cream);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+  .hcard h3 em{font-style:normal;font-size:11px;font-weight:800;letter-spacing:.08em;padding:2px 8px;border-radius:999px}
+  .hcard.no h3 em{color:#F0B6A9;background:rgba(201,119,106,.16)}
+  .hcard.yes h3 em{color:#9BD9BD;background:rgba(127,191,155,.16)}
+  .hcard li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.65;color:#B9C3D6}
+  .hcard li + li{margin-top:7px}
+  .hcard li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:1px;background:var(--amber-dim)}
+  .hcard li b{color:#E7E2D7}
+
+  /* order */
+  .order-sec{background:
+    radial-gradient(680px 300px at 88% 0%, rgba(240,186,92,.13), transparent 70%),
+    linear-gradient(180deg,#0A1529,#081226)}
+  .steps{margin-top:26px;display:grid;gap:12px}
+  @media (min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{padding:20px;border-radius:14px;border:1px solid var(--line-soft);
+    background:linear-gradient(165deg,rgba(18,35,68,.55),rgba(10,20,38,.55))}
+  .step b{display:block;color:var(--amber-light);font-size:12px;letter-spacing:.16em;margin-bottom:8px}
+  .step h3{color:var(--cream);font-size:16px;margin-bottom:6px}
+  .step p{font-size:13.5px;color:var(--muted);line-height:1.65}
+  .order-box{margin-top:20px;padding:22px;border-radius:var(--radius);border:1px solid var(--line);
+    background:linear-gradient(170deg,rgba(18,35,68,.96),rgba(10,20,38,.98));
+    box-shadow:0 34px 80px -52px #000}
+  @media (min-width:640px){.order-box{padding:28px}}
+  .order-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+  .order-row .btn{flex:1 1 240px}
+  @media (min-width:720px){.order-row .btn{flex:0 1 auto;min-width:220px;margin-left:auto}}
+  .order-note{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.7}
+  .order-note a{color:#E4D6BB;text-decoration:none;border-bottom:1px solid rgba(240,186,92,.45)}
+  .status{display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;padding:6px 12px;border-radius:999px;
+    border:1px solid rgba(240,186,92,.4);background:rgba(240,186,92,.09);
+    font-size:11.5px;font-weight:700;letter-spacing:.04em;color:var(--amber-light)}
+  .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);display:inline-block}
+
+  /* faq */
+  .faq{margin-top:22px;display:grid;gap:10px}
+  details{border:1px solid var(--line-soft);border-radius:12px;background:rgba(255,255,255,.02);padding:0 16px}
+  details[open]{border-color:rgba(240,186,92,.32);background:rgba(240,186,92,.05)}
+  summary{cursor:pointer;list-style:none;padding:16px 0;font-size:14.5px;font-weight:700;color:#EAE5D9;
+    display:flex;align-items:flex-start;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"Q";flex:0 0 auto;font-size:11px;font-weight:800;color:var(--amber);
+    width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:rgba(240,186,92,.12);margin-top:2px}
+  details p{padding:0 0 16px 30px;font-size:13.5px;color:var(--muted);line-height:1.75}
+
+  /* closing */
+  .closing{text-align:center;
+    background:
+      radial-gradient(600px 300px at 50% 0%, rgba(240,186,92,.16), transparent 70%),
+      linear-gradient(180deg,#081226,#060D1C)}
+  .closing h2{margin-top:10px}
+  .closing p.lead{margin:14px auto 0;max-width:34em;font-size:14.5px;color:#C3CBDA}
+  .closing .btn{margin-top:24px}
+  .closing .mini{margin-top:14px;font-size:12.5px;color:var(--muted)}
+
+  /* footer */
+  footer{background:var(--navy-deep);border-top:1px solid rgba(240,186,92,.2);padding:34px 0 40px}
+  .foot-top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+  .foot-brand b{display:block;font-size:12.5px;letter-spacing:.26em;color:var(--cream)}
+  .foot-brand i{display:block;font-style:normal;font-size:10px;letter-spacing:.2em;color:var(--amber);margin-top:5px}
+  .foot-brand p{margin-top:12px;font-size:12.5px;color:#7C879E;line-height:1.7}
+  .foot-links{font-size:12.5px;color:#8C97AB;line-height:1.9}
+  .foot-links a{text-decoration:none;border-bottom:1px solid rgba(240,186,92,.4);color:#D2CAB9}
+  .foot-links .sep{margin:0 6px;opacity:.5}
+  .foot-note{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.07);
+    font-size:11.5px;color:#6A7488;line-height:1.75}
+
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "사장님 AI 실전 키트 — 현장에서 바로 통하는 응대·영업 40문장",
+  "alternateName": "사장님 AI 응대/영업 40문장 복붙 프롬프트",
+  "description": "1인 사업 사장님이 매일 마주치는 40가지 상황마다 ① 흔히 하는 실수 멘트(Before) ② AI로 다듬은 실전 멘트(After) ③ 그대로 붙여넣는 프롬프트 ④ 현장 팁을 담은 A4 56쪽 PDF. 30일 실행 플래너·성과 기록표·FAQ 11문 포함. AI 초안 + 사람 검수, 매출 보장 없음, 1:1 개별 상담 미제공.",
+  "image": "https://viewpointlab.github.io/kit/og-kit.png",
+  "url": "https://viewpointlab.github.io/kit/",
+  "brand": { "@type": "Brand", "name": "뷰포인트랩" },
+  "category": "전자책 · 업무 문서",
+  "offers": {
+    "@type": "Offer",
+    "price": "39000",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/PreOrder",
+    "url": "https://viewpointlab.github.io/kit/",
+    "seller": { "@type": "Organization", "name": "뷰포인트랩", "url": "https://viewpointlab.github.io/" }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "AI를 잘 몰라도 쓸 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "복사·붙여넣기만 하시면 됩니다. 프롬프트의 대괄호 안을 내 상황으로 바꿔 넣고, 나온 문장을 카톡·문자·메일에 붙여 넣는 방식입니다. 본문 2쪽의 4단계를 한 번만 따라 해 보시면 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "어떤 AI를 써야 하고, 돈이 드나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "챗GPT·제미나이·클로드 중 편한 것을 쓰시면 되고, 무료 버전으로 충분합니다. 하나를 2주 써 보시고 결과가 마음에 안 들면 다른 AI에 같은 프롬프트를 넣어 비교해 보세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "1:1 첨삭이나 상담은 안 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "제공하지 않습니다. 이 키트는 혼자서 끝까지 쓸 수 있게 만든 자습 도구입니다. 대신 프롬프트 40개, 30일 순서, FAQ 11문, 프롬프트를 고치는 3가지 규칙으로 대부분의 상황을 해결하도록 구성했습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "매출이 오르나요? 보장되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "보장하지 않습니다. 같은 문장도 업종·지역·시기·상대에 따라 결과가 다릅니다. 이 키트가 하는 일은 '보낼 말이 없어서 못 보내는 일'을 없애는 것입니다. 성과는 부록 B 기록표로 직접 확인하시게 됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "파일 형식과 분량은 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "A4 56쪽 PDF 한 개입니다. 폰·PC에서 열리고, A4로 인쇄하면 책자 형태가 됩니다. 결제 확인 후 24시간 이내(대개 당일)에 전달됩니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "환불은 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "디지털 상품(PDF)이라 파일을 받으신 뒤 단순 변심 환불은 어렵습니다. 파일이 열리지 않거나 결제 후 파일을 받지 못하신 경우는 다시 보내 드립니다. 크몽에서 구매하셨다면 크몽의 디지털 상품 환불 규정이 우선 적용됩니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="뷰포인트랩 Viewpoint Lab">
+      <b>VIEWPOINT LAB</b><i>뷰포인트랩</i>
+    </a>
+    <a class="btn btn-amber btn-sm" href="#order">구매·문의</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">전자책 · A4 56쪽 PDF · 39,000원</span>
+        <h1>사장님 AI 실전 키트<span class="sub-line">현장에서 바로 통하는 응대·영업 40문장</span></h1>
+        <p class="lead">
+          첫 연락, <strong>“비싸요”</strong>, <strong>“생각해볼게요”</strong>, 견적 후 무응답, 클레임, 소개 부탁까지.
+          교과서에 없는 40가지 상황마다 <strong>Before/After 문장</strong>과 <strong>복붙 프롬프트</strong>를 붙였습니다.
+          읽는 책이 아니라, 오늘 보낼 문자를 꺼내 쓰는 도구입니다.
+        </p>
+
+        <div class="chips">
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>상황 40가지</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Before/After 40쌍</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>30일 실행 플래너</span>
+          <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>1:1 개별 상담 없음</span>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <div class="price-now"><span class="num">39,000</span><span class="unit">원</span></div>
+            <div class="price-note">A4 56쪽 PDF · 1회 결제 · 평생 보관</div>
+          </div>
+          <a class="btn btn-amber" href="#order">구매·문의 방법 보기</a>
+        </div>
+
+        <div class="hero-meta">
+          <span><span class="dot"></span>크몽 정식 판매 준비 중(심사)</span>
+          <span><span class="dot"></span>결제 후 24시간 이내 전달</span>
+          <span><span class="dot"></span>모바일·PC·인쇄 가능</span>
+        </div>
+      </div>
+
+      <figure class="hero-cover">
+        <img src="preview-1.jpg" alt="사장님 AI 실전 키트 표지 — 현장에서 바로 통하는 응대·영업 40문장" width="820" height="1148" decoding="async">
+        <figcaption>표지 · 본문 56쪽 · A4 PDF</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- PAIN -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">40 moments</p>
+        <h2>보낼 말이 없어서, 오늘도 한 통을 못 보냈습니다</h2>
+        <p class="sub">실력이 없어서가 아닙니다. 그 순간에 꺼내 쓸 문장이 없었던 것입니다.</p>
+      </div>
+
+      <div class="pain">
+        <div class="qcard">
+          <p><b>“견적 얼마예요?”</b>에 가격표만 보내고, 대화가 끊겼습니다.</p>
+        </div>
+        <div class="qcard">
+          <p><b>“비싸요”</b>에 “저희는 이 정도가 맞습니다”라고 썼다가 그대로 끝났습니다.</p>
+        </div>
+        <div class="qcard">
+          <p><b>“생각해 볼게요”</b> 다음에 뭐라고 보내야 할지 몰라, 결국 보내지 않았습니다.</p>
+        </div>
+        <div class="qcard">
+          <p>견적서를 보낸 뒤 <b>사흘째 조용한데</b>, 재촉하는 말처럼 보일까 봐 문장을 못 만들었습니다.</p>
+        </div>
+      </div>
+
+      <p class="pain-tail">이 키트는 그 40가지 순간의 문장을 <b>미리 만들어 두었습니다.</b> 각 상황마다 ① 흔히 하는 실수 멘트(Before) ② AI로 다듬은 실전 멘트(After) ③ 그대로 붙여넣는 프롬프트 ④ 현장 팁, 이렇게 네 가지가 붙어 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Before → After</p>
+        <h2>같은 상황에서, 문장만 이렇게 바뀝니다</h2>
+        <p class="sub">책에 들어 있는 40쌍 중 세 개를 그대로 옮겼습니다. 업종만 바꾸면 그대로 쓸 수 있습니다.</p>
+      </div>
+
+      <div class="ba">
+        <article class="ba-card">
+          <div class="ba-head">
+            <span class="ba-num">상황 01</span>
+            <h3>모르는 사람에게 보내는 첫 문자</h3>
+          </div>
+          <div class="ba-row">
+            <p class="ba-label before">Before · 흔한 실수</p>
+            <div class="ba-text before">
+              <p>“안녕하세요! 저는 ○○업체 대표입니다. 혹시 저희 서비스에 관심 있으실까요? 좋은 조건으로 도와드리겠습니다. 연락 주세요.”</p>
+            </div>
+          </div>
+          <div class="ba-row">
+            <p class="ba-label after">After · AI로 다듬은 실전 멘트</p>
+            <div class="ba-text after">
+              <p>“안녕하세요, ○○에서 인사드립니다. 지난주에 올리신 ○○ 후기 보고 연락드렸어요. 혹시 지금 쓰시는 ○○에서 불편하신 점이 있으면, 이번 주에 한 번 무료로 봐드릴 수 있습니다.</p>
+              <p>필요 없으시면 이 문자는 그냥 넘기셔도 됩니다. 번거롭게 하지 않으려고 짧게 남깁니다.”</p>
+            </div>
+          </div>
+          <p class="ba-why"><b>왜 바뀌는가</b> — 첫 문장에 ‘왜 이 사람에게 연락했는지’의 근거가 있고, 거절할 자유를 남겼습니다. 근거가 없으면 광고로 읽히고, 근거가 있으면 사람이 보낸 편지로 읽힙니다.</p>
+        </article>
+
+        <article class="ba-card">
+          <div class="ba-head">
+            <span class="ba-num">상황 11</span>
+            <h3>“비싸요” — 가격 저항</h3>
+          </div>
+          <div class="ba-row">
+            <p class="ba-label before">Before · 흔한 실수</p>
+            <div class="ba-text before">
+              <p>“아니에요, 저희가 이 정도면 싼 편입니다. 다른 데는 더 비싸요.”</p>
+            </div>
+          </div>
+          <div class="ba-row">
+            <p class="ba-label after">After · AI로 다듬은 실전 멘트</p>
+            <div class="ba-text after">
+              <p>“비싸게 느껴지시는 게 당연합니다. 총액만 보면 저희가 높은 게 맞아요.</p>
+              <p>대신 나눠 보면 ① 철거·폐기물 처리 ② 자재·수전 포함 ③ 사후 A/S 1년이 들어 있습니다. 이 세 가지를 따로 하시면 대략 ○○만 원이 더 나옵니다.</p>
+              <p>예산이 정해져 계시면 그 금액을 먼저 알려주세요. 범위를 줄이거나 순서를 바꿔서 맞춰 보겠습니다.”</p>
+            </div>
+          </div>
+          <p class="ba-why"><b>왜 바뀌는가</b> — 가격을 깎지 않고 ‘무엇이 들어 있는지’를 분해합니다. 같은 돈이라도 고객이 다르게 보게 되고, 마지막 문장이 예산을 말할 수 있는 허들을 낮춥니다.</p>
+        </article>
+
+        <article class="ba-card">
+          <div class="ba-head">
+            <span class="ba-num">상황 12</span>
+            <h3>“좀 더 생각해 볼게요” — 보류</h3>
+          </div>
+          <div class="ba-row">
+            <p class="ba-label before">Before · 흔한 실수</p>
+            <div class="ba-text before">
+              <p>“네, 천천히 생각해 보시고 연락 주세요.”</p>
+            </div>
+          </div>
+          <div class="ba-row">
+            <p class="ba-label after">After · AI로 다듬은 실전 멘트</p>
+            <div class="ba-text after">
+              <p>“네, 충분히 생각해 보실 만한 결정입니다. 그냥 보내드리면 제가 다시 연락드리기 애매해서, 두 가지만 정하고 가겠습니다.</p>
+              <p>① 지금 가장 걸리는 게 ‘가격’인지 ‘일정’인지 ② 제가 다음 주 화요일에 한 번 더 연락드려도 될까요? 그때 ‘아니다’라고 하셔도 전혀 괜찮습니다.”</p>
+            </div>
+          </div>
+          <p class="ba-why"><b>왜 바뀌는가</b> — 다음 연락 날짜를 내가 먼저 제안하면, 그 날이 고객에게는 ‘결정하는 날’이 됩니다. 거절해도 괜찮다는 한 줄이 압박을 걷어 냅니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENTS -->
+  <section class="sec" id="contents">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Contents · 56쪽</p>
+        <h2>40가지 상황 + 부록 3종</h2>
+        <p class="sub">목차를 훑으면서 “오늘 겪은 일”과 가장 가까운 번호를 찾으시면 됩니다. 40개 중 하나는 거의 같습니다.</p>
+      </div>
+
+      <div class="parts">
+        <div class="part">
+          <span class="tag">PART 1</span>
+          <h3>첫 연락 · 콜드 문의 돌파</h3>
+          <p class="desc">첫 연락의 목표는 계약이 아니라 답장 한 통입니다.</p>
+          <ol>
+            <li><span>01</span>모르는 사람에게 보내는 첫 문자</li>
+            <li><span>02</span>소개받은 사람에게 첫 연락</li>
+            <li><span>03</span>전화가 안 받아질 때 남기는 문자</li>
+            <li><span>04</span>SNS·블로그를 보고 들어온 첫 문의</li>
+            <li><span>05</span>가격만 묻고 사라지는 문의</li>
+            <li><span>06</span>오픈채팅방·단톡방에서의 첫인사</li>
+            <li><span>07</span>명함을 주고받은 다음 날</li>
+            <li><span>08</span>B2B 첫 접촉 — 거래처·납품 제안</li>
+            <li><span>09</span>제휴·협업 제안 메일</li>
+            <li><span>10</span>오래된 미계약 고객에게 다시 연락</li>
+          </ol>
+        </div>
+
+        <div class="part">
+          <span class="tag">PART 2</span>
+          <h3>거절 · 가격 저항 · 보류 대응</h3>
+          <p class="desc">가격을 내리는 대신 범위를 조정하는 10가지.</p>
+          <ol>
+            <li><span>11</span>“비싸요” — 가격 저항</li>
+            <li><span>12</span>“좀 더 생각해 볼게요” — 보류</li>
+            <li><span>13</span>“다른 데는 더 싸던데요” — 비교 견적</li>
+            <li><span>14</span>“지금은 바빠서요” — 시간 핑계</li>
+            <li><span>15</span>“필요 없어요” — 명확한 거절</li>
+            <li><span>16</span>“사장님(윗분)한테 물어봐야 해요” — 결정권자</li>
+            <li><span>17</span>“예산이 없어요” — 예산 핑계</li>
+            <li><span>18</span>견적서를 보낸 뒤 사흘째 무응답</li>
+            <li><span>19</span>3주 지난 보류 고객에게 다시 연락</li>
+            <li><span>20</span>계약 직전의 망설임</li>
+          </ol>
+        </div>
+
+        <div class="part">
+          <span class="tag">PART 3</span>
+          <h3>상담 후 팔로업 · 계약 마무리</h3>
+          <p class="desc">계약은 상담에서 마음이 움직이고, 상담 뒤 문자에서 확정됩니다.</p>
+          <ol>
+            <li><span>21</span>상담 당일 보내는 감사 문자</li>
+            <li><span>22</span>상담 3일 후 — 걱정에 답하는 팔로업</li>
+            <li><span>23</span>일주일 후 — 자료와 함께 리마인드</li>
+            <li><span>24</span>계약서를 보내기 전 — 구두 조건 확인</li>
+            <li><span>25</span>방문·계약 약속 확인 (노쇼 방지)</li>
+            <li><span>26</span>노쇼가 있었던 다음 날</li>
+            <li><span>27</span>계약금 입금 확인</li>
+            <li><span>28</span>계약 후 첫 안내 (온보딩)</li>
+            <li><span>29</span>일정이 늦어졌을 때 — 내 잘못의 사과</li>
+            <li><span>30</span>재계약·추가 제안</li>
+          </ol>
+        </div>
+
+        <div class="part">
+          <span class="tag">PART 4</span>
+          <h3>클레임 방어 · 소개 요청 · 단골 관리</h3>
+          <p class="desc">한 번 온 사람을 오래 남기는 일이 새 고객 열 명보다 큽니다.</p>
+          <ol>
+            <li><span>31</span>불만이 들어왔을 때 — 첫 응답</li>
+            <li><span>32</span>우리 잘못이 확인됐을 때 — 사과와 보상</li>
+            <li><span>33</span>환불을 요구할 때</li>
+            <li><span>34</span>악성 후기·공개 댓글</li>
+            <li><span>35</span>무리한 요구를 정중히 거절</li>
+            <li><span>36</span>일정 변경 요청을 받았을 때</li>
+            <li><span>37</span>만족한 고객에게 소개를 부탁</li>
+            <li><span>38</span>소개해 준 사람에게 결과를 알려 주기</li>
+            <li><span>39</span>단골에게 보내는 안부 연락</li>
+            <li><span>40</span>후기와 재구매를 부탁하는 문자</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="extras">
+        <div class="extra">
+          <b>부록 A</b>
+          <h3>30일 실행 플래너</h3>
+          <p>Day 1~30, 하루 10~15분. 어떤 순서로 쓸지 표로 정해 두었습니다. 오늘 상황이 플래너와 다르면 오늘 상황을 먼저 하세요.</p>
+        </div>
+        <div class="extra">
+          <b>부록 B</b>
+          <h3>4주 성과 기록표</h3>
+          <p>보낸 수·답장 수·약속 수·계약 수를 주 1회 적습니다. 답장률 30% 미만이면 문장이 아니라 대상을 바꾸라는 신호입니다.</p>
+        </div>
+        <div class="extra">
+          <b>부록 C</b>
+          <h3>FAQ 11문</h3>
+          <p>무료 AI로 되는지, 우리 업종이 없을 때, 그대로 보내도 되는지, 환불은 어떻게 되는지까지 11개 질문에 답을 적었습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIEW -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Sample · 미리보기</p>
+        <h2>사기 전에, 안을 먼저 보세요</h2>
+        <p class="sub">표지·목차·상황 01 실제 페이지·부록 A를 그대로 캡처했습니다. 활자 크기와 표 구성까지 확인하실 수 있습니다.</p>
+      </div>
+
+      <div class="gallery">
+        <figure class="shot">
+          <a href="preview-1.jpg" target="_blank" rel="noopener"><img src="preview-1.jpg" alt="사장님 AI 실전 키트 표지 (p.1)" width="820" height="1148" loading="lazy" decoding="async"></a>
+          <figcaption>표지 (p.1) — 구성과 AI 활용 고지, 매출 미보장 문구</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="preview-2.jpg" target="_blank" rel="noopener"><img src="preview-2.jpg" alt="사장님 AI 실전 키트 목차 (p.5) — PART 1~4, 상황 01~40" width="820" height="1148" loading="lazy" decoding="async"></a>
+          <figcaption>목차 (p.5) — 상황 01~40이 한눈에</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="preview-3.jpg" target="_blank" rel="noopener"><img src="preview-3.jpg" alt="사장님 AI 실전 키트 상황 01 실제 페이지 (p.8) — Before, After, 복붙 프롬프트, 현장 팁" width="820" height="1148" loading="lazy" decoding="async"></a>
+          <figcaption>상황 01 실제 페이지 (p.8) — Before / After / 복붙 프롬프트 / 현장 팁</figcaption>
+        </figure>
+        <figure class="shot">
+          <a href="preview-4.jpg" target="_blank" rel="noopener"><img src="preview-4.jpg" alt="사장님 AI 실전 키트 부록 A 30일 실행 플래너 (p.51)" width="820" height="1148" loading="lazy" decoding="async"></a>
+          <figcaption>부록 A 30일 실행 플래너 (p.51) — Day 1~30</figcaption>
+        </figure>
+      </div>
+      <p class="cap">이미지는 2026년 12월 기준 v1.0 판매본 그대로입니다. 예시에 나오는 업종·인물·숫자는 이해를 돕기 위한 가상의 값입니다.</p>
+    </div>
+  </section>
+
+  <!-- NOTICES -->
+  <section class="sec" id="notice">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">먼저 읽어 주세요</p>
+        <h2>이 키트가 하지 않는 것</h2>
+        <p class="sub">팔기 전에, 안 맞는 부분부터 정확히 말씀드립니다. 사고 나서 배신감이 없도록.</p>
+      </div>
+
+      <div class="notices">
+        <div class="notice">
+          <h3><em>CS-zero</em> 1:1 개별 상담 없음</h3>
+          <ul>
+            <li>이 키트는 <b>혼자서 끝까지 쓸 수 있게 만든 자습 도구</b>입니다.</li>
+            <li>구매 후 개별 문장을 봐 드리거나 대신 써 드리는 일은 하지 않습니다.</li>
+            <li>대신 프롬프트 40개 · 30일 순서 · FAQ 11문 · 프롬프트를 고치는 3가지 규칙을 넣었습니다.</li>
+            <li>상담을 붙이면 가격이 몇 배가 되고, 대기 시간이 생기고, 결국 “물어봐야 하는 상품”이 됩니다.</li>
+          </ul>
+        </div>
+
+        <div class="notice">
+          <h3><em>AI 고지</em> AI 초안 + 사람 검수</h3>
+          <ul>
+            <li>40개 프롬프트와 예시 문장은 <b>AI(챗GPT·제미나이·클로드)로 초안을 만들고 사람이 검수·수정</b>해 완성했습니다.</li>
+            <li>특정 업종의 실제 상담 사례를 그대로 옮긴 것이 아니라, 여러 1인 사업 현장에서 반복되는 상황을 일반화해 썼습니다.</li>
+            <li>AI가 쓴 문장은 초안입니다. 보내기 전에 <b>숫자(가격·기간·실적)</b>와 <b>약속(날짜·조건)</b>을 반드시 본인이 확인하셔야 합니다.</li>
+          </ul>
+        </div>
+
+        <div class="notice">
+          <h3><em>범위</em> 매출 보장 없음</h3>
+          <ul>
+            <li><b>매출·계약 성사를 보장하지 않습니다.</b> 같은 문장도 업종·지역·시기·상대에 따라 결과가 다릅니다.</li>
+            <li>법률·세무·계약 조항을 대신 쓰지 않습니다. 환불 규정·위약금·광고 문구는 본인 계약서와 관련 법령을 확인하세요.</li>
+            <li>없는 실적, 가짜 한정, 허위 후기 같은 <b>상대를 속이는 문장은 만들지 않습니다.</b></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="honest">
+        <div class="hcard no">
+          <h3><em>사면 안 됩니다</em></h3>
+          <ul>
+            <li><b>내 문장을 봐 주길 바라는 분</b> — 1:1 첨삭·상담은 제공하지 않습니다.</li>
+            <li><b>매출·계약 성사 보장을 원하는 분</b> — 보장하지 않습니다. 숫자는 부록 B 기록표로 직접 확인하시게 됩니다.</li>
+            <li><b>읽기만 하면 저절로 되는 분</b> — 오늘 보낼 문자 한 통을 직접 골라 보내셔야 합니다.</li>
+            <li><b>AI가 문장을 대신 결정해 주길 바라는 분</b> — 가격·일정·약속은 본인이 확인해야 합니다.</li>
+          </ul>
+        </div>
+        <div class="hcard yes">
+          <h3><em>맞습니다</em></h3>
+          <ul>
+            <li>1인 사업을 굴리면서 <b>“보낼 말이 없어” 문장에서 멈춘</b> 적이 있는 분</li>
+            <li>챗GPT를 열었지만 <b>뭘 물어야 할지 몰라 닫아버린</b> 분</li>
+            <li>가격을 깎지 않고 <b>관계를 남기는 답장</b>을 쓰고 싶은 분</li>
+            <li>하루 <b>10~15분</b>을 낼 수 있는 분 (30일 중 20일만 해도 충분합니다)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="sec order-sec" id="order">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Get it · 받는 방법</p>
+        <h2>결제하면 24시간 이내에 PDF로 옵니다</h2>
+        <p class="sub">정식 판매는 크몽에서 열립니다. 지금은 심사 중이라, 그전까지는 이메일로 선주문 문의를 받고 있습니다.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step"><b>STEP 01</b><h3>결제</h3><p>크몽에서 결제하시면 주문이 접수됩니다. 39,000원, 단일 패키지(옵션 없음)입니다.</p></div>
+        <div class="step"><b>STEP 02</b><h3>PDF 전달</h3><p>결제 확인 후 24시간 이내(대개 당일)에 크몽 메시지로 A4 56쪽 PDF를 보내 드립니다.</p></div>
+        <div class="step"><b>STEP 03</b><h3>받아 쓰기</h3><p>폰에 저장해 두고 필요할 때 펴 보세요. A4로 인쇄하면 그대로 책자 하나가 됩니다. 오탈자·파일 오류는 1회 수정해 다시 보내 드립니다.</p></div>
+      </div>
+
+      <div class="order-box">
+        <span class="status">크몽 심사 중 · 승인 후 판매 시작</span>
+        <div class="order-row">
+          <div>
+            <div class="price-now"><span class="num">39,000</span><span class="unit">원</span></div>
+            <div class="price-note">A4 56쪽 PDF · 복붙 프롬프트 40종 · Before/After 40쌍 · 부록 3종</div>
+          </div>
+          <a class="btn btn-amber" href="mailto:badarogan33@gmail.com?subject=%EC%82%AC%EC%9E%A5%EB%8B%98%20AI%20%EC%8B%A4%EC%A0%84%20%ED%82%A4%ED%8A%B8%20%EC%84%A0%EC%A3%BC%EB%AC%B8%20%EB%AC%B8%EC%9D%98&amp;body=%EC%82%AC%EC%9E%A5%EB%8B%98%20AI%20%EC%8B%A4%EC%A0%84%20%ED%82%A4%ED%8A%B8%2839%2C000%EC%9B%90%29%20%EC%84%A0%EC%A3%BC%EB%AC%B8%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0A%0APDF%EB%A5%BC%20%EB%B0%9B%EC%9C%BC%EC%8B%A4%20%EC%9D%B4%EB%A9%94%EC%9D%BC%20%EC%A3%BC%EC%86%8C%3A%20%0A%EC%84%B1%ED%95%A8%28%ED%91%9C%EA%B8%B0%EC%9A%A9%29%3A%20%0A%0A%EC%A7%A7%EA%B2%8C%20%EB%82%A8%EA%B2%A8%20%EC%A3%BC%EC%8B%9C%EB%A9%B4%20%ED%8C%90%EB%A7%A4%EA%B0%80%20%EC%97%B4%EB%A6%AC%EB%8A%94%20%EB%8C%80%EB%A1%9C%20%EC%95%88%EB%82%B4%EB%93%9C%EB%A6%AC%EA%B2%A0%EC%8A%B5%EB%8B%88%EB%8B%A4.">선주문 문의 메일 보내기</a>
+        </div>
+        <p class="order-note">
+          문의·선주문: <a href="mailto:badarogan33@gmail.com">badarogan33@gmail.com</a> — 보내실 이메일 주소만 적어 주시면, 판매가 열리는 대로 안내드립니다.
+          크몽 승인 전이므로 <b>지금 결제는 진행되지 않습니다.</b> 승인이 나면 이 자리에 크몽 구매 버튼이 들어갑니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">FAQ</p>
+        <h2>사기 전에 많이 묻는 것</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>AI를 잘 몰라도 쓸 수 있나요?</summary>
+          <p>네. 복사·붙여넣기만 하시면 됩니다. 프롬프트의 대괄호 안을 내 상황으로 바꿔 넣고, 나온 문장을 카톡·문자·메일에 붙여 넣는 방식입니다. 본문 2쪽의 4단계를 한 번만 따라 해 보세요.</p>
+        </details>
+        <details>
+          <summary>어떤 AI를 써야 하나요? 무료로 되나요?</summary>
+          <p>챗GPT·제미나이·클로드 중 편한 것을 쓰시면 되고, <b>무료 버전으로 충분합니다.</b> 하나를 2주 써 보시고 결과가 마음에 안 들면 다른 AI에 같은 프롬프트를 넣어 비교해 보세요. 유료 결제는 30일 다 쓴 뒤에 결정해도 늦지 않습니다.</p>
+        </details>
+        <details>
+          <summary>우리 업종은 예시에 없는데요.</summary>
+          <p>중요한 것은 업종이 아니라 <b>상황의 구조</b>입니다. 11번 ‘비싸요’는 인테리어든 학원이든 청소든 같은 원리(총액이 아니라 포함 항목)로 풀립니다. 프롬프트의 [내 사업]만 우리 업종으로 바꾸면 그대로 쓸 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>1:1 첨삭이나 상담은 안 되나요?</summary>
+          <p>제공하지 않습니다. 이 키트는 혼자 끝까지 쓸 수 있게 만든 자습 도구입니다. 대신 프롬프트 40개, 30일 순서, FAQ 11문, 프롬프트를 고치는 3가지 규칙으로 대부분의 상황을 해결하도록 구성했습니다.</p>
+        </details>
+        <details>
+          <summary>파일 형식과 분량은 어떻게 되나요?</summary>
+          <p>A4 56쪽 PDF 한 개입니다. 폰·PC에서 열리고, A4로 인쇄하면 책자 형태가 됩니다. 결제 확인 후 24시간 이내(대개 당일)에 크몽 메시지로 받으시게 됩니다.</p>
+        </details>
+        <details>
+          <summary>매출이 오르나요? 보장되나요?</summary>
+          <p>보장하지 않습니다. 같은 문장도 업종·지역·시기·상대에 따라 결과가 다릅니다. 이 키트가 하는 일은 “보낼 말이 없어서 못 보내는 일”을 없애는 것입니다. 실제 성과는 부록 B 기록표로 직접 확인하시게 됩니다.</p>
+        </details>
+        <details>
+          <summary>환불은 어떻게 되나요?</summary>
+          <p>디지털 상품(PDF)이라 파일을 받으신 뒤 단순 변심 환불은 어렵습니다. 파일이 열리지 않거나 결제 후 파일을 받지 못하신 경우는 다시 보내 드립니다. 크몽에서 구매하셨다면 크몽의 디지털 상품 환불 규정이 우선 적용됩니다.</p>
+        </details>
+        <details>
+          <summary>직원과 같이 써도 되나요?</summary>
+          <p>구매자 본인의 사업 1곳과 그 사업의 직원이 함께 쓰시는 것은 괜찮습니다. 재판매·배포, 강의 교안 사용, 다른 사업체 제공은 별도 라이선스가 필요합니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="sec closing">
+    <div class="wrap">
+      <p class="kicker">오늘 보낼 문자 세 개</p>
+      <h2>다 읽었으면, 하나만 하세요</h2>
+      <p class="lead">오늘 연락할 사람 1명, 오늘 쓸 프롬프트 번호 1개, 오늘 확인할 숫자(가격·일정) 1개. 30일 뒤에 남는 것은 읽은 양이 아니라 보낸 수입니다.</p>
+      <a class="btn btn-amber" href="#order">구매·문의 방법 보기</a>
+      <p class="mini">39,000원 · A4 56쪽 PDF · 1:1 개별 상담 없음 · 매출 보장 없음</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <b>VIEWPOINT LAB</b><i>뷰포인트랩</i>
+        <p>사장님 AI 실전 키트 — 현장에서 바로 통하는 응대·영업 40문장 (A4 56쪽 PDF)</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://viewpointlab.github.io/">← 뷰포인트랩 홈페이지</a><br>
+        <a href="https://viewpointlab.github.io/ebook/">AI 일본 쇼츠 키트</a>
+        <span class="sep">·</span>
+        문의 <a href="mailto:badarogan33@gmail.com">badarogan33@gmail.com</a>
+      </div>
+    </div>
+    <p class="foot-note">
+      이 키트는 영업·응대 문장의 예시와 절차를 제공하는 정보 상품입니다. 매출·계약 성사를 보장하지 않으며, 계약·환불·광고에 관한 법적 판단을 대신하지 않습니다.
+      1:1 개별 상담·첨삭은 제공하지 않습니다. 예시에 등장하는 업종·인물·숫자는 실존하지 않는 가상의 예시입니다.<br>
+      ⓒ 2026 Viewpoint Lab. 무단 복제·재판매를 금합니다.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
