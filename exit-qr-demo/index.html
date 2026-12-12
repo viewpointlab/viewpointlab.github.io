@@ -1,1 +1,818 @@
 <!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243A">
+<title>내 자금·청약 자가진단 | ○○지구 ○○ 현장</title>
+<meta name="description" content="분양가 대비 내 자금으로 가능한 평형을 1분 안에 확인하고, 주변 4개 현장 공고문 비교표와 모델하우스 방문 체크리스트 12개를 받아가세요. 참고용 추정치입니다.">
+<!--
+  ============================================================================
+  출구 QR 가치교환 세트 · 모바일 허브 (index.html)
+  ============================================================================
+  [수정할 곳]  아래 CONFIG 객체 하나만 고치면 됩니다. (검색: CONFIG)
+    siteName      현장명
+    sourceDate    비교표·자료 기준일
+    collectUrl    신청서를 받을 주소 (네이버 폼 / 구글 폼 / Apps Script 등)
+                  → 비워두면 '체험 모드'로 동작하며 브라우저에만 임시 저장합니다.
+    agents        '안내 상담사' 선택 목록 (귀속 규칙용)
+    unitTypes     관심평형 선택 목록 (공고문 기준으로)
+    privacyHolder 처리자 표기 (시행사 / 분양대행사)
+    retention     개인정보 보유기간 (★ 시행사와 확정 필요)
+  [수정할 곳]  본문에서 '○○' 로 표시된 부분
+    · 현장명, 전화번호, 비교표 4개 현장 이름과 금액
+    · 개인정보 처리방침의 처리자·보유기간·파기 방법
+  [보기]  주소 끝에 ?edit=1 을 붙이면 '편집 안내'가 노란 박스로 보입니다.
+          ?src=entrance|desk|exit|blog 로 유입경로가 자동 기록됩니다.
+  ============================================================================
+-->
+<style>
+  :root{
+    --navy:#10243A; --navy2:#16324F; --teal:#2E8B84; --teal-d:#206B65;
+    --teal-l:#E7F3F1; --ink:#1C2733; --grey:#65727F; --line:#DDE3EA;
+    --bg:#F5F7FA; --sand:#FBF6EB; --amber:#B4761A; --white:#fff;
+    --r:16px; --sh:0 1px 2px rgba(16,36,58,.06), 0 8px 24px rgba(16,36,58,.06);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:15px; line-height:1.62; letter-spacing:-.01em;
+    word-break:keep-all; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px; margin:0 auto; padding:0 16px 40px}
+  b,strong{font-weight:700}
+  h1,h2,h3{margin:0; letter-spacing:-.03em; line-height:1.32}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:linear-gradient(160deg,#0C1B2C 0%, #16324F 58%, #1E4A55 100%);
+    color:#fff; padding:26px 0 0; position:relative; overflow:hidden;
+  }
+  .hero:after{
+    content:""; position:absolute; right:-70px; top:-70px; width:230px; height:230px;
+    border-radius:50%; background:radial-gradient(circle at 30% 30%, rgba(46,139,132,.42), rgba(46,139,132,0) 70%);
+  }
+  .hero .wrap{padding-bottom:22px; position:relative; z-index:1}
+  .kicker{display:inline-flex; align-items:center; gap:7px; font-size:11.5px; font-weight:700;
+    letter-spacing:.06em; color:#9FE0D6; text-transform:uppercase}
+  .kicker i{width:6px; height:6px; border-radius:50%; background:#57C7B8; display:block}
+  .hero h1{font-size:27px; font-weight:800; margin:11px 0 9px; letter-spacing:-.045em}
+  .hero h1 em{font-style:normal; color:#8EE5D8}
+  .hero p{margin:0; font-size:14px; color:#C9D6E2; line-height:1.6}
+  .srcchip{display:inline-flex; align-items:center; gap:6px; margin-top:14px; padding:5px 11px;
+    border:1px solid rgba(255,255,255,.22); border-radius:999px; font-size:11.5px; color:#DCE7F1;
+    background:rgba(255,255,255,.07)}
+  .srcchip b{color:#fff; font-weight:700}
+  .demobadge{display:inline-flex; align-items:center; gap:5px; margin-left:7px; padding:3px 8px;
+    border-radius:6px; background:#F2C14E; color:#3A2A05; font-size:10.5px; font-weight:800;
+    letter-spacing:-.01em; vertical-align:1px}
+  .demoline{display:block; margin:0 0 10px; padding:9px 11px;
+    border-radius:10px; background:#FFF7E6; border:1px solid #F0DCB4; color:#7A5A16;
+    font-size:11.5px; line-height:1.55}
+  .demoline b{color:#5E4410; margin-right:5px}
+
+  /* ---------- sticky nav ---------- */
+  .nav{position:sticky; top:0; z-index:20; background:rgba(245,247,250,.94);
+    backdrop-filter:blur(10px); border-bottom:1px solid var(--line); margin-bottom:18px}
+  .nav ul{display:flex; gap:6px; overflow-x:auto; list-style:none; margin:0; padding:9px 14px;
+    max-width:520px; margin-inline:auto; scrollbar-width:none}
+  .nav ul::-webkit-scrollbar{display:none}
+  .nav a{display:block; white-space:nowrap; text-decoration:none; color:var(--navy2);
+    font-size:12px; font-weight:700; padding:6px 10px; border-radius:999px;
+    background:#fff; border:1px solid var(--line); box-shadow:0 1px 2px rgba(16,36,58,.04)}
+  .nav a:active{background:var(--teal-l)}
+
+  /* ---------- section ---------- */
+  section{scroll-margin-top:62px; margin-bottom:26px}
+  .sec-head{display:flex; align-items:baseline; gap:9px; margin:0 2px 10px}
+  .sec-head .n{font-size:11px; font-weight:800; color:var(--teal-d); background:var(--teal-l);
+    border-radius:6px; padding:2px 7px; letter-spacing:.02em}
+  .sec-head h2{font-size:18.5px; font-weight:800; color:var(--navy)}
+  .sec-sub{margin:-4px 2px 12px; font-size:12.5px; color:var(--grey)}
+
+  .card{background:#fff; border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh);
+    padding:18px 16px}
+  .card + .card{margin-top:12px}
+
+  /* ---------- calculator ---------- */
+  .field{margin-bottom:13px}
+  .field:last-child{margin-bottom:0}
+  .field label{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    font-size:12.5px; font-weight:700; color:var(--navy2); margin-bottom:6px}
+  .field label span.hint{font-weight:500; color:#8A96A3; font-size:11.5px; text-align:right; margin-left:auto}
+  .inp{position:relative}
+  .inp input{width:100%; height:46px; border:1px solid #CFD8E1; border-radius:11px;
+    padding:0 44px 0 13px; font-size:16px; font-weight:700; color:var(--navy);
+    font-family:inherit; background:#FCFDFE; letter-spacing:-.02em;
+    appearance:none; -moz-appearance:textfield}
+  .inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .inp input:focus{outline:none; border-color:var(--teal); background:#fff;
+    box-shadow:0 0 0 3px rgba(46,139,132,.13)}
+  .inp .unit{position:absolute; right:12px; top:50%; transform:translateY(-50%);
+    font-size:12px; font-weight:700; color:#8A96A3; pointer-events:none}
+  .inp select{width:100%; height:46px; border:1px solid #CFD8E1; border-radius:11px;
+    padding:0 34px 0 13px; font-size:14.5px; font-weight:600; color:var(--navy); font-family:inherit;
+    background:#FCFDFE url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' stroke='%2365727F' stroke-width='1.8' fill='none' stroke-linecap='round'/></svg>") no-repeat right 13px center;
+    appearance:none}
+  .inp select:focus{outline:none; border-color:var(--teal); background-color:#fff}
+  details.adv{margin-top:14px; border-top:1px dashed var(--line); padding-top:10px}
+  details.adv summary{font-size:12.5px; font-weight:700; color:var(--teal-d); cursor:pointer;
+    list-style:none; display:flex; align-items:center; gap:6px}
+  details.adv summary::-webkit-details-marker{display:none}
+  details.adv summary:before{content:"＋"; font-weight:800}
+  details.adv[open] summary:before{content:"－"}
+  .adv .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
+  .adv .grid2 .field{margin-bottom:0}
+
+  .btn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%; height:52px;
+    border:0; border-radius:12px; font-family:inherit; font-size:16px; font-weight:800;
+    letter-spacing:-.02em; cursor:pointer; transition:transform .06s ease, filter .15s ease}
+  .btn:active{transform:scale(.985)}
+  .btn-primary{background:var(--navy); color:#fff}
+  .btn-teal{background:var(--teal); color:#fff}
+  .btn-ghost{background:#fff; color:var(--navy2); border:1px solid #CFD8E1; font-size:13.5px;
+    height:44px; font-weight:700}
+  .btn[disabled]{opacity:.55}
+
+  /* results */
+  .result{margin-top:16px; border-radius:14px; overflow:hidden; border:1px solid #CFE3DF;
+    background:linear-gradient(180deg,#F2FAF8,#EAF5F2); display:none}
+  .result.on{display:block}
+  .verdict{padding:15px 16px 13px; border-bottom:1px solid #CFE3DF}
+  .verdict .tag{font-size:11px; font-weight:800; letter-spacing:.05em; color:var(--teal-d)}
+  .verdict h3{font-size:19px; font-weight:800; color:var(--navy); margin:5px 0 4px; letter-spacing:-.035em}
+  .verdict p{margin:0; font-size:12.5px; color:#3F5866}
+  .rows{padding:8px 16px 12px}
+  .row{display:flex; align-items:baseline; justify-content:space-between; gap:10px;
+    padding:7px 0; border-bottom:1px dotted #CFE3DF; font-size:13px}
+  .row:last-child{border-bottom:0}
+  .row .k{color:#41576B}
+  .row .k small{display:block; font-size:10.5px; color:#8A96A3; font-weight:500}
+  .row .v{font-weight:800; color:var(--navy); font-size:14px; white-space:nowrap}
+  .row.total .v{color:var(--teal-d); font-size:16px}
+  .row.neg .v{color:#B4432D}
+  .fine{font-size:11px; line-height:1.55; color:#6E7C88; margin:10px 2px 0}
+  .fine b{color:#41576B}
+  .copybar{padding:0 16px 14px}
+
+  /* ---------- compare table ---------- */
+  .scrollhint{display:none; margin:0 0 8px; font-size:11.5px; color:#8A96A3}
+  @media (max-width:560px){ .scrollhint{display:block} }
+  .tscroll{overflow-x:auto; margin:0 -16px; padding:0 16px 2px; -webkit-overflow-scrolling:touch}
+  table.cmp{border-collapse:separate; border-spacing:0; width:100%; min-width:500px; font-size:12px}
+  table.cmp th,table.cmp td{padding:9px 8px; text-align:left; vertical-align:top; border-bottom:1px solid var(--line)}
+  table.cmp thead th{background:var(--navy); color:#fff; font-weight:700; font-size:11.5px; white-space:nowrap;
+    border-bottom:0; position:sticky; top:0}
+  table.cmp thead th:first-child{border-top-left-radius:10px}
+  table.cmp thead th:last-child{border-top-right-radius:10px}
+  table.cmp tbody th{font-weight:700; color:var(--navy2); background:#F8FAFC; white-space:nowrap; font-size:11.5px}
+  table.cmp td{color:#3F4C58}
+  table.cmp td em{font-style:normal; color:#9AA5B1; font-size:11px}
+  table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{border-bottom:0}
+  .srcbox{margin-top:12px; padding:11px 12px; background:var(--sand); border-radius:10px;
+    font-size:11.5px; color:#6B5A3C; line-height:1.6}
+  .srcbox b{color:#4E4028}
+
+  /* ---------- checklist ---------- */
+  .progress{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+  .bar{flex:1; height:7px; border-radius:99px; background:#E4E9EF; overflow:hidden}
+  .bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--teal),#3FB3A3);
+    border-radius:99px; transition:width .25s ease}
+  .progress span{font-size:12px; font-weight:800; color:var(--teal-d); white-space:nowrap}
+  ul.check{list-style:none; margin:0; padding:0}
+  ul.check li{border-bottom:1px solid #EEF1F5}
+  ul.check li:last-child{border-bottom:0}
+  ul.check label{display:flex; gap:11px; align-items:flex-start; padding:11px 2px; cursor:pointer}
+  ul.check input{appearance:none; -webkit-appearance:none; flex:0 0 21px; width:21px; height:21px;
+    border:1.6px solid #C3CDD8; border-radius:6px; margin:1px 0 0; background:#fff; position:relative; cursor:pointer}
+  ul.check input:checked{background:var(--teal); border-color:var(--teal)}
+  ul.check input:checked:after{content:""; position:absolute; left:6.5px; top:2.5px; width:5px; height:10px;
+    border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+  ul.check .t{font-size:13px; line-height:1.55; color:#2A3742}
+  ul.check .t b{color:var(--navy); display:block; font-size:13.5px; margin-bottom:1px}
+  ul.check .t em{font-style:normal; color:#7A8694; font-size:11.5px; display:block}
+  ul.check input:checked + .t{opacity:.55}
+  ul.check input:checked + .t b{text-decoration:line-through; text-decoration-thickness:1.5px}
+  .hintline{font-size:11.5px; color:var(--grey); margin:12px 2px 0; line-height:1.6}
+
+  /* ---------- form ---------- */
+  .demo{display:flex; gap:9px; padding:10px 12px; border-radius:10px; background:#FFF7E6;
+    border:1px solid #F0DCB4; color:#7A5A16; font-size:11.5px; line-height:1.5; margin-bottom:16px}
+  .demo b{display:block; margin-bottom:1px}
+  .consent{border:1px solid var(--line); border-radius:13px; padding:13px 13px 12px; margin-top:12px; background:#FCFDFE}
+  .consent.opt{background:#fff}
+  .consent .head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px}
+  .consent .lab{display:flex; align-items:flex-start; gap:9px; cursor:pointer}
+  .consent .lab input{appearance:none; -webkit-appearance:none; flex:0 0 20px; width:20px; height:20px;
+    border:1.6px solid #C3CDD8; border-radius:50%; margin:1px 0 0; background:#fff; position:relative; cursor:pointer}
+  .consent .lab input:checked{background:var(--teal); border-color:var(--teal)}
+  .consent .lab input:checked:after{content:""; position:absolute; left:6px; top:1.5px; width:5px; height:10px;
+    border:2px solid #fff; border-top:0; border-left:0; transform:rotate(42deg)}
+  .consent .lab b{font-size:13px; color:var(--navy); font-weight:700; line-height:1.45}
+  .pill{font-size:10px; font-weight:800; padding:2px 7px; border-radius:99px; letter-spacing:.02em; white-space:nowrap}
+  .pill.req{background:#FDEBE7; color:#A63E28}
+  .pill.opt2{background:#EEF1F5; color:#5C6875}
+  .consent .body{font-size:11.5px; color:#5D6A77; line-height:1.65; margin:7px 0 0 29px}
+  .consent .body b{color:#3B4854}
+  .consent .body .kv{margin:6px 0 0; display:grid; grid-template-columns:58px 1fr; gap:2px 8px}
+  .consent .body .kv dt{color:#8A96A3; font-weight:600}
+  .consent .body .kv dd{margin:0}
+  .fixed-note{display:flex; gap:8px; align-items:flex-start; margin-top:12px; padding:11px 12px;
+    border-radius:11px; background:var(--teal-l); color:#22605B; font-size:11.5px; line-height:1.55}
+  .fixed-note b{display:block; color:#1B4F4A; margin-bottom:1px}
+  .err{display:none; margin-top:10px; padding:9px 11px; border-radius:9px; background:#FDEDEA;
+    color:#9E3A24; font-size:12px; font-weight:600}
+  .err.on{display:block}
+  .done{display:none; text-align:center; padding:26px 6px 10px}
+  .done.on{display:block}
+  .done .mark{width:52px; height:52px; margin:0 auto 14px; border-radius:50%; background:var(--teal-l);
+    display:flex; align-items:center; justify-content:center; color:var(--teal-d); font-size:26px; font-weight:800}
+  .done h3{font-size:18px; color:var(--navy); margin-bottom:6px}
+  .done p{margin:0 0 4px; font-size:13px; color:#48565F}
+  .done .small{font-size:11.5px; color:#8A96A3; margin-top:12px; line-height:1.6}
+
+  /* ---------- footer / policy ---------- */
+  .policy{margin-top:6px; border-top:1px solid var(--line); padding-top:16px; font-size:11.5px;
+    color:#6E7C88; line-height:1.7}
+  .policy h3{font-size:12.5px; color:#3B4854; margin:0 0 6px; font-weight:800}
+  .policy p{margin:0 0 8px}
+  .policy .kv{margin:0 0 8px; display:grid; grid-template-columns:66px 1fr; gap:3px 8px}
+  .policy .kv dt{color:#9AA5B1; font-weight:600}
+  .policy .kv dd{margin:0}
+  .foot{margin-top:18px; text-align:center; font-size:11px; color:#9AA5B1; line-height:1.7}
+  .foot b{color:#65727F}
+
+  /* ---------- edit-only hints ---------- */
+  .editnote{display:none; margin:10px 0; padding:9px 11px; border-radius:9px;
+    background:#FFF8DB; border:1px dashed #E0C46A; color:#7A5E12; font-size:11px; line-height:1.5}
+  body.edit .editnote{display:block}
+  .editnote b{font-weight:800}
+
+  @media (max-width:360px){
+    .hero h1{font-size:24px}
+    .hero p{font-size:13px}
+    .adv .grid2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker"><i></i><span id="kickerSite">○○지구 ○○ 현장</span> · 무료 자가진단<span class="demobadge">[데모 샘플]</span></div>
+    <h1>나가기 전 <em>1분</em>,<br>내 자금으로 가능한 평형</h1>
+    <p>분양가에 내 소득·현금을 넣어 보면, 계약금과 잔금이 얼마나 필요한지 바로 나옵니다. 주변 4개 현장 공고문 비교표와 방문 체크리스트 12개도 함께 받아가세요.</p>
+    <p style="margin-top:8px; font-size:11.5px; color:#9FE0D6">※ 실제 현장 적용 전 시연용 화면입니다. 현장명·평형·비교표 값은 계약 후 실제 공고문으로 채웁니다.</p>
+    <div class="srcchip">유입 경로 <b id="srcLabel">직접 방문</b></div>
+  </div>
+</header>
+
+<nav class="nav">
+  <ul>
+    <li><a href="#calc">① 자금 계산</a></li>
+    <li><a href="#compare">② 4개 현장 비교</a></li>
+    <li><a href="#check">③ 체크리스트</a></li>
+    <li><a href="#form">④ 자료 받기</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===================== 1. 계산기 ===================== -->
+  <section id="calc">
+    <div class="sec-head"><span class="n">01</span><h2>자금·청약 자가진단</h2></div>
+    <p class="sec-sub">숫자 네 칸이면 끝납니다. 결과는 참고용 추정치입니다.</p>
+
+    <div class="card">
+      <div class="field">
+        <label for="income">연소득 <span class="hint">세전, 근로·사업 합산</span></label>
+        <div class="inp"><input id="income" type="number" inputmode="numeric" value="6000" min="0" step="100"><span class="unit">만원</span></div>
+      </div>
+      <div class="field">
+        <label for="cash">보유 현금 <span class="hint">쓸 수 있는 현금</span></label>
+        <div class="inp"><input id="cash" type="number" inputmode="numeric" value="15000" min="0" step="100"><span class="unit">만원</span></div>
+      </div>
+      <div class="field">
+        <label for="debt">기존 대출 <span class="hint">월 상환액</span></label>
+        <div class="inp"><input id="debt" type="number" inputmode="numeric" value="0" min="0" step="10"><span class="unit">만원</span></div>
+      </div>
+      <div class="field">
+        <label for="price">관심 분양가 <span class="hint">공고문 기준</span></label>
+        <div class="inp"><input id="price" type="number" inputmode="numeric" value="45000" min="0" step="500"><span class="unit">만원</span></div>
+      </div>
+
+      <details class="adv">
+        <summary>납부 조건·금리 직접 입력</summary>
+        <div class="grid2">
+          <div class="field"><label for="cPct">계약금 비율</label>
+            <div class="inp"><input id="cPct" type="number" inputmode="decimal" value="10" min="0" max="100" step="1"><span class="unit">%</span></div></div>
+          <div class="field"><label for="ltv">LTV 가정</label>
+            <div class="inp"><input id="ltv" type="number" inputmode="numeric" value="70" min="0" max="100" step="5"><span class="unit">%</span></div></div>
+          <div class="field"><label for="rate">금리</label>
+            <div class="inp"><input id="rate" type="number" inputmode="decimal" value="4.5" min="0" max="20" step="0.1"><span class="unit">%</span></div></div>
+          <div class="field"><label for="years">기간</label>
+            <div class="inp"><input id="years" type="number" inputmode="numeric" value="30" min="1" max="50" step="1"><span class="unit">년</span></div></div>
+        </div>
+        <p class="fine">계약금 비율은 공고문의 납부 조건에 맞춰 바꾸세요. 중도금·잔금은 입주 시 주택담보대출로 전환되는 것으로 보고 한 번에 계산합니다.</p>
+      </details>
+
+      <div style="margin-top:16px">
+        <button class="btn btn-teal" id="calcBtn" type="button">내 자금 계산하기</button>
+      </div>
+
+      <div class="result" id="result">
+        <div class="verdict">
+          <div class="tag">계산 결과 · 참고용 추정</div>
+          <h3 id="verdictTitle">—</h3>
+          <p id="verdictSub">—</p>
+        </div>
+        <div class="rows" id="resultRows"></div>
+        <div class="copybar"><button class="btn btn-ghost" id="copyBtn" type="button">결과 요약 복사</button></div>
+      </div>
+
+      <p class="fine">
+        <b>참고용 추정치이며 실제 한도·자격은 금융기관·공고문 기준에 따릅니다.</b>
+        위 계산은 연소득의 40%를 원리금 상환에 쓰는 경우(DSR 40%)와 분양가의 70%(LTV)를 가정한 단순 추정입니다.
+        계약금만 현금으로 내고 중도금·잔금은 입주 시 주택담보대출로 전환되는 것으로 봤습니다.
+        중도금 대출 이자(거치 기간), 취득세 감면, 보증기관 심사, 신용도에 따라 결과가 달라지며, 이자 비용은 계산에 넣지 않았습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================== 2. 비교표 ===================== -->
+  <section id="compare">
+    <div class="sec-head"><span class="n">02</span><h2>4개 현장 팩트 비교표</h2></div>
+    <p class="sec-sub">입주자모집공고에 적힌 사실만 옮겼습니다. 우열을 매기지 않습니다.</p>
+
+    <div class="card">
+      <div class="demoline"><b>시연용 예시 값</b>입니다. 실제 표는 각 현장 입주자모집공고에서 확인한 값만 옮겨 채우고, 금액 우열 표현은 넣지 않습니다.</div>
+      <p class="scrollhint">옆으로 넘기면 4개 현장이 나란히 보입니다 →</p>
+      <div class="tscroll">
+        <table class="cmp">
+          <thead>
+            <tr><th>확인 항목</th><th>우리 현장</th><th>A 현장</th><th>B 현장</th><th>C 현장</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>분양가<br><em>평당·총액</em></th><td>1,850만 원<br>4억 5,000</td><td>1,920만 원<br>4억 6,800</td><td>1,780만 원<br>4억 3,200</td><td>1,980만 원<br>4억 8,500</td></tr>
+            <tr><th>계약금·중도금·잔금</th><td>10 · 60 · 30</td><td>10 · 60 · 30</td><td>5 · 60 · 35</td><td>10 · 50 · 40</td></tr>
+            <tr><th>전용면적 구성</th><td>59 · 74 · 84㎡</td><td>59 · 84㎡</td><td>59 · 74 · 84 · 101㎡</td><td>59 · 84㎡</td></tr>
+            <tr><th>입주예정</th><td>2028. 6.</td><td>2028. 2.</td><td>2027. 12.</td><td>2028. 9.</td></tr>
+            <tr><th>총 세대수<br><em>일반분양</em></th><td>1,240<br><em>860</em></td><td>980<br><em>612</em></td><td>1,510<br><em>1,024</em></td><td>760<br><em>488</em></td></tr>
+            <tr><th>주차<br><em>세대당</em></th><td>1.32대</td><td>1.25대</td><td>1.40대</td><td>1.18대</td></tr>
+            <tr><th>중도금 대출 조건</th><td>이자후불제<br><em>60%</em></td><td>이자후불제<br><em>60%</em></td><td>이자무이자<br><em>60%</em></td><td>이자후불제<br><em>50%</em></td></tr>
+            <tr><th>전매·재당첨 제한</th><td>투기과열지구<br><em>3년</em></td><td>비규제지역<br><em>6개월</em></td><td>투기과열지구<br><em>3년</em></td><td>조정대상지역<br><em>1년</em></td></tr>
+            <tr><th>공고일</th><td>2027. 3. 12.</td><td>2027. 2. 26.</td><td>2026. 11. 20.</td><td>2027. 4. 9.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="editnote"><b>편집:</b> 위 값은 <b>시연용 예시</b>입니다. 각 현장 입주자모집공고의 실제 값으로 바꾸세요. 공고문에 없는 항목은 <em>공고문 미기재</em>로 남깁니다. 금액 비교·우열 표현은 넣지 않습니다.</div>
+      <div class="srcbox">
+        <b>출처</b> 각 현장 입주자모집공고 · <b>기준일</b> <span id="srcDate">2026-12-11</span><br>
+        <b>[데모 샘플]</b> 이 표의 수치는 화면 구성을 보여 주기 위한 예시이며 실제 현장 수치가 아닙니다.
+        실제 운영 시에는 공고문과 다른 내용을 적지 않고, 확인한 값만 기재합니다.
+        실제 조건은 반드시 각 현장 공고문과 계약서로 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3. 체크리스트 ===================== -->
+  <section id="check">
+    <div class="sec-head"><span class="n">03</span><h2>모델하우스 방문 12 체크</h2></div>
+    <p class="sec-sub">상담이 끝난 뒤 “확인했나요?” 대신 쓰는 목록입니다.</p>
+
+    <div class="card">
+      <div class="progress"><div class="bar"><i id="barFill"></i></div><span id="barText">0 / 12</span></div>
+      <ul class="check" id="checkList">
+        <li><label><input type="checkbox" data-k="1"><span class="t"><b>입주자모집공고문 원문을 받았나</b><em>요약본이 아니라 공고문. 분양가·납부조건은 여기서만 확인됩니다.</em></span></label></li>
+        <li><label><input type="checkbox" data-k="2"><span class="t"><b>분양가와 평당가를 따로 적었나</b><em>총액과 평당가를 같이 봐야 다른 현장과 비교가 됩니다.</em></span></label></li>
+        <li><label><input type="checkbox" data-k="3"><span class="t"><b>계약금·중도금·잔금 비율과 시점</b><em>언제 얼마가 나가는지 날짜로 확인.</em></span></label></li>
+        <li><label><input type="checkbox" data-k="4"><span class="t"><b>중도금 대출 이자는 누가, 언제부터</b><em>선납인지 후불인지, 입주 시 정산 여부.</em></span></label></li>
+        <li><label><input type="checkbox" data-k="5"><span class="t"><b>내 소득으로 가능한 대출 한도</b><em>금융기관 사전 상담 결과를 적어 두세요.</em></span></label></li>
+        <li><label><input type="checkbox" data-k="6"><span class="t"><b>취득세·등기·관리비 예상액</b><em>분양가만 보고 예산을 짜면 여기서 어긋납니다.</em></span></label></li>
+        <li><label><input type="checkbox" data-k="7"><span class="t"><b>내가 볼 수 있는 동·층·향</b><em>실제 선택 가능한 범위인지, 상담 시점 기준으로.</em></span></label></li>
+        <li><label><input type="checkbox" data-k="8"><span class="t"><b>발코니 확장·옵션 유상 여부</b><em>별도 계약인지, 금액과 납부 시점.</em></span></label></li>
+        <li><label><input type="checkbox" data-k="9"><span class="t"><b>입주예정일과 지연 시 조항</b><em>공고문의 입주예정일과 계약서 조항을 같이.</em></span></label></li>
+        <li><label><input type="checkbox" data-k="10"><span class="t"><b>청약 자격·재당첨·전매 제한</b><em>내 조건으로 신청 가능한지, 언제부터 팔 수 있는지.</em></span></label></li>
+        <li><label><input type="checkbox" data-k="11"><span class="t"><b>해약·위약금 조건</b><em>계약 후 마음이 바뀌면 얼마를 잃는지.</em></span></label></li>
+        <li><label><input type="checkbox" data-k="12"><span class="t"><b>교통·개발 계획의 근거와 기준일</b><em>“예정”이라는 말은 출처와 발표 시점을 물어보세요.</em></span></label></li>
+      </ul>
+      <p class="hintline">체크한 항목은 이 브라우저에만 저장됩니다. 서버로 보내지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ===================== 4. 신청 폼 ===================== -->
+  <section id="form">
+    <div class="sec-head"><span class="n">04</span><h2>진단 리포트·상담 신청</h2></div>
+    <p class="sec-sub">네 가지만 남기면, 계산 결과와 비교표를 정리해 드립니다.</p>
+
+    <div class="card">
+      <div id="demoBox" class="demo" hidden>
+        <div><b>체험 모드</b>신청서 수신 주소가 아직 연결되지 않았습니다. 지금 보낸 내용은 이 브라우저에만 임시 저장되며, 실제 운영 전 수신 주소를 연결해야 접수됩니다.</div>
+      </div>
+
+      <form id="leadForm" novalidate>
+        <div class="field">
+          <label for="fName">이름</label>
+          <div class="inp"><input id="fName" type="text" autocomplete="name" placeholder="성함" maxlength="20"></div>
+        </div>
+        <div class="field">
+          <label for="fPhone">연락처</label>
+          <div class="inp"><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="20"></div>
+        </div>
+        <div class="field">
+          <label for="fBudget">예산 <span class="hint">분양가 기준</span></label>
+          <div class="inp">
+            <select id="fBudget">
+              <option value="">선택해 주세요</option>
+              <option>3억 원 이하</option>
+              <option>3억~4억 원</option>
+              <option>4억~5억 원</option>
+              <option>5억~6억 원</option>
+              <option>6억~8억 원</option>
+              <option>8억 원 이상</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fType">관심 평형</label>
+          <div class="inp"><select id="fType"><option value="">선택해 주세요</option></select></div>
+        </div>
+        <div class="field">
+          <label for="fWhen">입주 희망 시기 <span class="hint">선택</span></label>
+          <div class="inp">
+            <select id="fWhen">
+              <option value="">선택 안 함</option>
+              <option>6개월 안</option>
+              <option>1년 안</option>
+              <option>2년 안</option>
+              <option>아직 미정</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fAgent">안내해 주신 상담사 <span class="hint">선택</span></label>
+          <div class="inp"><select id="fAgent"><option value="">안내 없이 직접 방문</option></select></div>
+        </div>
+        <div class="editnote"><b>편집:</b> 평형 목록(unitTypes)과 상담사 목록(agents)은 파일 위쪽 CONFIG에서 바꿉니다. '안내 상담사'는 QR로 들어온 고객도 안내한 상담사 실적으로 잡히게 하는 귀속 장치입니다.</div>
+
+        <!-- ---------- 동의 3분리 ---------- -->
+        <div class="consent">
+          <div class="head">
+            <label class="lab" for="c1"><input type="checkbox" id="c1"><b>개인정보 수집·이용 동의</b></label>
+            <span class="pill req">필수</span>
+          </div>
+          <div class="body">
+            아래 항목을 위 목적으로 수집·이용하는 데 동의합니다. 동의하지 않으면 리포트·상담 신청이 어렵습니다.
+            <dl class="kv">
+              <dt>수집 항목</dt><dd>이름, 연락처, 예산, 관심평형, 입주희망시기(선택), 안내 상담사, 유입경로</dd>
+              <dt>이용 목적</dt><dd>진단 리포트 제공, 상담 일정 안내, 방문·계약 관련 연락</dd>
+              <dt>보유 기간</dt><dd><span id="retentionText">상담 종료 후 6개월 (확정 필요)</span> · 파기 시 복구 불가능한 방법으로 삭제</dd>
+              <dt>처리자</dt><dd><span id="holderText">○○ (시행사) / ○○ 분양대행사</span></dd>
+              <dt>거부권</dt><dd>동의를 거부할 수 있으며, 이 경우 리포트 제공이 제한됩니다.</dd>
+            </dl>
+          </div>
+        </div>
+
+        <div class="fixed-note">
+          <div><b>제3자 제공: 없음</b>이 신청서의 정보는 외부에 판매·제공·알선하지 않습니다. 대행사가 시행사를 대신해 처리하는 경우 위탁 사실과 범위를 계약서에 명시합니다.</div>
+        </div>
+
+        <div class="consent opt">
+          <div class="head">
+            <label class="lab" for="c2"><input type="checkbox" id="c2"><b>광고성 정보 수신 동의</b></label>
+            <span class="pill opt2">선택</span>
+          </div>
+          <div class="body">
+            분양 일정·이벤트·재방문 안내를 문자·알림톡으로 받는 데 동의합니다. 동의하지 않아도 리포트와 상담 신청은 그대로 진행됩니다.
+          </div>
+          <div class="head" style="margin-top:10px">
+            <label class="lab" for="c3"><input type="checkbox" id="c3"><b>야간(21시~08시) 수신 동의</b></label>
+            <span class="pill opt2">선택</span>
+          </div>
+          <div class="body">
+            위 광고성 정보를 21시부터 다음 날 08시 사이에 받는 데 별도로 동의합니다. 이 동의는 언제든 철회할 수 있습니다.
+          </div>
+        </div>
+
+        <div class="err" id="formErr"></div>
+
+        <div style="margin-top:16px">
+          <button class="btn btn-primary" id="submitBtn" type="submit">진단 리포트 받기</button>
+        </div>
+        <div id="fillWrap" hidden style="margin-top:8px">
+          <button class="btn btn-ghost" id="fillBtn" type="button">샘플 값으로 채워 보기</button>
+        </div>
+        <p class="fine">제출 후 남겨주신 연락처로 안내드립니다. 광고성 정보는 위 선택 동의를 하신 경우에만 보내며, 언제든 수신을 거부할 수 있습니다.</p>
+      </form>
+
+      <div class="done" id="done">
+        <div class="mark">✓</div>
+        <h3>신청이 접수되었습니다</h3>
+        <p>계산 결과와 비교표를 정리해 연락드리겠습니다.</p>
+        <p class="small" id="doneNote"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 정책 ===================== -->
+  <div class="policy">
+    <h3>개인정보 처리 안내</h3>
+    <dl class="kv">
+      <dt>처리자</dt><dd><span id="holderText2">○○ (시행사) / ○○ 분양대행사</span></dd>
+      <dt>수집 항목</dt><dd>이름, 연락처, 예산, 관심평형, 입주희망시기(선택), 안내 상담사, 유입경로</dd>
+      <dt>이용 목적</dt><dd>진단 리포트 제공, 상담·방문 안내, 계약 관련 연락</dd>
+      <dt>보유 기간</dt><dd><span id="retentionText2">상담 종료 후 6개월 (확정 필요)</span></dd>
+      <dt>제3자 제공</dt><dd>없음. 정보를 판매·제공·알선하지 않습니다.</dd>
+      <dt>위탁</dt><dd>시행사가 대행사에 처리를 위탁하는 경우, 위탁 사실과 범위를 계약서에 명시하고 본 화면에 고지합니다.</dd>
+      <dt>정보주체 권리</dt><dd>열람·정정·삭제·처리정지를 언제든 요구할 수 있습니다. 아래 연락처로 알려주시면 지체 없이 처리합니다.</dd>
+      <dt>문의</dt><dd><span id="contactText">○○-○○○○-○○○○</span></dd>
+    </dl>
+    <p>광고성 정보는 사전 동의를 받은 경우에만 보내며, 21시~08시 발송은 야간 수신에 별도 동의한 경우로 한정합니다. 모든 광고성 문자에는 (광고) 표시와 수신거부 방법을 넣습니다.</p>
+    <p>이 페이지의 계산 결과와 비교표는 참고용입니다. 분양 조건·대출 한도·청약 자격은 입주자모집공고문과 금융기관 심사 결과가 기준입니다.</p>
+  </div>
+
+  <div class="foot">
+    <b id="footSite">○○지구 ○○ 현장</b> · 자료 기준일 <span id="footDate">2026-12-11</span><br>
+    <b>[데모 샘플]</b> 이 화면은 시연용입니다. 현장명·평형·비교표 값·수신 주소는 도입 계약 후 현장에 맞게 채워집니다.<br>
+    이 화면은 분양 현장 안내용으로 제작되었습니다. 투자 권유나 확정 수익을 보장하지 않습니다.
+  </div>
+</main>
+
+<script>
+/* =====================================================================
+   CONFIG — 여기만 고치면 됩니다
+   ===================================================================== */
+const CONFIG = {
+  siteName: "○○지구 ○○ 현장",
+  sourceDate: "2026-12-11",
+  collectUrl: "",                          // 예: "https://form.naver.com/..." 또는 Apps Script 웹앱 주소
+  agents: ["상담사 A", "상담사 B", "상담사 C"],
+  unitTypes: ["59㎡ A", "59㎡ B", "74㎡", "84㎡ A", "84㎡ B", "101㎡"],
+  privacyHolder: "○○ (시행사) / ○○ 분양대행사",   // ★ 확정 필요
+  retention: "상담 종료 후 6개월",                  // ★ 확정 필요
+  contact: "○○-○○○○-○○○○"                       // ★ 확정 필요
+};
+
+/* ---------- 유입경로 ---------- */
+const SRC_LABEL = {
+  entrance: "입구 QR", desk: "상담석 QR", exit: "출구 QR",
+  blog: "블로그·제휴", event: "행사·안내물", staff: "상담사 안내"
+};
+const params = new URLSearchParams(location.search);
+const srcKey = (params.get("src") || "").toLowerCase();
+let srcLabel = SRC_LABEL[srcKey] || "직접 방문";
+if (!SRC_LABEL[srcKey] && srcKey) srcLabel = "기타(" + srcKey.slice(0, 12) + ")";
+
+if (params.get("edit") === "1") document.body.classList.add("edit");
+
+/* ---------- 화면에 CONFIG 반영 ---------- */
+const $ = (id) => document.getElementById(id);
+const setText = (id, t) => { const el = $(id); if (el) el.textContent = t; };
+setText("kickerSite", CONFIG.siteName);
+setText("footSite", CONFIG.siteName);
+setText("srcDate", CONFIG.sourceDate);
+setText("footDate", CONFIG.sourceDate);
+setText("srcLabel", srcLabel);
+setText("retentionText", CONFIG.retention);
+setText("retentionText2", CONFIG.retention);
+setText("holderText", CONFIG.privacyHolder);
+setText("holderText2", CONFIG.privacyHolder);
+setText("contactText", CONFIG.contact);
+
+CONFIG.unitTypes.forEach((t) => {
+  const o = document.createElement("option"); o.textContent = t; $("fType").appendChild(o);
+});
+CONFIG.agents.forEach((a) => {
+  const o = document.createElement("option"); o.textContent = a; $("fAgent").appendChild(o);
+});
+if (!CONFIG.collectUrl) $("demoBox").hidden = false;
+
+/* ---------- 데모 모드: 샘플 값 한 번에 채우기 ---------- */
+if (!CONFIG.collectUrl) {
+  $("fillWrap").hidden = false;
+  $("fillBtn").addEventListener("click", () => {
+    $("fName").value = "체험 손님";
+    $("fPhone").value = "010-0000-0000";
+    $("fBudget").selectedIndex = 4;
+    $("fType").selectedIndex = Math.min(2, $("fType").options.length - 1);
+    $("fWhen").selectedIndex = 2;
+    $("fAgent").selectedIndex = Math.min(1, $("fAgent").options.length - 1);
+    $("c1").checked = true;
+    $("leadForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+
+/* =====================================================================
+   계산기
+   ===================================================================== */
+const num = (id, dflt) => {
+  const v = parseFloat(($(id).value || "").replace(/,/g, ""));
+  return isFinite(v) && v >= 0 ? v : dflt;
+};
+const won = (manwon) => Math.round(manwon).toLocaleString("ko-KR");
+const eok = (manwon) => {
+  const v = manwon / 10000;
+  return (Math.round(v * 100) / 100).toLocaleString("ko-KR") + "억";
+};
+
+function pmtFactor(ratePct, years) {
+  const r = ratePct / 100 / 12, n = Math.max(1, Math.round(years * 12));
+  if (r === 0) return 1 / n;
+  return r / (1 - Math.pow(1 + r, -n));
+}
+
+let lastSummary = "";
+
+function calc() {
+  const income = num("income", 0);        // 만원/년
+  const cash = num("cash", 0);            // 만원
+  const debt = num("debt", 0);            // 만원/월
+  const price = num("price", 0);          // 만원
+  const cPct = num("cPct", 10);
+  const ltvPct = num("ltv", 70);
+  const rate = num("rate", 4.5);
+  const years = num("years", 30);
+  const res = $("result");
+
+  if (price <= 0) {
+    res.classList.add("on");
+    $("verdictTitle").textContent = "관심 분양가를 입력해 주세요";
+    $("verdictSub").textContent = "공고문의 분양가(총액)를 만원 단위로 넣으면 계산됩니다.";
+    $("resultRows").innerHTML = "";
+    return;
+  }
+
+  const f = pmtFactor(rate, years);
+  const annualCapacity = Math.max(0, income * 0.4 - debt * 12);       // 만원/년
+  const maxLoanDsr = annualCapacity > 0 ? annualCapacity / (12 * f) : 0;
+  const ltvLimit = price * ltvPct / 100;
+  const needed = Math.max(0, price - price * cPct / 100);             // 계약금 제외 잔액
+  const loan = Math.min(maxLoanDsr, ltvLimit, needed);
+
+  const contract = price * cPct / 100;
+  const ownRest = Math.max(0, needed - loan);
+  const acqRate = price <= 60000 ? 1.1 : (price <= 90000 ? 2.2 : 3.3);
+  const acq = price * acqRate / 100;
+  const needCash = contract + ownRest + acq;
+  const gap = cash - needCash;
+  const monthlyPay = loan * f;
+
+  const rows = [];
+  rows.push(["연소득 기준 대출 한도", "DSR 40% 가정 · " + rate + "% · " + years + "년", won(maxLoanDsr) + "만원"]);
+  rows.push(["분양가 " + ltvPct + "% 한도", "LTV 가정", won(ltvLimit) + "만원"]);
+  rows.push(["적용 가능 대출", "위 한도 중 작은 값", won(loan) + "만원"]);
+  rows.push(["계약금 (" + cPct + "%)", "계약 시 현금", won(contract) + "만원"]);
+  rows.push(["중도금·잔금 자기자금", "분양가 − 계약금 − 대출", won(ownRest) + "만원"]);
+  rows.push(["취득세 등 (추정 " + acqRate + "%)", "1주택 기준 단순 추정", won(acq) + "만원"]);
+  rows.push(["필요 현금 합계", "계약금 + 자기자금 + 취득세", won(needCash) + "만원", "total"]);
+  rows.push(["보유 현금", "입력값", won(cash) + "만원"]);
+  rows.push(["월 예상 상환액", loan > 0 ? ("대출 " + won(loan) + "만원 · " + rate + "% · " + years + "년 원리금균등") : "대출 없음", loan > 0 ? (won(monthlyPay) + "만원") : "0만원"]);
+  rows.push([gap >= 0 ? "예상 여유" : "예상 부족", gap >= 0 ? "계획상 남는 금액" : "추가로 필요한 금액", (gap >= 0 ? "+" : "−") + won(Math.abs(gap)) + "만원", gap >= 0 ? "total" : "neg"]);
+
+  $("resultRows").innerHTML = rows.map((r) =>
+    '<div class="row ' + (r[3] || '') + '"><div class="k">' + r[0] + '<small>' + r[1] + '</small></div><div class="v">' + r[2] + '</div></div>'
+  ).join("");
+
+  let title, sub;
+  if (income <= 0) {
+    title = "연소득을 입력하면 대출 한도가 계산됩니다";
+    sub = "지금은 현금만으로 계산했습니다. 소득을 넣으면 한도가 함께 나옵니다.";
+  } else if (gap < 0) {
+    title = "약 " + won(Math.abs(gap)) + "만원 부족";
+    sub = "평형을 낮추거나, 계약금 분납·중도금 조건을 상담에서 확인해 보세요. 부족액은 추정치입니다.";
+  } else {
+    title = "약 " + won(gap) + "만원 여유";
+    sub = "계획상 가능한 범위입니다. 실제 한도는 금융기관 심사와 공고문 조건에 따릅니다.";
+  }
+  $("verdictTitle").textContent = title;
+  $("verdictSub").textContent = sub;
+  res.classList.add("on");
+
+  lastSummary =
+    "[자금 자가진단 · " + CONFIG.siteName + "]\n" +
+    "· 관심 분양가: " + won(price) + "만원 (" + eok(price) + ")\n" +
+    "· 연소득 " + won(income) + "만원 / 보유 현금 " + won(cash) + "만원 / 기존 대출 월 " + won(debt) + "만원\n" +
+    "· 적용 가능 대출(추정): " + won(loan) + "만원\n" +
+    "· 필요 현금(추정): " + won(needCash) + "만원 → " + (gap >= 0 ? "여유 " + won(gap) : "부족 " + won(Math.abs(gap))) + "만원\n" +
+    "· 월 예상 상환액(추정): " + won(monthlyPay) + "만원\n" +
+    "참고용 추정치이며 실제 한도·자격은 금융기관·공고문 기준에 따릅니다. (기준일 " + CONFIG.sourceDate + ")";
+}
+
+$("calcBtn").addEventListener("click", calc);
+["income", "cash", "debt", "price", "cPct", "ltv", "rate", "years"].forEach((id) => {
+  $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") calc(); });
+});
+
+$("copyBtn").addEventListener("click", async () => {
+  const btn = $("copyBtn");
+  try {
+    await navigator.clipboard.writeText(lastSummary || "");
+    btn.textContent = "복사되었습니다";
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = lastSummary; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); btn.textContent = "복사되었습니다"; }
+    catch (e2) { btn.textContent = "복사할 수 없습니다"; }
+    document.body.removeChild(ta);
+  }
+  setTimeout(() => { btn.textContent = "결과 요약 복사"; }, 1800);
+});
+
+/* =====================================================================
+   체크리스트 (이 브라우저에만 저장)
+   ===================================================================== */
+const CK_KEY = "vpl_check_v1";
+let checked = {};
+try { checked = JSON.parse(localStorage.getItem(CK_KEY) || "{}") || {}; } catch (e) { checked = {}; }
+
+function paintProgress() {
+  const boxes = [...document.querySelectorAll("#checkList input")];
+  const on = boxes.filter((b) => b.checked).length;
+  $("barFill").style.width = (on / boxes.length * 100) + "%";
+  $("barText").textContent = on + " / " + boxes.length;
+}
+document.querySelectorAll("#checkList input").forEach((b) => {
+  b.checked = !!checked[b.dataset.k];
+  b.addEventListener("change", () => {
+    checked[b.dataset.k] = b.checked;
+    try { localStorage.setItem(CK_KEY, JSON.stringify(checked)); } catch (e) {}
+    paintProgress();
+  });
+});
+paintProgress();
+
+/* =====================================================================
+   신청 폼
+   ===================================================================== */
+const onlyDigits = (s) => (s || "").replace(/\D/g, "");
+
+$("leadForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = $("formErr");
+  err.classList.remove("on");
+  const fail = (msg) => {
+    err.textContent = msg; err.classList.add("on");
+    err.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  const name = $("fName").value.trim();
+  const phoneRaw = $("fPhone").value.trim();
+  const phone = onlyDigits(phoneRaw);
+  const budget = $("fBudget").value;
+  const type = $("fType").value;
+  const when = $("fWhen").value;
+  const agent = $("fAgent").value;
+
+  if (name.length < 2) return fail("이름을 입력해 주세요.");
+  if (!/^01[016789]\d{7,8}$/.test(phone)) return fail("휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)");
+  if (!budget) return fail("예산을 선택해 주세요.");
+  if (!type) return fail("관심 평형을 선택해 주세요.");
+  if (!$("c1").checked) return fail("개인정보 수집·이용 동의는 필수입니다.");
+  if ($("c3").checked && !$("c2").checked) return fail("야간 수신 동의는 광고성 정보 수신 동의를 함께 선택해야 합니다.");
+
+  const payload = {
+    유입경로: srcLabel,
+    이름: name,
+    연락처: phoneRaw,
+    예산: budget,
+    관심평형: type,
+    입주희망시기: when || "미선택",
+    안내상담사: agent || "안내 없음(직접)",
+    광고동의: $("c2").checked ? "Y" : "N",
+    야간동의: $("c3").checked ? "Y" : "N",
+    접수시각: new Date().toISOString(),
+    자료기준일: CONFIG.sourceDate
+  };
+
+  const btn = $("submitBtn");
+  btn.disabled = true; btn.textContent = "보내는 중…";
+
+  try {
+    if (CONFIG.collectUrl) {
+      await fetch(CONFIG.collectUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: new URLSearchParams(payload).toString()
+      });
+      $("doneNote").textContent = "영업일 기준 1~2일 안에 연락드립니다.";
+    } else {
+      const key = "vpl_demo_leads";
+      let arr = [];
+      try { arr = JSON.parse(localStorage.getItem(key) || "[]"); } catch (e2) { arr = []; }
+      arr.push(payload);
+      try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e2) {}
+      $("doneNote").textContent = "체험 모드: 이 브라우저에만 저장되었습니다. 실제 운영 전 수신 주소(collectUrl)를 연결하면 운영자에게 접수됩니다.";
+    }
+    $("leadForm").style.display = "none";
+    $("done").classList.add("on");
+  } catch (e3) {
+    btn.disabled = false; btn.textContent = "진단 리포트 받기";
+    fail("전송에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+  }
+});
+</script>
+</body>
+</html>
