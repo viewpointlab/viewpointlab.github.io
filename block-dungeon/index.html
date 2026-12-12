@@ -1,3 +1,3038 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8"><title>블록 던전 배틀</title></head>
-<body>uploading…</body></html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0c0e13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>블록 던전 배틀 - 던전을 돌파하고 희귀 광물을 캐자!</title>
+<meta name="description" content="던전을 돌파하고 희귀 광물을 캐자!">
+<link rel="canonical" href="https://viewpointlab.github.io/block-dungeon/">
+
+<!-- 공유 미리보기 (카카오톡·SNS) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="블록 던전 배틀">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="블록 던전 배틀">
+<meta property="og:description" content="던전을 돌파하고 희귀 광물을 캐자!">
+<meta property="og:url" content="https://viewpointlab.github.io/block-dungeon/">
+<meta property="og:image" content="https://viewpointlab.github.io/block-dungeon/og-block-dungeon.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="블록 던전 배틀 - 픽셀 던전 채굴 게임">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="블록 던전 배틀">
+<meta name="twitter:description" content="던전을 돌파하고 희귀 광물을 캐자!">
+<meta name="twitter:image" content="https://viewpointlab.github.io/block-dungeon/og-block-dungeon.png">
+
+<!-- 픽셀 폰트 (일반 브라우저용 CDN) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+  :root{
+    --bg:#0c0e13;
+    --bg-glow:#1b2130;
+    --panel1:#242b37;
+    --panel2:#161b23;
+    --btn1:#3a4250;
+    --btn2:#252b36;
+    --line:#05070b;
+    --text:#eef2f8;
+    --muted:#9aa4b7;
+    --gold:#f5c542;
+    --gold-dk:#a97c0c;
+    --green:#4ade80;
+    --red:#f87171;
+    --cyan:#59e0f5;
+    --stone1:#3b4453;
+    --stone2:#252b36;
+    --shadow:rgba(0,0,0,.42);
+    --hard:0 5px 0 #05070b;
+  }
+  /* 던전은 밤낮 없이 어두운 세계라, 화면 설정과 상관없이 같은 아트로 보여 줍니다. */
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:
+      radial-gradient(120% 60% at 50% -10%, var(--bg-glow) 0%, transparent 62%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.022) 0 2px, transparent 2px 4px),
+      var(--bg);
+    color:var(--text);
+    font-family:Galmuri11, Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+    min-height:100vh;
+    touch-action:manipulation;
+  }
+  .app{
+    max-width:560px; margin:0 auto;
+    padding: calc(10px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));
+    min-height:100vh;
+  }
+  .numpx{ font-family:'Press Start 2P', Galmuri11, monospace; letter-spacing:-.02em; }
+  .screen{ display:none; max-width:520px; margin:0 auto; }
+  .screen.active{ display:block; animation:fadeIn .22s ease-out; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+
+  /* ---------- shared bits ---------- */
+  .back{
+    background:none; border:0; color:var(--muted); font-family:Galmuri11,sans-serif;
+    font-size:14px; padding:6px 2px; margin-bottom:6px; cursor:pointer;
+  }
+  .back:active{ color:var(--text); }
+  .h2{
+    font-size:22px; margin:2px 0 14px; letter-spacing:.02em;
+    text-shadow:2px 2px 0 var(--shadow);
+  }
+  .card{
+    background:linear-gradient(var(--panel1), var(--panel2));
+    border:3px solid var(--line);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.10), inset 0 -6px 0 rgba(0,0,0,.28), 6px 6px 0 var(--shadow);
+    padding:14px;
+  }
+  .btn{
+    display:block; width:100%; padding:15px 12px; cursor:pointer;
+    font-family:Galmuri11,sans-serif; font-size:16px; color:var(--text);
+    background:linear-gradient(var(--btn1), var(--btn2));
+    border:3px solid var(--line);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.18), inset 0 -5px 0 rgba(0,0,0,.3), var(--hard);
+    transition:transform .06s ease-out;
+  }
+  .btn:active{ transform:translateY(4px); box-shadow: inset 0 3px 0 rgba(255,255,255,.1), inset 0 -3px 0 rgba(0,0,0,.3), 0 1px 0 #05070b; }
+  .btn.primary{ background:linear-gradient(#ffd75e, #e0a413); color:#2a1e00; font-size:18px; }
+  .btn.ghost{
+    background:transparent; border:0; box-shadow:none; color:var(--muted);
+    font-size:14px; padding:13px; text-decoration:underline; text-underline-offset:4px;
+  }
+  .btn.ghost:active{ transform:none; box-shadow:none; color:var(--text); }
+  .btn-row{ display:grid; gap:9px; margin-top:14px; }
+
+  /* ---------- home ---------- */
+  .home-top{ text-align:center; padding:12px 0 6px; }
+  .crest{
+    display:flex; align-items:flex-end; justify-content:center; gap:5px;
+    margin:8px 0 4px; filter:drop-shadow(0 3px 0 rgba(0,0,0,.45));
+  }
+  .crest .crest-gem{ display:block; line-height:0; }
+  .crest .crest-gem.mid{ margin-bottom:2px; }
+  .logo-row{ display:flex; align-items:center; justify-content:center; gap:10px; }
+  .brand-sub{
+    font-family:'Press Start 2P', monospace; font-size:8px; color:var(--gold);
+    letter-spacing:.08em; margin-bottom:5px;
+  }
+  .brand{
+    margin:0; font-size:30px; line-height:1.06; letter-spacing:.01em;
+    text-shadow:3px 3px 0 var(--shadow), -1px -1px 0 rgba(255,255,255,.06);
+  }
+  .brand span{ display:block; font-size:19px; color:var(--gold); text-shadow:2px 2px 0 var(--shadow); }
+  .tagline{ color:var(--muted); font-size:13px; margin:10px 6px 16px; line-height:1.5; }
+
+  .stat-strip{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px;
+  }
+  .stat-strip > div{
+    background:linear-gradient(var(--panel1), var(--panel2));
+    border:3px solid var(--line);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.10), 0 4px 0 var(--shadow);
+    padding:9px 4px 7px; text-align:center;
+  }
+  .stat-strip b{ display:block; font-family:'Press Start 2P',monospace; font-size:15px; color:var(--gold); }
+  .stat-strip span{ display:block; font-size:11px; color:var(--muted); margin-top:6px; }
+
+  .ore-ribbon{
+    display:grid; grid-template-columns:repeat(6, 1fr); gap:6px;
+    margin:0 0 16px; padding:9px 8px;
+    border:3px solid var(--line);
+    background:linear-gradient(180deg, rgba(0,0,0,.32), rgba(0,0,0,.12));
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.05), 0 4px 0 var(--shadow);
+  }
+  .ore-ribbon .rb{ text-align:center; opacity:.3; }
+  .ore-ribbon .rb.has{ opacity:1; }
+  .ore-ribbon .rb svg{ display:block; margin:0 auto 3px; }
+  .ore-ribbon .rb b{
+    display:block; font-family:'Press Start 2P',monospace; font-size:8px; color:var(--gold);
+    line-height:1;
+  }
+  .ore-ribbon .rb.has b{ color:var(--gold); }
+
+  .home-hint{ margin:0 0 14px; font-size:11.5px; color:var(--gold); text-align:center; min-height:0; }
+  .home-hint:empty{ display:none; }
+  .mode-list{ display:grid; gap:10px; }
+  .mode-card{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left; cursor:pointer;
+    padding:14px 12px; color:var(--text);
+    background:linear-gradient(var(--btn1), var(--btn2));
+    border:3px solid var(--line);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.16), inset 0 -6px 0 rgba(0,0,0,.3), var(--hard);
+    transition:transform .06s ease-out;
+  }
+  .mode-card:active{ transform:translateY(4px); box-shadow: inset 0 3px 0 rgba(255,255,255,.1), inset 0 -3px 0 rgba(0,0,0,.3), 0 1px 0 #05070b; }
+  .mc-ic{
+    flex:0 0 44px; height:44px; display:grid; place-items:center; font-size:22px;
+    background:rgba(0,0,0,.22); border:2px solid var(--line);
+  }
+  .mc-tx{ flex:1 1 auto; min-width:0; }
+  .mc-tx b{ display:block; font-size:17px; }
+  .mc-tx i{ display:block; font-style:normal; font-size:12px; color:var(--muted); margin-top:2px; }
+  .mc-arrow{ color:var(--gold); font-size:12px; }
+  .foot-note{ text-align:center; color:var(--muted); font-size:11px; margin:16px 4px 0; line-height:1.6; }
+
+  /* ---------- level segmented ---------- */
+  .seg{
+    display:grid; grid-template-columns:1fr 1fr; gap:0; margin-bottom:14px;
+    border:3px solid var(--line); background:var(--panel2);
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,.2), 0 4px 0 var(--shadow);
+  }
+  .seg button{
+    padding:13px 8px; border:0; background:transparent; color:var(--muted);
+    font-family:Galmuri11,sans-serif; font-size:15px; cursor:pointer;
+  }
+  .seg button.on{
+    background:linear-gradient(#ffd75e,#e0a413); color:#2a1e00; font-weight:700;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.5);
+  }
+  .seg button i{
+    display:block; font-style:normal; font-weight:400; font-size:10px;
+    margin-top:3px; opacity:.72; letter-spacing:0;
+  }
+  .seg-label{
+    font-size:12px; color:var(--muted); margin:0 0 6px 2px;
+  }
+
+  /* ---------- stage cards ---------- */
+  .stage-list{ display:grid; gap:10px; }
+  .stage{
+    display:flex; align-items:center; gap:12px; text-align:left; cursor:pointer;
+    padding:13px 12px; color:var(--text);
+    background:linear-gradient(var(--panel1), var(--panel2));
+    border:3px solid var(--line);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.1), inset 0 -5px 0 rgba(0,0,0,.3), 5px 5px 0 var(--shadow);
+  }
+  .stage:active{ transform:translateY(3px); box-shadow: inset 0 3px 0 rgba(255,255,255,.08), 0 2px 0 var(--shadow); }
+  .stage .st-ic{ font-size:26px; flex:0 0 38px; text-align:center; }
+  .stage .st-tx{ flex:1 1 auto; min-width:0; }
+  .stage .st-tx b{ display:block; font-size:16px; }
+  .stage .st-tx i{ display:block; font-style:normal; font-size:11.5px; color:var(--muted); margin-top:3px; line-height:1.4; }
+  .stage.sel{ outline:3px solid var(--gold); outline-offset:2px; }
+  .st-badge{
+    font-family:Galmuri11,sans-serif; font-size:10px; color:var(--gold);
+    border:2px solid var(--gold); padding:4px 6px; flex:0 0 auto;
+  }
+
+  /* ---------- HUD ---------- */
+  .hud{ display:flex; align-items:center; gap:9px; margin-bottom:10px; }
+  .hud-btn{
+    flex:0 0 38px; height:38px; display:grid; place-items:center;
+    background:linear-gradient(var(--btn1), var(--btn2)); color:var(--text);
+    border:3px solid var(--line); box-shadow:0 3px 0 var(--shadow); font-size:11px; cursor:pointer;
+    font-family:'Press Start 2P',monospace;
+  }
+  .hud-mid{ flex:1 1 auto; min-width:0; }
+  .hud-top{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:5px; }
+  .hud-top span:first-child{ font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .hud-top .numpx{ font-size:13px; color:var(--gold); }
+  .bar{
+    height:12px; border:2px solid var(--line); background:#000;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.08);
+    overflow:hidden;
+  }
+  .bar > i{
+    display:block; height:100%; width:100%;
+    background:linear-gradient(#7ef0a8,#25a35c);
+    transition:width .08s linear, background .2s;
+  }
+  .bar.low > i{ background:linear-gradient(#ff9a6b,#d2402c); }
+  .hearts{ display:flex; gap:3px; flex:0 0 auto; }
+  .heart{ display:block; line-height:0; }
+  .heart svg{ display:block; }
+  .heart.off{ opacity:.22; filter:grayscale(1); }
+  .turn-chip{
+    flex:0 0 auto; font-family:'Press Start 2P',monospace; font-size:10px;
+    padding:7px 6px; border:3px solid var(--line); color:#2a1e00;
+    background:linear-gradient(#ffd75e,#e0a413); box-shadow:0 3px 0 var(--shadow);
+  }
+
+  /* ---------- mine wall ---------- */
+  .mine-wall{
+    position:relative; display:grid; grid-template-columns:repeat(4, 1fr); gap:5px;
+    padding:7px; margin-bottom:8px;
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.34), rgba(0,0,0,.55)),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.03) 0 1px, transparent 1px 14px);
+    border:3px solid var(--line);
+    box-shadow: inset 0 4px 0 rgba(255,255,255,.05), 0 4px 0 var(--shadow);
+    overflow:hidden;
+  }
+  .block{
+    position:relative; aspect-ratio:1/1;
+    background:
+      linear-gradient(135deg, rgba(255,255,255,.20) 0 14%, transparent 14%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 2px, transparent 2px 11px),
+      linear-gradient(var(--stone1), var(--stone2));
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.22), inset 0 -2px 0 rgba(0,0,0,.45);
+    transition:background .12s;
+  }
+  .block.broken{
+    background:#0a0c11;
+    box-shadow: inset 0 0 0 2px rgba(0,0,0,.7), inset 0 4px 10px rgba(0,0,0,.9);
+    animation:breakPop .42s ease-out;
+  }
+  @keyframes breakPop{
+    0%{ transform:scale(1.2) rotate(-5deg); filter:brightness(2.2); }
+    55%{ transform:scale(.9) rotate(4deg); }
+    100%{ transform:scale(1) rotate(0); filter:brightness(1); }
+  }
+  .block.broken::after{
+    content:""; position:absolute; left:50%; top:50%;
+    width:42%; height:42%;
+    transform:translate(-50%,-50%) rotate(45deg);
+    background:var(--oc, #444);
+    box-shadow:
+      0 0 6px var(--oc, #444),
+      inset -2px -2px 0 rgba(0,0,0,.45),
+      inset 2px 2px 0 rgba(255,255,255,.55);
+  }
+  .shard{
+    position:absolute; width:5px; height:5px; pointer-events:none;
+    animation:shardFly .62s ease-out forwards;
+  }
+  @keyframes shardFly{
+    from{ transform:translate(0,0) scale(1); opacity:1; }
+    to{ transform:translate(var(--dx), var(--dy)) scale(.3); opacity:0; }
+  }
+  .float-ore{
+    position:absolute; pointer-events:none; white-space:nowrap;
+    font-family:Galmuri11,sans-serif; font-size:12px; font-weight:700;
+    color:#fff; text-shadow:2px 2px 0 #000, -1px -1px 0 #000;
+    animation:floatUp .9s ease-out forwards;
+  }
+  @keyframes floatUp{
+    0%{ opacity:0; transform:translate(-50%,0) scale(.7); }
+    22%{ opacity:1; transform:translate(-50%,-8px) scale(1.06); }
+    100%{ opacity:0; transform:translate(-50%,-34px) scale(1); }
+  }
+
+  /* ---------- combo ---------- */
+  .combo-badge{
+    position:fixed; left:50%; top:38%; transform:translate(-50%,-50%) scale(.4);
+    font-family:'Press Start 2P',monospace; font-size:16px; color:#2a1e00;
+    padding:9px 12px; background:linear-gradient(#ffe27a,#f0a819);
+    border:3px solid #05070b; box-shadow:0 6px 0 rgba(0,0,0,.4);
+    opacity:0; pointer-events:none; z-index:60; white-space:nowrap;
+  }
+  .combo-badge.show{ animation:comboPop .9s ease-out forwards; }
+  @keyframes comboPop{
+    0%{ opacity:0; transform:translate(-50%,-50%) scale(.4) rotate(-8deg); }
+    25%{ opacity:1; transform:translate(-50%,-50%) scale(1.12) rotate(3deg); }
+    60%{ opacity:1; transform:translate(-50%,-52%) scale(1) rotate(0); }
+    100%{ opacity:0; transform:translate(-50%,-72%) scale(.96); }
+  }
+
+  /* ---------- question ---------- */
+  .q-card{
+    position:relative;
+    display:flex; flex-direction:column; justify-content:center; gap:6px;
+    min-height:106px; padding:15px 13px;
+    margin-bottom:10px;
+    background:linear-gradient(var(--panel1), var(--panel2));
+    border:3px solid var(--line);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.10), inset 0 -6px 0 rgba(0,0,0,.28), 5px 5px 0 var(--shadow);
+  }
+  .q-tag{
+    align-self:flex-start; font-family:'Press Start 2P',monospace; font-size:7.5px;
+    letter-spacing:.06em; color:var(--gold); border:2px solid var(--gold); padding:3px 5px;
+  }
+  .q-text{ font-size:19px; line-height:1.42; word-break:keep-all; overflow-wrap:break-word; }
+  .q-text .sent{ display:block; font-family:pretendard,sans-serif; font-size:16px; line-height:1.5; margin-top:6px; color:var(--text); }
+  .q-text .blank{ color:var(--gold); letter-spacing:.1em; }
+  .fr{ display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-family:'Press Start 2P',monospace; font-size:11px; line-height:1.15; margin:0 2px; }
+  .fr .frn{ display:block; }
+  .fr .frd{ display:block; border-top:2px solid currentColor; padding-top:1px; }
+
+  .ans-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .ans{
+    position:relative; display:flex; align-items:center; gap:8px;
+    min-height:84px; padding:11px 10px;
+    color:var(--text); text-align:left; cursor:pointer;
+    font-family:Galmuri11,sans-serif; font-size:16px; line-height:1.3;
+    background:linear-gradient(var(--btn1), var(--btn2));
+    border:3px solid var(--line); border-radius:0;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.18), inset 0 -5px 0 rgba(0,0,0,.32), var(--hard);
+    transition:transform .06s ease-out, background .12s;
+    overflow-wrap:break-word; word-break:keep-all;
+  }
+  .ans:active{ transform:translateY(4px); box-shadow: inset 0 3px 0 rgba(255,255,255,.1), 0 1px 0 #05070b; }
+  .ans-cap{ flex:0 0 11px; width:11px; height:11px; box-shadow: inset 0 0 0 2px rgba(0,0,0,.35); }
+  .cap-0{ background:#5c6574; } .cap-1{ background:#cfd7e4; }
+  .cap-2{ background:#f5c542; } .cap-3{ background:#3fdc8b; }
+  .ans-txt{ flex:1 1 auto; min-width:0; }
+  .ans.locked{ pointer-events:none; }
+  .ans.right{
+    background:linear-gradient(#3aa267,#1f7245); color:#fff;
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.3), inset 0 -5px 0 rgba(0,0,0,.3), var(--hard);
+  }
+  .ans.wrong{
+    background:linear-gradient(#a33c3c,#6c2020); color:#fff;
+    animation:shake .32s;
+  }
+  @keyframes shake{
+    0%,100%{ transform:translateX(0); } 20%{ transform:translateX(-5px); }
+    45%{ transform:translateX(5px); } 70%{ transform:translateX(-3px); }
+  }
+  .shake-screen{ animation:screenShake .3s; }
+  @keyframes screenShake{
+    0%,100%{ transform:translate(0,0); } 25%{ transform:translate(-4px,2px); }
+    50%{ transform:translate(4px,-2px); } 75%{ transform:translate(-2px,-2px); }
+  }
+  .run-strip{
+    display:flex; flex-wrap:wrap; gap:6px; align-items:center;
+    margin-top:10px; min-height:20px;
+  }
+  .run-strip .rs-label{ font-size:11px; color:var(--muted); margin-right:2px; }
+  .run-strip .rs-ore{
+    display:flex; align-items:center; gap:4px; font-size:11px;
+    padding:2px 5px; border:2px solid rgba(128,128,128,.35); background:rgba(255,255,255,.04);
+  }
+  .run-strip .rs-ore b{ font-family:'Press Start 2P',monospace; font-size:10px; color:var(--gold); }
+  #scr-play.active{
+    display:flex; flex-direction:column;
+    min-height:calc(100vh - 36px);
+    min-height:calc(100dvh - 36px);
+  }
+  .cave-floor{
+    position:relative; flex:0 0 auto; margin-top:auto; min-height:92px;
+    border-top:3px solid var(--line);
+    background:
+      radial-gradient(70% 60% at 18% 100%, rgba(74,222,128,.07), transparent 70%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.028) 0 1px, transparent 1px 46px),
+      linear-gradient(180deg, rgba(0,0,0,.62), rgba(0,0,0,.9));
+    box-shadow: inset 0 10px 26px rgba(0,0,0,.65);
+    overflow:hidden;
+  }
+  .cave-floor::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:54%;
+    background:
+      radial-gradient(120px 40px at 12% 100%, rgba(255,255,255,.045), transparent 70%),
+      radial-gradient(160px 46px at 62% 100%, rgba(255,255,255,.035), transparent 70%),
+      radial-gradient(110px 34px at 92% 100%, rgba(255,255,255,.03), transparent 70%);
+  }
+  .cave-floor .slime{
+    position:absolute; left:14px; bottom:10px; line-height:0;
+    animation:slimeBob 2.4s ease-in-out infinite;
+  }
+  @keyframes slimeBob{
+    0%,100%{ transform:translateY(0) scaleY(1); }
+    50%{ transform:translateY(-5px) scaleY(1.04); }
+  }
+  .float-score{
+    position:absolute; left:50%; top:8px; pointer-events:none; z-index:40;
+    font-family:'Press Start 2P',monospace; font-size:14px; color:var(--gold);
+    text-shadow:2px 2px 0 #000; white-space:nowrap;
+    animation:scoreUp .95s ease-out forwards;
+  }
+  @keyframes scoreUp{
+    0%{ opacity:0; transform:translate(-50%,10px) scale(.7); }
+    25%{ opacity:1; transform:translate(-50%,0) scale(1.1); }
+    100%{ opacity:0; transform:translate(-50%,-26px) scale(1); }
+  }
+
+  /* ---------- overlays ---------- */
+  .overlay{
+    position:fixed; inset:0; z-index:80; display:none;
+    background:rgba(4,6,10,.82); backdrop-filter:blur(3px);
+    padding:20px 16px calc(24px + env(safe-area-inset-bottom));
+  }
+  .overlay.open{ display:flex; align-items:center; justify-content:center; }
+  .ov-box{ width:100%; max-width:340px; }
+
+  /* ---------- result ---------- */
+  .res-hero{ text-align:center; padding:6px 0 12px; }
+  .res-badge{ font-size:40px; line-height:1; }
+  .res-hero h2{ font-size:24px; margin:8px 0 4px; text-shadow:2px 2px 0 var(--shadow); }
+  .res-hero p{ margin:0; color:var(--muted); font-size:13px; }
+  .rs-main{ text-align:center; padding:6px 0 10px; border-bottom:2px dashed rgba(128,128,128,.3); margin-bottom:10px; }
+  .rs-main .numpx{ font-size:30px; color:var(--gold); }
+  .rs-main span:last-child{ font-size:14px; margin-left:5px; color:var(--muted); }
+  .rs-row{ display:flex; justify-content:space-between; align-items:center; font-size:14px; padding:5px 0; }
+  .rs-row span{ color:var(--muted); }
+  .rs-row b{ font-family:'Press Start 2P',monospace; font-size:12px; }
+  .ore-drop{ display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; justify-content:center; }
+  .ore-chip{
+    display:flex; align-items:center; gap:6px; padding:6px 8px;
+    border:2px solid var(--line); background:rgba(255,255,255,.05);
+    font-size:12px;
+  }
+  .ore-chip b{ font-family:'Press Start 2P',monospace; font-size:11px; color:var(--gold); }
+  .learned{ margin-top:12px; }
+  .learned .card{ padding:11px 12px; }
+  .learned h3{ margin:0 0 7px; font-size:12px; color:var(--gold); }
+  .learned li{ font-size:12.5px; color:var(--muted); line-height:1.5; margin:0 0 4px; padding-left:2px; }
+  .learned ul{ margin:0; padding-left:14px; }
+  .newrec{
+    display:inline-block; margin-top:8px; padding:4px 8px;
+    font-family:'Press Start 2P',monospace; font-size:8px; color:#2a1e00;
+    background:linear-gradient(#ffe27a,#f0a819); border:2px solid #05070b;
+  }
+
+  /* ---------- vs ---------- */
+  .vs-setup .seg{ margin-bottom:8px; }
+  .vs-two{ display:grid; gap:10px; margin-top:12px; }
+  .vs-side{ border:3px solid var(--line); padding:10px; background:linear-gradient(var(--panel1),var(--panel2)); box-shadow:4px 4px 0 var(--shadow); }
+  .vs-side h3{ margin:0 0 8px; font-size:14px; color:var(--gold); }
+  .vs-score{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .vsc{ text-align:center; border:3px solid var(--line); padding:12px 6px; background:linear-gradient(var(--panel1),var(--panel2)); }
+  .vsc .nm{ font-size:12px; color:var(--muted); }
+  .vsc .sc{ font-family:'Press Start 2P',monospace; font-size:20px; margin:7px 0 4px; }
+  .vsc .de{ font-size:11px; color:var(--muted); }
+  .vsc.win{ outline:3px solid var(--gold); outline-offset:2px; }
+  .vsc.win .sc{ color:var(--gold); }
+  .trophy{ text-align:center; font-size:46px; margin:2px 0 2px; animation:bounceIn .6s ease-out; }
+  @keyframes bounceIn{ 0%{ transform:scale(.4); opacity:0; } 60%{ transform:scale(1.15); } 100%{ transform:scale(1); opacity:1; } }
+
+  #scr-hand.active{
+    display:flex; align-items:center; justify-content:center;
+    min-height:calc(100vh - 40px); min-height:calc(100dvh - 40px);
+  }
+  .hand-box{ text-align:center; padding:26px 16px; width:100%; }
+  .hand-ic{ font-size:42px; line-height:1; margin-bottom:10px; }
+  .hand-box .who{ font-family:'Press Start 2P',monospace; font-size:22px; color:var(--gold); }
+  .hand-box .meta{ color:var(--muted); font-size:13px; margin:10px 0 4px; }
+  .hand-box .prev{
+    margin:14px 0 0; padding:10px; font-size:13px;
+    border:2px dashed rgba(128,128,128,.4); color:var(--muted);
+  }
+
+  /* ---------- warehouse ---------- */
+  .bag-summary{
+    display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;
+  }
+  .bag-summary > div{
+    border:3px solid var(--line); padding:10px 8px; text-align:center;
+    background:linear-gradient(var(--panel1),var(--panel2));
+  }
+  .bag-summary b{ display:block; font-family:'Press Start 2P',monospace; font-size:16px; color:var(--gold); }
+  .bag-summary span{ display:block; font-size:11px; color:var(--muted); margin-top:6px; }
+  .ore-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .ore-cell{
+    display:flex; align-items:center; gap:9px; padding:10px 9px;
+    border:3px solid var(--line);
+    background:linear-gradient(var(--panel1),var(--panel2));
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.08), 4px 4px 0 var(--shadow);
+  }
+  .ore-cell .ic{ flex:0 0 38px; line-height:0; }
+  .ore-cell .tx{ flex:1 1 auto; min-width:0; }
+  .ore-cell .nm{ display:block; font-size:13px; }
+  .ore-cell .rk{ display:block; font-size:10px; color:var(--muted); margin-top:1px; }
+  .ore-cell .ct{ font-family:'Press Start 2P',monospace; font-size:14px; color:var(--gold); flex:0 0 auto; }
+  .ore-cell.empty{ opacity:.42; }
+  .ore-cell.empty .ct{ color:var(--muted); }
+  .records{ margin-top:14px; }
+  .records .card{ padding:12px; }
+  .records h3{ margin:0 0 8px; font-size:14px; color:var(--gold); }
+  .reset-btn{
+    margin-top:16px; width:100%; padding:12px; cursor:pointer;
+    background:transparent; border:2px dashed var(--muted); color:var(--muted);
+    font-family:Galmuri11,sans-serif; font-size:12px;
+  }
+  .reset-btn.armed{ border-color:var(--red); color:var(--red); }
+
+  /* ---------- gold / home hero ---------- */
+  .gold-strip{
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    margin:0 0 12px; padding:9px 12px;
+    border:3px solid var(--line);
+    background:linear-gradient(#3d3116,#241d0d);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.12), 0 4px 0 var(--shadow);
+  }
+  .gold-strip .gs-l{ font-size:12px; color:#d9c58a; }
+  .gold-strip b{ font-family:'Press Start 2P',monospace; font-size:14px; color:var(--gold); }
+  .gold-strip.big{ padding:12px 14px; }
+  .gold-strip.big b{ font-size:18px; }
+  .hero-card{
+    display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+    padding:10px 12px; margin-bottom:12px; cursor:pointer; color:var(--text);
+    background:
+      radial-gradient(90% 130% at 6% 0%, rgba(245,197,66,.16), transparent 62%),
+      linear-gradient(var(--panel1), var(--panel2));
+    border:3px solid var(--line);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.10), inset 0 -6px 0 rgba(0,0,0,.28), 5px 5px 0 var(--shadow);
+    transition:transform .06s ease-out;
+  }
+  .hero-card:active{ transform:translateY(3px); }
+  .hero-fig{ flex:0 0 auto; line-height:0; display:block; }
+  .hero-meta{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:3px; }
+  .hero-meta b{ font-size:16px; }
+  .hero-meta i{ font-style:normal; font-size:11.5px; color:var(--muted); line-height:1.35; }
+  .hero-cta{ font-size:10.5px; color:var(--gold); letter-spacing:.02em; }
+
+  /* ---------- forge ---------- */
+  .forge-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:2px 0 12px; }
+  .forge-head .h2{ margin:0; }
+  .gold-chip{
+    flex:0 0 auto; font-size:11px; color:#d9c58a; padding:7px 9px;
+    border:3px solid var(--line); background:linear-gradient(#3d3116,#241d0d);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.12), 0 3px 0 var(--shadow);
+  }
+  .gold-chip b{ font-family:'Press Start 2P',monospace; font-size:12px; color:var(--gold); }
+  .forge-now{ display:flex; align-items:center; gap:12px; }
+  .forge-fig{ flex:0 0 auto; line-height:0; }
+  .forge-now-tx{ flex:1 1 auto; min-width:0; }
+  .lvl-pill{
+    display:inline-block; font-family:'Press Start 2P',monospace; font-size:8px;
+    color:#2a1e00; background:linear-gradient(#ffe27a,#f0a819);
+    padding:3px 5px; border:2px solid var(--line); margin-bottom:5px;
+  }
+  .forge-now-tx b{ display:block; font-size:18px; }
+  .forge-now-tx i{ display:block; font-style:normal; font-size:12px; color:var(--muted); margin-top:3px; }
+  .drop-card h3, .up-card h3{ margin:0 0 8px; font-size:13px; color:var(--gold); }
+  .drop-grid{ display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
+  .drop-cell{
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    padding:7px 3px; border:2px solid rgba(128,128,128,.3); background:rgba(255,255,255,.04);
+  }
+  .drop-cell b{ font-size:10.5px; font-weight:400; color:var(--text); }
+  .drop-cell i{ font-style:normal; font-family:'Press Start 2P',monospace; font-size:8px; color:var(--gold); }
+  .drop-cell.zero{ opacity:.34; }
+  .drop-note{ margin:9px 0 0; font-size:11px; color:var(--muted); line-height:1.45; }
+  .up-card{ margin-top:10px; }
+  .up-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:8px; }
+  .up-head span{ font-size:11px; color:var(--muted); }
+  .up-head b{ font-size:15px; color:var(--gold); }
+  .up-diff{ font-size:12px; color:var(--muted); margin:0 0 5px; }
+  .up-diff b{ color:var(--green); font-family:Galmuri11,sans-serif; }
+  .up-card .btn{ margin-top:10px; }
+  .ladder{ display:grid; gap:6px; margin-top:12px; }
+  .ladder-row{
+    display:flex; align-items:center; gap:9px; padding:9px 10px;
+    border:2px solid var(--line); background:rgba(255,255,255,.03);
+  }
+  .ladder-row .lr-lv{ font-family:'Press Start 2P',monospace; font-size:9px; color:var(--muted); flex:0 0 34px; }
+  .ladder-row .lr-tx{ flex:1 1 auto; min-width:0; }
+  .ladder-row .lr-tx b{ display:block; font-size:13.5px; }
+  .ladder-row .lr-tx i{ display:block; font-style:normal; font-size:10.5px; color:var(--muted); margin-top:1px; }
+  .ladder-row .lr-right{ flex:0 0 auto; font-size:11px; color:var(--muted); }
+  .ladder-row.current{ border-color:var(--gold); background:rgba(245,197,66,.09); }
+  .ladder-row.current .lr-right{ color:var(--gold); }
+  .ladder-row.done{ opacity:.55; }
+  .ladder-row.later{ opacity:.8; }
+
+  /* ---------- character shop ---------- */
+  .char-hero{ text-align:center; padding:12px; }
+  .char-big{ line-height:0; margin-bottom:8px; }
+  .char-cap{ font-size:11.5px; color:var(--muted); }
+  .char-gold{ margin-top:6px; font-family:'Press Start 2P',monospace; font-size:11px; color:var(--gold); }
+  .sec-h{ display:flex; align-items:baseline; gap:7px; margin:16px 0 8px 2px; font-size:13px; color:var(--gold); }
+  .sec-h span{ font-size:10px; color:var(--muted); font-weight:400; }
+  .swatches{ display:grid; grid-template-columns:repeat(3, 1fr); gap:7px; }
+  .swatch{
+    display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer;
+    padding:8px 4px; color:var(--text); font-family:Galmuri11,sans-serif;
+    background:linear-gradient(var(--btn1), var(--btn2));
+    border:3px solid var(--line); box-shadow:0 3px 0 var(--shadow);
+  }
+  .swatch i{ display:block; width:26px; height:26px; border:2px solid rgba(0,0,0,.5); box-shadow: inset 0 3px 0 rgba(255,255,255,.3); }
+  .swatch b{ font-size:10.5px; font-weight:400; }
+  .swatch.on{ border-color:var(--gold); background:linear-gradient(#4a3d18,#2a2410); }
+  .swatch.on b{ color:var(--gold); }
+  .shop-grid{ display:grid; gap:8px; }
+  .shop-card{
+    display:flex; align-items:center; gap:9px; padding:8px 9px;
+    border:3px solid var(--line); background:linear-gradient(var(--panel1), var(--panel2));
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.07), 4px 4px 0 var(--shadow);
+  }
+  .shop-card.on{ border-color:var(--gold); }
+  .sc-art{ flex:0 0 auto; line-height:0; }
+  .sc-tx{ flex:1 1 auto; min-width:0; }
+  .sc-tx b{ display:block; font-size:13.5px; }
+  .sc-tx i{ display:block; font-style:normal; font-size:10.5px; color:var(--muted); margin-top:2px; line-height:1.3; }
+  .sc-btn{
+    flex:0 0 auto; cursor:pointer; padding:8px 8px; min-width:64px;
+    font-family:Galmuri11,sans-serif; font-size:11.5px; color:#2a1e00;
+    background:linear-gradient(#ffd75e,#e0a413); border:2px solid var(--line);
+    box-shadow:0 3px 0 var(--shadow);
+  }
+  .sc-btn:active{ transform:translateY(2px); }
+  .sc-btn.eq{ background:linear-gradient(var(--btn1), var(--btn2)); color:var(--muted); }
+
+  /* ---------- warehouse / exchange ---------- */
+  .bag-summary{ grid-template-columns:repeat(3, 1fr); }
+  .ore-list{ display:grid; gap:8px; margin-bottom:12px; }
+  .ore-row{
+    display:grid; grid-template-columns:38px minmax(0,1fr); gap:4px 9px;
+    padding:8px 9px; border:3px solid var(--line);
+    background:linear-gradient(var(--panel1), var(--panel2));
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.07), 4px 4px 0 var(--shadow);
+  }
+  .ore-row.empty{ opacity:.55; }
+  .or-ic{ line-height:0; align-self:center; }
+  .or-tx{ min-width:0; }
+  .or-tx b{ display:block; font-size:14px; }
+  .or-tx i{ display:block; font-style:normal; font-size:10.5px; color:var(--muted); margin-top:1px; }
+  .or-nums{ display:block; font-size:11px; color:var(--muted); margin-top:3px; }
+  .or-nums b{ display:inline; font-family:'Press Start 2P',monospace; font-size:9px; color:var(--gold); }
+  .or-btns{ grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .sell-btn{
+    cursor:pointer; padding:8px 6px; font-family:Galmuri11,sans-serif; font-size:12px;
+    color:var(--text); background:linear-gradient(var(--btn1), var(--btn2));
+    border:2px solid var(--line); box-shadow:0 3px 0 var(--shadow);
+  }
+  .sell-btn.all{ color:#2a1e00; background:linear-gradient(#ffd75e,#e0a413); }
+  .sell-btn:disabled{ opacity:.3; cursor:default; }
+  .ore-row.empty .sell-btn.all{ background:linear-gradient(var(--btn1), var(--btn2)); color:var(--muted); }
+  .sell-btn:active:not(:disabled){ transform:translateY(2px); }
+  .btn.off{ opacity:.45; }
+  .btn.need{ background:linear-gradient(#5f5946,#3b372c); color:#e3cf9b; font-size:15px; box-shadow: inset 0 3px 0 rgba(255,255,255,.10), inset 0 -5px 0 rgba(0,0,0,.3), var(--hard); }
+  #scr-bag .btn.primary{ margin-bottom:4px; }
+
+  /* ---------- play hud hero / toast ---------- */
+  .hud-hero{ flex:0 0 auto; line-height:0; }
+  .toast{
+    position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 16px); opacity:0; pointer-events:none;
+    max-width:min(92vw, 420px); padding:11px 14px; z-index:120;
+    background:linear-gradient(#333c4b,#1b212b); color:var(--text);
+    border:3px solid var(--line); box-shadow:0 6px 0 rgba(0,0,0,.45);
+    font-size:13px; line-height:1.35; text-align:center;
+    transition:opacity .18s ease-out, transform .18s ease-out;
+  }
+  .toast.show{ opacity:1; transform:translate(-50%, 0); }
+  .toast.warn{ background:linear-gradient(#4d2424,#2a1414); }
+
+  @media (max-width:359px){
+    .swatches{ grid-template-columns:repeat(2, 1fr); }
+    .drop-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+
+  /* ---------- short screens (small phones) ---------- */
+  @media (max-height:730px){
+    .mine-wall{ grid-template-columns:repeat(6, 1fr); }
+    .q-card{ min-height:92px; padding:12px 13px; }
+    .q-text{ font-size:18px; }
+    .ans{ min-height:72px; }
+    .cave-floor{ min-height:58px; }
+  }
+
+  /* ---------- wide ---------- */
+  @media (min-width:860px){
+    .app{ max-width:940px; }
+    #scr-play.active{
+      display:grid; max-width:900px;
+      grid-template-columns:320px minmax(0,1fr);
+      grid-template-areas:"hud hud" "wall q" "wall ans";
+      gap:12px 16px; align-items:start;
+    }
+    #scr-play .hud{ grid-area:hud; margin-bottom:0; }
+    #scr-play .mine-wall{ grid-area:wall; grid-template-columns:repeat(4,1fr); margin-bottom:0; }
+    #scr-play .q-card{ grid-area:q; margin-bottom:0; min-height:170px; }
+    #scr-play .ans-grid{ grid-area:ans; }
+    #scr-play .run-strip{ grid-column:1 / -1; }
+    #scr-play .cave-floor{ display:none; }
+    .mode-list{ grid-template-columns:1fr 1fr; }
+    .shop-grid{ grid-template-columns:1fr 1fr; }
+    .ore-list{ grid-template-columns:1fr 1fr; }
+    .ore-row{ break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============ HOME ============ -->
+  <section class="screen active" id="scr-home">
+    <div class="home-top">
+      <div class="brand-sub">PIXEL DUNGEON BATTLE</div>
+      <div class="crest" id="crest" aria-hidden="true"></div>
+      <h1 class="brand">블록 던전<span>배틀</span></h1>
+    </div>
+    <p class="tagline">던전을 돌파하고 희귀 광물을 캐서<br>최강 채굴왕이 되자!</p>
+
+    <div class="gold-strip">
+      <span class="gs-l">🪙 내 골드</span>
+      <span><b id="hs-gold">0</b> G</span>
+    </div>
+
+    <button class="hero-card" id="btn-hero">
+      <span class="hero-fig" id="hero-fig"></span>
+      <span class="hero-meta">
+        <b id="hero-pick">Lv.1 나무 곡괭이</b>
+        <i id="hero-bonus">점수 +0% · 기본 광물 확률</i>
+        <span class="hero-cta">탭해서 꾸미기 ▶</span>
+      </span>
+    </button>
+
+    <div class="stat-strip">
+      <div><b id="hs-ore">0</b><span>보유 광물</span></div>
+      <div><b id="hs-mined">0</b><span>총 채굴</span></div>
+      <div><b id="hs-games">0</b><span>플레이</span></div>
+    </div>
+
+    <div class="ore-ribbon" id="ore-ribbon"></div>
+    <p class="home-hint" id="home-hint"></p>
+
+    <div class="mode-list">
+      <button class="mode-card" id="btn-solo">
+        <span class="mc-ic">⛏️</span>
+        <span class="mc-tx"><b>혼자 탐험</b><i>60초 스피드 채굴 · 하트 3개</i></span>
+        <span class="mc-arrow">▶</span>
+      </button>
+      <button class="mode-card" id="btn-vs">
+        <span class="mc-ic">⚔️</span>
+        <span class="mc-tx"><b>형제 2인 대결</b><i>한 폰으로 번갈아 5퀘스트씩</i></span>
+        <span class="mc-arrow">▶</span>
+      </button>
+      <button class="mode-card" id="btn-forge">
+        <span class="mc-ic">⚒️</span>
+        <span class="mc-tx"><b>대장간</b><i>곡괭이 강화 · 캐릭터 꾸미기</i></span>
+        <span class="mc-arrow">▶</span>
+      </button>
+      <button class="mode-card" id="btn-bag">
+        <span class="mc-ic">🎒</span>
+        <span class="mc-tx"><b>광물 창고 · 거래소</b><i>광물을 골드로 · 도감과 기록</i></span>
+        <span class="mc-arrow">▶</span>
+      </button>
+    </div>
+
+    <p class="foot-note">던전은 끝없이 이어져요 · 모은 광물은 이 폰에 저장돼요</p>
+  </section>
+
+  <!-- ============ SOLO SETUP ============ -->
+  <section class="screen" id="scr-solo">
+    <button class="back" data-go="home">◀ 홈으로</button>
+    <h2 class="h2">혼자 탐험</h2>
+    <p class="seg-label">난이도 선택</p>
+    <div class="seg" id="seg-solo">
+      <button data-lv="g3" class="on">노멀<i>기본 던전</i></button>
+      <button data-lv="g5">하드<i>고난도 · +20% 보너스</i></button>
+    </div>
+    <p class="seg-label">던전 선택</p>
+    <div class="stage-list" id="solo-stages"></div>
+    <p class="foot-note">60초 동안 최대한 많은 퀘스트를 해결하세요.<br>틀리면 하트가 하나 줄고, 3개를 잃으면 끝!</p>
+  </section>
+
+  <!-- ============ VS SETUP ============ -->
+  <section class="screen" id="scr-vs">
+    <button class="back" data-go="home">◀ 홈으로</button>
+    <h2 class="h2">형제 2인 대결</h2>
+    <p class="seg-label">던전 선택</p>
+    <div class="stage-list" id="vs-stages"></div>
+    <div class="vs-two">
+      <div class="vs-side">
+        <h3>1P 난이도</h3>
+        <div class="seg" id="seg-p1">
+          <button data-lv="g3" class="on">노멀<i>기본 던전</i></button>
+          <button data-lv="g5">하드<i>고난도 · +20% 보너스</i></button>
+        </div>
+      </div>
+      <div class="vs-side">
+        <h3>2P 난이도</h3>
+        <div class="seg" id="seg-p2">
+          <button data-lv="g3" class="on">노멀<i>기본 던전</i></button>
+          <button data-lv="g5">하드<i>고난도 · +20% 보너스</i></button>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="btn-vs-start">대결 시작!</button>
+    </div>
+    <p class="foot-note">각자 자기 난이도로 5퀘스트씩.<br>하드 퀘스트는 하나당 점수가 더 높아요(120점).</p>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section class="screen" id="scr-play">
+    <div class="hud">
+      <button class="hud-btn" id="btn-pause" aria-label="일시정지">❚❚</button>
+      <div class="hud-hero" id="hud-hero" aria-hidden="true"></div>
+      <div class="hud-mid">
+        <div class="hud-top"><span id="hud-label">암산 광산</span><span class="numpx" id="hud-score">0</span></div>
+        <div class="bar" id="bar"><i id="bar-fill"></i></div>
+      </div>
+      <div class="hearts" id="hearts"></div>
+    </div>
+    <div class="mine-wall" id="wall"></div>
+    <div class="q-card" id="q-card">
+      <div class="q-tag" id="q-tag">수학</div>
+      <div class="q-text" id="q-text">던전을 준비하는 중...</div>
+    </div>
+    <div class="ans-grid" id="q-opts"></div>
+    <div class="run-strip" id="run-strip"></div>
+    <div class="cave-floor" aria-hidden="true">
+      <span class="slime" id="slime"></span>
+    </div>
+    <div class="combo-badge" id="combo-badge">COMBO ×2</div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section class="screen" id="scr-result">
+    <div class="res-hero">
+      <div class="res-badge" id="res-badge">⛏️</div>
+      <h2 id="res-title">채굴 완료!</h2>
+      <p id="res-sub">60초 동안 이만큼 캤어요</p>
+    </div>
+    <div class="card">
+      <div class="rs-main"><span class="numpx" id="res-score">0</span><span>점</span></div>
+      <div class="rs-row"><span>성공한 퀘스트</span><b id="res-correct">0</b></div>
+      <div class="rs-row"><span>최고 콤보</span><b id="res-combo">0</b></div>
+      <div class="rs-row"><span>캔 광물</span><b id="res-ore">0</b></div>
+      <div class="rs-row"><span>곡괭이 보너스</span><b id="res-pick">Lv.1 +0%</b></div>
+    </div>
+    <div class="ore-drop" id="res-ore-list"></div>
+    <div class="learned" id="res-learned"></div>
+    <div class="btn-row">
+      <button class="btn primary" id="btn-retry">다시 도전</button>
+      <button class="btn" id="btn-again-stage">던전 바꾸기</button>
+      <button class="btn ghost" id="btn-home">홈으로</button>
+    </div>
+  </section>
+
+  <!-- ============ VS TURN INTRO ============ -->
+  <section class="screen" id="scr-hand">
+    <div class="card hand-box">
+      <div class="hand-ic" id="hand-ic">⛏️</div>
+      <div class="who" id="hand-who">1P</div>
+      <p class="meta" id="hand-meta">노멀 난이도 · 5퀘스트</p>
+      <p class="prev" id="hand-prev" style="display:none"></p>
+      <div class="btn-row">
+        <button class="btn primary" id="btn-hand-start">시작!</button>
+        <button class="btn ghost" id="btn-hand-quit">그만두기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VS RESULT ============ -->
+  <section class="screen" id="scr-vsresult">
+    <div class="trophy" id="vs-trophy">🏆</div>
+    <h2 class="h2" style="text-align:center" id="vs-title">1P 승리!</h2>
+    <div class="vs-score">
+      <div class="vsc" id="vsc-1">
+        <div class="nm">1P</div>
+        <div class="sc numpx" id="vsc-1-score">0</div>
+        <div class="de" id="vsc-1-de">0퀘스트 성공</div>
+      </div>
+      <div class="vsc" id="vsc-2">
+        <div class="nm">2P</div>
+        <div class="sc numpx" id="vsc-2-score">0</div>
+        <div class="de" id="vsc-2-de">0퀘스트 성공</div>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="btn-vs-again">한 번 더!</button>
+      <button class="btn" id="btn-vs-setup">조건 바꾸기</button>
+      <button class="btn ghost" id="btn-vs-home">홈으로</button>
+    </div>
+  </section>
+
+  <!-- ============ WAREHOUSE / EXCHANGE ============ -->
+  <section class="screen" id="scr-bag">
+    <button class="back" data-go="home">◀ 홈으로</button>
+    <h2 class="h2">광물 창고 · 거래소</h2>
+    <div class="gold-strip big">
+      <span class="gs-l">🪙 내 골드</span>
+      <span><b id="bag-gold">0</b> G</span>
+    </div>
+    <div class="bag-summary">
+      <div><b id="bag-hold">0</b><span>보유 광물</span></div>
+      <div><b id="bag-mined">0</b><span>총 채굴</span></div>
+      <div><b id="bag-best">0</b><span>최고 점수</span></div>
+    </div>
+    <div class="ore-list" id="ore-list"></div>
+    <button class="btn primary" id="btn-sell-all">광물 모두 팔기</button>
+    <div class="records">
+      <div class="card">
+        <h3>기록</h3>
+        <div class="rs-row"><span>최고 콤보</span><b id="rec-combo">0</b></div>
+        <div class="rs-row"><span>누적 성공</span><b id="rec-correct">0</b></div>
+        <div class="rs-row"><span>플레이 횟수</span><b id="rec-games">0</b></div>
+      </div>
+    </div>
+    <p class="foot-note">광물을 팔면 보유량만 줄고, 총 채굴 기록은 그대로 남아요.</p>
+    <button class="reset-btn" id="btn-reset">광물·기록 지우기</button>
+  </section>
+
+  <!-- ============ FORGE / CHARACTER ============ -->
+  <section class="screen" id="scr-forge">
+    <button class="back" data-go="home">◀ 홈으로</button>
+    <div class="forge-head">
+      <h2 class="h2">대장간</h2>
+      <div class="gold-chip">🪙 <b id="forge-gold">0</b> G</div>
+    </div>
+    <div class="seg" id="forge-tabs">
+      <button data-tab="pick" class="on">⛏️ 곡괭이</button>
+      <button data-tab="char">🧑 내 캐릭터</button>
+    </div>
+    <div id="forge-pick"></div>
+    <div id="forge-char" style="display:none"></div>
+  </section>
+
+  <!-- ============ PAUSE OVERLAY ============ -->
+  <div class="overlay" id="pause-overlay">
+    <div class="ov-box card">
+      <h2 style="margin:0 0 6px; font-size:20px; text-align:center">잠깐 멈춤</h2>
+      <p style="margin:0 0 14px; color:var(--muted); font-size:12.5px; text-align:center">시간이 멈췄어요. 준비되면 이어서!</p>
+      <div class="btn-row" style="margin-top:0">
+        <button class="btn primary" id="btn-resume">계속하기</button>
+        <button class="btn ghost" id="btn-quit">그만하기</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* =========================================================
+   퀘스트 은행 — 영단어 / 역사·인문학 / 창의력·추리
+   ========================================================= */
+
+var WORDS_G3 = [
+  { en:'cat', ko:'고양이' }, { en:'dog', ko:'개' }, { en:'bird', ko:'새' },
+  { en:'fish', ko:'물고기' }, { en:'rabbit', ko:'토끼' }, { en:'tiger', ko:'호랑이' },
+  { en:'lion', ko:'사자' }, { en:'monkey', ko:'원숭이' }, { en:'bear', ko:'곰' },
+  { en:'elephant', ko:'코끼리' }, { en:'apple', ko:'사과' }, { en:'banana', ko:'바나나' },
+  { en:'milk', ko:'우유' }, { en:'bread', ko:'빵' }, { en:'water', ko:'물' },
+  { en:'egg', ko:'달걀' }, { en:'cake', ko:'케이크' }, { en:'rice', ko:'밥' },
+  { en:'book', ko:'책' }, { en:'pencil', ko:'연필' }, { en:'school', ko:'학교' },
+  { en:'friend', ko:'친구' }, { en:'teacher', ko:'선생님' }, { en:'desk', ko:'책상' },
+  { en:'chair', ko:'의자' }, { en:'bag', ko:'가방' }, { en:'run', ko:'달리다' },
+  { en:'jump', ko:'뛰다' }, { en:'swim', ko:'수영하다' }, { en:'sing', ko:'노래하다' },
+  { en:'happy', ko:'행복한' }, { en:'sad', ko:'슬픈' }, { en:'big', ko:'큰' },
+  { en:'small', ko:'작은' }, { en:'star', ko:'별' }, { en:'moon', ko:'달' },
+  { en:'sun', ko:'해' }, { en:'sky', ko:'하늘' }, { en:'rocket', ko:'로켓' },
+  { en:'game', ko:'게임' }, { en:'play', ko:'놀다' }, { en:'sword', ko:'검' },
+  { en:'shield', ko:'방패' }, { en:'treasure', ko:'보물' }, { en:'map', ko:'지도' },
+  { en:'key', ko:'열쇠' }
+];
+
+var WORDS_G5 = [
+  { en:'dolphin', ko:'돌고래', s:'A ___ is a smart animal that lives in the sea.' },
+  { en:'penguin', ko:'펭귄', s:'A ___ cannot fly, but it can swim very well.' },
+  { en:'giraffe', ko:'기린' }, { en:'dinosaur', ko:'공룡' },
+  { en:'squirrel', ko:'다람쥐' }, { en:'butterfly', ko:'나비' },
+  { en:'octopus', ko:'문어' }, { en:'crocodile', ko:'악어' },
+  { en:'adventure', ko:'모험' },
+  { en:'journey', ko:'여행' },
+  { en:'mountain', ko:'산', s:'We climbed a high ___ last summer.' },
+  { en:'volcano', ko:'화산', s:'The ___ erupted and hot lava came out.' },
+  { en:'island', ko:'섬' },
+  { en:'forest', ko:'숲' },
+  { en:'cave', ko:'동굴' },
+  { en:'planet', ko:'행성' },
+  { en:'galaxy', ko:'은하', s:'Our ___ is called the Milky Way.' },
+  { en:'astronaut', ko:'우주비행사', s:'An ___ travels to space.' },
+  { en:'telescope', ko:'망원경', s:'We can see faraway stars with a ___.' },
+  { en:'gravity', ko:'중력', s:'___ pulls things down to the ground.' },
+  { en:'comet', ko:'혜성' },
+  { en:'noodle', ko:'국수' }, { en:'vegetable', ko:'채소' },
+  { en:'sandwich', ko:'샌드위치' }, { en:'dessert', ko:'후식' },
+  { en:'breakfast', ko:'아침 식사', s:'I eat ___ before I go out.' },
+  { en:'delicious', ko:'맛있는', s:'This pizza is so ___!' },
+  { en:'library', ko:'도서관', s:'We borrow books from the ___.' },
+  { en:'science', ko:'과학' }, { en:'holiday', ko:'휴일' },
+  { en:'umbrella', ko:'우산', s:'It is raining. Take your ___ with you.' },
+  { en:'dangerous', ko:'위험한' },
+  { en:'brave', ko:'용감한', s:'The ___ knight was not afraid of the dragon.' },
+  { en:'curious', ko:'궁금한' },
+  { en:'escape', ko:'탈출하다', s:'The hero tried to ___ from the dungeon.' },
+  { en:'protect', ko:'지키다', s:'A helmet can ___ your head.' },
+  { en:'discover', ko:'발견하다', s:'Scientists ___ new stars every year.' },
+  { en:'climb', ko:'오르다' },
+  { en:'hide', ko:'숨다' },
+  { en:'strong', ko:'힘센' },
+  { en:'challenge', ko:'도전', s:'The boss fight was a big ___.' },
+  { en:'victory', ko:'승리', s:'Our team shouted with joy after the ___.' },
+  { en:'secret', ko:'비밀', s:'Keep it a ___! Do not tell anyone.' },
+  { en:'mysterious', ko:'신비한' },
+  { en:'energy', ko:'에너지' }
+];
+
+/* ---------- 🏰 역사·인문학 성 · 노멀 ---------- */
+var HIST_G3 = [
+  { t:'한국사', q:'세종대왕이 만든 우리 글자는?', a:'한글', d:['한자','히라가나','알파벳'], tip:'1446년에 반포했어요. 세계에서 가장 배우기 쉬운 글자로 꼽혀요.' },
+  { t:'한국사', q:'조선을 세운 사람은?', a:'이성계', d:['이순신','정약용','왕건'], tip:'1392년, 고려를 끝내고 조선을 열었어요.' },
+  { t:'한국사', q:'임진왜란 때 거북선을 이끈 장군은?', a:'이순신', d:['강감찬','을지문덕','김유신'], tip:'한산도 바다에서 학처럼 날개를 편 진법으로 크게 이겼어요.' },
+  { t:'한국사', q:'고구려를 세운 사람은?', a:'주몽', d:['왕건','박혁거세','온조'], tip:'알에서 태어났다는 이야기가 전해져요.' },
+  { t:'한국사', q:'신라의 수도였던 도시는?', a:'경주', d:['서울','평양','부여'], tip:'천 년 동안 수도를 지킨 도시라 첨성대와 불국사가 남아 있어요.' },
+  { t:'한국사', q:'조선의 수도였던 도시는?', a:'한양', d:['개성','경주','공주'], tip:'지금의 서울이에요.' },
+  { t:'한국사', q:'한글날은 몇 월 며칠?', a:'10월 9일', d:['5월 5일','8월 15일','3월 1일'], tip:'세종대왕이 한글을 세상에 내놓은 날이에요.' },
+  { t:'한국사', q:'광복절은 몇 월 며칠?', a:'8월 15일', d:['10월 3일','3월 1일','6월 6일'], tip:'1945년, 나라를 되찾은 날이에요.' },
+  { t:'한국사', q:'삼국을 통일한 나라는?', a:'신라', d:['고구려','백제','가야'], tip:'당나라와 손을 잡고 676년에 삼국을 하나로 모았어요.' },
+  { t:'한국사', q:'고려를 세운 사람은?', a:'왕건', d:['이성계','주몽','견훤'], tip:'918년에 나라를 열고 후삼국을 하나로 모았어요.' },
+  { t:'한국사', q:'조선을 세울 때 처음 지은 궁궐은?', a:'경복궁', d:['불국사','숭례문','종묘'], tip:'경복궁의 광화문은 지금도 서울의 얼굴이에요.' },
+  { t:'한국사', q:'세종 때 만든, 비의 양을 재는 기구는?', a:'측우기', d:['앙부일구','자격루','혼천의'], tip:'장영실이 만든 앙부일구는 해시계, 자격루는 물시계예요.' },
+  { t:'한국사', q:'신라 때 하늘을 보던 돌 건축물은?', a:'첨성대', d:['석가탑','불국사','광화문'], tip:'동양에서 가장 오래된 천문대래요.' },
+  { t:'한국사', q:'조선의 법을 한 권에 모은 책은?', a:'경국대전', d:['삼국사기','난중일기','동의보감'], tip:'나라를 다스리는 규칙을 모아 둔 책이에요.' },
+  { t:'한국사', q:'거북선이 활약한 전쟁은?', a:'임진왜란', d:['6·25 전쟁','병자호란','3·1 운동'], tip:'바다로 들어오는 왜군을 막아 낸 배예요.' },
+  { t:'한국사', q:'3·1 운동이 일어난 해는?', a:'1919년', d:['1905년','1945년','1950년'], tip:'전국에서 만세 소리가 이어졌어요.' },
+  { t:'세계사', q:'피라미드를 만든 나라는?', a:'이집트', d:['그리스','로마','중국'], tip:'왕의 무덤으로 거대한 돌을 쌓아 올렸어요.' },
+  { t:'세계사', q:'이집트의 왕을 부르던 말은?', a:'파라오', d:['술탄','황제','카이저'], tip:'신의 아들로 여겨졌어요.' },
+  { t:'세계사', q:'만리장성이 있는 나라는?', a:'중국', d:['일본','인도','몽골'], tip:'북쪽에서 쳐들어오는 적을 막으려고 쌓았어요.' },
+  { t:'세계사', q:'콜럼버스가 1492년에 도착한 곳은?', a:'아메리카', d:['인도','호주','이집트'], tip:'본인은 인도라고 굳게 믿었대요.' },
+  { t:'세계사', q:'올림픽이 처음 시작된 나라는?', a:'그리스', d:['이탈리아','영국','이집트'], tip:'신들을 모신 올림피아에서 열렸어요.' },
+  { t:'세계사', q:'로마 제국의 수도였던 도시는?', a:'로마', d:['아테네','카이로','베이징'], tip:'"모든 길은 로마로 통한다"는 말이 있어요.' },
+  { t:'세계사', q:'나폴레옹은 어느 나라 사람?', a:'프랑스', d:['이탈리아','러시아','스페인'], tip:'황제가 되어 유럽을 흔들었어요.' },
+  { t:'세계사', q:'프랑스 혁명 때 무너진 감옥은?', a:'바스티유', d:['알카트라즈','타워 오브 런던','콜로세움'], tip:'1789년 7월 14일, 지금은 프랑스의 국경일이에요.' },
+  { t:'세계사', q:'이집트 문자로, 그림처럼 생긴 글자는?', a:'상형문자', d:['한글','알파벳','룬 문자'], tip:'신전 벽에 새겨진 그림 같은 글자예요.' },
+  { t:'속담', q:'"가는 말이 고와야 오는 말이 ___"', a:'곱다', d:['밉다','빠르다','크다'], tip:'내가 먼저 좋게 말해야 상대도 좋게 말해요.' },
+  { t:'속담', q:'"티끌 모아 ___"', a:'태산', d:['바다','구름','모래'], tip:'작은 것도 모으면 큼직한 게 돼요.' },
+  { t:'속담', q:'"백지장도 맞들면 ___"', a:'낫다', d:['찢어진다','무겁다','가볍다'], tip:'혼자보다 둘이 힘을 모으면 쉬워요.' },
+  { t:'속담', q:'"원숭이도 나무에서 ___"', a:'떨어진다', d:['잔다','운다','논다'], tip:'아무리 잘하는 사람도 실수할 때가 있어요.' },
+  { t:'속담', q:'"빈 수레가 ___"', a:'요란하다', d:['빠르다','무겁다','조용하다'], tip:'속이 빈 수레일수록 덜컹덜컹 시끄러워요.' },
+  { t:'속담', q:'"낮 말은 새가 듣고 밤 말은 ___가 듣는다"', a:'쥐', d:['개','고양이','닭'], tip:'말은 조심해서 해야 해요.' },
+  { t:'속담', q:'"우물 안 ___"', a:'개구리', d:['거북이','물고기','두꺼비'], tip:'넓은 세상을 모르고 좁은 곳만 아는 사람을 말해요.' },
+  { t:'사자성어', q:'"일석이조(一石二鳥)"의 뜻은?', a:'돌 하나로 새 두 마리를 잡는다', d:['돌을 두 개 던진다','새를 두 번 기른다','돌로 새를 만든다'], tip:'한 번에 두 가지 이득을 챙긴다는 말이에요.' },
+  { t:'사자성어', q:'"일거양득(一擧兩得)"과 뜻이 가장 비슷한 말은?', a:'일석이조', d:['오십보백보','설상가상','금상첨화'], tip:'한 번 움직여 둘을 얻는다는 뜻이에요.' },
+  { t:'사자성어', q:'"금상첨화(錦上添花)"의 뜻은?', a:'좋은 일에 좋은 일이 더해짐', d:['좋은 옷에 꽃무늬','어려운 일이 겹침','처음부터 다시 시작'], tip:'비단 위에 꽃을 더한다는 뜻이에요.' },
+  { t:'사자성어', q:'"설상가상(雪上加霜)"의 뜻은?', a:'어려운 일에 또 어려운 일이 겹침', d:['눈을 밟고 간다','겨울이 길다','서리가 내린다'], tip:'눈 위에 또 서리가 내린다는 뜻이에요.' },
+  { t:'사자성어', q:'"오십보백보(五十步百步)"의 뜻은?', a:'조금 낫든 크게 낫든 별 차이가 없음', d:['오십 걸음은 백 걸음보다 길다','빠르면 이긴다','숫자를 잘 세는 법'], tip:'도망갈 때 50걸음 간 사람이 100걸음 간 사람을 비웃는 이야기에서 나왔어요.' },
+  { t:'사자성어', q:'"우공이산(愚公移山)"의 뜻은?', a:'꾸준히 하면 큰일도 이룬다', d:['산에 집을 짓는다','산을 두려워한다','큰 산에 올라간다'], tip:'늙은 할아버지가 산을 옮긴다는 이야기예요.' },
+  { t:'사자성어', q:'"고진감래(苦盡甘來)"의 뜻은?', a:'고생 끝에 즐거움이 온다', d:['단것을 싫어한다','처음이 가장 어렵다','고생은 사서 한다'], tip:'쓴 것이 다하면 단 것이 온다는 뜻이에요.' },
+  { t:'사자성어', q:'"새옹지마(塞翁之馬)"의 뜻은?', a:'화가 복이 되고 복이 화가 된다', d:['말이 달아나기만 한다','말을 잘 키우는 법','복은 멀리 있다'], tip:'국경 근처 노인의 말 이야기에서 나왔어요.' },
+  { t:'고전', q:'그리스 신화에서 하늘과 신들의 왕은?', a:'제우스', d:['포세이돈','하데스','아폴론'], tip:'번개를 던지는 모습으로 그려져요.' },
+  { t:'고전', q:'그리스 신화에서 바다의 신은?', a:'포세이돈', d:['제우스','하데스','헤파이스토스'], tip:'삼지창을 들고 바다를 다스려요.' },
+  { t:'고전', q:'그리스 신화 속 날개 달린 말의 이름은?', a:'페가수스', d:['켄타우로스','미노타우로스','유니콘'], tip:'하늘을 나는 하얀 말이에요.' },
+  { t:'고전', q:'"토끼와 거북이" 이야기의 교훈은?', a:'꾸준히 하면 이긴다', d:['빨리 가야 이긴다','잠을 자지 마라','토끼는 약하다'], tip:'거북이는 한 걸음도 쉬지 않았어요.' },
+  { t:'고전', q:'"양치기 소년" 이야기의 교훈은?', a:'거짓말을 하면 아무도 믿지 않는다', d:['늑대는 무섭다','양을 잘 세야 한다','산에는 위험이 많다'], tip:'거짓말로 소리친 뒤에는 진짜 도움을 청해도 아무도 오지 않았어요.' },
+  { t:'인물', q:'"나는 생각한다, 고로 존재한다"고 말한 철학자는?', a:'데카르트', d:['뉴턴','아인슈타인','공자'], tip:'생각하는 내가 있다는 것으로 내 존재를 확인했어요.' },
+  { t:'고전', q:'"여우와 신 포도"에서 여우가 포도를 못 먹자 한 말은?', a:'포도가 시어서 못 먹겠다', d:['포도가 정말 크다','내일 다시 온다','포도는 맛이 없다'], tip:'못 얻은 것을 깎아내리는 마음을 꼬집는 우화예요.' }
+];
+
+/* ---------- 🏰 역사·인문학 성 · 하드 ---------- */
+var HIST_G5 = [
+  { t:'한국사', q:'훈민정음이 반포된 해는?', a:'1446년', d:['1392년','1592년','1910년'], tip:'세종 28년, 1446년이에요.' },
+  { t:'한국사', q:'임진왜란이 일어난 해는?', a:'1592년', d:['1446년','1910년','1950년'], tip:'1592년에 왜군이 쳐들어왔어요.' },
+  { t:'한국사', q:'3·1 운동이 일어난 해는?', a:'1919년', d:['1905년','1945년','1950년'], tip:'1919년 3월 1일, 전국에서 만세를 외쳤어요.' },
+  { t:'한국사', q:'광복을 맞이한 해는?', a:'1945년', d:['1910년','1919년','1953년'], tip:'1945년 8월 15일이에요.' },
+  { t:'한국사', q:'6·25 전쟁이 일어난 해는?', a:'1950년', d:['1945년','1948년','1960년'], tip:'1950년 6월 25일에 시작됐어요.' },
+  { t:'한국사', q:'현존하는 세계에서 가장 오래된 금속활자 인쇄본은?', a:'직지심체요절', d:['무구정광대다라니경','팔만대장경','훈민정음'], tip:'1377년 고려에서 찍었고, 지금은 프랑스에 있어요.' },
+  { t:'한국사', q:'팔만대장경을 보관하고 있는 절은?', a:'해인사', d:['불국사','통도사','법주사'], tip:'합천 해인사의 장경판전에 목판이 그대로 있어요.' },
+  { t:'한국사', q:'앙부일구는 무엇을 보는 기구?', a:'해시계', d:['물시계','나침반','망원경'], tip:'해 그림자로 시간을 알았어요.' },
+  { t:'한국사', q:'이순신 장군이 전쟁 중에 쓴 일기는?', a:'난중일기', d:['목민심서','열하일기','삼국유사'], tip:'싸움의 긴장과 사람들에 대한 마음이 담겨 있어요.' },
+  { t:'한국사', q:'《동의보감》을 쓴 의학자는?', a:'허준', d:['정약용','김정호','장영실'], tip:'병을 다스리는 방법을 한데 모은 책이에요.' },
+  { t:'한국사', q:'《목민심서》를 쓴 실학자는?', a:'정약용', d:['허준','김부식','일연'], tip:'백성을 다스리는 사람이 지켜야 할 마음을 적었어요.' },
+  { t:'한국사', q:'《대동여지도》를 만든 사람은?', a:'김정호', d:['정약용','장영실','세종대왕'], tip:'온 나라를 걸어 다니며 지도를 그렸어요.' },
+  { t:'한국사', q:'수원 화성을 쌓은 왕은?', a:'정조', d:['태조','세종','영조'], tip:'아버지 사도세자를 그리며 성을 지었어요.' },
+  { t:'한국사', q:'수원 화성에서 무거운 돌을 들어 올린 기계는?', a:'거중기', d:['자격루','측우기','앙부일구'], tip:'정약용이 설계한 도르래 기계예요.' },
+  { t:'한국사', q:'빗살무늬 토기를 쓰던 시대는?', a:'신석기 시대', d:['구석기 시대','청동기 시대','조선 시대'], tip:'흙을 빚어 그릇을 만들고 살림을 시작했어요.' },
+  { t:'한국사', q:'고인돌은 어느 시대의 무덤?', a:'청동기 시대', d:['신석기 시대','철기 시대','삼국 시대'], tip:'커다란 돌을 받침 위에 올려 놓은 무덤이에요.' },
+  { t:'한국사', q:'《삼국사기》를 편찬한 사람은?', a:'김부식', d:['일연','허준','정약용'], tip:'고려 시대에 삼국의 역사를 정리했어요.' },
+  { t:'한국사', q:'《삼국유사》를 쓴 사람은?', a:'일연', d:['김부식','김정호','장영실'], tip:'이야기와 노래까지 함께 담은 역사책이에요.' },
+  { t:'한국사', q:'장영실이 만든 물시계 이름은?', a:'자격루', d:['앙부일구','측우기','혼천의'], tip:'저절로 시간을 알려 주는 시계였어요.' },
+  { t:'한국사', q:'한산도 대첩에서 이순신이 펼친 진법은?', a:'학익진', d:['어린진','장사진','팔진법'], tip:'학이 날개를 편 모양으로 배를 늘어놓았어요.' },
+  { t:'한국사', q:'살수대첩에서 수나라 군사를 물리친 장군은?', a:'을지문덕', d:['강감찬','이순신','김유신'], tip:'612년, 살수에서 큰 승리를 거뒀어요.' },
+  { t:'한국사', q:'귀주대첩에서 거란을 물리친 장군은?', a:'강감찬', d:['을지문덕','이순신','계백'], tip:'1019년, 고려를 지켜 낸 큰 싸움이에요.' },
+  { t:'한국사', q:'4·19 혁명이 일어난 해는?', a:'1960년', d:['1945년','1980년','1987년'], tip:'부정한 선거에 맞서 학생과 시민이 거리로 나왔어요.' },
+  { t:'한국사', q:'5·18 민주화 운동이 일어난 해는?', a:'1980년', d:['1960년','1970년','1987년'], tip:'광주 시민들이 민주주의를 지키려고 일어났어요.' },
+  { t:'한국사', q:'6월 민주항쟁이 일어난 해는?', a:'1987년', d:['1960년','1980년','1997년'], tip:'대통령을 국민이 직접 뽑는 길이 열렸어요.' },
+  { t:'한국사', q:'"한글"이라는 이름을 널리 퍼뜨린 국어학자는?', a:'주시경', d:['최현배','김소월','안창호'], tip:'"한글"은 겨레의 글이라는 뜻을 담은 이름이에요.' },
+  { t:'세계사', q:'마그나 카르타가 만들어진 나라는?', a:'영국', d:['프랑스','독일','스페인'], tip:'1215년, 왕도 법을 따라야 한다는 약속이었어요.' },
+  { t:'세계사', q:'르네상스가 처음 시작된 나라는?', a:'이탈리아', d:['영국','독일','러시아'], tip:'피렌체 같은 도시에서 예술과 생각이 꽃폈어요.' },
+  { t:'세계사', q:'산업혁명이 처음 시작된 나라는?', a:'영국', d:['프랑스','미국','독일'], tip:'증기기관과 공장이 처음으로 세상을 바꿨어요.' },
+  { t:'세계사', q:'프랑스 혁명이 일어난 해는?', a:'1789년', d:['1492년','1650년','1914년'], tip:'바스티유 감옥이 무너진 해예요.' },
+  { t:'세계사', q:'제2차 세계대전이 끝난 해는?', a:'1945년', d:['1918년','1939년','1953년'], tip:'우리나라가 광복을 맞은 해이기도 해요.' },
+  { t:'세계사', q:'유럽에서 금속 활자 인쇄를 널리 퍼뜨린 사람은?', a:'구텐베르크', d:['콜럼버스','마젤란','뉴턴'], tip:'15세기 중반, 책을 빠르게 찍어 낼 수 있게 됐어요.' },
+  { t:'세계사', q:'처음으로 세계 일주를 한 항해대를 이끈 사람은?', a:'마젤란', d:['콜럼버스','나폴레옹','구텐베르크'], tip:'배 한 척만이 끝까지 항해를 마쳤다는 이야기가 전해져요.' },
+  { t:'고전', q:'《논어》는 누구의 말을 제자들이 모은 책?', a:'공자', d:['맹자','노자','장자'], tip:'"배우고 때로 익히면 즐겁지 아니한가"가 첫 구절이에요.' },
+  { t:'고전', q:'"사람은 태어날 때부터 착하다"고 본 사람은?', a:'맹자', d:['순자','공자','노자'], tip:'순자는 반대로 사람은 이기적이라고 보았어요.' },
+  { t:'고전', q:'《도덕경》을 쓴 사람은?', a:'노자', d:['공자','맹자','장자'], tip:'"가장 좋은 것은 물과 같다"는 말이 유명해요.' },
+  { t:'고전', q:'나비가 되는 꿈을 꾼 이야기로 유명한 사람은?', a:'장자', d:['노자','공자','순자'], tip:'꿈인지 현실인지 묻는 이야기로 생각을 흔들었어요.' },
+  { t:'고전', q:'알렉산더 대왕의 스승은?', a:'아리스토텔레스', d:['소크라테스','플라톤','피타고라스'], tip:'소크라테스 → 플라톤 → 아리스토텔레스로 이어졌어요.' },
+  { t:'고전', q:'트로이 전쟁을 그린 서사시 《일리아스》를 쓴 사람은?', a:'호메로스', d:['아이소포스','플라톤','헤로도토스'], tip:'목마에 군사를 숨겼다는 이야기도 여기서 나왔어요.' },
+  { t:'고전', q:'그리스 신화에서 바위를 끝없이 밀어 올리는 벌을 받은 사람은?', a:'시시포스', d:['탄탈로스','헤라클레스','아킬레스'], tip:'꼭대기에 닿으면 다시 굴러떨어졌어요.' },
+  { t:'고전', q:'"아킬레스건"이 뜻하는 것은?', a:'치명적인 약점', d:['아주 튼튼한 힘','빠른 발','큰 용기'], tip:'아킬레스는 발뒤꿈치만 약해서 거기 맞고 쓰러졌어요.' },
+  { t:'고전', q:'판도라의 상자에서 마지막까지 남은 것은?', a:'희망', d:['두려움','슬픔','질투'], tip:'모든 것이 빠져나간 뒤 희망만 남았다고 해요.' },
+  { t:'사자성어', q:'"사면초가(四面楚歌)"는 누구의 이야기?', a:'항우', d:['유방','진시황','관우'], tip:'사방에서 초나라 노래가 들려 항우의 군사들이 흔들렸어요.' },
+  { t:'사자성어', q:'"와신상담(臥薪嘗膽)"의 뜻은?', a:'원수를 갚으려고 고생을 견디며 준비함', d:['섶에서 자며 낮잠을 잔다','쓸개를 약으로 먹는다','배를 불리고 전쟁한다'], tip:'섶 위에 누워 자고 쓸개를 맛보며 마음을 다졌어요.' },
+  { t:'사자성어', q:'"조삼모사(朝三暮四)"의 뜻은?', a:'눈앞의 차이만 알고 결과가 같음을 모름', d:['아침에 세 번, 저녁에 네 번','원숭이를 기르는 법','숫자를 잘못 세는 것'], tip:'아침 3개 저녁 4개와 아침 4개 저녁 3개, 합은 같아요.' },
+  { t:'사자성어', q:'"괄목상대(刮目相對)"의 뜻은?', a:'크게 발전한 모습을 다시 봄', d:['눈을 비비고 본다','눈이 나쁘다','서로 마주 보기만 한다'], tip:'손권이 여몽을 "다시 볼 만큼 컸다"고 한 데서 나왔어요.' },
+  { t:'속담', q:'"사공이 많으면 배가 ___"', a:'산으로 간다', d:['빨라진다','가라앉는다','커진다'], tip:'의견이 너무 많으면 일이 엉뚱하게 흘러가요.' },
+  { t:'속담', q:'"낫 놓고 기역 자도 모른다"의 뜻은?', a:'글자를 아주 모른다', d:['낫을 잘 쓴다','기역 자를 좋아한다','농사에 서툴다'], tip:'아주 무식하다는 뜻으로 쓰는 말이에요.' },
+  { t:'속담', q:'"돌다리도 두들겨 보고 건너라"의 뜻은?', a:'조심해서 하라', d:['빨리 건너라','돌다리는 위험하다','다리를 놓아라'], tip:'잘 아는 일도 한 번 더 살펴보라는 말이에요.' }
+];
+
+/* ---------- 🧩 창의력·추리 탑 · 노멀 ---------- */
+var CREA_G3 = [
+  { t:'패턴', q:'2, 4, 6, 8, ? — 다음 수는?', a:'10', d:['9','12','14'], tip:'2씩 커지는 수열이에요.' },
+  { t:'패턴', q:'1, 3, 5, 7, ? — 다음 수는?', a:'9', d:['8','10','11'], tip:'홀수가 2씩 커져요.' },
+  { t:'패턴', q:'5, 10, 15, 20, ? — 다음 수는?', a:'25', d:['24','30','22'], tip:'5씩 커지는 수열이에요.' },
+  { t:'패턴', q:'1, 2, 4, 8, ? — 다음 수는?', a:'16', d:['12','10','32'], tip:'앞의 수에 2를 곱하는 수열이에요.' },
+  { t:'패턴', q:'100, 90, 80, 70, ? — 다음 수는?', a:'60', d:['65','75','50'], tip:'10씩 작아져요.' },
+  { t:'패턴', q:'3, 6, 12, 24, ? — 다음 수는?', a:'48', d:['36','30','60'], tip:'앞의 수에 2를 곱했어요.' },
+  { t:'패턴', q:'1, 1, 2, 3, 5, 8, ? — 다음 수는?', a:'13', d:['11','12','16'], tip:'앞의 두 수를 더한 수열이에요.' },
+  { t:'패턴', q:'20, 17, 14, 11, ? — 다음 수는?', a:'8', d:['9','7','10'], tip:'3씩 작아지는 수열이에요.' },
+  { t:'패턴', q:'2, 3, 5, 7, 11, ? — 다음 수는?', a:'13', d:['12','14','15'], tip:'1과 자기만으로 나뉘는 수들이 이어져요.' },
+  { t:'패턴', q:'7, 14, 21, 28, ? — 다음 수는?', a:'35', d:['32','30','42'], tip:'7의 배수가 이어져요.' },
+  { t:'패턴', q:'1, 3, 6, 10, 15, ? — 다음 수는?', a:'21', d:['18','20','25'], tip:'1, 2, 3, 4…씩 더한 수열이에요.' },
+  { t:'패턴', q:'9, 18, 27, 36, ? — 다음 수는?', a:'45', d:['44','42','54'], tip:'9의 배수가 이어져요.' },
+  { t:'패턴', q:'50, 45, 40, 35, ? — 다음 수는?', a:'30', d:['32','25','28'], tip:'5씩 작아지는 수열이에요.' },
+  { t:'도형', q:'삼각형은 변이 3개, 사각형은 4개, 오각형은 몇 개?', a:'5개', d:['4개','6개','7개'], tip:'이름에 각의 수가 그대로 들어 있어요.' },
+  { t:'도형', q:'정육면체의 면은 몇 개?', a:'6개', d:['4개','8개','12개'], tip:'주사위를 떠올려 보세요.' },
+  { t:'도형', q:'정육면체의 모서리는 몇 개?', a:'12개', d:['6개','8개','10개'], tip:'면 6, 꼭짓점 8, 모서리 12예요.' },
+  { t:'도형', q:'정육면체의 꼭짓점은 몇 개?', a:'8개', d:['6개','10개','12개'], tip:'상자 모서리가 만나는 곳을 세어 보세요.' },
+  { t:'도형', q:'종이를 한 번 접으면 2칸, 두 번 접으면 4칸, 세 번 접으면?', a:'8칸', d:['6칸','10칸','16칸'], tip:'접을 때마다 칸이 두 배가 돼요.' },
+  { t:'도형', q:'주사위에서 1의 반대 면은?', a:'6', d:['2','3','5'], tip:'마주 보는 두 면의 합은 항상 7이에요.' },
+  { t:'도형', q:'네모난 탁자의 모서리 4개를 잘라 내면 모서리는?', a:'8개', d:['4개','6개','10개'], tip:'하나를 자르면 새로운 모서리가 두 개 생겨요.' },
+  { t:'도형', q:'정사각형 종이를 대각선으로 한 번 자르면?', a:'삼각형 2개', d:['정사각형 2개','삼각형 4개','직사각형 2개'], tip:'대각선은 네모를 똑같은 삼각형 둘로 나눠요.' },
+  { t:'도형', q:'시계가 3시 정각일 때 두 바늘이 벌어진 각은?', a:'90도', d:['30도','45도','180도'], tip:'한 시간은 30도, 세 시간은 90도예요.' },
+  { t:'도형', q:'시계가 6시 정각일 때 두 바늘이 벌어진 각은?', a:'180도', d:['90도','120도','360도'], tip:'정반대를 가리키면 일직선이에요.' },
+  { t:'논리', q:'모든 개는 동물이에요. 토토는 개예요. 그럼 토토는?', a:'동물', d:['고양이','사람','식물'], tip:'큰 사실 안에 작은 사실이 들어 있어요.' },
+  { t:'논리', q:'A는 B보다 크고, B는 C보다 커요. 가장 작은 것은?', a:'C', d:['A','B','알 수 없음'], tip:'크기의 사슬을 따라가면 맨 끝이 가장 작아요.' },
+  { t:'논리', q:'형은 동생보다 3살 많아요. 동생이 7살이면 형은?', a:'10살', d:['9살','11살','4살'], tip:'7에 3을 더하면 돼요.' },
+  { t:'논리', q:'오늘이 수요일이면 모레는?', a:'금요일', d:['목요일','토요일','화요일'], tip:'모레는 이틀 뒤예요.' },
+  { t:'논리', q:'거울 앞에서 오른손을 들면 거울 속 사람은 어느 손을 들까요?', a:'왼손', d:['오른손','두 손','안 든다'], tip:'거울은 좌우를 뒤집어 보여 줘요.' },
+  { t:'패턴', q:'○ △ □ ○ △ □ ○ △ ? — 다음 도형은?', a:'□', d:['○','△','☆'], tip:'세 도형이 한 묶음으로 반복돼요.' },
+  { t:'패턴', q:'A, B, C, D, E, ? — 다음 글자는?', a:'F', d:['G','H','Z'], tip:'알파벳 순서를 따라가요.' },
+  { t:'패턴', q:'빨강, 파랑, 파랑, 빨강, 파랑, 파랑, 빨강, ? — 다음은?', a:'파랑', d:['빨강','노랑','초록'], tip:'빨강 하나에 파랑 둘이 붙어 반복돼요.' },
+  { t:'역발상', q:'탈수록 커지는 것은?', a:'구멍', d:['풍선','나무','비누'], tip:'구멍은 파낼수록 넓어져요.' },
+  { t:'역발상', q:'가만히 있어도 계속 가는 것은?', a:'시계', d:['자동차','사람','바람'], tip:'시계의 바늘은 쉬지 않고 움직여요.' },
+  { t:'역발상', q:'세상에서 가장 빠른 것은?', a:'생각', d:['빛','비행기','소리'], tip:'생각은 눈 깜짝할 사이에 먼 곳까지 가요.' },
+  { t:'역발상', q:'먹을수록 줄어드는 것은?', a:'양초', d:['사과','물','밥'], tip:'양초는 불을 밝히며 조금씩 짧아져요.' }
+];
+
+/* ---------- 🧩 창의력·추리 탑 · 하드 ---------- */
+var CREA_G5 = [
+  { t:'패턴', q:'1, 8, 27, 64, ? — 다음 수는?', a:'125', d:['100','81','128'], tip:'1×1×1, 2×2×2처럼 세 번 곱한 수예요.' },
+  { t:'패턴', q:'2, 6, 12, 20, 30, ? — 다음 수는?', a:'42', d:['36','40','44'], tip:'1×2, 2×3, 3×4처럼 이어지는 곱이에요.' },
+  { t:'패턴', q:'1, 2, 6, 24, 120, ? — 다음 수는?', a:'720', d:['240','360','600'], tip:'1, 2, 3, 4, 5…를 차례로 곱했어요.' },
+  { t:'패턴', q:'3, 4, 6, 9, 13, 18, ? — 다음 수는?', a:'24', d:['22','23','26'], tip:'더하는 수가 1, 2, 3, 4, 5…로 늘어나요.' },
+  { t:'패턴', q:'1, 1, 2, 3, 5, 8, 13, ? — 다음 수는?', a:'21', d:['18','20','26'], tip:'앞의 두 수를 더하는 수열이에요.' },
+  { t:'패턴', q:'2, 3, 5, 9, 17, 33, ? — 다음 수는?', a:'65', d:['49','64','66'], tip:'2를 곱하고 1을 빼면 다음 수가 돼요.' },
+  { t:'패턴', q:'5, 11, 23, 47, ? — 다음 수는?', a:'95', d:['71','94','105'], tip:'2를 곱하고 1을 더했어요.' },
+  { t:'패턴', q:'1, 3, 7, 15, 31, ? — 다음 수는?', a:'63', d:['47','62','64'], tip:'2를 곱하고 1을 더하면 다음 수가 돼요.' },
+  { t:'패턴', q:'1, 4, 13, 40, ? — 다음 수는?', a:'121', d:['80','120','160'], tip:'3을 곱하고 1을 더했어요.' },
+  { t:'패턴', q:'1, 4, 9, 16, 25, ? — 다음 수는?', a:'36', d:['30','32','49'], tip:'1×1, 2×2, 3×3처럼 제곱이 이어져요.' },
+  { t:'패턴', q:'2, 10, 50, 250, ? — 다음 수는?', a:'1,250', d:['500','1,000','2,500'], tip:'5를 곱하면 다음 수가 돼요.' },
+  { t:'패턴', q:'1, 2, 4, 7, 11, 16, ? — 다음 수는?', a:'22', d:['20','21','23'], tip:'더하는 수가 1, 2, 3, 4, 5, 6…으로 늘어나요.' },
+  { t:'패턴', q:'10, 9, 11, 8, 12, 7, ? — 다음 수는?', a:'13', d:['6','11','14'], tip:'1씩 줄었다가 2씩 늘었다가를 반복해요.' },
+  { t:'도형', q:'정팔면체의 면은 몇 개?', a:'8개', d:['6개','10개','12개'], tip:'이름 앞의 숫자가 면의 수예요.' },
+  { t:'도형', q:'원기둥을 비스듬히 자르면 단면은?', a:'타원', d:['원','삼각형','사각형'], tip:'비스듬히 자르면 길쭉한 원이 나와요.' },
+  { t:'도형', q:'정육면체를 꼭짓점 세 개를 지나게 자르면 단면은?', a:'삼각형', d:['사각형','육각형','원'], tip:'한 꼭짓점에서 이웃한 세 점을 지나면 삼각형이 돼요.' },
+  { t:'도형', q:'삼각형 세 각의 합은?', a:'180도', d:['90도','270도','360도'], tip:'어떤 삼각형이든 세 각을 모으면 일직선이 돼요.' },
+  { t:'도형', q:'사각형 네 각의 합은?', a:'360도', d:['180도','270도','540도'], tip:'삼각형 둘로 나누면 180도가 두 번이에요.' },
+  { t:'논리', q:'네 사람이 서로 한 번씩 악수하면 모두 몇 번?', a:'6번', d:['4번','8번','12번'], tip:'4×3÷2로 세면 겹치지 않아요.' },
+  { t:'논리', q:'다섯 사람이 서로 한 번씩 악수하면 모두 몇 번?', a:'10번', d:['5번','15번','20번'], tip:'5×4÷2, 짝을 지어 세면 돼요.' },
+  { t:'논리', q:'닭 5마리가 5일 동안 달걀 5개를 낳아요. 100마리가 100개를 낳는 데는?', a:'5일', d:['100일','20일','5시간'], tip:'닭 한 마리가 5일에 하나씩 낳는 셈이에요.' },
+  { t:'논리', q:'어항에 물고기 10마리가 있어요. 3마리가 죽으면 몇 마리 남을까요?', a:'10마리', d:['7마리','3마리','0마리'], tip:'죽어도 어항 안에 그대로 있어요.' },
+  { t:'논리', q:'"나는 지금 거짓말을 하고 있다"는 말은 참일 수 있을까요?', a:'참일 수 없다', d:['항상 참이다','두 번 참이다','거짓일 수 없다'], tip:'참이라 하면 거짓이 되고, 거짓이라 하면 참이 돼요.' },
+  { t:'논리', q:'8개 중 무거운 공 하나를 양팔저울 2번으로 찾으려면?', a:'3개, 3개, 2개로 나눈다', d:['2개씩 네 번 잰다','하나씩 다 잰다','4개와 4개로만 잰다'], tip:'3개씩 달아 보면 어느 무더기가 무거운지 바로 알 수 있어요.' },
+  { t:'논리', q:'모든 새는 날 수 있다. 펭귄은 새다. 그럼 펭귄은?', a:'새', d:['날 수 있는 동물','물고기','날 수 없는 동물'], tip:'앞의 두 말이 맞다고 치면 결론은 새예요. 다만 첫 말이 사실과 달라서 엉뚱해졌어요.' },
+  { t:'패턴', q:'A는 1, C는 3, E는 5예요. G는?', a:'7', d:['6','8','9'], tip:'알파벳 순서가 곧 숫자예요.' },
+  { t:'공간', q:'정육면체를 펼치면 정사각형은 몇 개?', a:'6개', d:['4개','8개','12개'], tip:'면의 수만큼 정사각형이 나와요.' },
+  { t:'공간', q:'주사위 두 개를 굴려 눈의 합이 7이 되는 경우는?', a:'6가지', d:['4가지','7가지','12가지'], tip:'1+6, 2+5, 3+4, 4+3, 5+2, 6+1이에요.' },
+  { t:'공간', q:'3리터와 5리터 물통으로 정확히 4리터를 만들려면?', a:'5리터를 채워 3리터에 붓고 남은 2리터를 다시 이용한다', d:['두 통을 반씩 나눈다','3리터를 두 번 붓는다','5리터를 4번 붓는다'], tip:'버리는 물을 아껴 남은 양을 옮겨 담는 게 열쇠예요.' },
+  { t:'역발상', q:'주인이 손님에게 절대로 팔지 않는 가게는?', a:'없다', d:['문방구','빵집','약국'], tip:'정해진 답이 없는 열린 수수께끼예요.' },
+  { t:'역발상', q:'불을 끄면 더 밝아지는 것은?', a:'밤하늘의 별', d:['전등','촛불','모닥불'], tip:'불빛이 사라져야 작은 별이 보여요.' },
+  { t:'역발상', q:'무거울수록 가벼워지는 것은?', a:'마음', d:['돌','가방','쇠공'], tip:'마음은 눈에 보이지 않아 저울로 잴 수 없어요.' }
+];
+/* =========================================================
+   0. 기본 도구
+   ========================================================= */
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function ri(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function fmt(n){ return String(Math.round(n*1000)/1000); }
+function comma(n){ return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function josa(word, withBatchim, withoutBatchim){
+  if(!word) return withoutBatchim;
+  var c = word.charCodeAt(word.length - 1);
+  if(c < 0xAC00 || c > 0xD7A3) return withBatchim;
+  return ((c - 0xAC00) % 28 === 0) ? withoutBatchim : withBatchim;
+}
+
+/* =========================================================
+   1. 저장 (localStorage 키 분리)
+   ========================================================= */
+var ORE_KEY  = function(k){ return 'bd.ore.' + k; };
+var MINE_KEY = function(k){ return 'bd.mined.' + k; };
+var K = {
+  games:'bd.stat.games',
+  correct:'bd.stat.correct',
+  bestCombo:'bd.stat.bestCombo',
+  bestSolo:'bd.stat.bestSolo',
+  sound:'bd.sound',
+  gold:'bd.gold',
+  pick:'bd.pick.level',
+  color:'bd.char.color',
+  hat:'bd.char.hat',
+  outfit:'bd.char.outfit',
+  hats:'bd.char.unlocked',
+  outfits:'bd.char.outfitsUnlocked'
+};
+function lsGet(k, d){
+  try{ var v = localStorage.getItem(k); return (v === null) ? d : v; }catch(e){ return d; }
+}
+function lsSet(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} }
+function numGet(k){
+  var v = parseInt(lsGet(k,'0'), 10);
+  return isFinite(v) ? v : 0;
+}
+
+/* =========================================================
+   2. 광물 정의 (개당 판매가)
+   ========================================================= */
+var ORES = [
+  { k:'coal',    name:'석탄',      price:10,   c1:'#4a515f', c2:'#252a33', hi:'#767f90', rank:'흔함',      desc:'던전 벽에서 가장 흔히 나와요' },
+  { k:'iron',    name:'철',        price:25,   c1:'#cfd7e4', c2:'#8b93a5', hi:'#f0f5fd', rank:'흔함',      desc:'튼튼한 곡괭이와 갑옷의 재료' },
+  { k:'gold',    name:'금',        price:60,   c1:'#f5c542', c2:'#a97c0c', hi:'#ffe89a', rank:'보통',      desc:'반짝반짝, 던전의 재물' },
+  { k:'emerald', name:'에메랄드',  price:150,  c1:'#3fdc8b', c2:'#148a52', hi:'#9df7c4', rank:'희귀',      desc:'콤보를 이어야 잘 나와요' },
+  { k:'diamond', name:'다이아몬드',price:400,  c1:'#59e0f5', c2:'#127a95', hi:'#c9f8ff', rank:'매우 희귀', desc:'던전에서 가장 단단한 보석' },
+  { k:'abyss',   name:'심연석',    price:1000, c1:'#9a6cc4', c2:'#4a2b66', hi:'#dcb9f7', rank:'전설',      desc:'깊은 던전의 보랏빛 결정' }
+];
+var ORE_BY_KEY = {};
+ORES.forEach(function(o){ ORE_BY_KEY[o.k] = o; });
+/* 픽셀 아이콘 생성 */
+function pixelSVG(map, colors, size){
+  var w = map[0].length, h = map.length, out = '';
+  for(var y=0;y<h;y++){
+    for(var x=0;x<w;x++){
+      var c = map[y].charAt(x);
+      if(c !== '.' && colors[c]){
+        out += '<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+colors[c]+'"/>';
+      }
+    }
+  }
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + size + '" height="' + size +
+         '" shape-rendering="crispEdges" aria-hidden="true">' + out + '</svg>';
+}
+
+var HEART_MAP = ['.XX.XX.','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..','...X...'];
+function heartSVG(size){
+  return pixelSVG(HEART_MAP, { X:'#ff5d6c' }, size);
+}
+var SLIME_MAP = [
+  '............',
+  '....XXXX....',
+  '..XXXXXXXX..',
+  '.XXXXXXXXXX.',
+  'XXeXXXXXXeXX',
+  'XXXXXXXXXXXX',
+  'XXXXXXXXXXXX',
+  '.XXXXXXXXXX.',
+  '..XX....XX..'
+];
+function slimeSVG(size){
+  return pixelSVG(SLIME_MAP, { X:'#4ade80', e:'#08130d' }, size);
+}
+
+function oreBlockSVG(o, size){
+  var s = '<svg viewBox="0 0 12 12" width="'+size+'" height="'+size+'" shape-rendering="crispEdges" aria-hidden="true">';
+  s += '<rect x="0" y="0" width="12" height="12" fill="'+o.c2+'"/>';
+  s += '<rect x="0" y="0" width="12" height="10" fill="'+o.c1+'"/>';
+  s += '<rect x="0" y="0" width="12" height="2" fill="'+o.hi+'" opacity="0.55"/>';
+  s += '<rect x="0" y="0" width="2" height="10" fill="'+o.hi+'" opacity="0.4"/>';
+  s += '<rect x="10" y="0" width="2" height="10" fill="'+o.c2+'" opacity="0.8"/>';
+  s += '<rect x="3" y="3" width="2" height="2" fill="'+o.hi+'" opacity="0.9"/>';
+  s += '<rect x="7" y="5" width="2" height="2" fill="'+o.c2+'"/>';
+  s += '<rect x="4" y="6" width="2" height="2" fill="'+o.hi+'" opacity="0.5"/>';
+  s += '<rect x="8" y="2" width="1" height="1" fill="'+o.hi+'"/>';
+  s += '<rect x="2" y="8" width="1" height="1" fill="'+o.c2+'"/>';
+  s += '</svg>';
+  return s;
+}
+
+function oreTotalHold(){
+  var t = 0;
+  for(var i=0;i<ORES.length;i++){ t += numGet(ORE_KEY(ORES[i].k)); }
+  return t;
+}
+function oreTotalMined(){
+  var t = 0;
+  for(var i=0;i<ORES.length;i++){ t += numGet(MINE_KEY(ORES[i].k)); }
+  return t;
+}
+/* v1에서 모은 광물은 '총 채굴' 기록이 없어요. 처음 한 번만 채워 넣습니다. */
+function migrateMined(){
+  ORES.forEach(function(o){
+    if(lsGet(MINE_KEY(o.k), null) === null){
+      var have = numGet(ORE_KEY(o.k));
+      if(have > 0) lsSet(MINE_KEY(o.k), have);
+    }
+  });
+}
+
+function addOresToSave(map){
+  ORES.forEach(function(o){
+    var add = map[o.k] || 0;
+    if(add > 0){
+      lsSet(ORE_KEY(o.k), numGet(ORE_KEY(o.k)) + add);
+      lsSet(MINE_KEY(o.k), numGet(MINE_KEY(o.k)) + add);
+    }
+  });
+}
+
+/* =========================================================
+   3. 곡괭이 · 캐릭터 정의
+   ========================================================= */
+var PICKAXES = [
+  { lv:1, name:'나무 곡괭이', cost:0,    bonus:0,  head:'#c08a3e', up:'흔한 광물 위주',
+    table:{ coal:50, iron:30, gold:14, emerald:5, diamond:1, abyss:0 } },
+  { lv:2, name:'돌 곡괭이', cost:80,     bonus:10, head:'#8f97a6', up:'철·금 확률↑',
+    table:{ coal:38, iron:28, gold:22, emerald:8, diamond:3, abyss:1 } },
+  { lv:3, name:'철 곡괭이', cost:250,    bonus:20, head:'#dfe6f2', up:'금·에메랄드 확률↑',
+    table:{ coal:24, iron:24, gold:26, emerald:16, diamond:7, abyss:3 } },
+  { lv:4, name:'황금 곡괭이', cost:700,  bonus:35, head:'#f5c542', up:'에메랄드·다이아 확률↑',
+    table:{ coal:14, iron:18, gold:24, emerald:22, diamond:15, abyss:7 } },
+  { lv:5, name:'다이아 곡괭이', cost:1800, bonus:50, head:'#59e0f5', up:'다이아·심연석 확률↑',
+    table:{ coal:8, iron:12, gold:18, emerald:22, diamond:24, abyss:16 } },
+  { lv:6, name:'심연의 마스터', cost:4500, bonus:80, head:'#b07cf0', up:'희귀·전설 대폭↑',
+    table:{ coal:4, iron:6, gold:12, emerald:20, diamond:28, abyss:30 } }
+];
+function pickLv(){
+  var lv = numGet(K.pick);
+  if(!lv) lv = 1;
+  if(lv < 1) lv = 1;
+  if(lv > 6) lv = 6;
+  return lv;
+}
+function pickCur(){ return PICKAXES[pickLv()-1]; }
+
+var THEMES = [
+  { k:'blue',   name:'푸른 모험가', skin:'#f3c9a2', armor:'#3f6fd6', accent:'#f5c542', pants:'#2b3450', boots:'#171c28' },
+  { k:'ember',  name:'불꽃 전사',   skin:'#e8a878', armor:'#d24a3a', accent:'#ffd75e', pants:'#3a211c', boots:'#1b100e' },
+  { k:'forest', name:'숲의 사냥꾼', skin:'#f2c49b', armor:'#2f8f5b', accent:'#bfe36a', pants:'#22331f', boots:'#121a10' },
+  { k:'dusk',   name:'황혼 마법사', skin:'#d9a982', armor:'#7a4fd0', accent:'#59e0f5', pants:'#2a2140', boots:'#14101f' },
+  { k:'frost',  name:'서리 기사',   skin:'#fbe0c8', armor:'#57c8e8', accent:'#ffffff', pants:'#28414d', boots:'#101c22' },
+  { k:'night',  name:'밤의 그림자', skin:'#9a6b4a', armor:'#2c2f45', accent:'#b07cf0', pants:'#1a1c28', boots:'#0c0d14' }
+];
+function themeByKey(k){
+  for(var i=0;i<THEMES.length;i++){ if(THEMES[i].k === k) return THEMES[i]; }
+  return THEMES[0];
+}
+
+/* 모자 — 위에서부터 머리 위에 얹히는 12칸 그림 */
+var HATS = [
+  { k:'none', name:'맨머리', price:0, desc:'꾸밈없는 기본 모습', art:null },
+  { k:'explorer', name:'탐험가 모자', price:0, desc:'처음부터 쓸 수 있는 가죽 모자',
+    art:[
+      '...HHHHHH...',
+      '..HHHHHHHH..',
+      '.HHHHHHHHHH.',
+      '............'
+    ],
+    colors:function(){ return { H:'#7a4f2a', B:'#5a3618' }; } },
+  { k:'miner', name:'광부 헬멧', price:150, desc:'이마에 불빛이 달린 안전 헬멧',
+    art:[
+      '..HHHHHHHH..',
+      '.HHHLLHHHHH.',
+      '.HHHHHHHHHB.',
+      '............'
+    ],
+    colors:function(){ return { H:'#e0c23a', L:'#fff3a8', B:'#9a7d12' }; } },
+  { k:'knight', name:'기사 투구', price:400, desc:'얼굴을 지키는 강철 투구',
+    art:[
+      '...HHHHHH...',
+      '..HHHHHHHH..',
+      '.HHHHHHHHHH.',
+      '.HHddddddHH.'
+    ],
+    colors:function(){ return { H:'#b9c2d2', d:'#171c28' }; } },
+  { k:'wizard', name:'마법사 모자', price:800, desc:'뾰족한 끝이 멋진 마법사의 모자',
+    art:[
+      '.....HH.....',
+      '....HSSH....',
+      '.HHHHHHHHHH.',
+      '............'
+    ],
+    colors:function(){ return { H:'#5b3fa8', S:'#f5c542' }; } },
+  { k:'crown', name:'황금 왕관', price:2000, desc:'채굴왕만 쓸 수 있는 왕관',
+    art:[
+      '.H..H..H..H.',
+      '..HHHHHHHH..',
+      '..HHMHHMHH..',
+      '............'
+    ],
+    colors:function(){ return { H:'#f5c542', M:'#e04848' }; } }
+];
+function hatByKey(k){
+  for(var i=0;i<HATS.length;i++){ if(HATS[i].k === k) return HATS[i]; }
+  return HATS[0];
+}
+
+/* 옷 — 몸통(5~12행)에 덧그리는 그림. back은 몸 뒤(망토) */
+var OUTFITS = [
+  { k:'tee', name:'기본 티셔츠', price:0, desc:'색을 바꾸면 티셔츠 색도 함께 바뀌어요',
+    c1:null, c2:null, front:null, back:null },
+  { k:'vest', name:'탐험가 조끼', price:100, desc:'주머니 많은 가죽 조끼',
+    c1:'#8b5e34', c2:null,
+    front:[
+      '..OOOOOOOO..',
+      '.OOO....OOO.',
+      '.OOO.AA.OOO.',
+      '.OOO....OOO.',
+      '..OO....OO..',
+      '............',
+      '............',
+      '............'
+    ], back:null },
+  { k:'iron', name:'철기사 갑옷', price:300, desc:'어깨까지 단단한 강철 판금',
+    c1:'#aeb8c9', c2:'#5b6478', c3:'#4a5260',
+    front:[
+      '.OOOOOOOOOO.',
+      'OOOOOOOOOOOO',
+      'OOOO.AA.OOOO',
+      '.OOOOOOOOOO.',
+      '..OOOOOOOO..',
+      '..DD....DD..',
+      '..DD....DD..',
+      '..BB....BB..'
+    ], back:null },
+  { k:'robe', name:'마법사 로브', price:600, desc:'발끝까지 내려오는 긴 로브',
+    c1:'#5b3fa8', c2:null,
+    front:[
+      '..OOOOOOOO..',
+      '.OOOOOOOOOO.',
+      '.OOO.AA.OOO.',
+      '.OOOOOOOOOO.',
+      '.OOOOOOOOOO.',
+      '.OOOOOOOOOO.',
+      'OOOOOOOOOOOO',
+      'OOOOOOOOOOOO'
+    ], back:null },
+  { k:'goldpl', name:'황금 갑옷', price:1200, desc:'빛나는 금빛 판금과 어깨 장식',
+    c1:'#e8b422', c2:null, c5:'#fff6c0',
+    front:[
+      'OOOOOOOOOOOO',
+      'OOOOOOOOOOOO',
+      'OOOO.FF.OOOO',
+      '.OOOOOOOOOO.',
+      '..OOOOOOOO..',
+      '..AA....AA..',
+      '..AA....AA..',
+      '..BB....BB..'
+    ], back:null },
+  { k:'abyss', name:'심연의 망토', price:2500, desc:'등 뒤로 흐르는 심연빛 망토',
+    c1:'#3a2b5c', c2:'#b07cf0', cloak:'#241a3d',
+    front:[
+      '..OOOOOOOO..',
+      '.OOOOOOOOOO.',
+      '.OOO.AA.OOO.',
+      '.OOOOOOOOOO.',
+      '..OOOOOOOO..',
+      '............',
+      '............',
+      '............'
+    ],
+    back:[
+      '.CCCCCCCCCC.',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCC.CC.CC.CC'
+    ] }
+];
+function outfitByKey(k){
+  for(var i=0;i<OUTFITS.length;i++){ if(OUTFITS[i].k === k) return OUTFITS[i]; }
+  return OUTFITS[0];
+}
+
+/* ---------- 픽셀 캐릭터 그리기 ---------- */
+var HERO_BODY = [
+  '...XXXXXX...',
+  '..XXXXXXXX..',
+  '..XXXXXXXX..',
+  '..XeXXXXeX..',
+  '...XXXXXX...',
+  '..YYYYYYYY..',
+  '.YYYYYYYYYY.',
+  '.YAYYYYYYAY.',
+  '.YYYYYYYYYY.',
+  '..YYYYYYYY..',
+  '..ZZ....ZZ..',
+  '..ZZ....ZZ..',
+  '..BB....BB..'
+];
+var PICK_ART = [
+  '.......HHH',
+  '.....HHHHH',
+  '...HHHHH..',
+  '.HHHHH....',
+  'HHHH......',
+  '..SS......',
+  '...SS.....',
+  '....SS....',
+  '.....SS...',
+  '......SS..'
+];
+
+function pixRect(map, colors, dx, dy){
+  var out = '';
+  for(var y=0;y<map.length;y++){
+    var row = map[y];
+    for(var x=0;x<row.length;x++){
+      var ch = row.charAt(x);
+      if(ch !== '.' && colors[ch]){
+        out += '<rect x="'+(x+dx)+'" y="'+(y+dy)+'" width="1" height="1" fill="'+colors[ch]+'"/>';
+      }
+    }
+  }
+  return out;
+}
+
+function heroSVG(themeKey, hatKey, outfitKey, lv, height, extraClass, noPick){
+  var th = themeByKey(themeKey), hat = hatByKey(hatKey), of = outfitByKey(outfitKey);
+  var pl = PICKAXES[Math.min(6, Math.max(1, lv || 1)) - 1];
+  var body = { X:th.skin, e:'#20212c', Y:th.armor, A:th.accent, Z:th.pants, B:th.boots };
+  var vbW = noPick ? 12 : 21;
+  var s = '<svg viewBox="0 0 '+vbW+' 13" width="'+Math.round(height*vbW/13)+'" height="'+height+
+          '" shape-rendering="crispEdges" aria-hidden="true" class="pixhero'+(extraClass?(' '+extraClass):'')+'">';
+  if(of.back) s += pixRect(of.back, { C:of.cloak || '#241a3d' }, 0, 5);
+  s += pixRect(HERO_BODY, body, 0, 0);
+  if(of.front){
+    s += pixRect(of.front, {
+      O: of.c1 || th.armor, A: of.c2 || th.accent,
+      D: of.c3 || th.pants, B: of.c4 || th.boots, F: of.c5 || '#ffffff'
+    }, 0, 5);
+  }
+  if(hat.art) s += pixRect(hat.art, hat.colors(), 0, 0);
+  if(!noPick) s += pixRect(PICK_ART, { H: pl.head, S:'#c08a4a' }, 11, 1);
+  s += '</svg>';
+  return s;
+}
+
+/* =========================================================
+   4. 효과음 (AudioContext 있을 때만)
+   ========================================================= */
+var AC = null, muted = (lsGet(K.sound,'on') === 'off');
+function ac(){
+  if(!AC){
+    var C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return null;
+    try{ AC = new C(); }catch(e){ return null; }
+  }
+  if(AC.state === 'suspended'){ try{ AC.resume(); }catch(e){} }
+  return AC;
+}
+function tone(freq, dur, type, vol, delay){
+  if(muted) return;
+  var a = ac(); if(!a) return;
+  try{
+    var t0 = a.currentTime + (delay || 0);
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'square';
+    o.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(vol || 0.06, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(t0); o.stop(t0 + dur + 0.03);
+  }catch(e){}
+}
+var SFX = {
+  right: function(){ tone(680, .07, 'square', .06, 0); tone(1020, .10, 'square', .05, .07); },
+  wrong: function(){ tone(190, .16, 'sawtooth', .055, 0); tone(120, .20, 'sawtooth', .05, .12); },
+  ore:   function(){ tone(1400, .06, 'triangle', .05, 0); },
+  break: function(){ tone(120, .05, 'square', .05, 0); },
+  tick:  function(){ tone(900, .04, 'square', .035, 0); },
+  coin:  function(){ tone(1180, .06, 'square', .05, 0); tone(1560, .09, 'square', .045, .06); },
+  forge: function(){ tone(300, .10, 'square', .06, 0); tone(600, .12, 'square', .05, .1); tone(900, .18, 'square', .05, .22); },
+  win:   function(){ [523,659,784,1046].forEach(function(f,i){ tone(f, .14, 'square', .06, i*0.1); }); },
+  lose:  function(){ [440,349,262].forEach(function(f,i){ tone(f, .18, 'triangle', .06, i*0.12); }); }
+};
+
+/* =========================================================
+   5. 골드 경제
+   ========================================================= */
+function goldGet(){ return numGet(K.gold); }
+function goldSet(v){ lsSet(K.gold, Math.max(0, Math.round(v))); }
+function goldAdd(v){ goldSet(goldGet() + v); }
+
+function ownedHats(){
+  var raw = lsGet(K.hats, 'none,explorer');
+  var list = raw.split(',').filter(function(x){ return x; });
+  if(list.indexOf('none') === -1) list.push('none');
+  if(list.indexOf('explorer') === -1) list.push('explorer');
+  return list;
+}
+function ownHat(k){
+  var list = ownedHats();
+  if(list.indexOf(k) === -1){ list.push(k); lsSet(K.hats, list.join(',')); }
+}
+function ownedOutfits(){
+  var raw = lsGet(K.outfits, 'tee');
+  var list = raw.split(',').filter(function(x){ return x; });
+  if(list.indexOf('tee') === -1) list.push('tee');
+  return list;
+}
+function ownOutfit(k){
+  var list = ownedOutfits();
+  if(list.indexOf(k) === -1){ list.push(k); lsSet(K.outfits, list.join(',')); }
+}
+function themeNow(){
+  var k = lsGet(K.color, 'blue');
+  return themeByKey(k).k;
+}
+function hatNow(){
+  var k = lsGet(K.hat, 'explorer');
+  if(ownedHats().indexOf(k) === -1) k = 'explorer';
+  return hatByKey(k).k;
+}
+function outfitNow(){
+  var k = lsGet(K.outfit, 'tee');
+  if(ownedOutfits().indexOf(k) === -1) k = 'tee';
+  return outfitByKey(k).k;
+}
+function myHeroSVG(height, extraClass){
+  return heroSVG(themeNow(), hatNow(), outfitNow(), pickLv(), height, extraClass);
+}
+
+/* =========================================================
+   6. 퀘스트 만들기
+   ========================================================= */
+function numOptions(ans, nd){
+  var correct = fmt(ans);
+  var set = [correct];
+  var cands = [ans+1, ans-1, ans+2, ans-2, ans+10, ans-10, ans+3, ans-3,
+               ans+20, ans-20, ans+9, ans-9, ans*2, Math.round(ans/2)];
+  shuffle(cands);
+  for(var i=0;i<cands.length && set.length<4;i++){
+    var c = cands[i];
+    if(!isFinite(c)) continue;
+    var v = (nd !== undefined) ? Math.round(c*Math.pow(10,nd))/Math.pow(10,nd) : c;
+    if(v < 0) continue;
+    var s = fmt(v);
+    if(set.indexOf(s) === -1) set.push(s);
+  }
+  var guard = 0;
+  while(set.length < 4 && guard < 80){
+    var e = ans + ri(1, 30) * (Math.random() < .5 ? -1 : 1);
+    e = (nd !== undefined) ? Math.round(e*Math.pow(10,nd))/Math.pow(10,nd) : e;
+    if(e >= 0 && set.indexOf(fmt(e)) === -1) set.push(fmt(e));
+    guard++;
+  }
+  return shuffle(set);
+}
+
+function gcd(a,b){ a = Math.abs(a); b = Math.abs(b); while(b){ var t=a%b; a=b; b=t; } return a || 1; }
+function fracStr(n,d){
+  if(d < 0){ n = -n; d = -d; }
+  var g = gcd(n,d); n = n/g; d = d/g;
+  if(d === 1) return String(n);
+  return n + '/' + d;
+}
+
+function fracQuestion(){
+  var d1 = pick([2,3,4,6,8]);
+  var d2 = pick([2,3,4,6,8]);
+  var n1 = ri(1, d1-1), n2 = ri(1, d2-1);
+  var L = d1*d2/gcd(d1,d2);
+  var num = n1*(L/d1) + n2*(L/d2);
+  var ans = fracStr(num, L);
+  var set = [ans];
+  var wrongs = [
+    fracStr(n1+n2, d1+d2),
+    fracStr(num+1, L),
+    fracStr(Math.max(1, num-1), L),
+    fracStr(n1*n2, L),
+    fracStr(num+2, L)
+  ];
+  for(var i=0;i<wrongs.length && set.length<4;i++){
+    if(set.indexOf(wrongs[i]) === -1) set.push(wrongs[i]);
+  }
+  var guard = 0;
+  while(set.length < 4 && guard < 40){
+    var w = fracStr(num + ri(1,5), L);
+    if(set.indexOf(w) === -1) set.push(w);
+    guard++;
+  }
+  return {
+    q: '<span class="fr"><span class="frn">'+n1+'</span><span class="frd">'+d1+'</span></span> + ' +
+       '<span class="fr"><span class="frn">'+n2+'</span><span class="frd">'+d2+'</span></span> = ?',
+    a: ans, options: shuffle(set.slice(0,4)), tag:'수학', frac:true, tip:''
+  };
+}
+
+function qMath(level){
+  if(level === 'g3'){
+    var t = pick(['mul','mul','add','add','sub','div','div']);
+    if(t === 'mul'){
+      var a1 = ri(2,9), b1 = ri(2,9);
+      return { q: a1 + ' × ' + b1 + ' = ?', a: fmt(a1*b1), options: numOptions(a1*b1), tag:'수학', tip:'' };
+    }
+    if(t === 'add'){
+      var a2 = ri(23,89), b2 = ri(15,79);
+      return { q: a2 + ' + ' + b2 + ' = ?', a: fmt(a2+b2), options: numOptions(a2+b2), tag:'수학', tip:'' };
+    }
+    if(t === 'sub'){
+      var a3 = ri(45,99), b3 = ri(12,60);
+      if(b3 > a3){ var tmp = a3; a3 = b3; b3 = tmp; }
+      return { q: a3 + ' - ' + b3 + ' = ?', a: fmt(a3-b3), options: numOptions(a3-b3), tag:'수학', tip:'' };
+    }
+    var d3 = ri(2,9), quo = ri(2,9);
+    return { q: (d3*quo) + ' ÷ ' + d3 + ' = ?', a: fmt(quo), options: numOptions(quo), tag:'수학', tip:'' };
+  }
+
+  var t2 = pick(['mix','mix','mul2','div2','dec','dec','frac']);
+  if(t2 === 'mix'){
+    var x = ri(5,19), y = ri(2,9), z = ri(2,9);
+    var ans1 = x + y*z;
+    return { q: x + ' + ' + y + ' × ' + z + ' = ?', a: fmt(ans1), options: numOptions(ans1), tag:'수학',
+             tip:'곱하기를 먼저 계산해요.' };
+  }
+  if(t2 === 'mul2'){
+    var p = ri(12,29), q2 = ri(11,19);
+    return { q: p + ' × ' + q2 + ' = ?', a: fmt(p*q2), options: numOptions(p*q2), tag:'수학', tip:'' };
+  }
+  if(t2 === 'div2'){
+    var dv = ri(3,9), qt = ri(12,29);
+    return { q: (dv*qt) + ' ÷ ' + dv + ' = ?', a: fmt(qt), options: numOptions(qt), tag:'수학', tip:'' };
+  }
+  if(t2 === 'dec'){
+    if(Math.random() < .5){
+      var da = ri(11,59)/10, db = ri(15,89)/100;
+      var dsum = Math.round((da+db)*100)/100;
+      return { q: fmt(da) + ' + ' + fmt(db) + ' = ?', a: fmt(dsum), options: numOptions(dsum, 2), tag:'수학', tip:'' };
+    }
+    var md = ri(11,39)/10, mi = ri(2,6);
+    var dprod = Math.round(md*mi*100)/100;
+    return { q: fmt(md) + ' × ' + mi + ' = ?', a: fmt(dprod), options: numOptions(dprod, 2), tag:'수학', tip:'' };
+  }
+  return fracQuestion();
+}
+
+function qWord(level){
+  var bank = (level === 'g3') ? WORDS_G3 : WORDS_G5;
+  var w = pick(bank);
+  var others = shuffle(bank.filter(function(x){ return x !== w; })).slice(0,3);
+  var type = pick(['ko2en','ko2en','en2ko','en2ko']);
+  if(level === 'g5' && w.s && Math.random() < .45) type = 'sent';
+
+  if(type === 'sent'){
+    return {
+      q: '빈칸에 알맞은 단어는?<span class="sent">' + w.s.replace('___', '<b class="blank">___</b>') + '</span>',
+      a: w.en,
+      options: shuffle([w.en].concat(others.map(function(x){ return x.en; }))),
+      tag:'영어', tip:'뜻: ' + w.ko
+    };
+  }
+  if(type === 'ko2en'){
+    return {
+      q: '‘' + w.ko + '’' + josa(w.ko, '을', '를') + ' 영어로 하면?',
+      a: w.en,
+      options: shuffle([w.en].concat(others.map(function(x){ return x.en; }))),
+      tag:'영어', tip:''
+    };
+  }
+  return {
+    q: '‘' + w.en + '’의 뜻은?',
+    a: w.ko,
+    options: shuffle([w.ko].concat(others.map(function(x){ return x.ko; }))),
+    tag:'영어', tip:''
+  };
+}
+
+function qFromBank(bank){
+  var item = pick(bank);
+  return {
+    q: item.q,
+    a: item.a,
+    options: shuffle([item.a].concat(item.d)),
+    tag: item.t || '퀘스트',
+    tip: item.tip || ''
+  };
+}
+
+/* 수열은 그때그때 새로 만들어 끝없이 이어지게 해요 */
+function seqGen(level){
+  var hard = (level === 'g5');
+  var start = hard ? ri(2,9) : ri(2,12);
+  var step  = hard ? ri(3,12) : ri(2,6);
+  var desc  = !hard && Math.random() < .3;
+  var geo   = hard && Math.random() < .4;
+  var v = start, terms = [], i;
+  for(i=0;i<5;i++){ terms.push(v); v = geo ? v*2 : (desc ? v - step : v + step); }
+  var ans = terms[4];
+  var cands = geo ? [ans+2, ans-2, ans*2, Math.round(ans/2)] : [ans+step, ans-step, ans+step*2, ans-step*2];
+  var set = [String(ans)];
+  cands.forEach(function(c){ if(c >= 0 && set.length < 4 && set.indexOf(String(c)) === -1) set.push(String(c)); });
+  var guard = 0;
+  while(set.length < 4 && guard < 40){
+    var cand = ans + ri(1, 12);
+    if(set.indexOf(String(cand)) === -1) set.push(String(cand));
+    guard++;
+  }
+  return {
+    q: terms.slice(0,4).join(', ') + ', ? — 다음 수는?',
+    a: String(ans),
+    options: shuffle(set),
+    tag: '패턴',
+    tip: geo ? '앞의 수에 2를 곱하는 수열이에요.'
+             : (desc ? step + '씩 작아지는 수열이에요.' : step + '씩 커지는 수열이에요.')
+  };
+}
+
+function qCrea(level){
+  if(Math.random() < .45) return seqGen(level);
+  return qFromBank(level === 'g3' ? CREA_G3 : CREA_G5);
+}
+
+var STAGES = {
+  math: { name:'암산 광산', icon:'⛏️', tag:'수학',
+    g3:'구구단 · 두 자리 덧뺄셈 · 기초 나눗셈',
+    g5:'혼합계산 · 두 자리 곱셈 · 소수와 분수' },
+  word: { name:'영단어 숲', icon:'🌲', tag:'영어',
+    g3:'단어 카드 ' + WORDS_G3.length + '장 · 뜻 맞히기',
+    g5:'고급 단어 ' + WORDS_G5.length + '장 · 문장 빈칸' },
+  quiz: { name:'역사·인문학 성', icon:'🏰', tag:'인문',
+    g3:'한국사·세계사·속담·사자성어 ' + HIST_G3.length + '개',
+    g5:'한국사·세계사·고전·사자성어 ' + HIST_G5.length + '개' },
+  crea: { name:'창의력·추리 탑', icon:'🧩', tag:'추리',
+    g3:'수열·도형·논리·역발상 ' + CREA_G3.length + '개',
+    g5:'패턴·공간·논리·역발상 ' + CREA_G5.length + '개' }
+};
+var STAGE_KEYS = ['math','word','quiz','crea'];
+
+var lastQText = '';
+function makeQuestion(stage, level){
+  var q = null, tries = 0;
+  while(tries < 8){
+    if(stage === 'math') q = qMath(level);
+    else if(stage === 'word') q = qWord(level);
+    else if(stage === 'crea') q = qCrea(level);
+    else q = qFromBank(level === 'g3' ? HIST_G3 : HIST_G5);
+    if(q && q.q !== lastQText) break;
+    tries++;
+  }
+  lastQText = q.q;
+  if(q.tip === undefined) q.tip = '';
+  return q;
+}
+/* =========================================================
+   7. 화면 상태 · 전환
+   ========================================================= */
+var state = {
+  screen:'home',
+  mode:'solo',
+  stage:'math',
+  level:'g3',
+  run:null,
+  vs:null,
+  q:null,
+  locked:false,
+  ended:false,
+  paused:false
+};
+var vsPick = { level1:'g3', level2:'g3' };
+var LV = { g3:'노멀', g5:'하드' };
+var forgeTab = 'pick';
+
+function show(name){
+  state.screen = name;
+  $$('.screen').forEach(function(s){ s.classList.remove('active'); });
+  var el = document.getElementById('scr-' + name);
+  if(el) el.classList.add('active');
+  $('#pause-overlay').classList.remove('open');
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+
+var toastTimer = null;
+function toast(msg, kind){
+  var el = $('#toast');
+  if(!el) return;
+  el.className = 'toast show' + (kind ? (' ' + kind) : '');
+  el.innerHTML = msg;
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.className = 'toast'; }, 2100);
+}
+
+/* =========================================================
+   8. 타이머
+   ========================================================= */
+var timerId = null, tEnd = 0, tTotal = 0, tLeft = 0, tOnEnd = null;
+
+function startTimer(total, onEnd){
+  stopTimer();
+  tTotal = total; tLeft = 0; tEnd = Date.now() + total; tOnEnd = onEnd;
+  paintBar(1, total);
+  timerId = setInterval(function(){
+    var rem = Math.max(0, tEnd - Date.now());
+    paintBar(tTotal ? rem/tTotal : 0, rem);
+    if(rem <= 0){ stopTimer(); if(onEnd) onEnd(); }
+  }, 90);
+}
+function stopTimer(){
+  if(timerId){ clearInterval(timerId); timerId = null; }
+}
+function pauseTimer(){
+  if(!timerId) return;
+  tLeft = Math.max(0, tEnd - Date.now());
+  clearInterval(timerId); timerId = null;
+}
+function resumeTimer(){
+  if(timerId || tLeft <= 0) return;
+  tEnd = Date.now() + tLeft;
+  timerId = setInterval(function(){
+    var rem = Math.max(0, tEnd - Date.now());
+    paintBar(tTotal ? rem/tTotal : 0, rem);
+    if(rem <= 0){ stopTimer(); if(tOnEnd) tOnEnd(); }
+  }, 90);
+}
+var lowBeeped = false;
+function paintBar(ratio, msLeft){
+  var fill = $('#bar-fill'), bar = $('#bar');
+  if(!fill) return;
+  fill.style.width = Math.max(0, Math.min(1, ratio)) * 100 + '%';
+  if(ratio < 0.25){
+    bar.classList.add('low');
+    if(state.mode === 'solo' && msLeft <= 5100 && msLeft > 0 && !lowBeeped){
+      lowBeeped = true; SFX.tick();
+    }
+  }else{
+    bar.classList.remove('low');
+    lowBeeped = false;
+  }
+}
+
+/* =========================================================
+   9. 광물 벽
+   ========================================================= */
+function buildWall(){
+  var w = $('#wall');
+  if(!w) return;
+  w.innerHTML = '';
+  for(var i=0;i<12;i++){
+    var d = document.createElement('div');
+    d.className = 'block';
+    w.appendChild(d);
+  }
+}
+
+function burst(block, color){
+  var wall = $('#wall');
+  if(!wall || !block) return;
+  var wr = wall.getBoundingClientRect(), br = block.getBoundingClientRect();
+  var cx = br.left - wr.left + br.width/2, cy = br.top - wr.top + br.height/2;
+  for(var i=0;i<6;i++){
+    var s = document.createElement('i');
+    s.className = 'shard';
+    s.style.background = color;
+    var ang = Math.random() * Math.PI * 2, dist = 16 + Math.random() * 26;
+    s.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+    s.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+    s.style.left = cx + 'px';
+    s.style.top = cy + 'px';
+    var sz = 3 + Math.round(Math.random() * 4);
+    s.style.width = sz + 'px';
+    s.style.height = sz + 'px';
+    wall.appendChild(s);
+    (function(node){ setTimeout(function(){ if(node.parentNode) node.parentNode.removeChild(node); }, 680); })(s);
+  }
+}
+
+function floatOreAt(block, text){
+  var wall = $('#wall');
+  if(!wall || !block) return;
+  var wr = wall.getBoundingClientRect(), br = block.getBoundingClientRect();
+  var el = document.createElement('div');
+  el.className = 'float-ore';
+  el.style.left = (br.left - wr.left + br.width/2) + 'px';
+  el.style.top = (br.top - wr.top - 2) + 'px';
+  el.textContent = text;
+  wall.appendChild(el);
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 950);
+}
+
+function breakBlock(oreKey, count){
+  var wall = $('#wall');
+  if(!wall) return;
+  var free = $$('#wall .block').filter(function(b){ return !b.classList.contains('broken'); });
+  if(!free.length){
+    buildWall();
+    free = $$('#wall .block');
+  }
+  var b = pick(free);
+  var o = ORE_BY_KEY[oreKey] || ORES[0];
+  b.style.setProperty('--oc', o.c1);
+  b.classList.add('broken');
+  burst(b, o.c1);
+  floatOreAt(b, '+' + count + ' ' + o.name);
+}
+
+/* =========================================================
+   10. 광물 획득 — 곡괭이 등급별 확률표
+   ========================================================= */
+function rollOre(){
+  var t = pickCur().table, total = 0, i;
+  for(i=0;i<ORES.length;i++){ total += (t[ORES[i].k] || 0); }
+  if(total <= 0) return 'coal';
+  var r = Math.random() * total;
+  for(i=0;i<ORES.length;i++){
+    r -= (t[ORES[i].k] || 0);
+    if(r <= 0) return ORES[i].k;
+  }
+  return 'coal';
+}
+function awardOre(run, mult){
+  var key = rollOre();
+  run.ores[key] = (run.ores[key] || 0) + mult;
+  return { type:key, count:mult };
+}
+function pickBonusPct(){ return pickCur().bonus; }
+
+function renderRunStrip(){
+  var strip = $('#run-strip');
+  if(!strip) return;
+  if(state.mode === 'vs' || !state.run){ strip.innerHTML = ''; return; }
+  var ores = state.run.ores, any = false, html = '';
+  ORES.forEach(function(o){
+    var n = ores[o.k] || 0;
+    if(n > 0){ any = true; html += '<span class="rs-ore">' + oreBlockSVG(o, 13) + o.name + ' <b>' + n + '</b></span>'; }
+  });
+  strip.innerHTML = any ? '<span class="rs-label">이번 판</span>' + html : '';
+}
+
+/* =========================================================
+   11. HUD
+   ========================================================= */
+function renderHearts(){
+  var h = $('#hearts');
+  if(!h) return;
+  h.innerHTML = '';
+  var left = state.run ? state.run.hearts : 0;
+  for(var i=0;i<3;i++){
+    var s = document.createElement('span');
+    s.className = 'heart' + (i < left ? '' : ' off');
+    s.innerHTML = heartSVG(17);
+    h.appendChild(s);
+  }
+}
+function renderTurnChip(){
+  var h = $('#hearts');
+  if(!h) return;
+  var t = state.vs ? state.vs.turn : 1;
+  h.innerHTML = '<span class="turn-chip">' + t + 'P</span>';
+}
+function updateHud(){
+  var lbl = $('#hud-label'), sc = $('#hud-score');
+  if(state.mode === 'solo' && state.run){
+    lbl.textContent = STAGES[state.run.stage].icon + ' ' + STAGES[state.run.stage].name +
+                      ' · ' + LV[state.run.level];
+    sc.textContent = state.run.score;
+  }else if(state.vs){
+    var p = state.vs.turn === 1 ? state.vs.p1 : state.vs.p2;
+    lbl.textContent = state.vs.turn + 'P · 퀘스트 ' + state.vs.qi + '/5';
+    sc.textContent = p.score;
+  }
+}
+
+/* =========================================================
+   12. 퀘스트 렌더
+   ========================================================= */
+function prettyOpt(opt, isFrac){
+  if(isFrac && /^\d+\/\d+$/.test(opt)){
+    var parts = opt.split('/');
+    return '<span class="fr"><span class="frn">' + parts[0] + '</span><span class="frd">' + parts[1] + '</span></span>';
+  }
+  return opt;
+}
+
+function renderQ(q){
+  var tag = $('#q-tag'), txt = $('#q-text'), box = $('#q-opts');
+  tag.textContent = q.tag || '퀘스트';
+  txt.innerHTML = q.q;
+  box.innerHTML = '';
+  q.options.forEach(function(opt, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ans';
+    b.innerHTML = '<span class="ans-cap cap-' + i + '"></span><span class="ans-txt">' + prettyOpt(opt, q.frac) + '</span>';
+    b.addEventListener('click', function(){ onAnswer(i, b); });
+    box.appendChild(b);
+  });
+}
+
+function floatScore(text){
+  var card = $('#q-card');
+  if(!card) return;
+  var el = document.createElement('div');
+  el.className = 'float-score';
+  el.textContent = text;
+  card.appendChild(el);
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 1000);
+}
+
+var comboTimer = null;
+function showCombo(mult){
+  var b = $('#combo-badge');
+  if(!b) return;
+  if(!mult || mult < 2) return;
+  b.textContent = 'COMBO ×' + mult;
+  b.classList.remove('show');
+  void b.offsetWidth;
+  b.classList.add('show');
+  if(comboTimer) clearTimeout(comboTimer);
+  comboTimer = setTimeout(function(){ b.classList.remove('show'); }, 950);
+}
+
+/* =========================================================
+   13. 답 판정
+   ========================================================= */
+function onAnswer(i, btn){
+  if(state.locked || state.ended) return;
+  state.locked = true;
+  var q = state.q;
+  var ok = String(q.options[i]) === String(q.a);
+  var buttons = $$('#q-opts .ans');
+  buttons.forEach(function(b, idx){
+    b.classList.add('locked');
+    if(String(q.options[idx]) === String(q.a)) b.classList.add('right');
+  });
+  if(!ok && btn) btn.classList.add('wrong');
+  if(state.mode === 'solo') soloResolve(ok);
+  else vsResolve(ok);
+}
+
+function timeoutAnswer(){
+  if(state.locked || state.ended) return;
+  state.locked = true;
+  var q = state.q;
+  $$('#q-opts .ans').forEach(function(b, idx){
+    b.classList.add('locked');
+    if(String(q.options[idx]) === String(q.a)) b.classList.add('right');
+  });
+  if(state.mode === 'solo') soloResolve(false);
+  else vsResolve(false);
+}
+
+function shakeScreen(){
+  var app = $('#app');
+  if(!app) return;
+  app.classList.remove('shake-screen');
+  void app.offsetWidth;
+  app.classList.add('shake-screen');
+  setTimeout(function(){ app.classList.remove('shake-screen'); }, 340);
+}
+
+function collectTip(r){
+  var t = state.q && state.q.tip;
+  if(!t) return;
+  if(r.tips.length >= 6) return;
+  if(r.tips.indexOf(t) !== -1) return;
+  r.tips.push(t);
+}
+
+function soloResolve(ok){
+  var r = state.run;
+  if(!r) return;
+  r.total++;
+  if(state.q && state.q.tip) collectTip(r);
+  if(ok){
+    r.combo++;
+    r.correct++;
+    if(r.combo > r.maxCombo) r.maxCombo = r.combo;
+    var mult = (r.combo >= 5) ? 3 : (r.combo >= 3 ? 2 : 1);
+    var gain = Math.round(100 * mult * (1 + pickBonusPct()/100));
+    r.score += gain;
+    var got = awardOre(r, mult);
+    breakBlock(got.type, got.count);
+    renderRunStrip();
+    updateHud();
+    floatScore('+' + gain + (mult > 1 ? ' ×' + mult : ''));
+    showCombo(mult);
+    SFX.right(); SFX.ore();
+    setTimeout(function(){ if(!state.ended && state.mode === 'solo') nextQuestion(); }, 720);
+  }else{
+    r.combo = 0;
+    r.hearts--;
+    renderHearts();
+    shakeScreen();
+    SFX.wrong();
+    updateHud();
+    if(r.hearts <= 0){
+      setTimeout(function(){ if(!state.ended) endSolo(); }, 640);
+    }else{
+      setTimeout(function(){ if(!state.ended && state.mode === 'solo') nextQuestion(); }, 860);
+    }
+  }
+}
+
+function vsResolve(ok){
+  var v = state.vs;
+  if(!v) return;
+  var p = (v.turn === 1) ? v.p1 : v.p2;
+  p.total++;
+  if(ok){
+    p.combo++;
+    p.correct++;
+    if(p.combo > p.maxCombo) p.maxCombo = p.combo;
+    var base = (p.level === 'g5') ? 120 : 100;
+    var bonus = Math.min(60, (p.combo - 1) * 20);
+    p.score += Math.round((base + bonus) * (1 + pickBonusPct()/100));
+    var got = awardOre(v.runOresHolder, 1);
+    breakBlock(got.type, 1);
+    updateHud();
+    floatScore('+' + Math.round((base + bonus) * (1 + pickBonusPct()/100)));
+    showCombo(p.combo >= 3 ? 2 : 0);
+    SFX.right(); SFX.ore();
+  }else{
+    p.combo = 0;
+    shakeScreen();
+    SFX.wrong();
+    updateHud();
+  }
+  setTimeout(function(){
+    if(state.ended) return;
+    if(state.mode === 'vs') nextVsQuestion();
+  }, 760);
+}
+
+/* =========================================================
+   14. 혼자 탐험
+   ========================================================= */
+function newRun(){
+  return {
+    stage: state.stage, level: state.level,
+    score:0, combo:0, maxCombo:0, correct:0, total:0, hearts:3,
+    ores:{}, tips:[]
+  };
+}
+
+function startSolo(){
+  state.mode = 'solo';
+  state.ended = false;
+  state.locked = false;
+  state.run = newRun();
+  state.q = null;
+  lowBeeped = false;
+  buildWall();
+  renderHearts();
+  updateHud();
+  renderRunStrip();
+  var hh = $('#hud-hero');
+  if(hh) hh.innerHTML = myHeroSVG(32);
+  show('play');
+  nextQuestion();
+  startTimer(60000, function(){ if(!state.ended) endSolo(); });
+}
+
+function nextQuestion(){
+  if(state.ended) return;
+  state.locked = false;
+  state.q = makeQuestion(state.run.stage, state.run.level);
+  renderQ(state.q);
+  if(state.mode === 'vs') startTimer(20000, timeoutAnswer);
+}
+
+function endSolo(){
+  if(state.ended) return;
+  state.ended = true;
+  stopTimer();
+  var r = state.run;
+  addOresToSave(r.ores);
+  lsSet(K.games, numGet(K.games) + 1);
+  lsSet(K.correct, numGet(K.correct) + r.correct);
+  if(r.maxCombo > numGet(K.bestCombo)) lsSet(K.bestCombo, r.maxCombo);
+  var newRecord = false;
+  if(r.score > numGet(K.bestSolo)){ lsSet(K.bestSolo, r.score); newRecord = true; }
+
+  var oreTotal = 0;
+  Object.keys(r.ores).forEach(function(k){ oreTotal += r.ores[k]; });
+
+  $('#res-score').textContent = comma(r.score);
+  $('#res-correct').textContent = r.correct + ' / ' + r.total;
+  $('#res-combo').textContent = 'x' + r.maxCombo;
+  $('#res-ore').textContent = oreTotal + '개';
+  var rp = $('#res-pick');
+  if(rp) rp.textContent = 'Lv.' + pickLv() + ' +' + pickBonusPct() + '%';
+
+  var list = $('#res-ore-list');
+  list.innerHTML = '';
+  ORES.forEach(function(o){
+    var n = r.ores[o.k] || 0;
+    if(n > 0){
+      var chip = document.createElement('span');
+      chip.className = 'ore-chip';
+      chip.innerHTML = oreBlockSVG(o, 18) + ' ' + o.name + ' <b>' + n + '</b>';
+      list.appendChild(chip);
+    }
+  });
+  if(!list.children.length){
+    list.innerHTML = '<span class="ore-chip" style="color:var(--muted)">이번엔 광물을 못 캤어요</span>';
+  }
+
+  var badge = $('#res-badge'), title = $('#res-title'), sub = $('#res-sub');
+  if(r.hearts <= 0){
+    badge.textContent = '💀';
+    title.textContent = '하트를 다 잃었어요!';
+    sub.textContent = '괜찮아요, 다시 도전하면 돼요';
+    SFX.lose();
+  }else{
+    badge.textContent = '⛏️';
+    title.textContent = '채굴 완료!';
+    sub.textContent = '60초 동안 이만큼 캤어요';
+    SFX.win();
+  }
+
+  var learned = $('#res-learned');
+  if(learned){
+    if(r.tips.length){
+      learned.innerHTML = '<div class="card"><h3>이번 판 요약</h3><ul>' +
+        r.tips.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
+    }else{
+      learned.innerHTML = '';
+    }
+  }
+
+  if(newRecord && r.score > 0){
+    var nb = document.createElement('span');
+    nb.className = 'newrec';
+    nb.textContent = 'NEW RECORD!';
+    var hero = $('.res-hero');
+    var old = hero.querySelector('.newrec');
+    if(old) old.remove();
+    hero.appendChild(nb);
+  }
+  renderHomeStats();
+  show('result');
+}
+
+/* =========================================================
+   15. 2인 대결
+   ========================================================= */
+function startVs(){
+  state.mode = 'vs';
+  state.ended = false;
+  state.locked = false;
+  state.vs = {
+    stage: state.stage,
+    p1: { level: vsPick.level1, score:0, correct:0, total:0, combo:0, maxCombo:0 },
+    p2: { level: vsPick.level2, score:0, correct:0, total:0, combo:0, maxCombo:0 },
+    turn: 1, qi: 0,
+    runOresHolder: { ores: {} }
+  };
+  showTurnIntro(1);
+}
+
+function showTurnIntro(turn){
+  var v = state.vs;
+  v.turn = turn; v.qi = 0;
+  var p = (turn === 1) ? v.p1 : v.p2;
+  $('#hand-ic').textContent = STAGES[v.stage].icon;
+  $('#hand-who').textContent = turn + 'P 차례!';
+  $('#hand-meta').textContent = LV[p.level] + ' 난이도 · ' +
+                                STAGES[v.stage].name + ' · 5퀘스트';
+  var prev = $('#hand-prev');
+  if(turn === 2){
+    var p1 = v.p1;
+    prev.style.display = 'block';
+    prev.innerHTML = '1P 결과: <b style="color:var(--gold)">' + comma(p1.score) + '점</b> · ' +
+                     p1.correct + '퀘스트 성공<br>폰을 2P에게 건네주세요!';
+  }else{
+    prev.style.display = 'none';
+    prev.innerHTML = '';
+  }
+  show('hand');
+}
+
+function vsBeginTurn(turn){
+  var v = state.vs;
+  v.turn = turn; v.qi = 0;
+  state.ended = false;
+  state.locked = false;
+  state.mode = 'vs';
+  buildWall();
+  renderTurnChip();
+  updateHud();
+  var hh = $('#hud-hero');
+  if(hh) hh.innerHTML = myHeroSVG(32);
+  show('play');
+  nextVsQuestion();
+}
+
+function nextVsQuestion(){
+  var v = state.vs;
+  if(!v || state.ended) return;
+  if(v.qi >= 5){ endVsTurn(); return; }
+  v.qi++;
+  state.locked = false;
+  state.q = makeQuestion(v.stage, v.turn === 1 ? v.p1.level : v.p2.level);
+  renderQ(state.q);
+  updateHud();
+  startTimer(20000, timeoutAnswer);
+}
+
+function endVsTurn(){
+  stopTimer();
+  var v = state.vs;
+  addOresToSave(v.runOresHolder.ores);
+  v.runOresHolder = { ores: {} };
+  if(v.turn === 1){
+    SFX.win();
+    showTurnIntro(2);
+  }else{
+    endVsMatch();
+  }
+}
+
+function endVsMatch(){
+  state.ended = true;
+  stopTimer();
+  var v = state.vs;
+  lsSet(K.games, numGet(K.games) + 1);
+  var allCorrect = v.p1.correct + v.p2.correct;
+  lsSet(K.correct, numGet(K.correct) + allCorrect);
+  var bestCombo = Math.max(v.p1.maxCombo, v.p2.maxCombo);
+  if(bestCombo > numGet(K.bestCombo)) lsSet(K.bestCombo, bestCombo);
+
+  $('#vsc-1-score').textContent = comma(v.p1.score);
+  $('#vsc-2-score').textContent = comma(v.p2.score);
+  $('#vsc-1-de').textContent = v.p1.correct + '퀘스트 성공 · ' + LV[v.p1.level];
+  $('#vsc-2-de').textContent = v.p2.correct + '퀘스트 성공 · ' + LV[v.p2.level];
+
+  var c1 = $('#vsc-1'), c2 = $('#vsc-2');
+  c1.classList.remove('win'); c2.classList.remove('win');
+
+  var title = $('#vs-title'), trophy = $('#vs-trophy');
+  if(v.p1.score > v.p2.score){
+    title.textContent = '1P 승리!';
+    trophy.textContent = '🏆';
+    c1.classList.add('win');
+  }else if(v.p2.score > v.p1.score){
+    title.textContent = '2P 승리!';
+    trophy.textContent = '🏆';
+    c2.classList.add('win');
+  }else{
+    title.textContent = '무승부!';
+    trophy.textContent = '🤝';
+    c1.classList.add('win'); c2.classList.add('win');
+  }
+  SFX.win();
+  renderHomeStats();
+  show('vsresult');
+}
+
+/* =========================================================
+   16. 홈
+   ========================================================= */
+function renderOreRibbon(){
+  var box = $('#ore-ribbon');
+  if(!box) return;
+  box.innerHTML = '';
+  ORES.forEach(function(o){
+    var n = numGet(ORE_KEY(o.k));
+    var d = document.createElement('div');
+    d.className = 'rb' + (n > 0 ? ' has' : '');
+    d.innerHTML = oreBlockSVG(o, 26) + '<b>' + n + '</b>';
+    box.appendChild(d);
+  });
+}
+
+function renderHomeStats(){
+  var g = $('#hs-gold');
+  if(g) g.textContent = comma(goldGet());
+  $('#hs-ore').textContent = comma(oreTotalHold());
+  $('#hs-mined').textContent = comma(oreTotalMined());
+  $('#hs-games').textContent = comma(numGet(K.games));
+
+  var fig = $('#hero-fig');
+  if(fig) fig.innerHTML = myHeroSVG(92);
+  $('#hero-pick').textContent = 'Lv.' + pickLv() + ' ' + pickCur().name;
+  $('#hero-bonus').textContent = '점수 +' + pickBonusPct() + '% · ' + pickCur().up;
+  var gb = $('#hero-gold');
+  if(gb) gb.textContent = comma(goldGet());
+  var hint = $('#home-hint');
+  if(hint) hint.textContent = (oreTotalHold() > 0 && goldGet() < 80)
+    ? '🎒 광물 창고에서 광물을 팔면 골드가 돼요' : '';
+  renderOreRibbon();
+}
+
+/* =========================================================
+   17. 대장간 — 곡괭이
+   ========================================================= */
+function renderForge(){
+  var fg = $('#forge-gold');
+  if(fg) fg.textContent = comma(goldGet());
+  $$('#forge-tabs button').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-tab') === forgeTab);
+  });
+  var p = $('#forge-pick'), c = $('#forge-char');
+  if(p) p.style.display = (forgeTab === 'pick') ? 'block' : 'none';
+  if(c) c.style.display = (forgeTab === 'char') ? 'block' : 'none';
+  if(forgeTab === 'pick') renderPickTab(); else renderCharTab();
+}
+
+function renderPickTab(){
+  var box = $('#forge-pick');
+  if(!box) return;
+  var lv = pickLv(), cur = pickCur();
+  var nx = (lv < 6) ? PICKAXES[lv] : null;
+  var can = nx ? (goldGet() >= nx.cost) : false;
+  var h = [];
+  h.push('<div class="card forge-now">');
+  h.push('  <div class="forge-fig">' + myHeroSVG(86) + '</div>');
+  h.push('  <div class="forge-now-tx">');
+  h.push('    <span class="lvl-pill">Lv.' + lv + '</span>');
+  h.push('    <b>' + cur.name + '</b>');
+  h.push('    <i>퀘스트 성공 점수 +' + cur.bonus + '%</i>');
+  h.push('  </div>');
+  h.push('</div>');
+
+  h.push('<div class="card drop-card"><h3>지금 나오는 광물</h3><div class="drop-grid">');
+  ORES.forEach(function(o){
+    var w = cur.table[o.k] || 0;
+    h.push('<span class="drop-cell' + (w ? '' : ' zero') + '">' + oreBlockSVG(o, 15) +
+           '<b>' + o.name + '</b><i>' + w + '%</i></span>');
+  });
+  h.push('</div><p class="drop-note">광물은 콤보가 오르면 한 번에 더 많이 나와요.</p></div>');
+
+  if(nx){
+    h.push('<div class="card up-card">');
+    h.push('  <div class="up-head"><span>다음 강화</span><b>Lv.' + nx.lv + ' ' + nx.name + '</b></div>');
+    h.push('  <div class="up-diff">점수 <span>+' + cur.bonus + '%</span> → <b>+' + nx.bonus + '%</b></div>');
+    h.push('  <div class="up-diff">드랍 <span>' + cur.up + '</span> → <b>' + nx.up + '</b></div>');
+    h.push('  <button class="btn primary' + (can ? '' : ' need') + '" id="btn-upgrade">' +
+           (can ? ('⚒️ ' + comma(nx.cost) + ' G로 강화하기') : ('골드가 ' + comma(nx.cost - goldGet()) + ' G 모자라요')) +
+           '</button>');
+    h.push('  <p class="drop-note">광물을 팔아 골드를 모으면 강화할 수 있어요.</p>');
+    h.push('</div>');
+  }else{
+    h.push('<div class="card up-card"><div class="up-head"><span>최고 등급</span><b>심연의 마스터</b></div>' +
+           '<p class="drop-note">여기까지 올렸어요. 이제 광물을 팔아 캐릭터를 꾸며 보세요!</p></div>');
+  }
+
+  h.push('<div class="ladder">');
+  PICKAXES.forEach(function(pk){
+    var cls = (pk.lv === lv) ? 'current' : (pk.lv < lv ? 'done' : 'later');
+    var right = (pk.lv === lv) ? '사용 중' : (pk.lv < lv ? '완료' : comma(pk.cost) + ' G');
+    h.push('<div class="ladder-row ' + cls + '">' +
+           '<span class="lr-lv">Lv.' + pk.lv + '</span>' +
+           '<span class="lr-tx"><b>' + pk.name + '</b><i>점수 +' + pk.bonus + '% · ' + pk.up + '</i></span>' +
+           '<span class="lr-right">' + right + '</span></div>');
+  });
+  h.push('</div>');
+
+  box.innerHTML = h.join('');
+}
+
+/* =========================================================
+   18. 대장간 — 내 캐릭터
+   ========================================================= */
+function renderCharTab(){
+  var box = $('#forge-char');
+  if(!box) return;
+  var th = themeNow(), ht = hatNow(), of = outfitNow();
+  var h = [];
+  h.push('<div class="card char-hero">');
+  h.push('  <div class="char-big">' + myHeroSVG(112) + '</div>');
+  h.push('  <div class="char-cap">' + themeByKey(th).name + ' · ' + hatByKey(ht).name + ' · ' + outfitByKey(of).name + '</div>');
+  h.push('  <div class="char-gold">🪙 ' + comma(goldGet()) + ' G</div>');
+  h.push('</div>');
+
+  h.push('<h3 class="sec-h">피부·갑옷 색 <span>무료</span></h3><div class="swatches">');
+  THEMES.forEach(function(t){
+    h.push('<button class="swatch' + (t.k === th ? ' on' : '') + '" data-theme="' + t.k + '" aria-label="' + t.name + '">' +
+           '<i style="background:' + t.armor + '"></i><b>' + t.name + '</b></button>');
+  });
+  h.push('</div>');
+
+  h.push('<h3 class="sec-h">모자</h3><div class="shop-grid">');
+  HATS.forEach(function(item){
+    var owned = ownedHats().indexOf(item.k) !== -1;
+    var on = (item.k === ht);
+    h.push('<div class="shop-card' + (on ? ' on' : '') + '">' +
+           '<div class="sc-art">' + heroSVG(th, item.k, of, pickLv(), 46, null, true) + '</div>' +
+           '<div class="sc-tx"><b>' + item.name + '</b><i>' + item.desc + '</i></div>' +
+           '<button class="sc-btn' + (on ? ' eq' : '') + '" data-hat="' + item.k + '">' +
+           (on ? '장착 중' : (owned ? '장착' : comma(item.price) + ' G')) + '</button></div>');
+  });
+  h.push('</div>');
+
+  h.push('<h3 class="sec-h">옷</h3><div class="shop-grid">');
+  OUTFITS.forEach(function(item){
+    var owned = ownedOutfits().indexOf(item.k) !== -1;
+    var on = (item.k === of);
+    h.push('<div class="shop-card' + (on ? ' on' : '') + '">' +
+           '<div class="sc-art">' + heroSVG(th, ht, item.k, pickLv(), 46, null, true) + '</div>' +
+           '<div class="sc-tx"><b>' + item.name + '</b><i>' + item.desc + '</i></div>' +
+           '<button class="sc-btn' + (on ? ' eq' : '') + '" data-outfit="' + item.k + '">' +
+           (on ? '입고 있음' : (owned ? '입기' : comma(item.price) + ' G')) + '</button></div>');
+  });
+  h.push('</div>');
+
+  box.innerHTML = h.join('');
+}
+
+function tapTheme(k){
+  lsSet(K.color, themeByKey(k).k);
+  SFX.tick();
+  renderForge(); renderHomeStats();
+  toast('🎨 ' + themeByKey(k).name + ' 색으로 바꿨어요');
+}
+function tapHat(k){
+  var item = hatByKey(k);
+  if(ownedHats().indexOf(k) !== -1){
+    lsSet(K.hat, k); SFX.tick();
+    renderForge(); renderHomeStats();
+    toast('🧢 ' + item.name + ' 장착!');
+    return;
+  }
+  if(goldGet() < item.price){
+    SFX.wrong();
+    toast('골드가 ' + comma(item.price - goldGet()) + ' G 부족해요 · 광물을 팔아 보세요', 'warn');
+    return;
+  }
+  goldSet(goldGet() - item.price);
+  ownHat(k); lsSet(K.hat, k);
+  SFX.forge();
+  renderForge(); renderHomeStats();
+  toast('🛒 ' + item.name + ' 구매 완료! 바로 장착했어요');
+}
+function tapOutfit(k){
+  var item = outfitByKey(k);
+  if(ownedOutfits().indexOf(k) !== -1){
+    lsSet(K.outfit, k); SFX.tick();
+    renderForge(); renderHomeStats();
+    toast('👕 ' + item.name + ' 입었어요');
+    return;
+  }
+  if(goldGet() < item.price){
+    SFX.wrong();
+    toast('골드가 ' + comma(item.price - goldGet()) + ' G 부족해요 · 광물을 팔아 보세요', 'warn');
+    return;
+  }
+  goldSet(goldGet() - item.price);
+  ownOutfit(k); lsSet(K.outfit, k);
+  SFX.forge();
+  renderForge(); renderHomeStats();
+  toast('🛒 ' + item.name + ' 구매 완료! 바로 입었어요');
+}
+
+function upgradePick(){
+  var lv = pickLv();
+  if(lv >= 6){ toast('이미 최고 등급이에요'); return; }
+  var nx = PICKAXES[lv];
+  if(goldGet() < nx.cost){
+    SFX.wrong();
+    toast('골드가 ' + comma(nx.cost - goldGet()) + ' G 부족해요 · 광물 창고에서 팔아 보세요', 'warn');
+    return;
+  }
+  goldSet(goldGet() - nx.cost);
+  lsSet(K.pick, nx.lv);
+  SFX.forge();
+  renderForge(); renderHomeStats();
+  toast('⚒️ Lv.' + nx.lv + ' ' + nx.name + ' 완성! 점수 +' + nx.bonus + '%');
+}
+
+/* =========================================================
+   19. 광물 창고 · 거래소
+   ========================================================= */
+function renderWarehouse(){
+  var g = $('#bag-gold');
+  if(g) g.textContent = comma(goldGet());
+  $('#bag-hold').textContent = comma(oreTotalHold());
+  $('#bag-mined').textContent = comma(oreTotalMined());
+  $('#bag-best').textContent = comma(numGet(K.bestSolo));
+
+  var list = $('#ore-list');
+  list.innerHTML = '';
+  var sellable = 0;
+  ORES.forEach(function(o){
+    var n = numGet(ORE_KEY(o.k));
+    var total = numGet(MINE_KEY(o.k));
+    sellable += n * o.price;
+    var row = document.createElement('div');
+    row.className = 'ore-row' + (n === 0 ? ' empty' : '');
+    row.innerHTML =
+      '<span class="or-ic">' + oreBlockSVG(o, 34) + '</span>' +
+      '<span class="or-tx"><b>' + o.name + '</b>' +
+        '<i>' + o.rank + ' · 개당 ' + comma(o.price) + ' G</i>' +
+        '<span class="or-nums">보유 <b>' + comma(n) + '</b> · 총 <b>' + comma(total) + '</b></span></span>' +
+      '<span class="or-btns">' +
+        '<button class="sell-btn" data-sell="' + o.k + '" data-n="1"' + (n ? '' : ' disabled') + '>1개 팔기</button>' +
+        '<button class="sell-btn all" data-sell="' + o.k + '" data-n="all"' + (n ? '' : ' disabled') + '>전부 (' + comma(n * o.price) + ' G)</button>' +
+      '</span>';
+    list.appendChild(row);
+  });
+  var allBtn = $('#btn-sell-all');
+  if(allBtn){
+    allBtn.textContent = sellable > 0 ? ('광물 모두 팔기 (+' + comma(sellable) + ' G)') : '팔 광물이 없어요';
+    allBtn.classList.toggle('off', sellable <= 0);
+  }
+
+  $('#rec-combo').textContent = 'x' + numGet(K.bestCombo);
+  $('#rec-correct').textContent = comma(numGet(K.correct));
+  $('#rec-games').textContent = comma(numGet(K.games));
+}
+
+function sellOre(k, all){
+  var o = ORE_BY_KEY[k];
+  if(!o) return;
+  var have = numGet(ORE_KEY(k));
+  if(have <= 0){ SFX.wrong(); toast('팔 ' + o.name + josa(o.name,'이','가') + ' 없어요', 'warn'); return; }
+  var n = all ? have : 1;
+  var earn = n * o.price;
+  lsSet(ORE_KEY(k), have - n);
+  goldAdd(earn);
+  SFX.coin();
+  renderWarehouse(); renderHomeStats();
+  toast('🪙 ' + o.name + ' ' + n + '개 → +' + comma(earn) + ' G');
+}
+
+function sellAllOres(){
+  var earn = 0, cnt = 0;
+  ORES.forEach(function(o){
+    var n = numGet(ORE_KEY(o.k));
+    if(n > 0){ earn += n * o.price; cnt += n; lsSet(ORE_KEY(o.k), 0); }
+  });
+  if(cnt === 0){ SFX.wrong(); toast('팔 광물이 없어요', 'warn'); return; }
+  goldAdd(earn);
+  SFX.coin();
+  renderWarehouse(); renderHomeStats();
+  toast('🪙 광물 ' + cnt + '개 → +' + comma(earn) + ' G');
+}
+
+/* =========================================================
+   20. 스테이지 카드
+   ========================================================= */
+function renderStageList(container, level, onPick, selected){
+  container.innerHTML = '';
+  STAGE_KEYS.forEach(function(key){
+    var st = STAGES[key];
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'stage' + (key === selected ? ' sel' : '');
+    b.innerHTML =
+      '<span class="st-ic">' + st.icon + '</span>' +
+      '<span class="st-tx"><b>' + st.name + '</b><i>' + st[level] + '</i></span>' +
+      '<span class="st-badge">' + LV[level] + '</span>';
+    b.addEventListener('click', function(){
+      $$('.stage', container).forEach(function(x){ x.classList.remove('sel'); });
+      b.classList.add('sel');
+      onPick(key);
+    });
+    container.appendChild(b);
+  });
+}
+
+/* =========================================================
+   21. 이벤트 연결
+   ========================================================= */
+function init(){
+  var crest = $('#crest');
+  if(crest){
+    [ 'emerald', 'diamond', 'gold' ].forEach(function(k, i){
+      var sp = document.createElement('span');
+      sp.className = 'crest-gem' + (i === 1 ? ' mid' : '');
+      sp.innerHTML = oreBlockSVG(ORE_BY_KEY[k], i === 1 ? 30 : 22);
+      crest.appendChild(sp);
+    });
+  }
+  var slime = $('#slime');
+  if(slime) slime.innerHTML = slimeSVG(34);
+
+  // 홈
+  $('#btn-solo').addEventListener('click', function(){
+    state.level = 'g3';
+    var seg = $('#seg-solo');
+    $$('button', seg).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lv') === 'g3'); });
+    renderStageList($('#solo-stages'), state.level, function(key){
+      state.stage = key;
+      startSolo();
+    }, state.stage);
+    show('solo');
+  });
+  $('#btn-vs').addEventListener('click', function(){
+    vsPick.level1 = 'g3'; vsPick.level2 = 'g3';
+    ['seg-p1','seg-p2'].forEach(function(id){
+      $$('button', $('#' + id)).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lv') === 'g3'); });
+    });
+    state.stage = 'math';
+    renderStageList($('#vs-stages'), 'g3', function(key){ state.stage = key; }, 'math');
+    show('vs');
+  });
+  $('#btn-bag').addEventListener('click', function(){
+    renderWarehouse();
+    show('bag');
+  });
+  $('#btn-forge').addEventListener('click', function(){
+    forgeTab = 'pick';
+    renderForge();
+    show('forge');
+  });
+  $('#btn-hero').addEventListener('click', function(){
+    forgeTab = 'char';
+    renderForge();
+    show('forge');
+  });
+
+  // 뒤로
+  $$('[data-go]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var go = b.getAttribute('data-go');
+      if(go === 'home') renderHomeStats();
+      show(go);
+    });
+  });
+
+  // 난이도 세그먼트
+  $('#seg-solo').addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if(!b) return;
+    state.level = b.getAttribute('data-lv');
+    $$('button', $('#seg-solo')).forEach(function(x){ x.classList.toggle('on', x === b); });
+    renderStageList($('#solo-stages'), state.level, function(key){
+      state.stage = key;
+      startSolo();
+    }, state.stage);
+  });
+  $('#seg-p1').addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if(!b) return;
+    vsPick.level1 = b.getAttribute('data-lv');
+    $$('button', $('#seg-p1')).forEach(function(x){ x.classList.toggle('on', x === b); });
+  });
+  $('#seg-p2').addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if(!b) return;
+    vsPick.level2 = b.getAttribute('data-lv');
+    $$('button', $('#seg-p2')).forEach(function(x){ x.classList.toggle('on', x === b); });
+  });
+
+  $('#btn-vs-start').addEventListener('click', function(){ startVs(); });
+
+  // 결과 화면
+  $('#btn-retry').addEventListener('click', function(){ startSolo(); });
+  $('#btn-again-stage').addEventListener('click', function(){
+    renderStageList($('#solo-stages'), state.level, function(key){
+      state.stage = key;
+      startSolo();
+    }, state.stage);
+    show('solo');
+  });
+  $('#btn-home').addEventListener('click', function(){ renderHomeStats(); show('home'); });
+
+  // 대결 인트로
+  $('#btn-hand-start').addEventListener('click', function(){
+    vsBeginTurn(state.vs.turn);
+  });
+  $('#btn-hand-quit').addEventListener('click', function(){
+    renderHomeStats();
+    show('home');
+  });
+
+  // 대결 결과
+  $('#btn-vs-again').addEventListener('click', function(){ startVs(); });
+  $('#btn-vs-setup').addEventListener('click', function(){ show('vs'); });
+  $('#btn-vs-home').addEventListener('click', function(){ renderHomeStats(); show('home'); });
+
+  // 대장간 탭
+  $('#forge-tabs').addEventListener('click', function(e){
+    var b = e.target.closest('button');
+    if(!b) return;
+    forgeTab = b.getAttribute('data-tab');
+    renderForge();
+  });
+  // 대장간 화면 안의 버튼 (강화 · 모자 · 옷 · 색)
+  $('#scr-forge').addEventListener('click', function(e){
+    var up = e.target.closest('#btn-upgrade');
+    if(up){ upgradePick(); return; }
+    var sw = e.target.closest('[data-theme]');
+    if(sw){ tapTheme(sw.getAttribute('data-theme')); return; }
+    var hb = e.target.closest('[data-hat]');
+    if(hb){ tapHat(hb.getAttribute('data-hat')); return; }
+    var ob = e.target.closest('[data-outfit]');
+    if(ob){ tapOutfit(ob.getAttribute('data-outfit')); return; }
+  });
+
+  // 창고 판매
+  $('#ore-list').addEventListener('click', function(e){
+    var b = e.target.closest('[data-sell]');
+    if(!b || b.disabled) return;
+    sellOre(b.getAttribute('data-sell'), b.getAttribute('data-n') === 'all');
+  });
+  $('#btn-sell-all').addEventListener('click', function(){ sellAllOres(); });
+
+  // 일시정지
+  $('#btn-pause').addEventListener('click', function(){
+    if(state.ended) return;
+    state.paused = true;
+    pauseTimer();
+    $('#pause-overlay').classList.add('open');
+  });
+  $('#btn-resume').addEventListener('click', function(){
+    state.paused = false;
+    $('#pause-overlay').classList.remove('open');
+    resumeTimer();
+  });
+  $('#btn-quit').addEventListener('click', function(){
+    state.paused = false;
+    stopTimer();
+    $('#pause-overlay').classList.remove('open');
+    if(state.mode === 'solo' && state.run && !state.ended){
+      state.ended = true;
+      var r = state.run;
+      addOresToSave(r.ores);
+      lsSet(K.games, numGet(K.games) + 1);
+      lsSet(K.correct, numGet(K.correct) + r.correct);
+      if(r.maxCombo > numGet(K.bestCombo)) lsSet(K.bestCombo, r.maxCombo);
+      if(r.score > numGet(K.bestSolo)) lsSet(K.bestSolo, r.score);
+    }else if(state.vs && !state.ended){
+      addOresToSave(state.vs.runOresHolder.ores);
+    }
+    state.ended = true;
+    renderHomeStats();
+    show('home');
+  });
+
+  // 기록 지우기 (두 번 눌러 확인)
+  var resetArmed = false, resetTimer = null;
+  $('#btn-reset').addEventListener('click', function(){
+    var btn = $('#btn-reset');
+    if(!resetArmed){
+      resetArmed = true;
+      btn.classList.add('armed');
+      btn.textContent = '정말 지울까요? 한 번 더 누르면 광물·기록이 지워져요';
+      resetTimer = setTimeout(function(){
+        resetArmed = false;
+        btn.classList.remove('armed');
+        btn.textContent = '광물·기록 지우기';
+      }, 4000);
+      return;
+    }
+    resetArmed = false;
+    if(resetTimer) clearTimeout(resetTimer);
+    ORES.forEach(function(o){ lsSet(ORE_KEY(o.k), 0); lsSet(MINE_KEY(o.k), 0); });
+    lsSet(K.games, 0); lsSet(K.correct, 0); lsSet(K.bestCombo, 0); lsSet(K.bestSolo, 0);
+    btn.classList.remove('armed');
+    btn.textContent = '광물·기록 지우기';
+    renderWarehouse();
+    renderHomeStats();
+    toast('광물과 기록을 지웠어요 · 골드와 장비는 그대로예요');
+  });
+
+  // 앱이 백그라운드로 가면 자동 일시정지
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden && !state.ended && (state.screen === 'play')){
+      state.paused = true;
+      pauseTimer();
+      $('#pause-overlay').classList.add('open');
+    }
+  });
+
+  migrateMined();
+  renderHomeStats();
+  buildWall();
+  show('home');
+}
+
+if(document.readyState === 'loading'){
+  document.addEventListener('DOMContentLoaded', init);
+}else{
+  init();
+}
+
+})();
+</script>
+</body>
+</html>
