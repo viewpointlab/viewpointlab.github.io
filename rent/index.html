@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전월세 전환율 · 적정 월세 계산기 (중개보수까지) | 뷰포인트랩</title>
+  <meta name="description" content="전세보증금과 월세를 넣으면 전월세 전환율과 법정 상한 초과 여부를 바로 계산합니다. 적정 월세·환산보증금·전세대출 이자 비교와 전세·월세 중개보수 법정 상한까지 무료로 확인하세요." />
+  <link rel="canonical" href="https://viewpointlab.github.io/rent/" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:title" content="전월세 전환율 · 적정 월세 계산기 | 뷰포인트랩" />
+  <meta property="og:description" content="전세를 월세로 돌릴 때 적용되는 전환율과 법정 상한, 적정 월세·중개보수를 10초에 계산합니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://viewpointlab.github.io/rent/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="전월세 전환율 · 적정 월세 계산기 | 뷰포인트랩" />
+  <meta name="twitter:description" content="전환율·법정 상한·적정 월세·중개보수를 한 화면에서 계산." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "뷰포인트랩 전월세 전환율 · 적정 월세 · 중개보수 계산기",
+    "url": "https://viewpointlab.github.io/rent/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "자바스크립트 사용 가능한 웹 브라우저",
+    "inLanguage": "ko-KR",
+    "description": "전세보증금과 월세보증금·월세를 입력하면 전월세 전환율과 주택임대차보호법상 법정 상한(기준금리+2%p) 초과 여부를 계산하고, 전환율 기준 적정 월세·환산보증금·전세대출 이자와 전세·월세 중개보수 법정 상한을 함께 보여주는 무료 웹 계산기",
+    "featureList": [
+      "전월세 전환율 계산 및 법정 상한 비교",
+      "전환율 기준 적정 월세와 환산보증금 계산",
+      "전세대출 이자와 월세 연 부담 비교",
+      "전세·월세·매매 중개보수 법정 상한 계산"
+    ],
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "provider": {
+      "@type": "Organization",
+      "name": "뷰포인트랩 (Viewpoint Lab)",
+      "url": "https://viewpointlab.github.io/"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "전월세 전환율이란 무엇인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "전세보증금을 월세로 돌릴 때 적용하는 연이율입니다. 월세 = (전세보증금 − 월세보증금) × 전환율 ÷ 12 로 계산하며, 예를 들어 전세 3억·보증금 3,000만 원·전환율 5.5%이면 월세는 약 123.8만 원입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "전월세 전환율 법정 상한은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "주택임대차보호법 시행령 제9조에 따라 한국은행 기준금리에 연 2%포인트를 더한 비율입니다. 기준금리가 2.50%이면 상한은 4.50%이며, 상한을 넘는 전환율은 임차인이 거절할 수 있습니다. 기준금리가 바뀌면 상한도 달라지므로 계산기에 현재 기준금리를 넣어 확인하세요."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "월세 계약의 중개보수는 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "보증금과 월세를 환산한 금액(환산보증금)을 기준으로 주택 임대차 상한요율을 적용합니다. 환산보증금은 보증금 + (월세 × 100)이며, 환산보증금이 5,000만 원 미만이면 월세에 70을 곱합니다. 한도액(5,000만 원 미만 20만 원, 5,000만~2억 원 30만 원)도 함께 적용됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "중개보수는 법정 상한보다 적게 내도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네. 중개보수는 법정 상한요율과 한도액 범위 안에서 중개사와 협의해 정합니다. 상한을 넘겨 청구하면 부당요금이므로 한국공인중개사협회나 지자체에 분쟁조정을 신청할 수 있습니다. 일반과세자는 보수에 부가세 10%를 별도로 받습니다."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --line: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #34d399;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 60px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 22px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 25px; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 14px; }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #0f172a;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 5px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 4px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tab-btn.active { background: #1e293b; color: var(--accent); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .card h2 { font-size: 16px; font-weight: 800; margin-bottom: 16px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    select, input[type="number"] {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 15px;
+      outline: none;
+      font-family: inherit;
+    }
+    select:focus, input[type="number"]:focus { border-color: var(--accent); }
+    .quick-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .quick-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .quick-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .result-box {
+      background: linear-gradient(135deg, #0f2942 0%, #132038 100%);
+      border: 1.5px solid var(--accent);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .result-label { font-size: 13px; color: #93c5fd; font-weight: 700; }
+    .total-price {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--gold);
+      margin: 6px 0 2px;
+      letter-spacing: -0.02em;
+    }
+    .per-py { font-size: 13px; color: #e2e8f0; }
+    .verdict {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    .verdict.ok { color: #bbf7d0; background: rgba(52, 211, 153, 0.14); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .verdict.over { color: #fecaca; background: rgba(248, 113, 113, 0.14); border: 1px solid rgba(248, 113, 113, 0.45); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .mini {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid #26354d;
+      border-radius: 10px;
+      padding: 10px 8px;
+    }
+    .mini .k { font-size: 11px; color: var(--muted); }
+    .mini .v { font-size: 14px; font-weight: 800; margin-top: 2px; }
+    .rows { margin-top: 14px; font-size: 13px; }
+    .rows .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-top: 1px solid #1f2937;
+      color: #cbd5e1;
+    }
+    .rows .row strong { color: #f9fafb; font-weight: 800; }
+    .notice { font-size: 12px; color: #94a3b8; margin-top: 12px; line-height: 1.6; }
+    .guide { font-size: 13px; color: #cbd5e1; }
+    .guide h3 { font-size: 14px; color: #f9fafb; margin: 14px 0 6px; }
+    .guide h3:first-child { margin-top: 0; }
+    .guide ul { padding-left: 18px; }
+    .guide li { margin-bottom: 6px; }
+    .promo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .promo {
+      display: block;
+      text-decoration: none;
+      background: #172033;
+      border: 1px solid #2a3954;
+      border-radius: 14px;
+      padding: 15px 16px;
+      color: var(--text);
+    }
+    .promo:hover { border-color: var(--accent); }
+    .promo .tag { font-size: 11px; font-weight: 800; color: var(--green); margin-bottom: 4px; }
+    .promo .t { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .promo .d { font-size: 13px; color: var(--muted); }
+    .nav-links { text-align: center; margin-top: 20px; font-size: 13px; color: var(--muted); }
+    .nav-links a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+    footer { text-align: center; font-size: 12px; color: #64748b; margin-top: 24px; line-height: 1.7; }
+    @media (max-width: 420px) {
+      .total-price { font-size: 32px; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .mini .v { font-size: 12.5px; }
+      .tab-btn { font-size: 12px; padding: 9px 2px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">VIEWPOINT LAB · 무료 전월세 도구</div>
+      <h1>전월세 전환율 · 적정 월세 계산기</h1>
+      <p>전세 ↔ 월세 전환율과 법정 상한, 중개보수까지 한 화면에서</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('conv', this)">🔁 전환율</button>
+      <button class="tab-btn" onclick="switchTab('rent', this)">🏠 적정 월세</button>
+      <button class="tab-btn" onclick="switchTab('fee', this)">🤝 중개보수</button>
+    </div>
+
+    <!-- 1. 전환율 -->
+    <section id="panel-conv" class="card panel active">
+      <h2>전월세 전환율 계산 · 법정 상한 비교</h2>
+      <div class="field">
+        <label>전세보증금 (만원)</label>
+        <input type="number" id="c-jeonse" value="30000" min="0" step="100" oninput="calcConv()" />
+        <div class="quick-row">
+          <button class="quick-btn" onclick="setVal('c-jeonse',10000)">1억</button>
+          <button class="quick-btn" onclick="setVal('c-jeonse',20000)">2억</button>
+          <button class="quick-btn" onclick="setVal('c-jeonse',30000)">3억</button>
+          <button class="quick-btn" onclick="setVal('c-jeonse',50000)">5억</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>월세보증금 (만원)</label>
+        <input type="number" id="c-dep" value="3000" min="0" step="100" oninput="calcConv()" />
+      </div>
+      <div class="field">
+        <label>월세 (만원)</label>
+        <input type="number" id="c-mon" value="90" min="0" step="1" oninput="calcConv()" />
+      </div>
+      <div class="field">
+        <label>한국은행 기준금리 (%) <span style="font-weight:400;color:#94a3b8;">법정 상한 산정용</span></label>
+        <input type="number" id="c-base" value="2.5" min="0" max="10" step="0.25" oninput="calcConv()" />
+      </div>
+    </section>
+
+    <div class="result-box" id="c-box">
+      <div class="result-label">계약에 적용된 전월세 전환율</div>
+      <div class="total-price" id="c-rate">4.00%</div>
+      <div class="per-py" id="c-cap">법정 상한 4.50% (기준금리 2.50% + 2%p)</div>
+      <div id="c-verdict" class="verdict ok">법정 상한 이내</div>
+      <div class="grid-3">
+        <div class="mini"><div class="k">연 임대료</div><div class="v" id="c-annual">1,080만</div></div>
+        <div class="mini"><div class="k">상한(4.5%) 적용 월세</div><div class="v" id="c-eq">101.3만</div></div>
+        <div class="mini"><div class="k">보증금 차액</div><div class="v" id="c-gap">2억 7,000만</div></div>
+      </div>
+    </div>
+
+    <!-- 2. 적정 월세 -->
+    <section id="panel-rent" class="card panel">
+      <h2>전환율 기준 적정 월세 계산</h2>
+      <div class="field">
+        <label>전세보증금 (만원)</label>
+        <input type="number" id="r-jeonse" value="30000" min="0" step="100" oninput="calcRent()" />
+        <div class="quick-row">
+          <button class="quick-btn" onclick="setVal('r-jeonse',20000)">2억</button>
+          <button class="quick-btn" onclick="setVal('r-jeonse',30000)">3억</button>
+          <button class="quick-btn" onclick="setVal('r-jeonse',50000)">5억</button>
+          <button class="quick-btn" onclick="setVal('r-jeonse',70000)">7억</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>월세보증금 (만원)</label>
+        <input type="number" id="r-dep" value="3000" min="0" step="100" oninput="calcRent()" />
+      </div>
+      <div class="field">
+        <label>적용 전환율 (%)</label>
+        <input type="number" id="r-rate" value="5.5" min="0.1" max="30" step="0.1" oninput="calcRent()" />
+        <div class="quick-row">
+          <button class="quick-btn" onclick="setVal('r-rate',4.5)">법정 상한 예시 4.5%</button>
+          <button class="quick-btn" onclick="setVal('r-rate',5.5)">시장 5.5%</button>
+          <button class="quick-btn" onclick="setVal('r-rate',6)">6%</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>전세대출 금리 (%) <span style="font-weight:400;color:#94a3b8;">비교용</span></label>
+        <input type="number" id="r-loan" value="3.5" min="0" max="20" step="0.1" oninput="calcRent()" />
+      </div>
+    </section>
+
+    <div class="result-box" id="r-box">
+      <div class="result-label">적정 월세 (전환율 5.5% 기준)</div>
+      <div class="total-price" id="r-mon">123.8만 원</div>
+      <div class="per-py" id="r-note">보증금 3,000만 원 · 전세 대비 2억 7,000만 원을 월세로 전환</div>
+      <div class="grid-3">
+        <div class="mini"><div class="k">연 임대료</div><div class="v" id="r-annual">1,485만</div></div>
+        <div class="mini"><div class="k">환산보증금</div><div class="v" id="r-hwan">1억 5,375만</div></div>
+        <div class="mini"><div class="k">전세대출 이자(연)</div><div class="v" id="r-loanint">945만</div></div>
+      </div>
+      <div class="rows">
+        <div class="row"><span>월세 1년 부담 vs 전세대출 1년 이자</span><strong id="r-diff">월세가 540만 원 더 많음</strong></div>
+      </div>
+    </div>
+
+    <!-- 3. 중개보수 -->
+    <section id="panel-fee" class="card panel">
+      <h2>전세 · 월세 중개보수 법정 상한 계산</h2>
+      <div class="field">
+        <label>거래 종류</label>
+        <select id="f-type" onchange="toggleFee()">
+          <option value="jeonse" selected>전세 (임대차)</option>
+          <option value="monthly">월세 (보증금 + 월세)</option>
+          <option value="sale">매매 · 분양권</option>
+        </select>
+      </div>
+      <div class="field">
+        <label id="f-amount-label">보증금 (만원)</label>
+        <input type="number" id="f-amount" value="30000" min="0" step="100" oninput="calcFee()" />
+        <div class="quick-row">
+          <button class="quick-btn" onclick="setVal('f-amount',10000)">1억</button>
+          <button class="quick-btn" onclick="setVal('f-amount',30000)">3억</button>
+          <button class="quick-btn" onclick="setVal('f-amount',50000)">5억</button>
+          <button class="quick-btn" onclick="setVal('f-amount',90000)">9억</button>
+        </div>
+      </div>
+      <div class="field" id="f-monthly-wrap" style="display:none;">
+        <label>월세 (만원)</label>
+        <input type="number" id="f-monthly" value="100" min="0" step="5" oninput="calcFee()" />
+      </div>
+    </section>
+
+    <div class="result-box" id="f-box">
+      <div class="result-label">법정 상한 중개보수 (부가세 별도)</div>
+      <div class="total-price" id="f-fee">90만 원</div>
+      <div class="per-py" id="f-basis">거래금액 3억 · 상한요율 0.3%</div>
+      <div class="rows">
+        <div class="row"><span>적용 상한요율</span><strong id="f-rate">0.30%</strong></div>
+        <div class="row"><span>한도액</span><strong id="f-limit">한도 없음</strong></div>
+        <div class="row"><span>일반과세자 부가세 10% 포함</span><strong id="f-vat">99만 원</strong></div>
+      </div>
+      <p class="notice">법정 최고 상한선입니다. 실제 보수는 상한 안에서 중개사와 협의해 정하며, 상한을 넘겨 청구하면 부당요금입니다.</p>
+    </div>
+
+    <div class="card guide">
+      <h3>전환율, 이렇게 읽으면 됩니다</h3>
+      <ul>
+        <li><strong>전월세 전환율</strong>은 전세보증금을 월세로 돌릴 때 1년에 몇 %를 임대료로 받는지를 뜻합니다. 월세 = (전세보증금 − 월세보증금) × 전환율 ÷ 12.</li>
+        <li><strong>법정 상한</strong>은 한국은행 기준금리 + 연 2%포인트입니다. 기준금리가 2.50%면 4.50%가 상한이고, 이를 넘는 전환율은 임차인이 거절할 수 있습니다.</li>
+        <li><strong>같은 조건이면</strong> 전환율이 낮을수록 임차인에게 유리하고, 높을수록 임대인에게 유리합니다. 시장 전환율은 지역·면적·보증금 비율에 따라 4~6%대에서 형성됩니다.</li>
+        <li><strong>월세 중개보수</strong>는 보증금 + (월세 × 100)을 환산보증금으로 보고 상한요율을 적용합니다(5,000만 원 미만은 월세 × 70).</li>
+      </ul>
+    </div>
+
+    <div class="promo-grid">
+      <a class="promo" href="https://viewpointlab.github.io/calc/">
+        <div class="tag">함께 계산하기 · 무료</div>
+        <div class="t">🧮 취득세 · 중개보수 · 대출이자 한방 계산기</div>
+        <div class="d">매매로 넘어갈 때 드는 취득세와 주담대 월 상환금까지 한 번에</div>
+      </a>
+      <a class="promo" href="https://viewpointlab.github.io/score/">
+        <div class="tag">내 집 마련 준비 · 무료</div>
+        <div class="t">📋 아파트 청약 가점(84점) 자가진단 계산기</div>
+        <div class="d">무주택 기간·부양가족·통장 기간으로 내 가점을 30초에 확인</div>
+      </a>
+      <a class="promo" href="https://viewpointlab.github.io/quote/">
+        <div class="tag">입주 전 준비 · 무료</div>
+        <div class="t">🛠️ 인테리어 평당 견적 계산기</div>
+        <div class="d">평수와 시공 등급으로 예상 공사비를 미리 가늠해 보세요</div>
+      </a>
+      <a class="promo" href="https://viewpointlab.gumroad.com/l/real-estate-pipeline-os" target="_blank" rel="noopener">
+        <div class="tag">중개·분양 실무자 전용 · $19</div>
+        <div class="t">📊 부동산·분양 영업 파이프라인 엑셀 OS</div>
+        <div class="d">가망고객 DB·상담 이력·계약·수수료 정산까지 한 파일로 관리</div>
+      </a>
+      <a class="promo" href="https://viewpointlab.github.io/saju/">
+        <div class="tag">2027 정미년 운세 · 5,900원~</div>
+        <div class="t">🔮 2027 이사운 · 계약운 · 재물운 1:1 맞춤 사주 리포트</div>
+        <div class="d">이사·계약 전 길한 달과 주의할 달을 10쪽 PDF로 짚어드립니다</div>
+      </a>
+    </div>
+
+    <div class="nav-links">
+      <a href="https://viewpointlab.github.io/">뷰포인트랩 홈</a> ·
+      <a href="https://viewpointlab.github.io/calc/">취득세 계산기</a> ·
+      <a href="https://viewpointlab.github.io/score/">청약 가점</a> ·
+      <a href="https://viewpointlab.github.io/quote/">인테리어 견적</a>
+    </div>
+
+    <footer>
+      기준: 주택임대차보호법 시행령 제9조(전월세 전환율 상한) · 공인중개사법 시행규칙 별표(주택 중개보수 상한요율, 2021.10.19 개정)<br />
+      본 계산기는 참고용 추정치이며 실제 계약 조건·지역·중개사 협의에 따라 달라집니다. · Viewpoint Lab
+    </footer>
+  </div>
+
+  <script>
+    function num(id) {
+      const v = Number(document.getElementById(id).value);
+      return isFinite(v) ? v : 0;
+    }
+    function setVal(id, v) {
+      document.getElementById(id).value = v;
+      if (id.indexOf('c-') === 0) calcConv();
+      else if (id.indexOf('r-') === 0) calcRent();
+      else calcFee();
+    }
+    function man(n) {
+      const r = Math.round(n * 10) / 10;
+      return r.toLocaleString('ko-KR', { maximumFractionDigits: 1 }) + '만';
+    }
+    function eok(n) {
+      // n in 만원
+      if (n >= 10000) {
+        const uk = Math.floor(n / 10000);
+        const rest = Math.round(n % 10000);
+        return rest > 0 ? uk + '억 ' + rest.toLocaleString('ko-KR') + '만' : uk + '억';
+      }
+      return Math.round(n).toLocaleString('ko-KR') + '만';
+    }
+    function switchTab(key, btn) {
+      document.querySelectorAll('.panel').forEach(function (p) { p.classList.remove('active'); });
+      document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+      document.getElementById('panel-' + key).classList.add('active');
+      btn.classList.add('active');
+      document.getElementById('c-box').style.display = key === 'conv' ? 'block' : 'none';
+      document.getElementById('r-box').style.display = key === 'rent' ? 'block' : 'none';
+      document.getElementById('f-box').style.display = key === 'fee' ? 'block' : 'none';
+    }
+
+    function calcConv() {
+      const jeonse = num('c-jeonse');
+      const dep = num('c-dep');
+      const mon = num('c-mon');
+      const baseRate = num('c-base');
+      const cap = baseRate + 2;
+      const gapDep = jeonse - dep;
+      const annual = mon * 12;
+      const rate = gapDep > 0 ? (annual / gapDep) * 100 : 0;
+
+      document.getElementById('c-rate').textContent = rate.toFixed(2) + '%';
+      document.getElementById('c-cap').textContent = '법정 상한 ' + cap.toFixed(2) + '% (기준금리 ' + baseRate.toFixed(2) + '% + 2%p)';
+
+      const v = document.getElementById('c-verdict');
+      if (gapDep <= 0) {
+        v.className = 'verdict over';
+        v.textContent = '전세보증금이 월세보증금보다 커야 계산됩니다';
+      } else if (rate > cap + 0.0001) {
+        v.className = 'verdict over';
+        v.textContent = '법정 상한 초과 — 임차인은 거절할 수 있습니다';
+      } else {
+        v.className = 'verdict ok';
+        v.textContent = '법정 상한 이내';
+      }
+
+      document.getElementById('c-annual').textContent = eok(annual);
+      const capMonth = gapDep > 0 ? (gapDep * (cap / 100)) / 12 : 0;
+      document.getElementById('c-eq').textContent = man(capMonth);
+      document.getElementById('c-gap').textContent = eok(Math.max(gapDep, 0));
+    }
+
+    function calcRent() {
+      const jeonse = num('r-jeonse');
+      const dep = num('r-dep');
+      const rate = num('r-rate');
+      const loanRate = num('r-loan');
+      const gapDep = Math.max(jeonse - dep, 0);
+      const mon = rate > 0 ? (gapDep * (rate / 100)) / 12 : 0;
+      const annual = mon * 12;
+      const hwan = dep + mon * 100;
+      const loanInt = (gapDep * (loanRate / 100));
+
+      document.getElementById('r-mon').textContent = man(mon) + ' 원';
+      document.getElementById('r-note').textContent = '보증금 ' + eok(dep) + ' 원 · 전세 대비 ' + eok(gapDep) + ' 원을 월세로 전환';
+      document.querySelector('#r-box .result-label').textContent = '적정 월세 (전환율 ' + rate.toFixed(1) + '% 기준)';
+      document.getElementById('r-annual').textContent = eok(annual);
+      document.getElementById('r-hwan').textContent = eok(hwan);
+      document.getElementById('r-loanint').textContent = eok(loanInt);
+
+      const diff = annual - loanInt;
+      const el = document.getElementById('r-diff');
+      if (diff > 0) el.textContent = '월세가 연 ' + eok(diff) + ' 원 더 많음';
+      else if (diff < 0) el.textContent = '월세가 연 ' + eok(-diff) + ' 원 더 적음';
+      else el.textContent = '비슷함';
+    }
+
+    function toggleFee() {
+      const t = document.getElementById('f-type').value;
+      document.getElementById('f-monthly-wrap').style.display = t === 'monthly' ? 'block' : 'none';
+      document.getElementById('f-amount-label').textContent = t === 'sale' ? '거래금액 (만원)' : '보증금 (만원)';
+      calcFee();
+    }
+
+    function calcFee() {
+      const t = document.getElementById('f-type').value;
+      const amount = num('f-amount');
+      const monthly = t === 'monthly' ? num('f-monthly') : 0;
+
+      let base = amount;
+      if (t === 'monthly') {
+        const mult = amount < 5000 ? 70 : 100;
+        base = amount + monthly * mult;
+      }
+
+      let rate = 0.003, limit = Infinity, limitText = '한도 없음';
+      if (t === 'sale') {
+        if (base < 5000) { rate = 0.006; limit = 25; limitText = '25만 원'; }
+        else if (base < 20000) { rate = 0.005; limit = 80; limitText = '80만 원'; }
+        else if (base < 90000) { rate = 0.004; }
+        else if (base < 120000) { rate = 0.005; }
+        else if (base < 150000) { rate = 0.006; }
+        else { rate = 0.007; }
+      } else {
+        if (base < 5000) { rate = 0.005; limit = 20; limitText = '20만 원'; }
+        else if (base < 20000) { rate = 0.004; limit = 30; limitText = '30만 원'; }
+        else if (base < 60000) { rate = 0.003; }
+        else if (base < 120000) { rate = 0.004; }
+        else if (base < 150000) { rate = 0.005; }
+        else { rate = 0.006; }
+      }
+
+      const raw = base * rate;
+      const fee = Math.min(raw, limit);
+      const vat = fee * 1.1;
+
+      document.getElementById('f-fee').textContent = man(fee) + ' 원';
+      document.getElementById('f-rate').textContent = (rate * 100).toFixed(2) + '%';
+      document.getElementById('f-limit').textContent = limitText;
+      document.getElementById('f-vat').textContent = man(vat) + ' 원';
+
+      let basis = t === 'monthly'
+        ? '환산보증금 ' + eok(base) + ' 원 (보증금 + 월세 × ' + (amount < 5000 ? 70 : 100) + ')'
+        : '거래금액 ' + eok(base) + ' 원';
+      basis += ' · 상한요율 ' + (rate * 100).toFixed(2) + '%';
+      if (limit !== Infinity) basis += ' · 한도 ' + limitText;
+      document.getElementById('f-basis').textContent = basis;
+    }
+
+    calcConv();
+    calcRent();
+    calcFee();
+    document.getElementById('r-box').style.display = 'none';
+    document.getElementById('f-box').style.display = 'none';
+  </script>
+</body>
+</html>
