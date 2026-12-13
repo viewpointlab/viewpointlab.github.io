@@ -161,6 +161,17 @@
     border:1px solid var(--line);border-radius:8px;padding:5px 10px;
   }
   .hero-points li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue);opacity:.8}
+  .hero-tools{
+    display:inline-flex;align-items:center;gap:8px;margin-top:18px;
+    font-size:12.5px;font-weight:700;color:var(--navy);text-decoration:none;
+    border-bottom:1px solid transparent;padding-bottom:2px;transition:border-color .16s ease,color .16s ease;
+  }
+  .hero-tools:hover{border-bottom-color:var(--gold);color:var(--blue-dark)}
+  .hero-tools .ht-tag{
+    font-size:10px;font-weight:800;letter-spacing:.08em;color:#6A5323;
+    background:var(--gold-050);border:1px solid rgba(200,164,92,.45);border-radius:6px;padding:2px 6px;
+  }
+  .hero-tools svg{width:12px;height:12px;flex:0 0 auto;stroke:var(--gold)}
 
   /* hero visual */
   .hero-visual{position:relative}
@@ -533,6 +544,25 @@
     color:#1E6B41;text-decoration:underline;text-underline-offset:2px;cursor:pointer;
   }
 
+  /* ── free tools ──────────────────────────── */
+  .tool-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+  .tool-card{
+    display:flex;flex-direction:column;gap:7px;padding:22px 20px 18px;
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    text-decoration:none;color:inherit;
+    box-shadow:0 14px 30px -26px rgba(10,22,71,.55);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+  }
+  .tool-card:hover{transform:translateY(-4px);border-color:#C9D6EE;box-shadow:var(--shadow)}
+  .tool-card .t-no{font-size:11px;font-weight:800;letter-spacing:.16em;color:#9A7B36}
+  .tool-card b{font-size:16px;font-weight:800;line-height:1.42;letter-spacing:-.025em;color:var(--navy)}
+  .tool-card p{font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .tool-card .go{margin-top:auto;padding-top:12px;font-size:12px;font-weight:700;color:var(--blue-dark)}
+  .tool-cta{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:26px}
+  .tool-cta .note{font-size:12.5px;color:var(--muted);line-height:1.6}
+  @media (max-width:900px){.tool-grid{grid-template-columns:1fr 1fr;gap:13px}}
+  @media (max-width:460px){.tool-card{padding:18px 16px 15px}.tool-card b{font-size:15px}}
+
   /* ── footer ──────────────────────────────── */
   .site-footer{background:var(--navy-deep);color:#8E9BBE;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
   .footer-inner{display:flex;gap:44px;justify-content:space-between;flex-wrap:wrap;padding:46px 0 30px}
@@ -543,6 +573,10 @@
   .biz-info .row{display:flex;flex-wrap:wrap;gap:4px 18px}
   .biz-info b{color:#D6DFF5;font-weight:600}
   .biz-info .sep{color:#3C4870;margin:0 2px}
+  .footer-links{font-size:12.5px;line-height:2}
+  .footer-links b{display:block;font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--gold);margin-bottom:7px}
+  .footer-links a{display:block;color:#A6B2D0;text-decoration:none;transition:color .16s ease}
+  .footer-links a:hover{color:#fff}
   .footer-bottom{
     border-top:1px solid rgba(255,255,255,.08);padding-top:16px;
     display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
@@ -948,6 +982,11 @@
           <li>PC · 모바일 동시 대응</li>
           <li>스마트 명함 무료</li>
         </ul>
+        <a class="hero-tools" href="/tools/" target="_top">
+          <span class="ht-tag">무료</span>
+          부동산 계산기 4종 보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </a>
       </div>
 
       <div class="hero-visual">
@@ -1356,6 +1395,52 @@
     </div>
   </section>
 
+  <!-- ── FREE TOOLS ──────────────────── -->
+  <section class="section" id="tools">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Free Tools</p>
+        <h2>계약 전에 숫자부터,<br><span class="hl-gold">무료 계산기 4종</span></h2>
+        <p>취득세·청약 가점·전월세·인테리어 견적까지, 현장에서 자주 나오는 계산을 그 자리에서 끝냅니다. 설치도 회원가입도 없습니다.</p>
+      </div>
+
+      <div class="tool-grid reveal">
+        <a class="tool-card" href="/calc/" target="_top">
+          <span class="t-no">01</span>
+          <b>취득세·중개보수·대출이자</b>
+          <p>매수 전 총비용과 매달 나가는 이자를 한 번에</p>
+          <span class="go">바로 계산 →</span>
+        </a>
+        <a class="tool-card" href="/score/" target="_top">
+          <span class="t-no">02</span>
+          <b>청약 가점 84점 자가진단</b>
+          <p>무주택 기간·부양가족·통장 기간으로 내 점수 확인</p>
+          <span class="go">바로 계산 →</span>
+        </a>
+        <a class="tool-card" href="/rent/" target="_top">
+          <span class="t-no">03</span>
+          <b>전월세 전환율·적정 월세</b>
+          <p>전세↔월세 전환과 법정 상한, 중개보수 상한까지</p>
+          <span class="go">바로 계산 →</span>
+        </a>
+        <a class="tool-card" href="/quote/" target="_top">
+          <span class="t-no">04</span>
+          <b>인테리어 평당 견적</b>
+          <p>평수와 공정 범위로 예상 시공비를 먼저 잡기</p>
+          <span class="go">바로 계산 →</span>
+        </a>
+      </div>
+
+      <div class="tool-cta reveal">
+        <a class="btn btn-primary" href="/tools/" target="_top">
+          계산기 4종 한 번에 보기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <span class="note">입력값은 브라우저 안에서만 계산되고 서버로 보내지 않습니다.</span>
+      </div>
+    </div>
+  </section>
+
   <!-- ── FAQ ──────────────────────────────── -->
   <section class="section section-tint" id="faq">
     <div class="wrap">
@@ -1494,6 +1579,14 @@
       <div class="footer-brand">
         <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2ZXJzaW9uPSIxLjEiCiAgICAgd2lkdGg9IjQ1LjMzbW0iIGhlaWdodD0iMjkuMTM1bW0iIHZpZXdCb3g9IjAgMCA0NS4zMyAyOS4xMzUiCiAgICAgc2hhcGUtcmVuZGVyaW5nPSJnZW9tZXRyaWNQcmVjaXNpb24iPgo8dGl0bGU+VklFV1BPSU5UIExBQiAtIGxvZ28gKGxpZ2h0KTwvdGl0bGU+CjxkZXNjPlYgcHJpc20gc3ltYm9sICgxMSB2ZWN0b3IgZmFjZXRzKSArIFZJRVdQT0lOVCBMQUIgd29yZG1hcmssIGFsbCBvdXRsaW5lcy4gRmxhdCB2ZWN0b3IsIG5vIGJpdG1hcCwgdHJhbnNwYXJlbnQgYmFja2dyb3VuZC48L2Rlc2M+CjxnIGlkPSJsb2NrdXAiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEuNSwxLjUpIj4KPGcgaWQ9IlYtc3ltYm9sIiBmaWxsLXJ1bGU9Im5vbnplcm8iPgogIDxwb2x5Z29uIGlkPSJ2LWZhY2V0LTAxIiBwb2ludHM9IjkuNzMsMCAxOS40MzQ3LDE3Ljk1NSAyMi44OTUzLDE3Ljk1NSAzMi42LDAgMjYuMzMwOCwwIDIxLjE2NSw5LjM3ODcgMTUuOTk5MiwwIiBmaWxsPSIjRkZGRkZGIi8+CiAgPHBvbHlnb24gaWQ9InYtZmFjZXQtMDIiIHBvaW50cz0iOS43MTg1LC0wLjAxMzMgMTUuOTk2MSwtMC4wMTczIDIxLjE4MjUsOS4zODAzIDIxLjY3MzgsMTcuOTcwOSAxOS40MzgzLDE3Ljk3MjEiIGZpbGw9IiNGRkZGRkYiLz4KICA8cG9seWdvbiBpZD0idi1mYWNldC0wMyIgcG9pbnRzPSIyNi4zMjQ3LC0wLjAxNjUgMjkuMzA0NiwtMC4wMDk2IDI3LjM4OTIsMy4xMjYzIDI0LjYwMzYsMy4xMTk0IiBmaWxsPSIjOURCQkZGIi8+CiAgPHBvbHlnb24gaWQ9InYtZmFjZXQtMDQiIHBvaW50cz0iMjkuMjgyMiwtMC4wMTU4IDMyLjYxNSwtMC4wMDkxIDMwLjkyNzksMy4xMjQ4IDI3LjM2ODksMy4xMTg0IiBmaWxsPSIjRENFNkZGIi8+CiAgPHBvbHlnb24gaWQ9InYtZmFjZXQtMDUiIHBvaW50cz0iMjQuNjAwOSwzLjEwNiAzMC45MzY2LDMuMTA2NiAzMC43MiwzLjUwOTggMjMuNTUxNyw1LjAyMSIgZmlsbD0iI0U5RjBGRiIvPgogIDxwb2x5Z29uIGlkPSJ2LWZhY2V0LTA2IiBwb2ludHM9IjIzLjU1MDgsNS4wMTY0IDMwLjcxOTEsMy41MDUxIDMwLjA0MjMsNC43NjQyIDIyLjk5OTEsNi4wMjM3IiBmaWxsPSIjRkZGRkZGIi8+CiAgPHBvbHlnb24gaWQ9InYtZmFjZXQtMDciIHBvaW50cz0iMjIuOTk4Myw2LjAxODEgMzAuMDQwNiw0Ljc1NzEgMjguNTQ1OSw3LjUzNTgiIGZpbGw9IiM5REJCRkYiLz4KICA8cG9seWdvbiBpZD0idi1mYWNldC0wOCIgcG9pbnRzPSIyMy4wMDA2LDYuMDA5NyAyOC41NTEyLDcuNTIwNSAyNy4xODUzLDEwLjA0NjgiIGZpbGw9IiNGRkZGRkYiLz4KICA8cG9seWdvbiBpZD0idi1mYWNldC0wOSIgcG9pbnRzPSIyMy4wMTEzLDYuMDAxNSAyNy4xOTYsMTAuMDMwNyAyNi4yNDMyLDExLjc5NzIgMjIuOTEzOCwxMi45NTU5IDIxLjE0NzksOS4zNzQ5IiBmaWxsPSIjQkJEMUZGIi8+CiAgPHBvbHlnb24gaWQ9InYtZmFjZXQtMTAiIHBvaW50cz0iMjEuMTYxOCw5LjM2MTQgMjIuOTM2MiwxMi45MzIgMjEuNjY1NiwxNy45NzI1IiBmaWxsPSIjRkZGRkZGIi8+CiAgPHBvbHlnb24gaWQ9InYtZmFjZXQtMTEiIHBvaW50cz0iMjIuOTE2NSwxMi45MjI1IDIxLjY1NzIsMTcuOTY5OCAyMi44OTIsMTcuOTcyMiAyNi4yNDA4LDExLjc3MjYiIGZpbGw9IiNGRkZGRkYiLz4KPC9nPgo8ZyBpZD0id29yZG1hcmstVklFV1BPSU5ULUxBQiIgYXJpYS1sYWJlbD0iVklFV1BPSU5UIExBQiIgZmlsbD0iI0ZGRkZGRiI+CiAgPHBhdGggZD0iTTEuMzAyNCAyNi4xMzVMMCAyMi42NjVMMC43NTQ3IDIyLjY2NUwxLjY3MjggMjUuMTQzM0wyLjYwNDkgMjIuNjY1TDMuMjk5MiAyMi42NjVMMS45OTI1IDI2LjEzNVoiLz4KICA8cGF0aCBkPSJNNC4wNDE4IDI2LjEzNUw0LjA0MTggMjIuNjY1TDQuNzQwNSAyMi42NjVMNC43NDA1IDI2LjEzNVoiLz4KICA8cGF0aCBkPSJNNS44ODQxIDI2LjEzNUw1Ljg4NDEgMjIuNjY1TDguMTY1NSAyMi42NjVMOC4xNjU1IDIzLjMwOTRMNi41Nzg0IDIzLjMwOTRMNi41Nzg0IDI1LjQ5MDVMOC4yMjE2IDI1LjQ5MDVMOC4yMjE2IDI2LjEzNVpNNi41MjY3IDI0LjY4NzVMNi41MjY3IDI0LjA2MjlMNy45ODAxIDI0LjA2MjlMNy45ODAxIDI0LjY4NzVaIi8+CiAgPHBhdGggZD0iTTkuOTMwMiAyNi4xMzVMOC45NDI2IDIyLjY2NUw5LjY2NzEgMjIuNjY1TDEwLjM0ODIgMjUuMTA0MUwxMS4wNjAxIDIyLjY2NUwxMS43MDcgMjIuNjY1TDEyLjM5NjYgMjUuMTIyMkwxMy4xIDIyLjY2NUwxMy43Njg1IDIyLjY2NUwxMi43ODA5IDI2LjEzNUwxMi4wMzA1IDI2LjEzNUwxMS4zNjUgMjMuNzgzOEwxMC42ODA2IDI2LjEzNVoiLz4KICA8cGF0aCBkPSJNMTQuNjQ5MSAyNi4xMzVMMTQuNjQ5MSAyMi42NjVMMTUuOTU1OCAyMi42NjVDMTYuMjI2MSAyMi42NjUgMTYuNDU5IDIyLjcxNTQgMTYuNjU0NSAyMi44MTYxQzE2Ljg1IDIyLjkxNjkgMTcuMDAxIDIzLjA2MTUgMTcuMTA3MyAyMy4yNDk5QzE3LjIxMzcgMjMuNDM4MyAxNy4yNjY5IDIzLjY2MyAxNy4yNjY5IDIzLjkyNDFDMTcuMjY2OSAyNC4xODE4IDE3LjIxMzcgMjQuNDA0OSAxNy4xMDczIDI0LjU5MzNDMTcuMDAxIDI0Ljc4MTcgMTYuODUgMjQuOTI2MiAxNi42NTQ1IDI1LjAyN0MxNi40NTkgMjUuMTI3OCAxNi4yMjYxIDI1LjE3ODIgMTUuOTU1OCAyNS4xNzgyTDE1LjAzNzIgMjUuMTc4MkwxNS4zNDc3IDI0LjgxNjRMMTUuMzQ3NyAyNi4xMzVaTTE1LjM0NzcgMjQuOTA1NkwxNS4wMzcyIDI0LjUyMzlMMTUuOTE3IDI0LjUyMzlDMTYuMTMyNyAyNC41MjM5IDE2LjI5MzcgMjQuNDcxIDE2LjQwMDEgMjQuMzY1M0MxNi41MDY0IDI0LjI1OTUgMTYuNTU5NiAyNC4xMTI0IDE2LjU1OTYgMjMuOTI0MUMxNi41NTk2IDIzLjczMjQgMTYuNTA2NCAyMy41ODM3IDE2LjQwMDEgMjMuNDc3OUMxNi4yOTM3IDIzLjM3MjIgMTYuMTMyNyAyMy4zMTkzIDE1LjkxNyAyMy4zMTkzTDE1LjAzNzIgMjMuMzE5M0wxNS4zNDc3IDIyLjkzNzZaIi8+CiAgPHBhdGggZD0iTTE5LjcwMDEgMjYuMTk0NEMxOS40NjE0IDI2LjE5NDQgMTkuMjQwOCAyNi4xNDk4IDE5LjAzODEgMjYuMDYwNkMxOC44MzU0IDI1Ljk3MTQgMTguNjYgMjUuODQ1OCAxOC41MTE5IDI1LjY4MzlDMTguMzYzOCAyNS41MjE5IDE4LjI0ODggMjUuMzMxOSAxOC4xNjY5IDI1LjExMzhDMTguMDg0OSAyNC44OTU3IDE4LjA0NCAyNC42NTc3IDE4LjA0NCAyNC40QzE4LjA0NCAyNC4xNDIyIDE4LjA4NDkgMjMuOTA0MiAxOC4xNjY5IDIzLjY4NjFDMTguMjQ4OCAyMy40NjggMTguMzY0NiAyMy4yNzggMTguNTE0MSAyMy4xMTYxQzE4LjY2MzYgMjIuOTU0MSAxOC44MzkgMjIuODI4NSAxOS4wNDAyIDIyLjczOTNDMTkuMjQxNSAyMi42NTAxIDE5LjQ2IDIyLjYwNTUgMTkuNjk1NyAyMi42MDU1QzE5LjkzNDQgMjIuNjA1NSAyMC4xNTM2IDIyLjY1MDEgMjAuMzUzNCAyMi43MzkzQzIwLjU1MzMgMjIuODI4NSAyMC43MjcyIDIyLjk1NDEgMjAuODc1MyAyMy4xMTYxQzIxLjAyMzMgMjMuMjc4IDIxLjEzOTEgMjMuNDY3MiAyMS4yMjI0IDIzLjY4MzZDMjEuMzA1OCAyMy45MDAxIDIxLjM0NzUgMjQuMTM4OSAyMS4zNDc1IDI0LjRDMjEuMzQ3NSAyNC42NTc3IDIxLjMwNTggMjQuODk2NSAyMS4yMjI0IDI1LjExNjNDMjEuMTM5MSAyNS4zMzYgMjEuMDIzMyAyNS41MjYxIDIwLjg3NTMgMjUuNjg2M0MyMC43MjcyIDI1Ljg0NjYgMjAuNTUzMyAyNS45NzE0IDIwLjM1MzQgMjYuMDYwNkMyMC4xNTM2IDI2LjE0OTggMTkuOTM1OCAyNi4xOTQ0IDE5LjcwMDEgMjYuMTk0NFpNMTkuNjk1NyAyNS41MTA0QzE5LjgzMDkgMjUuNTEwNCAxOS45NTUyIDI1LjQ4MzkgMjAuMDY4OCAyNS40MzFDMjAuMTgyNCAyNS4zNzgyIDIwLjI4MjMgMjUuMzAyMiAyMC4zNjg1IDI1LjIwM0MyMC40NTQ4IDI1LjEwMzkgMjAuNTIxNiAyNC45ODY2IDIwLjU2OTEgMjQuODUxMUMyMC42MTY1IDI0LjcxNTYgMjAuNjQwMiAyNC41NjUyIDIwLjY0MDIgMjQuNEMyMC42NDAyIDI0LjIzNDcgMjAuNjE2NSAyNC4wODQ0IDIwLjU2OTEgMjMuOTQ4OUMyMC41MjE2IDIzLjgxMzQgMjAuNDU1NSAyMy42OTYgMjAuMzcwNyAyMy41OTY5QzIwLjI4NTkgMjMuNDk3OCAyMC4xODYgMjMuNDIxNyAyMC4wNzA5IDIzLjM2ODlDMTkuOTU1OSAyMy4zMTYgMTkuODMwOSAyMy4yODk2IDE5LjY5NTcgMjMuMjg5NkMxOS41NjA2IDIzLjI4OTYgMTkuNDM2MyAyMy4zMTYgMTkuMzIyNyAyMy4zNjg5QzE5LjIwOTEgMjMuNDIxNyAxOS4xMDkyIDIzLjQ5NzggMTkuMDIzIDIzLjU5NjlDMTguOTM2NyAyMy42OTYgMTguODY5OSAyMy44MTM0IDE4LjgyMjQgMjMuOTQ4OUMxOC43NzUgMjQuMDg0NCAxOC43NTEzIDI0LjIzNDcgMTguNzUxMyAyNC40QzE4Ljc1MTMgMjQuNTYxOSAxOC43NzUgMjQuNzExNCAxOC44MjI0IDI0Ljg0ODZDMTguODY5OSAyNC45ODU3IDE4LjkzNiAyNS4xMDM5IDE5LjAyMDggMjUuMjAzQzE5LjEwNTYgMjUuMzAyMiAxOS4yMDU1IDI1LjM3ODIgMTkuMzIwNSAyNS40MzFDMTkuNDM1NSAyNS40ODM5IDE5LjU2MDYgMjUuNTEwNCAxOS42OTU3IDI1LjUxMDRaIi8+CiAgPHBhdGggZD0iTTIyLjMwMTQgMjYuMTM1TDIyLjMwMTQgMjIuNjY1TDIzLjAwMDEgMjIuNjY1TDIzLjAwMDEgMjYuMTM1WiIvPgogIDxwYXRoIGQ9Ik0yNC4xNDM3IDI2LjEzNUwyNC4xNDM3IDIyLjY2NUwyNC43MjE2IDIyLjY2NUwyNi4yMjI0IDI0Ljc3MDFMMjYuMjIyNCAyMi42NjVMMjYuOTEyNSAyMi42NjVMMjYuOTEyNSAyNi4xMzVMMjYuMzM4OSAyNi4xMzVMMjQuODMzNyAyNC4wMjg4TDI0LjgzMzcgMjYuMTM1WiIvPgogIDxwYXRoIGQ9Ik0yOC42ODE1IDI2LjEzNUwyOC42ODE1IDIzLjMxOTNMMjcuNzE1NCAyMy4zMTkzTDI3LjcxNTQgMjIuNjY1TDMwLjM0NjIgMjIuNjY1TDMwLjM0NjIgMjMuMzE5M0wyOS4zODAxIDIzLjMxOTNMMjkuMzgwMSAyNi4xMzVaIi8+CiAgPHBhdGggZD0iTTMyLjc5NzMgMjYuMTM1TDMyLjc5NzMgMjIuNjY1TDMzLjQ5NiAyMi42NjVMMzMuNDk2IDI1LjQ4MDZMMzUuMDA5OCAyNS40ODA2TDM1LjAwOTggMjYuMTM1WiIvPgogIDxwYXRoIGQ9Ik0zNS40MzMyIDI2LjEzNUwzNi43Nzg4IDIyLjY2NUwzNy40Njg4IDIyLjY2NUwzOC44MTg3IDI2LjEzNUwzOC4wODU1IDI2LjEzNUwzNy4xMTkyIDIzLjQ1MzZMMzYuMTQ5MSAyNi4xMzVaTTM2LjEwNiAyNS4zOTE0TDM2LjI5MTQgMjQuNzgxN0wzNy44NDQgMjQuNzgxN0wzOC4wMzM4IDI1LjM5MTRaIi8+CiAgPHBhdGggZD0iTTM5LjU2MTIgMjYuMTM1TDM5LjU2MTIgMjIuNjY1TDQxLjAzNjIgMjIuNjY1QzQxLjQxNTcgMjIuNjY1IDQxLjcwMTEgMjIuNzQ3NiA0MS44OTIzIDIyLjkxMjhDNDIuMDgzNSAyMy4wNzgxIDQyLjE3OTEgMjMuMjk2MiA0Mi4xNzkxIDIzLjU2NzJDNDIuMTc5MSAyMy43NDg5IDQyLjE0MDIgMjMuOTA2NyA0Mi4wNjI2IDI0LjA0MDZDNDEuOTg1IDI0LjE3NDQgNDEuODc4NiAyNC4yNzc3IDQxLjc0MzUgMjQuMzUwNEM0MS42MDgzIDI0LjQyMzEgNDEuNDUzMSAyNC40NTk0IDQxLjI3NzcgMjQuNDU5NEw0MS4zNTk2IDI0LjI1NjJDNDEuNTQ5NCAyNC4yNTYyIDQxLjcxNzYgMjQuMjkxNyA0MS44NjQyIDI0LjM2MjhDNDIuMDEwOSAyNC40MzM4IDQyLjEyNTEgMjQuNTM4OCA0Mi4yMDcxIDI0LjY3NzZDNDIuMjg5IDI0LjgxNjQgNDIuMzMgMjQuOTg2NiA0Mi4zMyAyNS4xODgxQzQyLjMzIDI1LjQ4NTYgNDIuMjI3OSAyNS43MTc3IDQyLjAyMzggMjUuODg0NkM0MS44MTk3IDI2LjA1MTUgNDEuNTE5MiAyNi4xMzUgNDEuMTIyNCAyNi4xMzVaTTQwLjI1NTYgMjUuNTMwMkw0MS4wNzA3IDI1LjUzMDJDNDEuMjUxOCAyNS41MzAyIDQxLjM4OTEgMjUuNDk2MyA0MS40ODI2IDI1LjQyODZDNDEuNTc2IDI1LjM2MDggNDEuNjIyNyAyNS4yNTI2IDQxLjYyMjcgMjUuMTAzOUM0MS42MjI3IDI0Ljk1ODUgNDEuNTc2IDI0Ljg1MDIgNDEuNDgyNiAyNC43NzkyQzQxLjM4OTEgMjQuNzA4MSA0MS4yNTE4IDI0LjY3MjYgNDEuMDcwNyAyNC42NzI2TDQwLjIwMzggMjQuNjcyNkw0MC4yMDM4IDI0LjA4NzdMNDAuOTQ5OSAyNC4wODc3QzQxLjExOTYgMjQuMDg3NyA0MS4yNDk3IDI0LjA1MzggNDEuMzQwMiAyMy45ODZDNDEuNDMwOCAyMy45MTgzIDQxLjQ3NjEgMjMuODE1IDQxLjQ3NjEgMjMuNjc2MkM0MS40NzYxIDIzLjU0MDcgNDEuNDMwOCAyMy40MzkxIDQxLjM0MDIgMjMuMzcxM0M0MS4yNDk3IDIzLjMwMzYgNDEuMTE5NiAyMy4yNjk3IDQwLjk0OTkgMjMuMjY5N0w0MC4yNTU2IDIzLjI2OTdaIi8+CjwvZz4KPC9nPgo8L3N2Zz4K" alt="VIEWPOINT LAB" width="140" height="90">
         <p>분양·부동산 현장의 홈페이지와 응대를<br>한 흐름으로 연결합니다.</p>
+      </div>
+      <div class="footer-links">
+        <b>무료로 써 보기</b>
+        <a href="/tools/" target="_top">무료 계산기 4종 모음</a>
+        <a href="/calc/" target="_top">취득세·중개보수 계산기</a>
+        <a href="/score/" target="_top">청약 가점 계산기</a>
+        <a href="/rent/" target="_top">전월세 전환율 계산기</a>
+        <a href="/quote/" target="_top">인테리어 견적 계산기</a>
       </div>
       <address class="biz-info">
         <span class="row"><span>상호 <b>뷰포인트랩 (VIEWPOINT LAB)</b></span></span>
