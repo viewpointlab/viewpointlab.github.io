@@ -142,7 +142,7 @@
   .stat-strip span{ display:block; font-size:11px; color:var(--muted); margin-top:6px; }
 
   .ore-ribbon{
-    display:grid; grid-template-columns:repeat(6, 1fr); gap:6px;
+    display:grid; grid-template-columns:repeat(5, 1fr); gap:6px;
     margin:0 0 16px; padding:9px 8px;
     border:3px solid var(--line);
     background:linear-gradient(180deg, rgba(0,0,0,.32), rgba(0,0,0,.12));
@@ -156,6 +156,9 @@
     line-height:1;
   }
   .ore-ribbon .rb.has b{ color:var(--gold); }
+  .ore-ribbon .rb.rare svg{ filter:drop-shadow(0 0 5px rgba(245,197,66,.55)); }
+  .ore-row.rare .or-ic svg{ filter:drop-shadow(0 0 6px rgba(245,197,66,.45)); }
+  .block:active{ transform:scale(.94); filter:brightness(1.25); }
 
   .home-hint{ margin:0 0 14px; font-size:11.5px; color:var(--gold); text-align:center; min-height:0; }
   .home-hint:empty{ display:none; }
@@ -567,6 +570,57 @@
   .hero-meta i{ font-style:normal; font-size:11.5px; color:var(--muted); line-height:1.35; }
   .hero-cta{ font-size:10.5px; color:var(--gold); letter-spacing:.02em; }
 
+  /* ---------- explorer xp ---------- */
+  .xp-card{
+    margin:0 0 12px; padding:10px 12px;
+    border:3px solid var(--line);
+    background:
+      radial-gradient(90% 130% at 92% 0%, rgba(89,224,245,.15), transparent 62%),
+      linear-gradient(var(--panel1), var(--panel2));
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.10), 0 4px 0 var(--shadow);
+  }
+  .xp-head{ display:flex; align-items:baseline; gap:7px; margin-bottom:7px; }
+  .xp-head .xp-lv{ font-family:'Press Start 2P',monospace; font-size:11px; color:var(--gold); }
+  .xp-head .xp-lv b{ font-weight:400; }
+  .xp-head .xp-title{ flex:1 1 auto; min-width:0; font-size:12.5px; color:var(--text);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .xp-head .xp-num{ font-size:10px; color:var(--muted); white-space:nowrap; font-family:'Press Start 2P',monospace; }
+  .xp-bar{ height:10px; border:2px solid var(--line); background:#000; overflow:hidden;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.08); }
+  .xp-bar > i{ display:block; height:100%; width:0; background:linear-gradient(#8ef2ff,#1f9ec0); transition:width .3s ease-out; }
+  .xp-sub{ margin:6px 0 0; font-size:10.5px; color:var(--muted); }
+
+  /* ---------- perk shop ---------- */
+  .perk-row{
+    display:flex; align-items:center; gap:9px; padding:9px 10px; margin-bottom:8px;
+    border:3px solid var(--line); background:linear-gradient(var(--panel1), var(--panel2));
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.07), 4px 4px 0 var(--shadow);
+  }
+  .perk-row.on{ border-color:var(--cyan); }
+  .pk-ic{ flex:0 0 30px; text-align:center; font-size:20px; line-height:1; }
+  .pk-tx{ flex:1 1 auto; min-width:0; }
+  .pk-tx b{ display:block; font-size:13.5px; }
+  .pk-tx b em{ font-style:normal; font-family:'Press Start 2P',monospace; font-size:8px; color:var(--gold); margin-left:4px; }
+  .pk-tx i{ display:block; font-style:normal; font-size:10.5px; color:var(--muted); margin-top:2px; line-height:1.3; }
+  .pk-pips{ display:flex; gap:3px; margin-top:5px; }
+  .pk-pips s{ display:block; width:14px; height:6px; background:rgba(255,255,255,.13); }
+  .pk-pips s.on{ background:var(--gold); box-shadow:0 0 5px rgba(245,197,66,.7); }
+  .pk-btn{
+    flex:0 0 auto; cursor:pointer; padding:8px 6px; min-width:72px;
+    font-family:Galmuri11,sans-serif; font-size:11px; color:#2a1e00;
+    background:linear-gradient(#ffd75e,#e0a413); border:2px solid var(--line);
+    box-shadow:0 3px 0 var(--shadow);
+  }
+  .pk-btn.need{ background:linear-gradient(#5f5946,#3b372c); color:#e3cf9b; }
+  .pk-btn.max{ background:linear-gradient(var(--btn1), var(--btn2)); color:var(--muted); cursor:default; }
+  .pk-btn:active{ transform:translateY(2px); }
+  #forge-tabs{ grid-template-columns:repeat(3, 1fr); }
+
+  /* ---------- fever / special badges ---------- */
+  .combo-badge.crit{ background:linear-gradient(#ffb27a,#e0402c); color:#fff; }
+  .combo-badge.lucky{ background:linear-gradient(#b6ff9a,#22a845); color:#08210d; }
+  .mine-wall.fever{ box-shadow: inset 0 4px 0 rgba(255,255,255,.05), 0 0 0 3px var(--gold), 0 0 16px rgba(245,197,66,.55); }
+
   /* ---------- forge ---------- */
   .forge-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:2px 0 12px; }
   .forge-head .h2{ margin:0; }
@@ -686,6 +740,75 @@
   .btn.need{ background:linear-gradient(#5f5946,#3b372c); color:#e3cf9b; font-size:15px; box-shadow: inset 0 3px 0 rgba(255,255,255,.10), inset 0 -5px 0 rgba(0,0,0,.3), var(--hard); }
   #scr-bag .btn.primary{ margin-bottom:4px; }
 
+  /* ---------- sound toggle ---------- */
+  .snd-btn{
+    margin-left:auto; cursor:pointer; padding:4px 8px; font-size:13px; line-height:1;
+    color:var(--text); background:linear-gradient(var(--btn1), var(--btn2));
+    border:2px solid var(--line); box-shadow:0 2px 0 var(--shadow);
+  }
+  .snd-btn.off{ opacity:.45; }
+  .snd-btn:active{ transform:translateY(2px); }
+
+  /* ---------- boss raid ---------- */
+  .boss-panel{ display:none; margin-bottom:10px; padding:10px 11px 11px;
+    border:3px solid var(--line);
+    background:
+      radial-gradient(80% 120% at 50% 0%, rgba(255,93,108,.20), transparent 70%),
+      linear-gradient(var(--panel1), var(--panel2));
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.10), 5px 5px 0 var(--shadow);
+  }
+  .boss-panel.on{ display:block; }
+  .boss-top{ display:flex; align-items:baseline; gap:7px; margin-bottom:6px; }
+  .boss-tag{ flex:0 0 auto; font-family:'Press Start 2P',monospace; font-size:7.5px; color:#fff;
+    background:linear-gradient(#ff9a6b,#c0261c); padding:4px 5px; border:2px solid var(--line); }
+  .boss-top b{ flex:1 1 auto; min-width:0; font-size:14.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .boss-hp-num{ font-family:'Press Start 2P',monospace; font-size:8px; color:var(--gold); white-space:nowrap; }
+  .boss-stage{ position:relative; display:flex; align-items:center; justify-content:center; min-height:124px; }
+  .boss-art{ line-height:0; transform-origin:50% 100%; filter:drop-shadow(0 4px 0 rgba(0,0,0,.45)); }
+  .boss-art.hit{ animation:bossHit .34s; }
+  @keyframes bossHit{
+    0%,100%{ transform:translate(0,0) scale(1); filter:brightness(1); }
+    25%{ transform:translate(-5px,2px) scale(1.04); filter:brightness(2); }
+    55%{ transform:translate(5px,-2px) scale(.98); }
+    80%{ transform:translate(-2px,1px) scale(1.01); }
+  }
+  .boss-art.atk{ animation:bossAtk .4s; }
+  @keyframes bossAtk{
+    0%,100%{ transform:translate(0,0) scale(1); }
+    40%{ transform:translate(0,10px) scale(1.12); }
+  }
+  .boss-art.dead{ animation:bossDead .8s forwards; }
+  @keyframes bossDead{
+    0%{ filter:brightness(2.4); transform:scale(1.06); }
+    100%{ filter:brightness(.25); transform:scale(.86) rotate(8deg); opacity:.25; }
+  }
+  .boss-hpbar{ margin-top:8px; height:14px; border:3px solid var(--line); background:#000;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.08); overflow:hidden; }
+  .boss-hpbar > i{ display:block; height:100%; width:100%;
+    background:linear-gradient(#ff8a7a,#b71c12); transition:width .22s ease-out; }
+  .boss-float{ position:absolute; pointer-events:none; font-family:'Press Start 2P',monospace;
+    font-size:13px; color:#fff; text-shadow:2px 2px 0 #000, 0 0 10px rgba(255,120,90,.9);
+    animation:scoreUp .95s ease-out forwards; }
+  .boss-float.crit{ font-size:17px; color:#ffd75e; text-shadow:2px 2px 0 #a01e12, 0 0 12px rgba(255,215,94,.95); }
+  .boss-banner{
+    position:fixed; left:50%; top:34%; z-index:95; pointer-events:none;
+    transform:translate(-50%,-50%) scale(.6); opacity:0; text-align:center;
+    font-family:'Press Start 2P',monospace; font-size:19px; color:#2a1e00;
+    padding:14px 18px; background:linear-gradient(#ffe27a,#f0a819);
+    border:4px solid #05070b; box-shadow:0 8px 0 rgba(0,0,0,.45);
+  }
+  .boss-banner span{ display:block; margin-top:8px; font-family:Galmuri11,sans-serif;
+    font-size:12.5px; color:#3a2a00; line-height:1.35; }
+  .boss-banner.show{ animation:bossBanner 1.7s ease-out forwards; }
+  @keyframes bossBanner{
+    0%{ opacity:0; transform:translate(-50%,-50%) scale(.5) rotate(-6deg); }
+    18%{ opacity:1; transform:translate(-50%,-50%) scale(1.08) rotate(2deg); }
+    68%{ opacity:1; transform:translate(-50%,-50%) scale(1) rotate(0); }
+    100%{ opacity:0; transform:translate(-50%,-58%) scale(.98); }
+  }
+  .float-score.crit{ font-size:18px; color:#ffd75e; text-shadow:2px 2px 0 #a01e12, 0 0 12px rgba(255,215,94,.9); }
+  .float-score.lucky{ color:#b6ff9a; text-shadow:2px 2px 0 #0a3d16; }
+
   /* ---------- play hud hero / toast ---------- */
   .hud-hero{ flex:0 0 auto; line-height:0; }
   .toast{
@@ -751,6 +874,7 @@
     <div class="gold-strip">
       <span class="gs-l">🪙 내 골드</span>
       <span><b id="hs-gold">0</b> G</span>
+      <button class="snd-btn" id="btn-sound" aria-label="소리 켜기 / 끄기">🔊</button>
     </div>
 
     <button class="hero-card" id="btn-hero">
@@ -761,6 +885,16 @@
         <span class="hero-cta">탭해서 꾸미기 ▶</span>
       </span>
     </button>
+
+    <div class="xp-card">
+      <div class="xp-head">
+        <span class="xp-lv">Lv.<b id="xp-lv">1</b></span>
+        <span class="xp-title" id="xp-title">견습 광부</span>
+        <span class="xp-num" id="xp-num">0 / 50 XP</span>
+      </div>
+      <div class="xp-bar"><i id="xp-fill"></i></div>
+      <p class="xp-sub" id="xp-sub">다음 레벨까지 50 XP</p>
+    </div>
 
     <div class="stat-strip">
       <div><b id="hs-ore">0</b><span>보유 광물</span></div>
@@ -850,6 +984,15 @@
       </div>
       <div class="hearts" id="hearts"></div>
     </div>
+    <div class="boss-panel" id="boss-panel">
+      <div class="boss-top">
+        <span class="boss-tag">BOSS</span>
+        <b id="boss-name">거대 바위 골렘</b>
+        <span class="boss-hp-num" id="boss-hp-num">0 / 0</span>
+      </div>
+      <div class="boss-stage"><span class="boss-art" id="boss-art"></span></div>
+      <div class="boss-hpbar"><i id="boss-hp-fill"></i></div>
+    </div>
     <div class="mine-wall" id="wall"></div>
     <div class="q-card" id="q-card">
       <div class="q-tag" id="q-tag">수학</div>
@@ -876,6 +1019,7 @@
       <div class="rs-row"><span>최고 콤보</span><b id="res-combo">0</b></div>
       <div class="rs-row"><span>캔 광물</span><b id="res-ore">0</b></div>
       <div class="rs-row"><span>곡괭이 보너스</span><b id="res-pick">Lv.1 +0%</b></div>
+      <div class="rs-row"><span>탐험가 XP</span><b id="res-xp">+0 XP</b></div>
     </div>
     <div class="ore-drop" id="res-ore-list"></div>
     <div class="learned" id="res-learned"></div>
@@ -960,9 +1104,11 @@
     <div class="seg" id="forge-tabs">
       <button data-tab="pick" class="on">⛏️ 곡괭이</button>
       <button data-tab="char">🧑 내 캐릭터</button>
+      <button data-tab="perk">🌟 능력</button>
     </div>
     <div id="forge-pick"></div>
     <div id="forge-char" style="display:none"></div>
+    <div id="forge-perk" style="display:none"></div>
   </section>
 
   <!-- ============ PAUSE OVERLAY ============ -->
@@ -977,6 +1123,7 @@
     </div>
   </div>
 
+  <div class="boss-banner" id="boss-banner">BOSS DOWN!</div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 </div>
@@ -1265,7 +1412,12 @@ var K = {
   hat:'bd.char.hat',
   outfit:'bd.char.outfit',
   hats:'bd.char.unlocked',
-  outfits:'bd.char.outfitsUnlocked'
+  outfits:'bd.char.outfitsUnlocked',
+  xp:'bd.stat.xp',
+  perkHourglass:'bd.perk.hourglass',
+  perkMagnet:'bd.perk.magnet',
+  perkClover:'bd.perk.clover',
+  perkPotion:'bd.perk.potion'
 };
 function lsGet(k, d){
   try{ var v = localStorage.getItem(k); return (v === null) ? d : v; }catch(e){ return d; }
@@ -1280,12 +1432,16 @@ function numGet(k){
    2. 광물 정의 (개당 판매가)
    ========================================================= */
 var ORES = [
-  { k:'coal',    name:'석탄',      price:10,   c1:'#4a515f', c2:'#252a33', hi:'#767f90', rank:'흔함',      desc:'던전 벽에서 가장 흔히 나와요' },
-  { k:'iron',    name:'철',        price:25,   c1:'#cfd7e4', c2:'#8b93a5', hi:'#f0f5fd', rank:'흔함',      desc:'튼튼한 곡괭이와 갑옷의 재료' },
-  { k:'gold',    name:'금',        price:60,   c1:'#f5c542', c2:'#a97c0c', hi:'#ffe89a', rank:'보통',      desc:'반짝반짝, 던전의 재물' },
-  { k:'emerald', name:'에메랄드',  price:150,  c1:'#3fdc8b', c2:'#148a52', hi:'#9df7c4', rank:'희귀',      desc:'콤보를 이어야 잘 나와요' },
-  { k:'diamond', name:'다이아몬드',price:400,  c1:'#59e0f5', c2:'#127a95', hi:'#c9f8ff', rank:'매우 희귀', desc:'던전에서 가장 단단한 보석' },
-  { k:'abyss',   name:'심연석',    price:1000, c1:'#9a6cc4', c2:'#4a2b66', hi:'#dcb9f7', rank:'전설',      desc:'깊은 던전의 보랏빛 결정' }
+  { k:'coal',    name:'석탄',      price:10,   c1:'#4a515f', c2:'#252a33', hi:'#767f90', rank:'흔함',      xp:2,  desc:'던전 벽에서 가장 흔히 나와요' },
+  { k:'iron',    name:'철',        price:25,   c1:'#cfd7e4', c2:'#8b93a5', hi:'#f0f5fd', rank:'흔함',      xp:3,  desc:'튼튼한 곡괭이와 갑옷의 재료' },
+  { k:'gold',    name:'금',        price:60,   c1:'#f5c542', c2:'#a97c0c', hi:'#ffe89a', rank:'보통',      xp:5,  desc:'반짝반짝, 던전의 재물' },
+  { k:'emerald', name:'에메랄드',  price:150,  c1:'#3fdc8b', c2:'#148a52', hi:'#9df7c4', rank:'희귀',      xp:8,  desc:'콤보를 이어야 잘 나와요' },
+  { k:'diamond', name:'다이아몬드',price:400,  c1:'#59e0f5', c2:'#127a95', hi:'#c9f8ff', rank:'매우 희귀', xp:12, desc:'던전에서 가장 단단한 보석' },
+  { k:'abyss',   name:'심연석',    price:1000, c1:'#9a6cc4', c2:'#4a2b66', hi:'#dcb9f7', rank:'전설',      xp:18, desc:'깊은 던전의 보랏빛 결정' },
+  { k:'orichal', name:'오리할콘',  price:6000, c1:'#ff9a4d', c2:'#8a3d0c', hi:'#ffd9a8', rank:'신화',      xp:26, desc:'별빛 곡괭이부터 캐지는 신화 금속' },
+  { k:'mithril', name:'미스릴',    price:20000,c1:'#b8e6ff', c2:'#2f6f9c', hi:'#f0faff', rank:'전설급',    xp:36, desc:'가볍고 단단한 은빛 합금' },
+  { k:'stardust',name:'스타더스트',price:60000,c1:'#ffd75e', c2:'#9a6a00', hi:'#fffbd0', rank:'천상',      xp:50, desc:'별이 부서진 가루가 결정이 됐어요' },
+  { k:'chronos', name:'크로노스 크리스탈', price:250000, c1:'#8ef2ff', c2:'#2a4a8a', hi:'#ffffff', rank:'시간', xp:80, desc:'시간이 굳어 만들어진 궁극의 결정' }
 ];
 var ORE_BY_KEY = {};
 ORES.forEach(function(o){ ORE_BY_KEY[o.k] = o; });
@@ -1374,23 +1530,51 @@ function addOresToSave(map){
    ========================================================= */
 var PICKAXES = [
   { lv:1, name:'나무 곡괭이', cost:0,    bonus:0,  head:'#c08a3e', up:'흔한 광물 위주',
-    table:{ coal:50, iron:30, gold:14, emerald:5, diamond:1, abyss:0 } },
+    table:{ coal:50, iron:30, gold:14, emerald:5, diamond:1, abyss:0, orichal:0, mithril:0, stardust:0, chronos:0 } },
   { lv:2, name:'돌 곡괭이', cost:80,     bonus:10, head:'#8f97a6', up:'철·금 확률↑',
-    table:{ coal:38, iron:28, gold:22, emerald:8, diamond:3, abyss:1 } },
+    table:{ coal:38, iron:28, gold:22, emerald:8, diamond:3, abyss:1, orichal:0, mithril:0, stardust:0, chronos:0 } },
   { lv:3, name:'철 곡괭이', cost:250,    bonus:20, head:'#dfe6f2', up:'금·에메랄드 확률↑',
-    table:{ coal:24, iron:24, gold:26, emerald:16, diamond:7, abyss:3 } },
+    table:{ coal:24, iron:24, gold:26, emerald:16, diamond:7, abyss:3, orichal:0, mithril:0, stardust:0, chronos:0 } },
   { lv:4, name:'황금 곡괭이', cost:700,  bonus:35, head:'#f5c542', up:'에메랄드·다이아 확률↑',
-    table:{ coal:14, iron:18, gold:24, emerald:22, diamond:15, abyss:7 } },
+    table:{ coal:14, iron:18, gold:24, emerald:22, diamond:15, abyss:7, orichal:0, mithril:0, stardust:0, chronos:0 } },
   { lv:5, name:'다이아 곡괭이', cost:1800, bonus:50, head:'#59e0f5', up:'다이아·심연석 확률↑',
-    table:{ coal:8, iron:12, gold:18, emerald:22, diamond:24, abyss:16 } },
+    table:{ coal:8, iron:12, gold:18, emerald:22, diamond:24, abyss:16, orichal:0, mithril:0, stardust:0, chronos:0 } },
   { lv:6, name:'심연의 마스터', cost:4500, bonus:80, head:'#b07cf0', up:'희귀·전설 대폭↑',
-    table:{ coal:4, iron:6, gold:12, emerald:20, diamond:28, abyss:30 } }
+    table:{ coal:4, iron:6, gold:12, emerald:20, diamond:28, abyss:30, orichal:0, mithril:0, stardust:0, chronos:0 } },
+  { lv:7, name:'별빛 곡괭이', cost:180000, bonus:110, crit:5, lucky:4, head:'#cfe3ff', glow:'#9fd8ff', up:'신화 광물 등장',
+    table:{ coal:2, iron:4, gold:8, emerald:16, diamond:24, abyss:28, orichal:12, mithril:5, stardust:1, chronos:0 } },
+  { lv:8, name:'은하수 곡괭이', cost:260000, bonus:145, crit:6, lucky:5, head:'#9b7cf0', glow:'#a78bfa', up:'전설·신화 확률↑',
+    table:{ coal:1, iron:3, gold:6, emerald:14, diamond:22, abyss:26, orichal:16, mithril:8, stardust:3, chronos:1 } },
+  { lv:9, name:'드래곤 슬레이어', cost:380000, bonus:185, crit:7, lucky:6, head:'#ff7b3d', glow:'#ff9f6b', up:'용의 힘으로 캐기',
+    table:{ coal:0, iron:2, gold:5, emerald:12, diamond:20, abyss:24, orichal:18, mithril:11, stardust:6, chronos:2 } },
+  { lv:10, name:'시간의 지배자', cost:520000, bonus:230, crit:8, lucky:6, head:'#6ee7ff', glow:'#67e8f9', up:'시간의 결정 노림',
+    table:{ coal:0, iron:1, gold:4, emerald:10, diamond:18, abyss:22, orichal:20, mithril:13, stardust:9, chronos:3 } },
+  { lv:11, name:'성운 곡괭이', cost:700000, bonus:285, crit:9, lucky:7, head:'#d78bff', glow:'#e879f9', up:'천상 광물 확률↑',
+    table:{ coal:0, iron:0, gold:3, emerald:8, diamond:16, abyss:20, orichal:22, mithril:15, stardust:12, chronos:4 } },
+  { lv:12, name:'유성 곡괭이', cost:900000, bonus:350, crit:10, lucky:8, head:'#ff5ea8', glow:'#fb7185', up:'유성급 채굴',
+    table:{ coal:0, iron:0, gold:2, emerald:6, diamond:14, abyss:18, orichal:23, mithril:17, stardust:15, chronos:5 } },
+  { lv:13, name:'태초의 곡괭이', cost:1150000, bonus:425, crit:11, lucky:8, head:'#52ffb8', glow:'#34d399', up:'태초의 기운',
+    table:{ coal:0, iron:0, gold:1, emerald:5, diamond:12, abyss:16, orichal:24, mithril:18, stardust:18, chronos:6 } },
+  { lv:14, name:'천공의 곡괭이', cost:1450000, bonus:510, crit:12, lucky:9, head:'#ffe27a', glow:'#facc15', up:'모든 상위 광물↑',
+    table:{ coal:0, iron:0, gold:0, emerald:4, diamond:10, abyss:14, orichal:25, mithril:19, stardust:21, chronos:7 } },
+  { lv:15, name:'세계수의 곡괭이', cost:1800000, bonus:610, crit:13, lucky:10, head:'#a3ff6e', glow:'#86efac', up:'세계수의 축복',
+    table:{ coal:0, iron:0, gold:0, emerald:3, diamond:8, abyss:12, orichal:25, mithril:20, stardust:24, chronos:8 } },
+  { lv:16, name:'심연을 여는 자', cost:2200000, bonus:730, crit:14, lucky:10, head:'#7c5cff', glow:'#818cf8', up:'심연의 문을 열다',
+    table:{ coal:0, iron:0, gold:0, emerald:2, diamond:6, abyss:10, orichal:25, mithril:21, stardust:27, chronos:9 } },
+  { lv:17, name:'빛의 심판자', cost:2700000, bonus:870, crit:16, lucky:11, head:'#fff6a8', glow:'#fde68a', up:'빛으로 벽을 가른다',
+    table:{ coal:0, iron:0, gold:0, emerald:1, diamond:5, abyss:8, orichal:25, mithril:22, stardust:29, chronos:10 } },
+  { lv:18, name:'차원의 개척자', cost:3200000, bonus:1030, crit:18, lucky:12, head:'#ff8de0', glow:'#f472b6', up:'신화 이상 70%↑',
+    table:{ coal:0, iron:0, gold:0, emerald:0, diamond:4, abyss:7, orichal:24, mithril:23, stardust:31, chronos:11 } },
+  { lv:19, name:'시간 너머의 곡괭이', cost:3800000, bonus:1220, crit:20, lucky:13, head:'#7ef9ff', glow:'#22d3ee', up:'차원의 문을 넘다',
+    table:{ coal:0, iron:0, gold:0, emerald:0, diamond:3, abyss:5, orichal:24, mithril:24, stardust:32, chronos:12 } },
+  { lv:20, name:'우주의 창조자', cost:4500000, bonus:1500, crit:25, lucky:15, head:'#ffffff', glow:'#f5c542', up:'모든 광물 최고 등급',
+    table:{ coal:0, iron:0, gold:0, emerald:0, diamond:2, abyss:4, orichal:22, mithril:24, stardust:34, chronos:14 } }
 ];
 function pickLv(){
   var lv = numGet(K.pick);
   if(!lv) lv = 1;
   if(lv < 1) lv = 1;
-  if(lv > 6) lv = 6;
+  if(lv > PICKAXES.length) lv = PICKAXES.length;
   return lv;
 }
 function pickCur(){ return PICKAXES[pickLv()-1]; }
@@ -1450,7 +1634,88 @@ var HATS = [
       '..HHMHHMHH..',
       '............'
     ],
-    colors:function(){ return { H:'#f5c542', M:'#e04848' }; } }
+    colors:function(){ return { H:'#f5c542', M:'#e04848' }; } },
+  /* --- v3 추가: 고가 모자 10종 --- */
+  { k:'dragon', name:'드래곤 뿔', price:18000, desc:'용의 뿔을 그대로 쓴 투구',
+    art:[
+      '..T......T..',
+      '..HT....TH..',
+      '.HHH....HHH.',
+      '............'
+    ],
+    colors:function(){ return { H:'#c9302c', T:'#ffd75e' }; } },
+  { k:'pirate', name:'해적 선장 모자', price:30000, desc:'해골 표식이 달린 삼각 모자',
+    art:[
+      '..HHH..HHH..',
+      '.HHHWWWHHHH.',
+      '..HHHHHHHH..',
+      '............'
+    ],
+    colors:function(){ return { H:'#17141f', W:'#f2f2f2' }; } },
+  { k:'astro', name:'우주 헬멧', price:40000, desc:'은하를 건너는 유리 헬멧',
+    art:[
+      '...HHHHHH...',
+      '..HHHHHHHH..',
+      '.HHHVVVVHHH.',
+      '.HHVVVVVVHH.'
+    ],
+    colors:function(){ return { H:'#dfe6f2', V:'#0d2a3a' }; } },
+  { k:'ninja', name:'닌자 두건', price:60000, desc:'눈만 내놓은 검은 두건',
+    art:[
+      '..HHHHHHHH..',
+      '.HHRRRRRRHH.',
+      '.HHHHHHHHHH.',
+      '............'
+    ],
+    colors:function(){ return { H:'#1c1f28', R:'#c0392b' }; } },
+  { k:'halo', name:'천사의 링', price:90000, desc:'머리 위에 떠 있는 빛의 고리',
+    art:[
+      '....LLLL....',
+      '..LL....LL..',
+      '............',
+      '............'
+    ],
+    colors:function(){ return { L:'#ffe27a' }; } },
+  { k:'neon', name:'네온 바이저', price:160000, desc:'형광빛이 흐르는 전자 바이저',
+    art:[
+      '............',
+      '..HHHHHHHH..',
+      '..LLLLLLLL..',
+      '............'
+    ],
+    colors:function(){ return { H:'#2b3450', L:'#00f0ff' }; } },
+  { k:'thunder', name:'번개 왕관', price:250000, desc:'번개가 튀는 뾰족 왕관',
+    art:[
+      '.C.C.CC.C.C.',
+      '.CCCCCCCCCC.',
+      '..CCLLLLCC..',
+      '............'
+    ],
+    colors:function(){ return { C:'#f5c542', L:'#fff6c0' }; } },
+  { k:'phoenix', name:'불사조 관', price:600000, desc:'불꽃 깃이 살아 있는 관',
+    art:[
+      '.F..F..F..F.',
+      '.FFFFFFFFFF.',
+      '..FOOOOOOF..',
+      '............'
+    ],
+    colors:function(){ return { F:'#ff7b3d', O:'#ffd75e' }; } },
+  { k:'void', name:'심연의 왕관', price:1200000, desc:'어둠이 스며든 보랏빛 왕관',
+    art:[
+      '.V..V..V..V.',
+      '.VVVVVVVVVV.',
+      '.VPVVVVVVPV.',
+      '............'
+    ],
+    colors:function(){ return { V:'#3a2b5c', P:'#b07cf0' }; } },
+  { k:'chrono', name:'시간의 관', price:2500000, desc:'시간이 멈춘 자에게 주는 관',
+    art:[
+      '.T..T..T..T.',
+      '.TTTTTTTTTT.',
+      '.TCCTTTTCCT.',
+      '............'
+    ],
+    colors:function(){ return { T:'#59e0f5', C:'#ffffff' }; } }
 ];
 function hatByKey(k){
   for(var i=0;i<HATS.length;i++){ if(HATS[i].k === k) return HATS[i]; }
@@ -1530,6 +1795,177 @@ var OUTFITS = [
       'CCCCCCCCCCCC',
       'CCCCCCCCCCCC',
       'CCC.CC.CC.CC'
+    ] },
+  /* --- v3 추가: 고가 옷·갑옷 10종 --- */
+  { k:'dragonkn', name:'용기사 갑옷', price:35000, desc:'용비늘을 두른 붉은 판금',
+    c1:'#b23a2e', c2:'#ffd75e', c3:'#3a1f1a', c4:'#141010', c5:'#7a1f16',
+    front:[
+      '..OOOOOOOO..',
+      '.OSOOOOSOOO.',
+      '.OOO.AA.OOO.',
+      '.OOOOOOOOOO.',
+      '..OOOOOOOO..',
+      '..DD....DD..',
+      '..DD....DD..',
+      '..BB....BB..'
+    ], back:null },
+  { k:'piratec', name:'해적 코트', price:45000, desc:'금단추가 달린 긴 해적 코트',
+    c1:'#5a3a24', c2:'#c9a227', c3:'#2a1c14', c4:'#14100c',
+    front:[
+      '..OOOOOOOO..',
+      '.OOOOOOOOOO.',
+      '.OOO.AA.OOO.',
+      '.OOOOOOOOOO.',
+      'OOOOFFFFOOOO',
+      'OOOOOOOOOOOO',
+      '.OO......OO.',
+      '............'
+    ], back:null },
+  { k:'galaxy', name:'은하 망토', price:80000, desc:'별이 흐르는 남색 망토',
+    c1:'#2c3f8f', c2:'#9fd8ff', cloak:'#1b2a6b', c5:'#e8f4ff',
+    front:[
+      '..OOFOOOOO..',
+      '.OOOOOOOOOO.',
+      '.OOO.AA.OOO.',
+      '.OOFOOOOFOO.',
+      '..OOOOOOOO..',
+      '............',
+      '............',
+      '............'
+    ],
+    back:[
+      '.CCCCCCCCCC.',
+      'CCCCCCWCCCCC',
+      'CCCCCCCCCCCC',
+      'CCWCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCWCCC',
+      'CCCCCCCCCCCC',
+      'CCC.CC.CC.CC'
+    ] },
+  { k:'ninjas', name:'닌자 복장', price:100000, desc:'어둠에 녹아드는 닌자 옷',
+    c1:'#1c1f28', c2:'#c0392b', c3:'#14161c', c4:'#0a0b0f', cloak:'#c0392b',
+    front:[
+      '..OOOOOOOO..',
+      '.OOOOOOOOOO.',
+      '.OAO.AA.OAO.',
+      '.OOOOOOOOOO.',
+      '..OOOOOOOO..',
+      '..DD....DD..',
+      '..DD....DD..',
+      '..BB....BB..'
+    ],
+    back:[
+      '...........C',
+      '..........CC',
+      '.........CC.',
+      '........CC..',
+      '.......CC...',
+      '......CC....',
+      '.....CC.....',
+      '............'
+    ] },
+  { k:'cyber', name:'사이버 슈트', price:180000, desc:'네온 회로가 흐르는 전투복',
+    c1:'#243b55', c2:'#00f0ff', c3:'#1a2233', c4:'#0b0f18', c5:'#ff3df0',
+    front:[
+      '..OOOOOOOO..',
+      '.OOAOOOOAOO.',
+      '.OOO.AA.OOO.',
+      '.OOOOOOOOOO.',
+      '..OOOOOOOO..',
+      '..DD....DD..',
+      '..AD....DA..',
+      '..BB....BB..'
+    ], back:null },
+  { k:'paladin', name:'황금 성기사 갑옷', price:400000, desc:'성광이 감도는 황금 판금',
+    c1:'#e8b422', c2:'#8a6410', c3:'#6b4e0d', c4:'#2a1e00', c5:'#ffffff',
+    front:[
+      '.OFOOOOOOFO.',
+      '.OOFFFFFFOO.',
+      '.OOO.FF.OOO.',
+      '.OOOOOOOOOO.',
+      '..OOOOOOOO..',
+      '..AA....AA..',
+      '..AA....AA..',
+      '..BB....BB..'
+    ], back:null },
+  { k:'abyssl', name:'심연의 제왕 갑옷', price:900000, desc:'심연빛 수정이 박힌 흑갑옷',
+    c1:'#2c1f4a', c2:'#b07cf0', c3:'#1a1230', c4:'#0b0816', c5:'#6ee7ff', cloak:'#150c28',
+    front:[
+      '..OOOOOOOO..',
+      '.OFOOOOOOFO.',
+      '.OOO.AA.OOO.',
+      '.OOOOOOOOOO.',
+      '..OOOOOOOO..',
+      '..DD....DD..',
+      '..DD....DD..',
+      '..BB....BB..'
+    ],
+    back:[
+      '.CCCCCCCCCC.',
+      'CCCCCCCCCCCC',
+      'CCFCCCCCCFCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCC.CC.CC.CC'
+    ] },
+  { k:'celest', name:'천상의 예복', price:1800000, desc:'구름처럼 가벼운 빛의 예복',
+    c1:'#f3f7ff', c2:'#ffe27a', c3:'#b8c6e0', c4:'#7a8aa8', c5:'#ffd75e',
+    front:[
+      '..OOOOOOOO..',
+      '.OOOOOOOOOO.',
+      '.OOO.AA.OOO.',
+      '.OOOOOOOOOO.',
+      '.OOOFFFFOOO.',
+      '.OOOOOOOOOO.',
+      'OOOOOOOOOOOO',
+      'OOOOOOOOOOOO'
+    ], back:null },
+  { k:'nebula', name:'성운의 갑주', price:3000000, desc:'성운이 휘도는 우주 갑주',
+    c1:'#3b1f6e', c2:'#ff5ea8', c3:'#241343', c4:'#120a22', c5:'#9fd8ff', cloak:'#1a0f33',
+    front:[
+      '..OOOOOOOO..',
+      '.OOOOOOOOOO.',
+      '.OOO.AA.OOO.',
+      '.OOOOOOOOOO.',
+      '..OOOOOOOO..',
+      '..FF....FF..',
+      '..FF....FF..',
+      '..BB....BB..'
+    ],
+    back:[
+      '.CCCCCCCCCC.',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCWCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCWCCCCC',
+      'CCCCCCCCCCCC',
+      'CCC.CC.CC.CC'
+    ] },
+  { k:'voidk', name:'차원의 군주 갑주', price:5000000, desc:'차원이 찢어진 궁극의 갑주',
+    c1:'#232338', c2:'#7c5cff', c3:'#15152a', c4:'#08080f', c5:'#ff3df0', cloak:'#0e0e1c',
+    front:[
+      '..OOOOOOOO..',
+      '.OFOOOOOOFO.',
+      '.OOO.AA.OOO.',
+      '.OOOOOOOOOO.',
+      '..OOOOOOOO..',
+      '..DD....DD..',
+      '..DD....DD..',
+      '..BB....BB..'
+    ],
+    back:[
+      '.CCCCCCCCCC.',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCCCCCCC',
+      'CCCCCCC.CCCC',
+      'CC.CC..CC.CC'
     ] }
 ];
 function outfitByKey(k){
@@ -1582,11 +2018,12 @@ function pixRect(map, colors, dx, dy){
 
 function heroSVG(themeKey, hatKey, outfitKey, lv, height, extraClass, noPick){
   var th = themeByKey(themeKey), hat = hatByKey(hatKey), of = outfitByKey(outfitKey);
-  var pl = PICKAXES[Math.min(6, Math.max(1, lv || 1)) - 1];
+  var pl = PICKAXES[Math.min(PICKAXES.length, Math.max(1, lv || 1)) - 1];
   var body = { X:th.skin, e:'#20212c', Y:th.armor, A:th.accent, Z:th.pants, B:th.boots };
   var vbW = noPick ? 12 : 21;
+  var glow = pl.glow ? ' style="filter:drop-shadow(0 0 4px '+pl.glow+') drop-shadow(0 0 8px '+pl.glow+')"' : '';
   var s = '<svg viewBox="0 0 '+vbW+' 13" width="'+Math.round(height*vbW/13)+'" height="'+height+
-          '" shape-rendering="crispEdges" aria-hidden="true" class="pixhero'+(extraClass?(' '+extraClass):'')+'">';
+          '" shape-rendering="crispEdges" aria-hidden="true"'+glow+' class="pixhero'+(extraClass?(' '+extraClass):'')+'">';
   if(of.back) s += pixRect(of.back, { C:of.cloak || '#241a3d' }, 0, 5);
   s += pixRect(HERO_BODY, body, 0, 0);
   if(of.front){
@@ -1638,7 +2075,22 @@ var SFX = {
   coin:  function(){ tone(1180, .06, 'square', .05, 0); tone(1560, .09, 'square', .045, .06); },
   forge: function(){ tone(300, .10, 'square', .06, 0); tone(600, .12, 'square', .05, .1); tone(900, .18, 'square', .05, .22); },
   win:   function(){ [523,659,784,1046].forEach(function(f,i){ tone(f, .14, 'square', .06, i*0.1); }); },
-  lose:  function(){ [440,349,262].forEach(function(f,i){ tone(f, .18, 'triangle', .06, i*0.12); }); }
+  lose:  function(){ [440,349,262].forEach(function(f,i){ tone(f, .18, 'triangle', .06, i*0.12); }); },
+  /* --- 확장: 타격 · 희귀 · 크리티컬 · 팡파레 --- */
+  hit:     function(){ tone(150, .05, 'square', .06, 0); tone(95, .08, 'sawtooth', .05, .03); },
+  rare:    function(){ tone(1568, .07, 'triangle', .05, 0); tone(2093, .11, 'triangle', .045, .07); },
+  crit:    function(){ [880,1320,1760].forEach(function(f,i){ tone(f, .07, 'square', .05, i*0.04); }); },
+  lucky:   function(){ [1046,1318,1568,2093].forEach(function(f,i){ tone(f, .07, 'triangle', .05, i*0.06); }); },
+  levelup: function(){ [523,659,784,1046,1318,1568].forEach(function(f,i){ tone(f, .13, 'square', .055, i*0.09); }); },
+  fanfare: function(){ [392,523,659,784,1046,1318].forEach(function(f,i){ tone(f, .16, 'square', .06, i*0.1); }); tone(1568, .45, 'triangle', .05, .62); },
+  boss:    function(){ tone(70, .5, 'sawtooth', .07, 0); tone(105, .45, 'square', .05, .1); },
+  buy:     function(){ [784,988,1175].forEach(function(f,i){ tone(f, .09, 'square', .05, i*0.07); }); },
+  oreFor:  function(k){
+    var o = ORE_BY_KEY[k];
+    if(o && o.price >= 1000) SFX.rare();
+    else if(o && o.price >= 150) SFX.ore();
+    else SFX.break();
+  }
 };
 
 /* =========================================================
@@ -1647,6 +2099,272 @@ var SFX = {
 function goldGet(){ return numGet(K.gold); }
 function goldSet(v){ lsSet(K.gold, Math.max(0, Math.round(v))); }
 function goldAdd(v){ goldSet(goldGet() + v); }
+
+/* =========================================================
+   5-1. 탐험가 경험치 · 영구 능력 · 보스 레이드
+   ========================================================= */
+var LEGACY_XP_PER_MINE = 8;          /* 예전 세이브: 캔 광물 1개당 8 XP로 환산 */
+var XP_BASE = 50, XP_GROWTH = 1.28;  /* Lv.1→2 = 50XP, 이후 1.28배씩 */
+function xpNeed(lv){ return Math.round(XP_BASE * Math.pow(XP_GROWTH, lv - 1)); }
+function xpTotal(){ return numGet(K.xp); }
+function xpAdd(n){ if(n > 0) lsSet(K.xp, xpTotal() + Math.round(n)); }
+function xpState(total){
+  var lv = 1, rest = Math.max(0, Math.round(total || 0)), guard = 0;
+  while(guard < 300 && rest >= xpNeed(lv)){ rest -= xpNeed(lv); lv++; guard++; }
+  return { lv:lv, into:rest, need:xpNeed(lv) };
+}
+function explorerLv(){ return xpState(xpTotal()).lv; }
+function explorerBonusPct(){ return Math.min(30, explorerLv() - 1); }
+var EXPLORER_TITLES = [
+  [1,'견습 광부'], [3,'숙련 광부'], [5,'던전 탐험가'], [8,'광물 수집가'],
+  [10,'심연 탐험가'], [13,'유물 사냥꾼'], [16,'차원 채굴자'], [19,'전설의 채굴왕'],
+  [22,'우주의 개척자'], [25,'신화의 지배자']
+];
+function explorerTitle(lv){
+  var name = EXPLORER_TITLES[0][1];
+  for(var i=0;i<EXPLORER_TITLES.length;i++){ if(lv >= EXPLORER_TITLES[i][0]) name = EXPLORER_TITLES[i][1]; }
+  return name;
+}
+function migrateXp(){
+  if(lsGet(K.xp, null) === null){ lsSet(K.xp, oreTotalMined() * LEGACY_XP_PER_MINE); }
+}
+
+/* 영구 능력 — 골드로 사는 패시브 */
+var PERKS = [
+  { k:'hourglass', sk:'bd.perk.hourglass', icon:'⏳', name:'모래시계', max:5,
+    desc:'혼자 탐험 제한 시간이 늘어나요',
+    prices:[30000, 80000, 180000, 380000, 700000],
+    now:function(lv){ return '+'+ (lv*3) +'초 (60초 → '+(60 + lv*3)+'초)'; } },
+  { k:'magnet', sk:'bd.perk.magnet', icon:'🧲', name:'황금 자석', max:5,
+    desc:'광물을 팔 때 골드를 더 받아요',
+    prices:[25000, 70000, 160000, 340000, 650000],
+    now:function(lv){ return '판매 골드 +'+ (lv*15) +'%'; } },
+  { k:'clover', sk:'bd.perk.clover', icon:'🍀', name:'행운의 네잎클로버', max:5,
+    desc:'상위 광물 확률과 크리티컬 확률이 올라요',
+    prices:[40000, 100000, 220000, 450000, 800000],
+    now:function(lv){ return '상위 광물 +'+ (lv*8) +'% · 크리티컬 +'+ (lv*2) +'%p'; } },
+  { k:'potion', sk:'bd.perk.potion', icon:'❤️', name:'생명의 물약', max:2,
+    desc:'던전에 들어갈 때 하트가 늘어나요',
+    prices:[200000, 800000],
+    now:function(lv){ return '시작 하트 '+(3+lv)+'개'; } }
+];
+function perkByKey(k){ for(var i=0;i<PERKS.length;i++){ if(PERKS[i].k === k) return PERKS[i]; } return PERKS[0]; }
+function perkLv(k){
+  var p = perkByKey(k), v = numGet(p.sk);
+  if(!isFinite(v) || v < 0) v = 0;
+  if(v > p.max) v = p.max;
+  return v;
+}
+function heartsMax(){ return 3 + perkLv('potion'); }
+function soloTime(){ return 60000 + 3000 * perkLv('hourglass'); }
+function critPct(){ return (pickCur().crit || 0) + perkLv('clover') * 2; }
+function luckyPct(){ return (pickCur().lucky || 0) + perkLv('clover') * 2; }
+function oreXp(k){ var o = ORE_BY_KEY[k]; return o ? (o.xp || 2) : 2; }
+function questXp(){ return (state.run && state.run.level === 'g5') ? 18 : 12; }
+function comboMult(c){ return c >= 15 ? 6 : c >= 11 ? 5 : c >= 8 ? 4 : c >= 5 ? 3 : c >= 3 ? 2 : 1; }
+function sellPrice(o){ return Math.round(o.price * (1 + 0.15 * perkLv('magnet'))); }
+
+/* --- 보스 픽셀 아트 --- */
+var BOSS_ART_GOLEM = [
+  '...XXXXXXXX...',
+  '..XXXXXXXXXX..',
+  '..XXeXXXXeXX..',
+  '..XXXXXXXXXX..',
+  '.XXXXXXXXXXXX.',
+  'XXXXXXXXXXXXXX',
+  'XXDXXXXXXXXDXX',
+  'XXXXXXXXXXXXXX',
+  '.XXXXXXXXXXXX.',
+  '..XXXXXXXXXX..',
+  '..XXX....XXX..',
+  '..XXX....XXX..'
+];
+var BOSS_ART_DRAGON = [
+  'X....XXXX....X',
+  'XX..XXXXXX..XX',
+  'XXX.XXXXXX.XXX',
+  '.XXXXXXXXXXXX.',
+  '.XXeXXXXXXeXX.',
+  '.XXXXXeeXXXXX.',
+  '..XWXWXWXWXX..',
+  '..XXXXXXXXXX..',
+  '...XXXXXXXX...',
+  '...XXXXXXX....',
+  '....XXXXXX....',
+  '.....XXXX.....'
+];
+var BOSS_ART_TITAN = [
+  '..X..X..X..X..',
+  '.XXX.XX.XX.XXX',
+  'XXXXXXXXXXXXXX',
+  'XXLXXXXXXXXLXX',
+  'XXeXXXXXXXXeXX',
+  'XXXXXXXXXXXXXX',
+  '.XXXXXXXXXXXX.',
+  '..XXXXXXXXXX..',
+  '..XXXXXXXXXX..',
+  '..XXX....XXX..',
+  '..XXX....XXX..',
+  '..LLL....LLL..'
+];
+var BOSS_ART_DEMON = [
+  'X..XXXXXXXX..X',
+  'XX.XXXXXXXX.XX',
+  'XXXXXXXXXXXXXX',
+  '.XXeXXXXXXeXX.',
+  '.XXXXXXXXXXXX.',
+  '..XWXWXWXWXX..',
+  '...XXXXXXXX...',
+  '..XXXXXXXXXX..',
+  '.XXXXXXXXXXXX.',
+  'XXXXXXXXXXXXXX',
+  'XX.XXX..XXX.XX',
+  'X...XX..XX...X'
+];
+var BOSSES = [
+  { name:'거대 바위 골렘',      map:BOSS_ART_GOLEM, colors:{ X:'#7a8496', D:'#3f4652', e:'#ffd75e' } },
+  { name:'용암 드래곤',        map:BOSS_ART_DRAGON, colors:{ X:'#c0392b', W:'#fff3a8', e:'#ffd75e' } },
+  { name:'다이아몬드 타이탄',  map:BOSS_ART_TITAN, colors:{ X:'#59e0f5', L:'#c9f8ff', e:'#ffffff' } },
+  { name:'심연의 마왕',        map:BOSS_ART_DEMON, colors:{ X:'#4a2b66', W:'#dcb9f7', e:'#ff5d6c' } }
+];
+function bossPlayNo(){ return numGet(K.games) + 1; }
+function makeBoss(playNo){
+  var num = Math.floor(playNo / 5);
+  var tier = Math.floor((num - 1) / BOSSES.length);
+  var def = BOSSES[(num - 1) % BOSSES.length];
+  var segs = Math.min(7, 5 + Math.floor((pickLv() - 1) / 5) + tier);
+  var hp = segs * 600 + tier * 300;
+  return {
+    name:def.name, map:def.map, colors:def.colors, num:num, tier:tier,
+    segs:segs, hp:hp, max:hp, playNo:playNo, down:false,
+    gold: 18000 + num * 2500,
+    xpBonus: 220 + num * 60
+  };
+}
+function bossSVG(b, h){
+  var map = b.map, w = map[0].length, rows = map.length, out = '';
+  for(var y=0;y<rows;y++){
+    for(var x=0;x<w;x++){
+      var c = map[y].charAt(x);
+      if(c !== '.' && b.colors[c]) out += '<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+b.colors[c]+'"/>';
+    }
+  }
+  return '<svg viewBox="0 0 '+w+' '+rows+'" width="'+Math.round(h*w/rows)+'" height="'+h+'" shape-rendering="crispEdges" aria-hidden="true">'+out+'</svg>';
+}
+function drawBossArt(){
+  var b = state.run && state.run.boss, el = $('#boss-art');
+  if(!b || !el) return;
+  el.innerHTML = bossSVG(b, 120);
+}
+function paintBoss(){
+  var b = state.run && state.run.boss;
+  if(!b) return;
+  var nm = $('#boss-name'), num = $('#boss-hp-num'), fill = $('#boss-hp-fill');
+  if(nm) nm.textContent = b.name;
+  if(num) num.textContent = comma(Math.max(0, b.hp)) + ' / ' + comma(b.max);
+  if(fill) fill.style.width = Math.max(0, b.hp / b.max) * 100 + '%';
+}
+var bannerTimer = null;
+function bossBanner(main, sub){
+  var el = $('#boss-banner');
+  if(!el) return;
+  el.innerHTML = main + (sub ? '<span>' + sub + '</span>' : '');
+  el.classList.remove('show');
+  void el.offsetWidth;
+  el.classList.add('show');
+  if(bannerTimer) clearTimeout(bannerTimer);
+  bannerTimer = setTimeout(function(){ el.classList.remove('show'); }, 1750);
+}
+function floatBossText(text, cls){
+  var stage = document.querySelector('.boss-stage');
+  if(!stage) return;
+  var el = document.createElement('div');
+  el.className = 'boss-float' + (cls ? ' ' + cls : '');
+  el.textContent = text;
+  el.style.left = (32 + Math.random() * 36) + '%';
+  el.style.top = (24 + Math.random() * 22) + '%';
+  stage.appendChild(el);
+  setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 980);
+}
+function burstBoss(){
+  var stage = document.querySelector('.boss-stage');
+  if(!stage) return;
+  var colors = ['#ffd75e','#ff5d6c','#8ef2ff','#b6ff9a','#ff9a6b'];
+  for(var i=0;i<24;i++){
+    var sh = document.createElement('i');
+    sh.className = 'shard';
+    sh.style.background = colors[i % colors.length];
+    var ang = Math.random() * Math.PI * 2, dist = 40 + Math.random() * 86;
+    sh.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
+    sh.style.setProperty('--dy', Math.sin(ang) * dist + 'px');
+    sh.style.left = (28 + Math.random() * 44) + '%';
+    sh.style.top = (26 + Math.random() * 44) + '%';
+    var sz = 3 + Math.round(Math.random() * 4);
+    sh.style.width = sz + 'px';
+    sh.style.height = sz + 'px';
+    stage.appendChild(sh);
+    (function(node){ setTimeout(function(){ if(node.parentNode) node.parentNode.removeChild(node); }, 720); })(sh);
+  }
+}
+function bossDamage(mult, crit){
+  var base = 120 + pickCur().bonus * 1.6;
+  return Math.round(base * mult * (1 + explorerBonusPct() / 200) * (crit ? 2 : 1));
+}
+function hitBoss(dmg, crit){
+  var b = state.run.boss;
+  if(!b || b.down) return;
+  b.hp = Math.max(0, b.hp - dmg);
+  paintBoss();
+  var art = $('#boss-art');
+  if(art){ art.classList.remove('hit'); void art.offsetWidth; art.classList.add('hit'); }
+  floatBossText('-' + comma(dmg) + (crit ? '!' : ''), crit ? 'crit' : '');
+  if(crit) SFX.crit(); else SFX.hit();
+  if(b.hp <= 0) bossDown();
+}
+function bossAttack(){
+  var art = $('#boss-art');
+  if(art){ art.classList.remove('atk'); void art.offsetWidth; art.classList.add('atk'); }
+  shakeScreen();
+  SFX.hit();
+}
+function bossDown(){
+  var b = state.run.boss;
+  if(!b || b.down) return;
+  b.down = true;
+  stopTimer();
+  var art = $('#boss-art');
+  if(art) art.classList.add('dead');
+  burstBoss();
+  bossBanner('BOSS DOWN!', b.name + ' 처치! 보상이 쏟아져요');
+  SFX.fanfare();
+  setTimeout(function(){
+    if(state.mode === 'solo' && state.run && !state.ended) endSolo();
+  }, 1450);
+}
+function luckyDrop(r){
+  var t = pickCur().table;
+  var pool = ORES.filter(function(o){ return (t[o.k] || 0) > 0 && o.price >= 1000; });
+  if(!pool.length) pool = ORES.filter(function(o){ return o.price >= 400; });
+  if(!pool.length) pool = [ORES[ORES.length - 1]];
+  var n = ri(2, 4), out = [];
+  for(var i=0;i<n;i++){
+    var o = pick(pool);
+    r.ores[o.k] = (r.ores[o.k] || 0) + 1;
+    r.xp += oreXp(o.k);
+    out.push(o);
+  }
+  return out;
+}
+function bossRewardOres(r){
+  var b = r.boss;
+  var pool = ORES.filter(function(o){ return o.price >= 1000; });
+  var n = 3 + b.tier * 2, i, o;
+  for(i=0;i<n;i++){
+    o = pick(pool);
+    r.ores[o.k] = (r.ores[o.k] || 0) + 1;
+    r.xp += oreXp(o.k);
+  }
+}
 
 function ownedHats(){
   var raw = lsGet(K.hats, 'none,explorer');
@@ -2063,12 +2781,17 @@ function breakBlock(oreKey, count){
    10. 광물 획득 — 곡괭이 등급별 확률표
    ========================================================= */
 function rollOre(){
-  var t = pickCur().table, total = 0, i;
-  for(i=0;i<ORES.length;i++){ total += (t[ORES[i].k] || 0); }
+  var t = pickCur().table, total = 0, i, boost = perkLv('clover') * 0.08, w = [];
+  for(i=0;i<ORES.length;i++){
+    var base = t[ORES[i].k] || 0;
+    if(base > 0 && ORES[i].price >= 1000) base = base * (1 + boost);
+    w.push(base);
+    total += base;
+  }
   if(total <= 0) return 'coal';
   var r = Math.random() * total;
   for(i=0;i<ORES.length;i++){
-    r -= (t[ORES[i].k] || 0);
+    r -= w[i];
     if(r <= 0) return ORES[i].k;
   }
   return 'coal';
@@ -2100,7 +2823,8 @@ function renderHearts(){
   if(!h) return;
   h.innerHTML = '';
   var left = state.run ? state.run.hearts : 0;
-  for(var i=0;i<3;i++){
+  var hmax = heartsMax();
+  for(var i=0;i<hmax;i++){
     var s = document.createElement('span');
     s.className = 'heart' + (i < left ? '' : ' off');
     s.innerHTML = heartSVG(17);
@@ -2116,8 +2840,9 @@ function renderTurnChip(){
 function updateHud(){
   var lbl = $('#hud-label'), sc = $('#hud-score');
   if(state.mode === 'solo' && state.run){
-    lbl.textContent = STAGES[state.run.stage].icon + ' ' + STAGES[state.run.stage].name +
-                      ' · ' + LV[state.run.level];
+    lbl.textContent = state.run.boss
+      ? ('🔥 보스 레이드 · ' + LV[state.run.level])
+      : (STAGES[state.run.stage].icon + ' ' + STAGES[state.run.stage].name + ' · ' + LV[state.run.level]);
     sc.textContent = state.run.score;
   }else if(state.vs){
     var p = state.vs.turn === 1 ? state.vs.p1 : state.vs.p2;
@@ -2152,27 +2877,30 @@ function renderQ(q){
   });
 }
 
-function floatScore(text){
+function floatScore(text, cls){
   var card = $('#q-card');
   if(!card) return;
   var el = document.createElement('div');
-  el.className = 'float-score';
+  el.className = 'float-score' + (cls ? ' ' + cls : '');
   el.textContent = text;
   card.appendChild(el);
   setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 1000);
 }
 
 var comboTimer = null;
-function showCombo(mult){
+function popBadge(text, cls){
   var b = $('#combo-badge');
   if(!b) return;
-  if(!mult || mult < 2) return;
-  b.textContent = 'COMBO ×' + mult;
-  b.classList.remove('show');
+  b.textContent = text;
+  b.className = 'combo-badge' + (cls ? ' ' + cls : '');
   void b.offsetWidth;
   b.classList.add('show');
   if(comboTimer) clearTimeout(comboTimer);
   comboTimer = setTimeout(function(){ b.classList.remove('show'); }, 950);
+}
+function showCombo(mult){
+  if(!mult || mult < 2) return;
+  popBadge('COMBO ×' + mult, '');
 }
 
 /* =========================================================
@@ -2231,22 +2959,53 @@ function soloResolve(ok){
     r.combo++;
     r.correct++;
     if(r.combo > r.maxCombo) r.maxCombo = r.combo;
-    var mult = (r.combo >= 5) ? 3 : (r.combo >= 3 ? 2 : 1);
-    var gain = Math.round(100 * mult * (1 + pickBonusPct()/100));
+    var mult = comboMult(r.combo);
+    var crit = Math.random() * 100 < critPct();
+    var lucky = !crit && Math.random() * 100 < luckyPct();
+    var bonusPct = pickBonusPct() + explorerBonusPct();
+    var gain = Math.round(100 * mult * (1 + bonusPct / 100) * (crit ? 2 : 1));
     r.score += gain;
-    var got = awardOre(r, mult);
-    breakBlock(got.type, got.count);
-    renderRunStrip();
-    updateHud();
-    floatScore('+' + gain + (mult > 1 ? ' ×' + mult : ''));
-    showCombo(mult);
-    SFX.right(); SFX.ore();
+    r.xp += questXp();
+
+    if(r.boss){
+      /* --- 보스 레이드: 문제를 맞히면 곡괭이 공격력만큼 보스를 때려요 --- */
+      var dmg = bossDamage(mult, crit);
+      r.score += Math.round(dmg * 0.4);
+      var gotB = awardOre(r, Math.min(3, mult));
+      r.xp += oreXp(gotB.type) * gotB.count;
+      hitBoss(dmg, crit);
+      renderRunStrip();
+      updateHud();
+      floatScore('+' + comma(gain), crit ? 'crit' : '');
+      if(lucky){ popBadge('LUCKY!', 'lucky'); luckyDrop(r); SFX.lucky(); }
+      else if(!crit) showCombo(mult);
+      if(crit) popBadge('CRITICAL!', 'crit');
+    }else{
+      var oreMult = Math.min(12, mult * (crit ? 2 : 1));
+      var got = awardOre(r, oreMult);
+      r.xp += oreXp(got.type) * got.count;
+      breakBlock(got.type, got.count);
+      renderRunStrip();
+      updateHud();
+      floatScore('+' + comma(gain) + (mult > 1 ? ' ×' + mult : ''), crit ? 'crit' : (lucky ? 'lucky' : ''));
+      if(crit) popBadge('CRITICAL!', 'crit');
+      else if(lucky){ popBadge('LUCKY!', 'lucky'); luckyDrop(r); renderRunStrip(); SFX.lucky(); }
+      else showCombo(mult);
+      if(crit) SFX.crit(); else SFX.oreFor(got.type);
+      if(lucky) SFX.right();
+    }
+    if(crit) shakeScreen();
+    var wallEl = $('#wall');
+    if(wallEl) wallEl.classList.toggle('fever', r.combo >= 8);
     setTimeout(function(){ if(!state.ended && state.mode === 'solo') nextQuestion(); }, 720);
   }else{
     r.combo = 0;
     r.hearts--;
     renderHearts();
     shakeScreen();
+    var w2 = $('#wall');
+    if(w2) w2.classList.remove('fever');
+    if(r.boss) bossAttack();
     SFX.wrong();
     updateHud();
     if(r.hearts <= 0){
@@ -2268,11 +3027,12 @@ function vsResolve(ok){
     if(p.combo > p.maxCombo) p.maxCombo = p.combo;
     var base = (p.level === 'g5') ? 120 : 100;
     var bonus = Math.min(60, (p.combo - 1) * 20);
-    p.score += Math.round((base + bonus) * (1 + pickBonusPct()/100));
+    p.score += Math.round((base + bonus) * (1 + (pickBonusPct() + explorerBonusPct())/100));
     var got = awardOre(v.runOresHolder, 1);
+    v.xp = (v.xp || 0) + ((p.level === 'g5') ? 18 : 12) + oreXp(got.type);
     breakBlock(got.type, 1);
     updateHud();
-    floatScore('+' + Math.round((base + bonus) * (1 + pickBonusPct()/100)));
+    floatScore('+' + Math.round((base + bonus) * (1 + (pickBonusPct() + explorerBonusPct())/100)));
     showCombo(p.combo >= 3 ? 2 : 0);
     SFX.right(); SFX.ore();
   }else{
@@ -2293,8 +3053,8 @@ function vsResolve(ok){
 function newRun(){
   return {
     stage: state.stage, level: state.level,
-    score:0, combo:0, maxCombo:0, correct:0, total:0, hearts:3,
-    ores:{}, tips:[]
+    score:0, combo:0, maxCombo:0, correct:0, total:0, hearts:heartsMax(),
+    ores:{}, tips:[], xp:0, boss:null
   };
 }
 
@@ -2305,15 +3065,35 @@ function startSolo(){
   state.run = newRun();
   state.q = null;
   lowBeeped = false;
+  var playNo = bossPlayNo();
+  if(playNo % 5 === 0) state.run.boss = makeBoss(playNo);   /* 5판마다 보스 레이드 */
   buildWall();
   renderHearts();
   updateHud();
   renderRunStrip();
   var hh = $('#hud-hero');
   if(hh) hh.innerHTML = myHeroSVG(32);
+  var panel = $('#boss-panel'), wallEl = $('#wall');
+  if(state.run.boss){
+    if(panel) panel.classList.add('on');
+    if(wallEl) wallEl.style.display = 'none';
+    var art = $('#boss-art');
+    if(art) art.classList.remove('dead', 'atk', 'hit');
+    drawBossArt();
+    paintBoss();
+  }else{
+    if(panel) panel.classList.remove('on');
+    if(wallEl){ wallEl.style.display = ''; wallEl.classList.remove('fever'); }
+  }
   show('play');
+  if(state.run.boss){
+    setTimeout(function(){
+      if(state.run && state.run.boss) bossBanner('보스 출현!', state.run.boss.name + ' · ' + playNo + '번째 탐험');
+      SFX.boss();
+    }, 280);
+  }
   nextQuestion();
-  startTimer(60000, function(){ if(!state.ended) endSolo(); });
+  startTimer(soloTime(), function(){ if(!state.ended) endSolo(); });
 }
 
 function nextQuestion(){
@@ -2329,12 +3109,36 @@ function endSolo(){
   state.ended = true;
   stopTimer();
   var r = state.run;
+  var wallEnd = $('#wall');
+  if(wallEnd) wallEnd.classList.remove('fever');
+
+  /* --- 보스 보상 --- */
+  var bossGold = 0, bossLine = '';
+  if(r.boss){
+    var ratio = Math.max(0, Math.min(1, 1 - r.boss.hp / r.boss.max));
+    if(r.boss.down){
+      bossGold = r.boss.gold;
+      bossRewardOres(r);
+      r.xp += r.boss.xpBonus;
+      bossLine = '👑 ' + r.boss.name + ' 처치! 골드 +' + comma(bossGold) + ' · 보너스 XP +' + comma(r.boss.xpBonus);
+    }else{
+      bossGold = Math.round(r.boss.gold * 0.3 * ratio);
+      r.xp += Math.round(r.boss.xpBonus * 0.4 * ratio);
+      bossLine = '💨 ' + r.boss.name + '을(를) 잡지 못했어요 · ' + Math.round(ratio * 100) + '% 참여 보상 +' + comma(bossGold) + ' G';
+    }
+    if(bossGold > 0) goldAdd(bossGold);
+  }
+
   addOresToSave(r.ores);
   lsSet(K.games, numGet(K.games) + 1);
   lsSet(K.correct, numGet(K.correct) + r.correct);
   if(r.maxCombo > numGet(K.bestCombo)) lsSet(K.bestCombo, r.maxCombo);
   var newRecord = false;
   if(r.score > numGet(K.bestSolo)){ lsSet(K.bestSolo, r.score); newRecord = true; }
+
+  var lvBefore = explorerLv();
+  xpAdd(r.xp);
+  var lvAfter = explorerLv();
 
   var oreTotal = 0;
   Object.keys(r.ores).forEach(function(k){ oreTotal += r.ores[k]; });
@@ -2345,6 +3149,8 @@ function endSolo(){
   $('#res-ore').textContent = oreTotal + '개';
   var rp = $('#res-pick');
   if(rp) rp.textContent = 'Lv.' + pickLv() + ' +' + pickBonusPct() + '%';
+  var rx = $('#res-xp');
+  if(rx) rx.textContent = '+' + comma(r.xp) + ' XP' + (lvAfter > lvBefore ? (' · Lv.' + lvAfter + '!') : '');
 
   var list = $('#res-ore-list');
   list.innerHTML = '';
@@ -2362,7 +3168,17 @@ function endSolo(){
   }
 
   var badge = $('#res-badge'), title = $('#res-title'), sub = $('#res-sub');
-  if(r.hearts <= 0){
+  if(r.boss && r.boss.down){
+    badge.textContent = '👑';
+    title.textContent = '보스 격파!';
+    sub.textContent = bossLine;
+    SFX.win();
+  }else if(r.boss){
+    badge.textContent = '💨';
+    title.textContent = '보스가 도망갔어요';
+    sub.textContent = bossLine;
+    SFX.lose();
+  }else if(r.hearts <= 0){
     badge.textContent = '💀';
     title.textContent = '하트를 다 잃었어요!';
     sub.textContent = '괜찮아요, 다시 도전하면 돼요';
@@ -2370,7 +3186,7 @@ function endSolo(){
   }else{
     badge.textContent = '⛏️';
     title.textContent = '채굴 완료!';
-    sub.textContent = '60초 동안 이만큼 캤어요';
+    sub.textContent = Math.round(soloTime() / 1000) + '초 동안 이만큼 캤어요';
     SFX.win();
   }
 
@@ -2395,6 +3211,12 @@ function endSolo(){
   }
   renderHomeStats();
   show('result');
+  if(lvAfter > lvBefore){
+    setTimeout(function(){
+      bossBanner('LEVEL UP!', 'Lv.' + lvAfter + ' ' + explorerTitle(lvAfter) + ' · 점수 +' + explorerBonusPct() + '%');
+      SFX.levelup();
+    }, 320);
+  }
 }
 
 /* =========================================================
@@ -2408,7 +3230,7 @@ function startVs(){
     stage: state.stage,
     p1: { level: vsPick.level1, score:0, correct:0, total:0, combo:0, maxCombo:0 },
     p2: { level: vsPick.level2, score:0, correct:0, total:0, combo:0, maxCombo:0 },
-    turn: 1, qi: 0,
+    turn: 1, qi: 0, xp: 0,
     runOresHolder: { ores: {} }
   };
   showTurnIntro(1);
@@ -2484,6 +3306,7 @@ function endVsMatch(){
   lsSet(K.correct, numGet(K.correct) + allCorrect);
   var bestCombo = Math.max(v.p1.maxCombo, v.p2.maxCombo);
   if(bestCombo > numGet(K.bestCombo)) lsSet(K.bestCombo, bestCombo);
+  xpAdd(v.xp || 0);
 
   $('#vsc-1-score').textContent = comma(v.p1.score);
   $('#vsc-2-score').textContent = comma(v.p2.score);
@@ -2522,13 +3345,21 @@ function renderOreRibbon(){
   ORES.forEach(function(o){
     var n = numGet(ORE_KEY(o.k));
     var d = document.createElement('div');
-    d.className = 'rb' + (n > 0 ? ' has' : '');
+    d.className = 'rb' + (n > 0 ? ' has' : '') + (o.price >= 1000 ? ' rare' : '');
     d.innerHTML = oreBlockSVG(o, 26) + '<b>' + n + '</b>';
     box.appendChild(d);
   });
 }
 
 function renderHomeStats(){
+  var xs = xpState(xpTotal());
+  var xl = $('#xp-lv'), xt = $('#xp-title'), xn = $('#xp-num'), xf = $('#xp-fill'), xsub = $('#xp-sub');
+  if(xl) xl.textContent = xs.lv;
+  if(xt) xt.textContent = explorerTitle(xs.lv);
+  if(xn) xn.textContent = comma(xs.into) + ' / ' + comma(xs.need) + ' XP';
+  if(xf) xf.style.width = Math.max(0, Math.min(1, xs.into / xs.need)) * 100 + '%';
+  if(xsub) xsub.textContent = '다음 레벨까지 ' + comma(Math.max(0, xs.need - xs.into)) + ' XP · 점수 +' + explorerBonusPct() + '%';
+
   var g = $('#hs-gold');
   if(g) g.textContent = comma(goldGet());
   $('#hs-ore').textContent = comma(oreTotalHold());
@@ -2556,17 +3387,20 @@ function renderForge(){
   $$('#forge-tabs button').forEach(function(b){
     b.classList.toggle('on', b.getAttribute('data-tab') === forgeTab);
   });
-  var p = $('#forge-pick'), c = $('#forge-char');
+  var p = $('#forge-pick'), c = $('#forge-char'), k = $('#forge-perk');
   if(p) p.style.display = (forgeTab === 'pick') ? 'block' : 'none';
   if(c) c.style.display = (forgeTab === 'char') ? 'block' : 'none';
-  if(forgeTab === 'pick') renderPickTab(); else renderCharTab();
+  if(k) k.style.display = (forgeTab === 'perk') ? 'block' : 'none';
+  if(forgeTab === 'pick') renderPickTab();
+  else if(forgeTab === 'char') renderCharTab();
+  else renderPerkTab();
 }
 
 function renderPickTab(){
   var box = $('#forge-pick');
   if(!box) return;
   var lv = pickLv(), cur = pickCur();
-  var nx = (lv < 6) ? PICKAXES[lv] : null;
+  var nx = (lv < PICKAXES.length) ? PICKAXES[lv] : null;
   var can = nx ? (goldGet() >= nx.cost) : false;
   var h = [];
   h.push('<div class="card forge-now">');
@@ -2597,8 +3431,8 @@ function renderPickTab(){
     h.push('  <p class="drop-note">광물을 팔아 골드를 모으면 강화할 수 있어요.</p>');
     h.push('</div>');
   }else{
-    h.push('<div class="card up-card"><div class="up-head"><span>최고 등급</span><b>심연의 마스터</b></div>' +
-           '<p class="drop-note">여기까지 올렸어요. 이제 광물을 팔아 캐릭터를 꾸며 보세요!</p></div>');
+    h.push('<div class="card up-card"><div class="up-head"><span>최고 등급</span><b>' + PICKAXES[PICKAXES.length-1].name + '</b></div>' +
+           '<p class="drop-note">곡괭이 만렙이에요! 이제 광물을 팔아 캐릭터와 영구 능력을 키워 보세요.</p></div>');
   }
 
   h.push('<div class="ladder">');
@@ -2663,6 +3497,57 @@ function renderCharTab(){
   box.innerHTML = h.join('');
 }
 
+function renderPerkTab(){
+  var box = $('#forge-perk');
+  if(!box) return;
+  var h = [];
+  h.push('<div class="card" style="margin-bottom:10px"><h3 style="margin:0 0 6px;font-size:14px;color:var(--gold)">🌟 영구 능력</h3>' +
+         '<p class="drop-note" style="margin:0">골드로 한 번 올리면 계속 유지돼요. 곡괭이·장비와 함께 쓰면 더 강해져요.</p></div>');
+  PERKS.forEach(function(pk){
+    var lv = perkLv(pk.k);
+    var maxed = lv >= pk.max;
+    var price = maxed ? 0 : pk.prices[lv];
+    var can = !maxed && goldGet() >= price;
+    var pips = '';
+    for(var i=0;i<pk.max;i++) pips += '<s class="' + (i < lv ? 'on' : '') + '"></s>';
+    h.push('<div class="perk-row' + (maxed ? ' on' : '') + '">');
+    h.push('  <div class="pk-ic">' + pk.icon + '</div>');
+    h.push('  <div class="pk-tx"><b>' + pk.name + ' <em>Lv.' + lv + '/' + pk.max + '</em></b>' +
+           '<i>' + pk.now(lv) + '</i><span class="pk-pips">' + pips + '</span></div>');
+    h.push('  <button class="pk-btn' + (maxed ? ' max' : (can ? '' : ' need')) + '" data-perk="' + pk.k + '">' +
+           (maxed ? '최대' : comma(price) + ' G') + '</button>');
+    h.push('</div>');
+  });
+  h.push('<p class="drop-note">모래시계 · 황금 자석 · 클로버 · 생명의 물약은 새로 시작해도 그대로 남아요.</p>');
+  box.innerHTML = h.join('');
+}
+function tapPerk(k){
+  var pk = perkByKey(k), lv = perkLv(k);
+  if(lv >= pk.max){ toast('이미 최대예요'); return; }
+  var price = pk.prices[lv];
+  if(goldGet() < price){
+    SFX.wrong();
+    toast('골드가 ' + comma(price - goldGet()) + ' G 부족해요 · 광물을 팔아 보세요', 'warn');
+    return;
+  }
+  goldSet(goldGet() - price);
+  lsSet(pk.sk, lv + 1);
+  SFX.forge(); SFX.buy();
+  renderForge(); renderHomeStats();
+  toast('🌟 ' + pk.name + ' Lv.' + (lv + 1) + ' 완성! ' + pk.now(lv + 1));
+}
+function paintSound(){
+  var b = $('#btn-sound');
+  if(!b) return;
+  b.textContent = muted ? '🔇' : '🔊';
+  b.classList.toggle('off', muted);
+}
+function toggleSound(){
+  muted = !muted;
+  lsSet(K.sound, muted ? 'off' : 'on');
+  paintSound();
+  if(!muted) SFX.tick();
+}
 function tapTheme(k){
   lsSet(K.color, themeByKey(k).k);
   SFX.tick();
@@ -2710,7 +3595,7 @@ function tapOutfit(k){
 
 function upgradePick(){
   var lv = pickLv();
-  if(lv >= 6){ toast('이미 최고 등급이에요'); return; }
+  if(lv >= PICKAXES.length){ toast('이미 최고 등급이에요'); return; }
   var nx = PICKAXES[lv];
   if(goldGet() < nx.cost){
     SFX.wrong();
@@ -2740,17 +3625,17 @@ function renderWarehouse(){
   ORES.forEach(function(o){
     var n = numGet(ORE_KEY(o.k));
     var total = numGet(MINE_KEY(o.k));
-    sellable += n * o.price;
+    sellable += n * sellPrice(o);
     var row = document.createElement('div');
-    row.className = 'ore-row' + (n === 0 ? ' empty' : '');
+    row.className = 'ore-row' + (n === 0 ? ' empty' : '') + (o.price >= 1000 ? ' rare' : '');
     row.innerHTML =
       '<span class="or-ic">' + oreBlockSVG(o, 34) + '</span>' +
       '<span class="or-tx"><b>' + o.name + '</b>' +
-        '<i>' + o.rank + ' · 개당 ' + comma(o.price) + ' G</i>' +
+        '<i>' + o.rank + ' · 개당 ' + comma(sellPrice(o)) + ' G</i>' +
         '<span class="or-nums">보유 <b>' + comma(n) + '</b> · 총 <b>' + comma(total) + '</b></span></span>' +
       '<span class="or-btns">' +
         '<button class="sell-btn" data-sell="' + o.k + '" data-n="1"' + (n ? '' : ' disabled') + '>1개 팔기</button>' +
-        '<button class="sell-btn all" data-sell="' + o.k + '" data-n="all"' + (n ? '' : ' disabled') + '>전부 (' + comma(n * o.price) + ' G)</button>' +
+        '<button class="sell-btn all" data-sell="' + o.k + '" data-n="all"' + (n ? '' : ' disabled') + '>전부 (' + comma(n * sellPrice(o)) + ' G)</button>' +
       '</span>';
     list.appendChild(row);
   });
@@ -2771,7 +3656,7 @@ function sellOre(k, all){
   var have = numGet(ORE_KEY(k));
   if(have <= 0){ SFX.wrong(); toast('팔 ' + o.name + josa(o.name,'이','가') + ' 없어요', 'warn'); return; }
   var n = all ? have : 1;
-  var earn = n * o.price;
+  var earn = n * sellPrice(o);
   lsSet(ORE_KEY(k), have - n);
   goldAdd(earn);
   SFX.coin();
@@ -2783,7 +3668,7 @@ function sellAllOres(){
   var earn = 0, cnt = 0;
   ORES.forEach(function(o){
     var n = numGet(ORE_KEY(o.k));
-    if(n > 0){ earn += n * o.price; cnt += n; lsSet(ORE_KEY(o.k), 0); }
+    if(n > 0){ earn += n * sellPrice(o); cnt += n; lsSet(ORE_KEY(o.k), 0); }
   });
   if(cnt === 0){ SFX.wrong(); toast('팔 광물이 없어요', 'warn'); return; }
   goldAdd(earn);
@@ -2933,10 +3818,12 @@ function init(){
     forgeTab = b.getAttribute('data-tab');
     renderForge();
   });
-  // 대장간 화면 안의 버튼 (강화 · 모자 · 옷 · 색)
+  // 대장간 화면 안의 버튼 (강화 · 모자 · 옷 · 색 · 영구 능력)
   $('#scr-forge').addEventListener('click', function(e){
     var up = e.target.closest('#btn-upgrade');
     if(up){ upgradePick(); return; }
+    var pb = e.target.closest('[data-perk]');
+    if(pb){ tapPerk(pb.getAttribute('data-perk')); return; }
     var sw = e.target.closest('[data-theme]');
     if(sw){ tapTheme(sw.getAttribute('data-theme')); return; }
     var hb = e.target.closest('[data-hat]');
@@ -2977,8 +3864,10 @@ function init(){
       lsSet(K.correct, numGet(K.correct) + r.correct);
       if(r.maxCombo > numGet(K.bestCombo)) lsSet(K.bestCombo, r.maxCombo);
       if(r.score > numGet(K.bestSolo)) lsSet(K.bestSolo, r.score);
+      xpAdd(r.xp || 0);
     }else if(state.vs && !state.ended){
       addOresToSave(state.vs.runOresHolder.ores);
+      xpAdd(state.vs.xp || 0);
     }
     state.ended = true;
     renderHomeStats();
@@ -3020,7 +3909,11 @@ function init(){
     }
   });
 
+  $('#btn-sound').addEventListener('click', toggleSound);
+  paintSound();
+
   migrateMined();
+  migrateXp();
   renderHomeStats();
   buildWall();
   show('home');
