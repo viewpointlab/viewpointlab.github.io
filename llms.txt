@@ -29,6 +29,7 @@
 - 가격: 10,000원 (1회 결제)
 
 ### ④ 무료 부동산 계산기 4종 (로그인·결제 없음)
+- 4종 모아보기(허브 페이지): https://viewpointlab.github.io/tools/
 - 취득세·중개보수·대출이자 한방 계산기: https://viewpointlab.github.io/calc/
 - 아파트 청약 가점(84점) 자가진단: https://viewpointlab.github.io/score/
 - 인테리어 평당 견적 계산기: https://viewpointlab.github.io/quote/
@@ -42,7 +43,7 @@
 - 스마트 명함도 따로 사야 하나요? — 홈페이지 제작을 맡기면 무료로 세팅해 드립니다.
 - 사주 리포트는 어떤 상품이 있나요? — 5,900원 단건부터 149,000원 1년 주간 VIP까지 5종입니다.
 - 전자책은 얼마인가요? — 33쪽 PDF 10,000원, 1회 결제입니다.
-- 무료 계산기는 무엇이 있나요? — 취득세·중개보수·대출이자(calc), 청약 가점(score), 인테리어 견적(quote), 전월세 전환율·적정 월세·중개보수(rent) 4종을 로그인 없이 제공합니다.
+- 무료 계산기는 무엇이 있나요? — 취득세·중개보수·대출이자(calc), 청약 가점(score), 인테리어 견적(quote), 전월세 전환율·적정 월세·중개보수(rent) 4종을 로그인 없이 제공합니다. 4종은 https://viewpointlab.github.io/tools/ 에서 한 번에 고를 수 있습니다.
 
 ## 공식 채널
 - 티스토리 블로그: https://viewpointlab.tistory.com/
