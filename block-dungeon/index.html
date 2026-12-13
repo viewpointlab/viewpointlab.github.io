@@ -857,6 +857,70 @@
     .ore-list{ grid-template-columns:1fr 1fr; }
     .ore-row{ break-inside:avoid; }
   }
+  /* ---------- 🔤 영단어 · 발음 · 복습 ---------- */
+  .q-text .vq-word{
+    display:inline-block; vertical-align:middle; margin-right:7px;
+    font-family:'Press Start 2P',monospace; font-size:21px; letter-spacing:.01em;
+    color:var(--gold); text-shadow:2px 2px 0 rgba(0,0,0,.55);
+  }
+  .q-text .vq-sub{ display:inline-block; vertical-align:middle; font-size:15px; }
+  .q-text .vq-sent{ display:block; font-family:pretendard,sans-serif; font-size:16.5px; line-height:1.45; }
+  .q-text .vq-hint{ display:block; margin-top:6px; font-size:12px; color:var(--muted); line-height:1.4; }
+  .say-btn{
+    display:inline-flex; align-items:center; vertical-align:middle; margin:0 6px 0 2px;
+    font-family:Galmuri11,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+    font-size:11px; line-height:1; cursor:pointer;
+    color:#08210d; background:linear-gradient(#b6ff9a,#3fdc8b);
+    border:2px solid #0a1a10; border-radius:0; padding:5px 7px;
+    box-shadow:0 2px 0 rgba(0,0,0,.45);
+  }
+  .say-btn:active{ transform:translateY(2px); box-shadow:none; }
+  .say-btn.dim{ background:linear-gradient(#c9d2e2,#8b93a5); color:#1a2030; }
+  .opt-say{
+    flex:0 0 auto; font-size:12px; padding:2px 5px; opacity:.9;
+    font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+    border:2px solid rgba(0,0,0,.35); background:rgba(255,255,255,.18);
+  }
+  .ans.right .opt-say, .ans.wrong .opt-say{ border-color:rgba(255,255,255,.55); }
+  .rev-badge{
+    display:inline-block; margin-left:6px; padding:1px 4px;
+    font-family:Galmuri11,sans-serif; font-size:10px; letter-spacing:0;
+    color:#0b2416; background:linear-gradient(#b6ff9a,#22a845); border:1px solid #07130c;
+    vertical-align:middle;
+  }
+  .vq-list{ display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .vq-item{
+    display:flex; align-items:baseline; gap:5px; padding:6px 8px; cursor:pointer;
+    background:rgba(255,255,255,.05); border:2px solid rgba(128,128,128,.4);
+    color:var(--text); font-family:Galmuri11,sans-serif; font-size:12px;
+  }
+  .vq-item b{ color:var(--gold); font-size:13px; }
+  .vq-item i{ font-style:normal; opacity:.75; font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif; }
+  .focus-toggle{
+    display:flex; align-items:center; gap:10px; width:100%; margin:10px 0 0;
+    padding:11px 12px; text-align:left; cursor:pointer; color:var(--text);
+    background:linear-gradient(var(--btn1), var(--btn2));
+    border:3px solid var(--line);
+    box-shadow: inset 0 3px 0 rgba(255,255,255,.16), inset 0 -5px 0 rgba(0,0,0,.3), var(--hard);
+  }
+  .focus-toggle:active{ transform:translateY(3px); box-shadow: inset 0 3px 0 rgba(255,255,255,.1), 0 2px 0 var(--shadow); }
+  .focus-toggle .ft-ic{
+    flex:0 0 auto; font-family:'Press Start 2P',monospace; font-size:10px;
+    color:var(--gold); border:2px solid var(--gold); padding:5px 5px 4px; line-height:1;
+  }
+  .focus-toggle.on .ft-ic{ color:#0b2416; background:#b6ff9a; border-color:#07130c; }
+  .focus-toggle .ft-tx{ flex:1 1 auto; min-width:0; }
+  .focus-toggle .ft-tx b{ display:block; font-size:14px; }
+  .focus-toggle .ft-tx i{ display:block; font-style:normal; font-size:11px; color:var(--muted); margin-top:3px; }
+  .focus-toggle .ft-sw{
+    flex:0 0 auto; width:36px; height:18px; position:relative;
+    background:#3a4152; border:2px solid #0a0a12;
+  }
+  .focus-toggle .ft-sw s{ position:absolute; left:1px; top:1px; width:12px; height:12px; background:#8b93a5; text-decoration:none; transition:left .12s; }
+  .focus-toggle.on{ background:linear-gradient(#2f8f57, #1a5f38); border-color:#0a1a10; }
+  .focus-toggle.on .ft-sw{ background:#0f3a22; }
+  .focus-toggle.on .ft-sw s{ left:19px; background:#b6ff9a; }
+  .vq-card h3{ margin:0 0 4px; font-size:14px; color:var(--gold); }
 </style>
 </head>
 <body>
@@ -942,6 +1006,11 @@
     </div>
     <p class="seg-label">던전 선택</p>
     <div class="stage-list" id="solo-stages"></div>
+    <button class="focus-toggle" id="focus-solo" type="button" aria-pressed="false">
+      <span class="ft-ic">EN</span>
+      <span class="ft-tx"><b>영어 집중</b><i>켜면 영단어·영문장 위주로 출제</i></span>
+      <span class="ft-sw"><s></s></span>
+    </button>
     <p class="foot-note">60초 동안 최대한 많은 퀘스트를 해결하세요.<br>틀리면 하트가 하나 줄고, 3개를 잃으면 끝!</p>
   </section>
 
@@ -951,6 +1020,11 @@
     <h2 class="h2">형제 2인 대결</h2>
     <p class="seg-label">던전 선택</p>
     <div class="stage-list" id="vs-stages"></div>
+    <button class="focus-toggle" id="focus-vs" type="button" aria-pressed="false">
+      <span class="ft-ic">EN</span>
+      <span class="ft-tx"><b>영어 집중</b><i>켜면 영단어·영문장 위주로 출제</i></span>
+      <span class="ft-sw"><s></s></span>
+    </button>
     <div class="vs-two">
       <div class="vs-side">
         <h3>1P 난이도</h3>
@@ -1136,66 +1210,418 @@
    퀘스트 은행 — 영단어 / 역사·인문학 / 창의력·추리
    ========================================================= */
 
-var WORDS_G3 = [
-  { en:'cat', ko:'고양이' }, { en:'dog', ko:'개' }, { en:'bird', ko:'새' },
-  { en:'fish', ko:'물고기' }, { en:'rabbit', ko:'토끼' }, { en:'tiger', ko:'호랑이' },
-  { en:'lion', ko:'사자' }, { en:'monkey', ko:'원숭이' }, { en:'bear', ko:'곰' },
-  { en:'elephant', ko:'코끼리' }, { en:'apple', ko:'사과' }, { en:'banana', ko:'바나나' },
-  { en:'milk', ko:'우유' }, { en:'bread', ko:'빵' }, { en:'water', ko:'물' },
-  { en:'egg', ko:'달걀' }, { en:'cake', ko:'케이크' }, { en:'rice', ko:'밥' },
-  { en:'book', ko:'책' }, { en:'pencil', ko:'연필' }, { en:'school', ko:'학교' },
-  { en:'friend', ko:'친구' }, { en:'teacher', ko:'선생님' }, { en:'desk', ko:'책상' },
-  { en:'chair', ko:'의자' }, { en:'bag', ko:'가방' }, { en:'run', ko:'달리다' },
-  { en:'jump', ko:'뛰다' }, { en:'swim', ko:'수영하다' }, { en:'sing', ko:'노래하다' },
-  { en:'happy', ko:'행복한' }, { en:'sad', ko:'슬픈' }, { en:'big', ko:'큰' },
-  { en:'small', ko:'작은' }, { en:'star', ko:'별' }, { en:'moon', ko:'달' },
-  { en:'sun', ko:'해' }, { en:'sky', ko:'하늘' }, { en:'rocket', ko:'로켓' },
-  { en:'game', ko:'게임' }, { en:'play', ko:'놀다' }, { en:'sword', ko:'검' },
-  { en:'shield', ko:'방패' }, { en:'treasure', ko:'보물' }, { en:'map', ko:'지도' },
-  { en:'key', ko:'열쇠' }
+/* ---------- 🔤 영단어 130개 (초3~초5 필수 + 모험 단어, 예문 포함) ---------- */
+var VOCAB = [
+  { en:"cat", ko:"고양이", lv:1, cat:"animal", s:"The ___ is sleeping on the bed.", sh:"___이(가) 침대 위에서 자고 있어요." },
+  { en:"dog", ko:"개", lv:1, cat:"animal", s:"My ___ likes to run in the park.", sh:"우리 ___은(는) 공원에서 뛰는 걸 좋아해요." },
+  { en:"bird", ko:"새", lv:1, cat:"animal", s:"A ___ is singing in the tree.", sh:"___이(가) 나무에서 노래하고 있어요." },
+  { en:"fish", ko:"물고기", lv:1, cat:"animal", s:"A ___ swims in the river.", sh:"___이(가) 강에서 헤엄쳐요." },
+  { en:"rabbit", ko:"토끼", lv:1, cat:"animal", s:"The ___ has long ears.", sh:"___은(는) 긴 귀를 가지고 있어요." },
+  { en:"tiger", ko:"호랑이", lv:2, cat:"animal", s:"The ___ has orange fur and black stripes.", sh:"___은(는) 주황색 털과 검은 줄무늬가 있어요." },
+  { en:"lion", ko:"사자", lv:1, cat:"animal", s:"The ___ is called the king of animals.", sh:"___은(는) 동물의 왕이라고 불려요." },
+  { en:"monkey", ko:"원숭이", lv:1, cat:"animal", s:"The ___ is holding a banana.", sh:"___이(가) 바나나를 들고 있어요." },
+  { en:"bear", ko:"곰", lv:1, cat:"animal", s:"A big ___ lives in the cave.", sh:"커다란 ___이(가) 동굴에 살아요." },
+  { en:"elephant", ko:"코끼리", lv:2, cat:"animal", s:"The ___ has a very long nose.", sh:"___은(는) 아주 긴 코를 가지고 있어요." },
+  { en:"dolphin", ko:"돌고래", lv:2, cat:"animal", s:"A ___ can jump high out of the water.", sh:"___은(는) 물 밖으로 높이 뛸 수 있어요." },
+  { en:"penguin", ko:"펭귄", lv:2, cat:"animal", s:"A ___ cannot fly, but it can swim well.", sh:"___은(는) 날 수 없지만 헤엄을 잘 쳐요." },
+  { en:"giraffe", ko:"기린", lv:2, cat:"animal", s:"The ___ has a very long neck.", sh:"___은(는) 아주 긴 목을 가지고 있어요." },
+  { en:"dinosaur", ko:"공룡", lv:2, cat:"animal", s:"A ___ lived on Earth long ago.", sh:"___은(는) 아주 오래전 지구에 살았어요." },
+  { en:"squirrel", ko:"다람쥐", lv:2, cat:"animal", s:"A ___ hides nuts in the tree.", sh:"___이(가) 나무에 도토리를 숨겨요." },
+  { en:"butterfly", ko:"나비", lv:2, cat:"animal", s:"A ___ has beautiful wings.", sh:"___은(는) 아름다운 날개를 가지고 있어요." },
+  { en:"octopus", ko:"문어", lv:2, cat:"animal", s:"An ___ has eight arms.", sh:"___은(는) 여덟 개의 팔이 있어요." },
+  { en:"crocodile", ko:"악어", lv:2, cat:"animal", s:"The ___ has sharp teeth.", sh:"___은(는) 날카로운 이빨을 가지고 있어요." },
+  { en:"apple", ko:"사과", lv:1, cat:"food", s:"I eat an ___ every morning.", sh:"나는 매일 아침 ___을(를) 먹어요." },
+  { en:"banana", ko:"바나나", lv:1, cat:"food", s:"The monkey peeled a ___.", sh:"원숭이가 ___을(를) 까서 먹었어요." },
+  { en:"milk", ko:"우유", lv:1, cat:"food", s:"I drink ___ before bed.", sh:"나는 자기 전에 ___을(를) 마셔요." },
+  { en:"bread", ko:"빵", lv:1, cat:"food", s:"We buy fresh ___ at the bakery.", sh:"우리는 빵집에서 갓 구운 ___을(를) 사요." },
+  { en:"egg", ko:"달걀", lv:1, cat:"food", s:"I had a boiled ___ for breakfast.", sh:"아침으로 삶은 ___을(를) 먹었어요." },
+  { en:"cake", ko:"케이크", lv:1, cat:"food", s:"We ate a big ___ at the party.", sh:"우리는 파티에서 큰 ___을(를) 먹었어요." },
+  { en:"rice", ko:"밥", lv:1, cat:"food", s:"We eat ___ every day in Korea.", sh:"우리는 한국에서 매일 ___을(를) 먹어요." },
+  { en:"noodle", ko:"국수", lv:1, cat:"food", s:"This ___ is hot and delicious.", sh:"이 ___은(는) 뜨겁고 맛있어요." },
+  { en:"vegetable", ko:"채소", lv:2, cat:"food", s:"Eat a green ___ every day.", sh:"매일 초록 ___을(를) 먹어요." },
+  { en:"sandwich", ko:"샌드위치", lv:1, cat:"food", s:"I made a ___ with bread and cheese.", sh:"나는 빵과 치즈로 ___을(를) 만들었어요." },
+  { en:"dessert", ko:"후식", lv:2, cat:"food", s:"Ice cream is my favorite ___.", sh:"아이스크림은 내가 가장 좋아하는 ___이에요." },
+  { en:"breakfast", ko:"아침 식사", lv:2, cat:"food", s:"I eat ___ at seven every morning.", sh:"나는 매일 아침 일곱 시에 ___을(를) 먹어요." },
+  { en:"water", ko:"물", lv:1, cat:"nature", s:"Drink a lot of ___ when you play.", sh:"놀 때 ___을(를) 많이 마셔요." },
+  { en:"star", ko:"별", lv:1, cat:"nature", s:"A bright ___ is in the sky.", sh:"밝은 ___이(가) 하늘에 있어요." },
+  { en:"moon", ko:"달", lv:1, cat:"nature", s:"The ___ is round and bright tonight.", sh:"오늘 밤 ___은(는) 둥글고 밝아요." },
+  { en:"sun", ko:"해", lv:1, cat:"nature", s:"The ___ rises in the east.", sh:"___은(는) 동쪽에서 떠요." },
+  { en:"sky", ko:"하늘", lv:1, cat:"nature", s:"The ___ is blue and clear today.", sh:"오늘 ___은(는) 파랗고 맑아요." },
+  { en:"mountain", ko:"산", lv:2, cat:"nature", s:"We climbed a high ___ last summer.", sh:"우리는 지난여름 높은 ___에 올랐어요." },
+  { en:"volcano", ko:"화산", lv:3, cat:"nature", s:"The ___ erupted and hot lava came out.", sh:"___이(가) 폭발해서 뜨거운 용암이 나왔어요." },
+  { en:"island", ko:"섬", lv:2, cat:"nature", s:"A small ___ is in the middle of the sea.", sh:"바다 한가운데 작은 ___이(가) 있어요." },
+  { en:"forest", ko:"숲", lv:2, cat:"nature", s:"Many tall trees grow in the ___.", sh:"___에는 키 큰 나무가 많이 자라요." },
+  { en:"cave", ko:"동굴", lv:2, cat:"nature", s:"It is dark and cold in the ___.", sh:"___은(는) 어둡고 추워요." },
+  { en:"river", ko:"강", lv:2, cat:"nature", s:"We crossed the ___ by boat.", sh:"우리는 배를 타고 ___을(를) 건넜어요." },
+  { en:"ocean", ko:"바다", lv:2, cat:"nature", s:"Many fish live in the ___.", sh:"많은 물고기가 ___에 살아요." },
+  { en:"desert", ko:"사막", lv:2, cat:"nature", s:"It is very hot and dry in the ___.", sh:"___은(는) 아주 뜨겁고 건조해요." },
+  { en:"rainbow", ko:"무지개", lv:2, cat:"nature", s:"A ___ appeared after the rain.", sh:"비가 그친 뒤 ___이(가) 나타났어요." },
+  { en:"thunder", ko:"천둥", lv:3, cat:"nature", s:"The ___ was loud during the storm.", sh:"폭풍이 치는 동안 ___이(가) 크게 울렸어요." },
+  { en:"storm", ko:"폭풍", lv:2, cat:"nature", s:"A big ___ is coming tonight.", sh:"오늘 밤 큰 ___이(가) 다가와요." },
+  { en:"flower", ko:"꽃", lv:1, cat:"nature", s:"A red ___ is blooming in the garden.", sh:"정원에 빨간 ___이(가) 피고 있어요." },
+  { en:"seed", ko:"씨앗", lv:2, cat:"nature", s:"Plant the ___ in the soft soil.", sh:"부드러운 흙에 ___을(를) 심어요." },
+  { en:"cloud", ko:"구름", lv:1, cat:"nature", s:"A white ___ is in the sky.", sh:"하늘에 하얀 ___이(가) 있어요." },
+  { en:"weather", ko:"날씨", lv:2, cat:"nature", s:"The ___ is sunny and warm today.", sh:"오늘 ___은(는) 맑고 따뜻해요." },
+  { en:"planet", ko:"행성", lv:2, cat:"space", s:"Earth is the third ___ from the sun.", sh:"지구는 태양에서 세 번째 ___이에요." },
+  { en:"galaxy", ko:"은하", lv:3, cat:"space", s:"Our ___ is called the Milky Way.", sh:"우리 ___은(는) 은하수라고 불려요." },
+  { en:"astronaut", ko:"우주비행사", lv:3, cat:"space", s:"An ___ travels to space in a rocket.", sh:"___은(는) 로켓을 타고 우주로 가요." },
+  { en:"telescope", ko:"망원경", lv:3, cat:"space", s:"We can see faraway stars with a ___.", sh:"___으로 멀리 있는 별을 볼 수 있어요." },
+  { en:"gravity", ko:"중력", lv:3, cat:"science", s:"___ pulls things down to the ground.", sh:"___은(는) 물건을 땅으로 끌어내려요." },
+  { en:"comet", ko:"혜성", lv:3, cat:"space", s:"A ___ has a long bright tail.", sh:"___은(는) 길고 밝은 꼬리가 있어요." },
+  { en:"energy", ko:"에너지", lv:2, cat:"science", s:"Breakfast gives me ___.", sh:"아침 식사는 나에게 ___을(를) 줘요." },
+  { en:"science", ko:"과학", lv:2, cat:"science", s:"We do fun experiments in ___ class.", sh:"우리는 ___ 시간에 재미있는 실험을 해요." },
+  { en:"book", ko:"책", lv:1, cat:"school", s:"I read a funny ___ every night.", sh:"나는 매일 밤 재미있는 ___을(를) 읽어요." },
+  { en:"pencil", ko:"연필", lv:1, cat:"school", s:"Write your name with a ___.", sh:"___으로 이름을 쓰세요." },
+  { en:"school", ko:"학교", lv:1, cat:"school", s:"We learn many things at ___.", sh:"우리는 ___에서 많은 것을 배워요." },
+  { en:"friend", ko:"친구", lv:1, cat:"daily", s:"My best ___ sits next to me.", sh:"내 가장 친한 ___이(가) 내 옆에 앉아요." },
+  { en:"teacher", ko:"선생님", lv:1, cat:"school", s:"Our ___ is kind and smart.", sh:"우리 ___은(는) 친절하고 똑똑해요." },
+  { en:"desk", ko:"책상", lv:1, cat:"school", s:"My books are on the ___.", sh:"내 책들은 ___ 위에 있어요." },
+  { en:"chair", ko:"의자", lv:1, cat:"school", s:"Please sit on the ___.", sh:"___에 앉으세요." },
+  { en:"bag", ko:"가방", lv:1, cat:"school", s:"My ___ is full of books.", sh:"내 ___은(는) 책으로 가득해요." },
+  { en:"library", ko:"도서관", lv:2, cat:"school", s:"We borrow books from the ___.", sh:"우리는 ___에서 책을 빌려요." },
+  { en:"holiday", ko:"휴일", lv:2, cat:"daily", s:"We visit grandma on the ___.", sh:"우리는 ___에 할머니를 방문해요." },
+  { en:"umbrella", ko:"우산", lv:1, cat:"daily", s:"It is raining. Take your ___ with you.", sh:"비가 와요. ___을(를) 챙기세요." },
+  { en:"homework", ko:"숙제", lv:2, cat:"school", s:"I do my ___ after dinner.", sh:"나는 저녁을 먹고 ___을(를) 해요." },
+  { en:"classroom", ko:"교실", lv:1, cat:"school", s:"Our ___ is on the second floor.", sh:"우리 ___은(는) 2층에 있어요." },
+  { en:"notebook", ko:"공책", lv:1, cat:"school", s:"Write the answer in your ___.", sh:"___에 정답을 쓰세요." },
+  { en:"student", ko:"학생", lv:1, cat:"school", s:"Every ___ wears a name tag.", sh:"모든 ___이(가) 이름표를 달아요." },
+  { en:"question", ko:"질문", lv:1, cat:"school", s:"I have a ___ about this problem.", sh:"이 문제에 대해 ___이(가) 있어요." },
+  { en:"answer", ko:"대답", lv:1, cat:"school", s:"Please write the right ___.", sh:"맞는 ___을(를) 쓰세요." },
+  { en:"dictionary", ko:"사전", lv:2, cat:"school", s:"Look up the word in a ___.", sh:"___에서 그 단어를 찾아보세요." },
+  { en:"game", ko:"게임", lv:1, cat:"daily", s:"Let's play a fun ___ together.", sh:"같이 재미있는 ___을(를) 해요." },
+  { en:"key", ko:"열쇠", lv:1, cat:"daily", s:"This ___ opens the old door.", sh:"이 ___은(는) 오래된 문을 열어요." },
+  { en:"secret", ko:"비밀", lv:2, cat:"daily", s:"Keep it a ___! Do not tell anyone.", sh:"___으로 지켜 줘! 아무에게도 말하지 마." },
+  { en:"rocket", ko:"로켓", lv:2, cat:"adventure", s:"The ___ flew high into the sky.", sh:"___이(가) 하늘 높이 날아갔어요." },
+  { en:"sword", ko:"검", lv:2, cat:"adventure", s:"The knight holds a sharp ___.", sh:"기사가 날카로운 ___을(를) 들고 있어요." },
+  { en:"shield", ko:"방패", lv:2, cat:"adventure", s:"A ___ can stop an arrow.", sh:"___은(는) 화살을 막을 수 있어요." },
+  { en:"treasure", ko:"보물", lv:2, cat:"adventure", s:"We found a ___ in the cave.", sh:"우리는 동굴에서 ___을(를) 찾았어요." },
+  { en:"map", ko:"지도", lv:2, cat:"adventure", s:"Read the ___ to find the way.", sh:"길을 찾으려면 ___을(를) 읽으세요." },
+  { en:"adventure", ko:"모험", lv:2, cat:"adventure", s:"Our trip to the island was a big ___.", sh:"섬으로의 우리 여행은 큰 ___이었어요." },
+  { en:"journey", ko:"여행", lv:2, cat:"adventure", s:"The ___ to the mountain took three days.", sh:"산으로 가는 ___은(는) 사흘이 걸렸어요." },
+  { en:"challenge", ko:"도전", lv:3, cat:"adventure", s:"The boss fight was a big ___.", sh:"보스 전투는 큰 ___이었어요." },
+  { en:"victory", ko:"승리", lv:3, cat:"adventure", s:"Our team shouted with joy after the ___.", sh:"우리 팀은 ___ 후에 기뻐서 소리쳤어요." },
+  { en:"dungeon", ko:"지하 감옥", lv:3, cat:"adventure", s:"The brave knight went into the ___.", sh:"용감한 기사가 ___에 들어갔어요." },
+  { en:"castle", ko:"성", lv:2, cat:"adventure", s:"The king lives in a big ___.", sh:"왕은 커다란 ___에 살아요." },
+  { en:"knight", ko:"기사", lv:2, cat:"adventure", s:"The ___ rode a white horse.", sh:"___이(가) 흰 말을 탔어요." },
+  { en:"dragon", ko:"용", lv:2, cat:"adventure", s:"The ___ breathes fire.", sh:"___이(가) 불을 뿜어요." },
+  { en:"wizard", ko:"마법사", lv:2, cat:"adventure", s:"The ___ cast a magic spell.", sh:"___이(가) 마법을 걸었어요." },
+  { en:"magic", ko:"마법", lv:2, cat:"adventure", s:"The old book is full of ___.", sh:"그 오래된 책은 ___으로 가득해요." },
+  { en:"potion", ko:"물약", lv:3, cat:"adventure", s:"Drink this ___ to get energy.", sh:"이 ___을(를) 마시면 기운이 나요." },
+  { en:"jewel", ko:"보석", lv:2, cat:"adventure", s:"A red ___ shines in the box.", sh:"상자 안에서 빨간 ___이(가) 빛나요." },
+  { en:"crystal", ko:"수정", lv:3, cat:"adventure", s:"A blue ___ glows in the dark.", sh:"어둠 속에서 파란 ___이(가) 빛나요." },
+  { en:"torch", ko:"횃불", lv:3, cat:"adventure", s:"He lit a ___ to see in the cave.", sh:"그는 동굴을 보려고 ___에 불을 붙였어요." },
+  { en:"compass", ko:"나침반", lv:3, cat:"adventure", s:"Use a ___ to find the way.", sh:"길을 찾으려면 ___을(를) 사용하세요." },
+  { en:"armor", ko:"갑옷", lv:3, cat:"adventure", s:"The knight wears heavy ___.", sh:"기사는 무거운 ___을(를) 입어요." },
+  { en:"bravery", ko:"용기", lv:3, cat:"adventure", s:"The boy showed ___ in the dark forest.", sh:"그 소년은 어두운 숲에서 ___을(를) 보여 줬어요." },
+  { en:"mystery", ko:"수수께끼", lv:3, cat:"adventure", s:"We solved the ___ together.", sh:"우리는 그 ___을(를) 함께 풀었어요." },
+  { en:"ancient", ko:"고대의", lv:3, cat:"adventure", s:"The ___ castle is very old.", sh:"그 ___ 성은 아주 오래됐어요." },
+  { en:"explore", ko:"탐험하다", lv:3, cat:"adventure", s:"We will ___ the deep cave together.", sh:"우리는 함께 깊은 동굴을 탐험할 거예요." },
+  { en:"discover", ko:"발견하다", lv:3, cat:"adventure", s:"Scientists ___ new stars every year.", sh:"과학자들은 매년 새로운 별을 발견해요." },
+  { en:"escape", ko:"탈출하다", lv:3, cat:"adventure", s:"The hero tried to ___ from the dungeon.", sh:"영웅은 던전에서 탈출하려고 했어요." },
+  { en:"protect", ko:"지키다", lv:3, cat:"adventure", s:"A helmet can ___ your head.", sh:"헬멧은 머리를 지킬 수 있어요." },
+  { en:"run", ko:"달리다", lv:1, cat:"action", s:"I ___ to school every morning.", sh:"나는 매일 아침 학교까지 달려요." },
+  { en:"jump", ko:"뛰다", lv:1, cat:"action", s:"The rabbit can ___ very high.", sh:"토끼는 아주 높이 뛰어올라요." },
+  { en:"swim", ko:"수영하다", lv:1, cat:"action", s:"We ___ in the pool in summer.", sh:"우리는 여름에 수영장에서 수영해요." },
+  { en:"sing", ko:"노래하다", lv:1, cat:"action", s:"Birds ___ in the morning.", sh:"새들은 아침에 노래해요." },
+  { en:"play", ko:"놀다", lv:1, cat:"action", s:"Let's ___ outside after lunch.", sh:"점심 먹고 밖에서 놀아요." },
+  { en:"climb", ko:"오르다", lv:2, cat:"action", s:"We ___ the mountain on Saturday.", sh:"우리는 토요일에 그 산에 올라요." },
+  { en:"hide", ko:"숨다", lv:2, cat:"action", s:"The cat likes to ___ under the bed.", sh:"그 고양이는 침대 밑에 숨는 걸 좋아해요." },
+  { en:"practice", ko:"연습하다", lv:2, cat:"action", s:"We ___ English every day.", sh:"우리는 매일 영어를 연습해요." },
+  { en:"remember", ko:"기억하다", lv:2, cat:"action", s:"Do you ___ my name?", sh:"내 이름이 기억나요?" },
+  { en:"explain", ko:"설명하다", lv:3, cat:"action", s:"Can you ___ this word to me?", sh:"이 단어를 나에게 설명해 줄 수 있어요?" },
+  { en:"happy", ko:"행복한", lv:1, cat:"adj", s:"The children look ___ today.", sh:"아이들이 오늘 행복해 보여요." },
+  { en:"sad", ko:"슬픈", lv:1, cat:"adj", s:"She felt ___ after saying goodbye.", sh:"그녀는 작별 인사 후 슬펐어요." },
+  { en:"big", ko:"큰", lv:1, cat:"adj", s:"An elephant is a ___ animal.", sh:"코끼리는 큰 동물이에요." },
+  { en:"small", ko:"작은", lv:1, cat:"adj", s:"A mouse is a ___ animal.", sh:"쥐는 작은 동물이에요." },
+  { en:"delicious", ko:"맛있는", lv:2, cat:"adj", s:"This pizza is so ___!", sh:"이 피자는 정말 맛있어요!" },
+  { en:"dangerous", ko:"위험한", lv:3, cat:"adj", s:"The deep cave is very ___.", sh:"그 깊은 동굴은 아주 위험해요." },
+  { en:"brave", ko:"용감한", lv:2, cat:"adj", s:"The ___ knight was not afraid of the dragon.", sh:"그 용감한 기사는 용을 두려워하지 않았어요." },
+  { en:"curious", ko:"궁금한", lv:3, cat:"adj", s:"The ___ child asked many questions.", sh:"그 궁금한 아이는 질문을 많이 했어요." },
+  { en:"mysterious", ko:"신비한", lv:3, cat:"adj", s:"A ___ light came from the cave.", sh:"동굴에서 신비한 빛이 나왔어요." },
+  { en:"strong", ko:"힘센", lv:2, cat:"adj", s:"The ___ bear can lift a rock.", sh:"그 힘센 곰은 바위를 들어 올릴 수 있어요." },
+  { en:"gentle", ko:"다정한", lv:2, cat:"adj", s:"She is ___ to the little animals.", sh:"그녀는 작은 동물들에게 다정해요." },
+  { en:"smart", ko:"똑똑한", lv:2, cat:"adj", s:"Our new student is very ___.", sh:"우리 새 학생은 아주 똑똑해요." },
+  { en:"careful", ko:"조심스러운", lv:3, cat:"adj", s:"Be ___ with the sharp sword.", sh:"날카로운 검을 다룰 때 조심해야 해요." },
 ];
+var VOCAB_BY_EN = {};
+VOCAB.forEach(function(w){ VOCAB_BY_EN[w.en] = w; });
+var WORDS_G3 = VOCAB.filter(function(w){ return (w.lv || 2) <= 2; });
+var WORDS_G5 = VOCAB.slice();
 
-var WORDS_G5 = [
-  { en:'dolphin', ko:'돌고래', s:'A ___ is a smart animal that lives in the sea.' },
-  { en:'penguin', ko:'펭귄', s:'A ___ cannot fly, but it can swim very well.' },
-  { en:'giraffe', ko:'기린' }, { en:'dinosaur', ko:'공룡' },
-  { en:'squirrel', ko:'다람쥐' }, { en:'butterfly', ko:'나비' },
-  { en:'octopus', ko:'문어' }, { en:'crocodile', ko:'악어' },
-  { en:'adventure', ko:'모험' },
-  { en:'journey', ko:'여행' },
-  { en:'mountain', ko:'산', s:'We climbed a high ___ last summer.' },
-  { en:'volcano', ko:'화산', s:'The ___ erupted and hot lava came out.' },
-  { en:'island', ko:'섬' },
-  { en:'forest', ko:'숲' },
-  { en:'cave', ko:'동굴' },
-  { en:'planet', ko:'행성' },
-  { en:'galaxy', ko:'은하', s:'Our ___ is called the Milky Way.' },
-  { en:'astronaut', ko:'우주비행사', s:'An ___ travels to space.' },
-  { en:'telescope', ko:'망원경', s:'We can see faraway stars with a ___.' },
-  { en:'gravity', ko:'중력', s:'___ pulls things down to the ground.' },
-  { en:'comet', ko:'혜성' },
-  { en:'noodle', ko:'국수' }, { en:'vegetable', ko:'채소' },
-  { en:'sandwich', ko:'샌드위치' }, { en:'dessert', ko:'후식' },
-  { en:'breakfast', ko:'아침 식사', s:'I eat ___ before I go out.' },
-  { en:'delicious', ko:'맛있는', s:'This pizza is so ___!' },
-  { en:'library', ko:'도서관', s:'We borrow books from the ___.' },
-  { en:'science', ko:'과학' }, { en:'holiday', ko:'휴일' },
-  { en:'umbrella', ko:'우산', s:'It is raining. Take your ___ with you.' },
-  { en:'dangerous', ko:'위험한' },
-  { en:'brave', ko:'용감한', s:'The ___ knight was not afraid of the dragon.' },
-  { en:'curious', ko:'궁금한' },
-  { en:'escape', ko:'탈출하다', s:'The hero tried to ___ from the dungeon.' },
-  { en:'protect', ko:'지키다', s:'A helmet can ___ your head.' },
-  { en:'discover', ko:'발견하다', s:'Scientists ___ new stars every year.' },
-  { en:'climb', ko:'오르다' },
-  { en:'hide', ko:'숨다' },
-  { en:'strong', ko:'힘센' },
-  { en:'challenge', ko:'도전', s:'The boss fight was a big ___.' },
-  { en:'victory', ko:'승리', s:'Our team shouted with joy after the ___.' },
-  { en:'secret', ko:'비밀', s:'Keep it a ___! Do not tell anyone.' },
-  { en:'mysterious', ko:'신비한' },
-  { en:'energy', ko:'에너지' }
-];
+/* =========================================================
+   3-1. 원어민 발음 — Web Speech API (en-US)
+   ========================================================= */
+var speechOK = false;
+try{ speechOK = ('speechSynthesis' in window) && (typeof SpeechSynthesisUtterance !== 'undefined'); }catch(e){ speechOK = false; }
+var speechUnlocked = false;
+function escAttr(t){
+  return String(t === undefined || t === null ? '' : t)
+    .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function speechVoice(){
+  if(!speechOK) return null;
+  try{
+    var vs = window.speechSynthesis.getVoices() || [];
+    if(!vs.length) return null;
+    var en = [], i;
+    for(i=0;i<vs.length;i++){
+      if(String(vs[i].lang || '').toLowerCase().indexOf('en') === 0) en.push(vs[i]);
+    }
+    if(!en.length) return null;
+    var names = ['google us english','samantha','microsoft aria','microsoft zira','google uk english female','karen','daniel'];
+    var n, j;
+    for(n=0;n<names.length;n++){
+      for(j=0;j<en.length;j++){
+        if(String(en[j].name || '').toLowerCase().indexOf(names[n]) !== -1) return en[j];
+      }
+    }
+    for(i=0;i<en.length;i++){ if(/^en[-_]us/i.test(String(en[i].lang || ''))) return en[i]; }
+    return en[0];
+  }catch(e){ return null; }
+}
+function stopSpeech(){
+  if(!speechOK) return;
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+}
+function speakEn(text, force){
+  if(!text || !speechOK) return false;
+  if(muted && !force) return false;
+  try{
+    stopSpeech();
+    var u = new SpeechSynthesisUtterance(String(text));
+    var v = speechVoice();
+    try{ if(v) u.voice = v; }catch(e2){}
+    u.lang = (v && v.lang) ? v.lang : 'en-US';
+    u.rate = 0.92; u.pitch = 1; u.volume = 1;
+    u.onerror = function(){};
+    window.speechSynthesis.speak(u);
+    return true;
+  }catch(e){ return false; }
+}
+function unlockSpeech(){
+  if(speechUnlocked || !speechOK) return;
+  speechUnlocked = true;
+  try{
+    var u = new SpeechSynthesisUtterance(' ');
+    u.volume = 0;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+var autoSayTimer = null;
+function autoSayVocab(text){
+  if(!text || muted || !speechOK) return;
+  if(autoSayTimer) clearTimeout(autoSayTimer);
+  autoSayTimer = setTimeout(function(){ speakEn(text, false); }, 170);
+}
+function sayButton(text, label){
+  if(!speechOK) return '';
+  var lab = (muted ? '🔇 ' : '🔊 ') + label;
+  return '<button type="button" class="say-btn' + (muted ? ' dim' : '') + '" data-say="' + escAttr(text) +
+         '" data-say-lab="' + escAttr(label) + '" aria-label="' + escAttr(label) + '">' + lab + '</button>';
+}
+
+/* =========================================================
+   3-2. 오답 복습 큐 · 최근 배운 단어 (별도 localStorage 키)
+   ========================================================= */
+var VK = {
+  wrong: 'bd.vocab.wrong',
+  qn: 'bd.vocab.qn',
+  recent: 'bd.vocab.recent',
+  focus: 'bd.vocab.focus'
+};
+function vqReadWrong(){
+  try{
+    var o = JSON.parse(lsGet(VK.wrong, '{}'));
+    if(!o || typeof o !== 'object' || Object.prototype.toString.call(o) === '[object Array]') return {};
+    var out = {}, k;
+    for(k in o){
+      if(o[k] && typeof o[k] === 'object' && VOCAB_BY_EN[k]) out[k] = o[k];
+    }
+    return out;
+  }catch(e){ return {}; }
+}
+function vqWriteWrong(o){
+  try{ lsSet(VK.wrong, JSON.stringify(o)); }catch(e){}
+}
+function vqCount(){ return Object.keys(vqReadWrong()).length; }
+function vqQn(){ return numGet(VK.qn); }
+function vqBump(){ var n = vqQn() + 1; lsSet(VK.qn, n); return n; }
+function vqDue(){
+  var o = vqReadWrong(), qn = vqQn(), best = null, k, e;
+  for(k in o){
+    e = o[k];
+    if(!e || typeof e !== 'object') continue;
+    if(typeof e.due !== 'number' || !isFinite(e.due)) e.due = qn;
+    if(e.due <= qn && (!best || e.due < best.due)) best = e;
+  }
+  return best;
+}
+function vqMissed(en){
+  if(!en) return;
+  var o = vqReadWrong(), qn = vqQn();
+  var e = o[en] || { w: en, n: 0, due: 0 };
+  e.w = en;
+  e.n = (e.n || 0) + 1;
+  e.due = qn + ri(3, 5);        /* 3~5문제 뒤에 다시 */
+  o[en] = e;
+  vqWriteWrong(o);
+}
+function vqSolved(en){
+  if(!en) return false;
+  var o = vqReadWrong();
+  if(!o[en]) return false;
+  delete o[en];
+  vqWriteWrong(o);
+  return true;
+}
+function vqPendingWords(limit){
+  var o = vqReadWrong(), out = [], k;
+  for(k in o){ if(VOCAB_BY_EN[k]) out.push(VOCAB_BY_EN[k]); }
+  return out.slice(0, limit || 8);
+}
+function vqRoundNo(){ return numGet(K.games) + 1; }   /* 지금 플레이 중인 판 번호 */
+function vqReadRecent(){
+  try{
+    var a = JSON.parse(lsGet(VK.recent, '[]'));
+    if(!a || Object.prototype.toString.call(a) !== '[object Array]') return [];
+    return a.filter(function(e){ return e && typeof e.w === 'string' && VOCAB_BY_EN[e.w]; });
+  }catch(e){ return []; }
+}
+function vqMarkRecent(en){
+  if(!en || !VOCAB_BY_EN[en]) return;
+  var round = vqRoundNo();
+  var list = vqReadRecent().filter(function(e){ return (e.g || 0) >= round - 3; });  /* 최근 4판만 */
+  var hit = null;
+  list.forEach(function(e){ if(e.w === en) hit = e; });
+  if(hit) hit.g = round;
+  else list.push({ w: en, g: round, t: Date.now() });
+  if(list.length > 96) list = list.slice(list.length - 96);
+  try{ lsSet(VK.recent, JSON.stringify(list)); }catch(e){}
+}
+function vqRecentWords(onlySentence, beforeRound){
+  var round = vqRoundNo(), seen = {}, out = [];
+  vqReadRecent().slice().sort(function(a, b){ return (b.g || 0) - (a.g || 0); }).forEach(function(e){
+    var w = VOCAB_BY_EN[e.w];
+    if(!w || (e.g || 0) < round - 3) return;
+    if(beforeRound && (e.g || 0) >= beforeRound) return;
+    if(onlySentence && !w.s) return;
+    if(seen[w.en]) return;
+    seen[w.en] = 1;
+    out.push(w);
+  });
+  return out;
+}
+function focusOn(){ return lsGet(VK.focus, 'off') === 'on'; }
+
+/* =========================================================
+   3-3. 영단어 문제 만들기 (영→한 · 한→영 · 빈칸 문장)
+   ========================================================= */
+var EN_SHARE = 0.28;         /* 일반 모드 영어 비중 28% (25~30%) */
+var EN_FOCUS_SHARE = 0.85;   /* 🔤 영어 집중 모드 */
+var BOSS_SENT_SHARE = 0.60;  /* 보스전 빈칸 문장 비중 */
+var vocabLastEn = '';
+
+function vocabPool(level){
+  if(level === 'g5') return VOCAB;
+  return VOCAB.filter(function(w){ return (w.lv || 2) <= 2; });
+}
+function vocabSentPool(level){
+  return vocabPool(level).filter(function(w){ return !!w.s; });
+}
+function pickVocabWord(pool){
+  if(!pool || !pool.length) pool = VOCAB;
+  var w = pick(pool), guard = 0;
+  while(pool.length > 1 && w.en === vocabLastEn && guard < 12){ w = pick(pool); guard++; }
+  vocabLastEn = w.en;
+  return w;
+}
+function vocabFake(w, pool, keyFn){
+  var same = [], other = [], used = {}, out = [];
+  pool.forEach(function(x){
+    if(x === w || x.en === w.en) return;
+    var k = keyFn(x);
+    if(k === keyFn(w) || used[k]) return;
+    if(x.cat === w.cat && same.length < 10) same.push(x); else other.push(x);
+  });
+  used[keyFn(w)] = 1;
+  function take(list){
+    var t = shuffle(list.slice()), i, k;
+    for(i=0;i<t.length && out.length<3;i++){
+      k = keyFn(t[i]);
+      if(used[k]) continue;
+      used[k] = 1;
+      out.push(t[i]);
+    }
+  }
+  take(same);
+  take(other);
+  return out;
+}
+function qVocab(level, opts){
+  opts = opts || {};
+  var pool = vocabPool(level);
+  var w = null, review = false;
+  var due = opts.noReview ? null : vqDue();
+  if(due && VOCAB_BY_EN[due.w]){ w = VOCAB_BY_EN[due.w]; review = true; }
+  if(!w && opts.pref && opts.pref.length && (opts.onlyPref || Math.random() < 0.8)) w = pickVocabWord(opts.pref);
+  if(!w) w = pickVocabWord(pool);
+
+  var sentShare = (opts.sentShare === undefined) ? (level === 'g5' ? 0.30 : 0.12) : opts.sentShare;
+  var type = opts.type || '';
+  if(!type){
+    if(w.s && Math.random() < sentShare) type = 'sent';
+    else type = (Math.random() < 0.5) ? 'en2ko' : 'ko2en';
+  }
+  if(type === 'sent' && !w.s) type = 'en2ko';
+
+  var q = {
+    tag: '영어',
+    tip: '‘' + w.en + '’ = ' + w.ko,
+    review: review,
+    vocab: { en: w.en, ko: w.ko, dir: type, sent: w.s || '', sentFull: (w.s || '').replace('___', w.en) }
+  };
+
+  if(type === 'sent'){
+    q.tag = '영어 문장';
+    q.q = '<span class="vq-sent">' + w.s.replace('___', '<b class="blank">___</b>') + '</span>' +
+          '<span class="vq-hint">' + w.sh + '</span>' +
+          sayButton(w.s.replace('___', 'blank'), '문장 듣기');
+    q.a = w.en;
+    q.options = shuffle([w.en].concat(vocabFake(w, pool, function(x){ return x.en; }).map(function(x){ return x.en; })));
+    q.vocab.sayAfter = q.vocab.sentFull;
+  }else if(type === 'ko2en'){
+    q.q = '‘' + w.ko + '’' + josa(w.ko, '을', '를') + ' 영어로 하면?';
+    q.a = w.en;
+    q.options = shuffle([w.en].concat(vocabFake(w, pool, function(x){ return x.en; }).map(function(x){ return x.en; })));
+    q.optSay = true;
+    q.vocab.sayAfter = w.en;
+  }else{
+    q.q = '<span class="vq-word">' + w.en + '</span>' + sayButton(w.en, '듣기') +
+          '<span class="vq-sub">의 뜻은?</span>';
+    q.a = w.ko;
+    q.options = shuffle([w.ko].concat(vocabFake(w, pool, function(x){ return x.ko; }).map(function(x){ return x.ko; })));
+    q.vocab.autoSay = w.en;
+    q.vocab.sayAfter = w.en;
+  }
+  vqMarkRecent(w.en);
+  return q;
+}
+function qVocabBoss(level){
+  var pref = vqRecentWords(true, vqRoundNo());          /* 앞선 판에서 배운 단어 먼저 */
+  if(!pref.length) pref = vqRecentWords(true);
+  if(!pref.length) pref = vocabSentPool(level);
+  var used = null;
+  if(state.run && state.run.boss){
+    if(!state.run.boss.vocabUsed) state.run.boss.vocabUsed = {};
+    used = state.run.boss.vocabUsed;
+    var fresh = pref.filter(function(w){ return !used[w.en]; });
+    if(fresh.length) pref = fresh;
+  }
+  var q = qVocab(level, { type: 'sent', pref: pref, onlyPref: true, sentShare: 1 });
+  if(used && q.vocab && q.vocab.en) used[q.vocab.en] = 1;
+  return q;
+}
+
 
 /* ---------- 🏰 역사·인문학 성 · 노멀 ---------- */
 var HIST_G3 = [
@@ -2519,37 +2945,6 @@ function qMath(level){
   return fracQuestion();
 }
 
-function qWord(level){
-  var bank = (level === 'g3') ? WORDS_G3 : WORDS_G5;
-  var w = pick(bank);
-  var others = shuffle(bank.filter(function(x){ return x !== w; })).slice(0,3);
-  var type = pick(['ko2en','ko2en','en2ko','en2ko']);
-  if(level === 'g5' && w.s && Math.random() < .45) type = 'sent';
-
-  if(type === 'sent'){
-    return {
-      q: '빈칸에 알맞은 단어는?<span class="sent">' + w.s.replace('___', '<b class="blank">___</b>') + '</span>',
-      a: w.en,
-      options: shuffle([w.en].concat(others.map(function(x){ return x.en; }))),
-      tag:'영어', tip:'뜻: ' + w.ko
-    };
-  }
-  if(type === 'ko2en'){
-    return {
-      q: '‘' + w.ko + '’' + josa(w.ko, '을', '를') + ' 영어로 하면?',
-      a: w.en,
-      options: shuffle([w.en].concat(others.map(function(x){ return x.en; }))),
-      tag:'영어', tip:''
-    };
-  }
-  return {
-    q: '‘' + w.en + '’의 뜻은?',
-    a: w.ko,
-    options: shuffle([w.ko].concat(others.map(function(x){ return x.ko; }))),
-    tag:'영어', tip:''
-  };
-}
-
 function qFromBank(bank){
   var item = pick(bank);
   return {
@@ -2600,8 +2995,8 @@ var STAGES = {
     g3:'구구단 · 두 자리 덧뺄셈 · 기초 나눗셈',
     g5:'혼합계산 · 두 자리 곱셈 · 소수와 분수' },
   word: { name:'영단어 숲', icon:'🌲', tag:'영어',
-    g3:'단어 카드 ' + WORDS_G3.length + '장 · 뜻 맞히기',
-    g5:'고급 단어 ' + WORDS_G5.length + '장 · 문장 빈칸' },
+    g3:'필수 단어 ' + WORDS_G3.length + '개 · 뜻 맞히기 + 발음',
+    g5:'단어 ' + WORDS_G5.length + '개 · 빈칸 문장 + 발음' },
   quiz: { name:'역사·인문학 성', icon:'🏰', tag:'인문',
     g3:'한국사·세계사·속담·사자성어 ' + HIST_G3.length + '개',
     g5:'한국사·세계사·고전·사자성어 ' + HIST_G5.length + '개' },
@@ -2612,18 +3007,35 @@ var STAGES = {
 var STAGE_KEYS = ['math','word','quiz','crea'];
 
 var lastQText = '';
+function serveVocab(stage){
+  if(stage === 'word') return true;
+  if(focusOn()) return Math.random() < EN_FOCUS_SHARE;
+  if(vqDue() && Math.random() < 0.7) return true;   /* 틀린 단어 복습은 먼저 */
+  return Math.random() < EN_SHARE;
+}
 function makeQuestion(stage, level){
+  var boss = !!(state.mode === 'solo' && state.run && state.run.boss);
   var q = null, tries = 0;
   while(tries < 8){
-    if(stage === 'math') q = qMath(level);
-    else if(stage === 'word') q = qWord(level);
-    else if(stage === 'crea') q = qCrea(level);
-    else q = qFromBank(level === 'g3' ? HIST_G3 : HIST_G5);
+    if(boss && Math.random() < (focusOn() ? 0.85 : BOSS_SENT_SHARE)){
+      q = qVocabBoss(level);
+    }else if(stage === 'word'){
+      q = qVocab(level, { sentShare: focusOn() ? 0.5 : (level === 'g5' ? 0.30 : 0.12) });
+    }else if(serveVocab(stage)){
+      q = qVocab(level, { sentShare: focusOn() ? 0.45 : 0.15 });
+    }else if(stage === 'math'){
+      q = qMath(level);
+    }else if(stage === 'crea'){
+      q = qCrea(level);
+    }else{
+      q = qFromBank(level === 'g3' ? HIST_G3 : HIST_G5);
+    }
     if(q && q.q !== lastQText) break;
     tries++;
   }
   lastQText = q.q;
   if(q.tip === undefined) q.tip = '';
+  vqBump();
   return q;
 }
 /* =========================================================
@@ -2864,17 +3276,19 @@ function prettyOpt(opt, isFrac){
 
 function renderQ(q){
   var tag = $('#q-tag'), txt = $('#q-text'), box = $('#q-opts');
-  tag.textContent = q.tag || '퀘스트';
+  tag.innerHTML = (q.tag || '퀘스트') + (q.review ? '<span class="rev-badge">🔁 복습</span>' : '');
   txt.innerHTML = q.q;
   box.innerHTML = '';
   q.options.forEach(function(opt, i){
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'ans';
-    b.innerHTML = '<span class="ans-cap cap-' + i + '"></span><span class="ans-txt">' + prettyOpt(opt, q.frac) + '</span>';
+    b.innerHTML = '<span class="ans-cap cap-' + i + '"></span><span class="ans-txt">' + prettyOpt(opt, q.frac) + '</span>' +
+      (q.optSay ? '<span class="opt-say" data-say="' + escAttr(opt) + '" aria-label="발음 듣기">🔊</span>' : '');
     b.addEventListener('click', function(){ onAnswer(i, b); });
     box.appendChild(b);
   });
+  if(q.vocab && q.vocab.autoSay) autoSayVocab(q.vocab.autoSay);
 }
 
 function floatScore(text, cls){
@@ -2917,6 +3331,7 @@ function onAnswer(i, btn){
     if(String(q.options[idx]) === String(q.a)) b.classList.add('right');
   });
   if(!ok && btn) btn.classList.add('wrong');
+  vocabResolve(q, ok);
   if(state.mode === 'solo') soloResolve(ok);
   else vsResolve(ok);
 }
@@ -2929,8 +3344,19 @@ function timeoutAnswer(){
     b.classList.add('locked');
     if(String(q.options[idx]) === String(q.a)) b.classList.add('right');
   });
+  vocabResolve(q, false);
   if(state.mode === 'solo') soloResolve(false);
   else vsResolve(false);
+}
+
+function vocabResolve(q, ok){
+  if(!q || !q.vocab || !q.vocab.en) return;
+  if(ok) vqSolved(q.vocab.en);
+  else vqMissed(q.vocab.en);
+  var after = q.vocab.sayAfter;
+  if(after){
+    setTimeout(function(){ speakEn(after, false); }, 380);
+  }
 }
 
 function shakeScreen(){
@@ -3197,6 +3623,24 @@ function endSolo(){
         r.tips.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul></div>';
     }else{
       learned.innerHTML = '';
+    }
+    var pend = vqPendingWords(8);
+    if(pend.length){
+      learned.innerHTML += '<div class="card vq-card"><h3>🔁 복습할 단어 ' + vqCount() + '개</h3>' +
+        '<div class="vq-list">' + pend.map(function(w){
+          return '<button type="button" class="vq-item" data-say="' + escAttr(w.en) + '">' +
+                 '<b>' + w.en + '</b><span>' + w.ko + '</span><i>🔊</i></button>';
+        }).join('') + '</div>' +
+        '<p class="foot-note">틀린 단어는 3~5문제 뒤에 다시 나와요. 눌러서 발음을 들어 보세요.</p></div>';
+    }
+    var rec = vqRecentWords(false).slice(0, 10);
+    if(rec.length){
+      learned.innerHTML += '<div class="card vq-card"><h3>📚 최근 배운 단어</h3>' +
+        '<div class="vq-list">' + rec.map(function(w){
+          return '<button type="button" class="vq-item" data-say="' + escAttr(w.en) + '">' +
+                 '<b>' + w.en + '</b><span>' + w.ko + '</span><i>🔊</i></button>';
+        }).join('') + '</div>' +
+        '<p class="foot-note">5판마다 보스가 이 단어들로 빈칸 문장을 냅니다.</p></div>';
     }
   }
 
@@ -3541,6 +3985,23 @@ function paintSound(){
   if(!b) return;
   b.textContent = muted ? '🔇' : '🔊';
   b.classList.toggle('off', muted);
+  $$('[data-say-lab]').forEach(function(el){
+    el.textContent = (muted ? '🔇 ' : '🔊 ') + el.getAttribute('data-say-lab');
+    el.classList.toggle('dim', muted);
+  });
+}
+function paintFocus(){
+  var on = focusOn();
+  $$('.focus-toggle').forEach(function(b){
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function toggleFocus(){
+  lsSet(VK.focus, focusOn() ? 'off' : 'on');
+  paintFocus();
+  SFX.tick();
+  toast(focusOn() ? '영어 집중 ON · 영단어와 문장이 계속 나와요' : '영어 집중 OFF · 영어 28%로 돌아왔어요');
 }
 function toggleSound(){
   muted = !muted;
@@ -3689,7 +4150,8 @@ function renderStageList(container, level, onPick, selected){
     b.className = 'stage' + (key === selected ? ' sel' : '');
     b.innerHTML =
       '<span class="st-ic">' + st.icon + '</span>' +
-      '<span class="st-tx"><b>' + st.name + '</b><i>' + st[level] + '</i></span>' +
+      '<span class="st-tx"><b>' + st.name + '</b><i>' + st[level] +
+        (key === 'word' && vqCount() ? ' · 🔁 복습 ' + vqCount() + '개' : '') + '</i></span>' +
       '<span class="st-badge">' + LV[level] + '</span>';
     b.addEventListener('click', function(){
       $$('.stage', container).forEach(function(x){ x.classList.remove('sel'); });
@@ -3715,6 +4177,28 @@ function init(){
   }
   var slime = $('#slime');
   if(slime) slime.innerHTML = slimeSVG(34);
+
+  // 영어 집중 토글
+  ['focus-solo', 'focus-vs'].forEach(function(id){
+    var el = $('#' + id);
+    if(el) el.addEventListener('click', toggleFocus);
+  });
+  paintFocus();
+
+  // 🔊 발음 버튼 (문제 카드 · 보기 · 결과 카드 공통)
+  document.addEventListener('click', function(e){
+    var el = e.target && e.target.closest ? e.target.closest('[data-say]') : null;
+    if(!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    speakEn(el.getAttribute('data-say'), true);
+  }, true);
+  document.addEventListener('pointerdown', unlockSpeech, { once: true });
+  try{
+    if(speechOK && window.speechSynthesis.addEventListener){
+      window.speechSynthesis.addEventListener('voiceschanged', function(){});
+    }
+  }catch(e){}
 
   // 홈
   $('#btn-solo').addEventListener('click', function(){
