@@ -274,6 +274,24 @@
     width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:rgba(240,186,92,.12);margin-top:2px}
   details p{padding:0 0 16px 30px;font-size:13.5px;color:var(--muted);line-height:1.75}
 
+  /* free tools */
+  .ftools{margin-top:22px;padding:22px;border-radius:var(--radius);border:1px solid rgba(240,186,92,.26);
+    background:linear-gradient(165deg,rgba(18,35,68,.55),rgba(9,18,36,.7))}
+  .ftools-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+  .ftools-head h3{font-size:17px;color:var(--cream);font-weight:700}
+  .ftools-head span{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--amber);
+    padding:2px 8px;border-radius:999px;border:1px solid rgba(240,186,92,.34);background:rgba(240,186,92,.09)}
+  .ftools p.desc{margin-top:8px;font-size:13.2px;color:var(--muted);line-height:1.7}
+  .ft-links{display:grid;gap:8px;margin-top:16px}
+  @media (min-width:640px){.ft-links{grid-template-columns:1fr 1fr}}
+  .ft-links a{display:block;padding:11px 14px;border-radius:11px;text-decoration:none;
+    border:1px solid rgba(250,214,150,.2);background:rgba(250,214,150,.05);
+    font-size:13px;font-weight:600;color:#E4D6BB;transition:border-color .18s ease,background .18s ease}
+  .ft-links a:hover{border-color:var(--amber-light);background:rgba(250,214,150,.1)}
+  .ft-links a em{font-style:normal;display:block;font-size:11.5px;font-weight:500;color:var(--muted);margin-top:2px}
+  .ftools .ft-all{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:700;color:var(--amber-light);
+    text-decoration:none;border-bottom:1px solid rgba(240,186,92,.45)}
+
   /* closing */
   .closing{text-align:center;
     background:
@@ -790,6 +808,29 @@
     </div>
   </section>
 
+  <!-- FREE TOOLS -->
+  <section class="sec" id="free-tools">
+    <div class="wrap">
+      <p class="kicker">free tools</p>
+      <h2>이 키트와 별개로, 무료로 쓰는 계산기</h2>
+      <p class="sub">부동산 현장에서 자주 나오는 숫자는 결제 없이 바로 계산해 보실 수 있습니다. 회원가입도 설치도 없습니다.</p>
+      <div class="ftools">
+        <div class="ftools-head">
+          <h3>부동산 무료 계산기 4종</h3>
+          <span>전부 무료</span>
+        </div>
+        <p class="desc">취득세·청약 가점·전월세·인테리어 견적 — 입력값은 브라우저 안에서만 계산됩니다.</p>
+        <div class="ft-links">
+          <a href="https://viewpointlab.github.io/calc/">취득세·중개보수·대출이자<em>매수 전 총비용과 월 이자</em></a>
+          <a href="https://viewpointlab.github.io/score/">청약 가점 84점 자가진단<em>내 점수 바로 확인</em></a>
+          <a href="https://viewpointlab.github.io/rent/">전월세 전환율·적정 월세<em>법정 상한·중개보수까지</em></a>
+          <a href="https://viewpointlab.github.io/quote/">인테리어 평당 견적<em>예상 시공비 미리 잡기</em></a>
+        </div>
+        <a class="ft-all" href="https://viewpointlab.github.io/tools/">계산기 4종 한 화면에 모아보기 →</a>
+      </div>
+    </div>
+  </section>
+
   <!-- CLOSING -->
   <section class="sec closing">
     <div class="wrap">
@@ -813,6 +854,8 @@
       <div class="foot-links">
         <a href="https://viewpointlab.github.io/">← 뷰포인트랩 홈페이지</a><br>
         <a href="https://viewpointlab.github.io/ebook/">AI 일본 쇼츠 키트</a>
+        <span class="sep">·</span>
+        <a href="https://viewpointlab.github.io/tools/">부동산 무료 계산기 4종</a>
         <span class="sep">·</span>
         문의 <a href="mailto:badarogan33@gmail.com">badarogan33@gmail.com</a>
       </div>
