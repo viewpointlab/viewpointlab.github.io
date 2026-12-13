@@ -921,6 +921,48 @@
   .focus-toggle.on .ft-sw{ background:#0f3a22; }
   .focus-toggle.on .ft-sw s{ left:19px; background:#b6ff9a; }
   .vq-card h3{ margin:0 0 4px; font-size:14px; color:var(--gold); }
+  /* ---------- v5: 일일 탐험 · 18시 리셋 · 전용 광물 ---------- */
+  .daily-bar{
+    border:3px solid var(--line); background:linear-gradient(var(--panel1),var(--panel2));
+    box-shadow:4px 4px 0 var(--shadow); padding:10px 12px; margin:0 0 10px;
+  }
+  .db-head{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:12px; color:var(--muted); }
+  .db-head b{ font-family:'Press Start 2P',monospace; font-size:13px; color:var(--gold); font-weight:400; }
+  .db-sub{ display:block; font-size:11px; color:#93a6c0; margin-top:6px; line-height:1.5; }
+  .stage .st-ores{ display:flex; gap:7px; flex-wrap:wrap; margin-top:5px; }
+  .stage .st-ores .sto{ display:inline-flex; align-items:center; gap:4px; font-size:10.5px; color:var(--gold); }
+  .stage .st-runs{ display:flex; align-items:center; gap:6px; margin-top:6px; font-size:10.5px; color:var(--muted); }
+  .stage .st-runs b{ color:var(--gold); font-family:'Press Start 2P',monospace; font-size:10px; font-weight:400; }
+  .st-pips{ display:inline-flex; gap:2px; }
+  .st-pips s{ width:7px; height:7px; background:#2a3345; box-shadow:inset 0 0 0 1px #0b0f16; display:block; text-decoration:none; }
+  .st-pips s.on{ background:var(--gold); }
+  .stage .st-lock{ display:block; margin-top:6px; font-size:10.5px; color:#ff8f8f; line-height:1.4; }
+  .stage.locked{ opacity:.66; filter:grayscale(.5); }
+  .stage.locked .st-badge{ background:#3b2a2a; color:#ffb3b3; }
+  .stage.locked .st-ores{ opacity:.6; }
+  .hud-prog{ display:flex; align-items:center; justify-content:space-between; gap:5px; margin-top:4px; font-size:9.5px; color:var(--muted); white-space:nowrap; overflow:hidden; }
+  .hud-prog b{ font-family:'Press Start 2P',monospace; font-size:9px; color:var(--gold); font-weight:400; flex:0 0 auto; }
+  .hud-prog span{ overflow:hidden; text-overflow:ellipsis; }
+  .home-daily{ text-align:center; font-size:11px; color:#9fb0c9; margin:0 2px 12px; line-height:1.6; }
+  .home-daily b{ color:var(--gold); font-family:'Press Start 2P',monospace; font-size:11px; font-weight:400; }
+  .mc-daily{ display:block; margin-top:3px; font-size:10.5px; color:var(--gold); }
+  .req-box{ margin-top:10px; border-top:2px dashed rgba(128,128,128,.3); padding-top:9px; }
+  .req-h{ display:block; font-size:11.5px; color:var(--muted); margin-bottom:6px; }
+  .req-list{ display:flex; flex-wrap:wrap; gap:6px; }
+  .req{ display:inline-flex; align-items:center; gap:5px; border:2px solid var(--line); padding:4px 7px; background:#0b0f16; font-size:10.5px; }
+  .req i{ font-style:normal; font-family:'Press Start 2P',monospace; font-size:9.5px; }
+  .req.ok i{ color:#7dffb0; }
+  .req.no{ border-color:#5a2a2a; }
+  .req.no i{ color:#ff8a8a; }
+  .combo-badge.shield{ background:linear-gradient(#7ad7ff,#2b8cc4); color:#04202f; }
+  .or-src{ font-style:normal; color:#93a6c0; }
+  .drop-dun{ margin:7px 0 0; }
+  .drop-dun .dd-h{ display:flex; align-items:baseline; gap:6px; font-size:11.5px; color:var(--text); margin-bottom:5px; }
+  .drop-dun .dd-h i{ font-style:normal; font-size:10px; color:var(--muted); }
+  .drop-dun .dd-row{ display:flex; flex-wrap:wrap; gap:5px; }
+  .drop-dun .dd-cell{ display:inline-flex; align-items:center; gap:4px; border:2px solid var(--line); padding:3px 6px; font-size:10px; background:#0b0f16; }
+  .drop-dun .dd-cell b{ font-weight:400; }
+  .drop-dun .dd-cell i{ font-style:normal; color:var(--gold); font-family:'Press Start 2P',monospace; font-size:9px; }
 </style>
 </head>
 <body>
@@ -966,13 +1008,14 @@
       <div><b id="hs-games">0</b><span>플레이</span></div>
     </div>
 
+    <p class="home-daily">⏳ 오늘 남은 탐험 <b id="hs-runleft">20</b> / 20 · <span data-reset-sub>다음 리셋 18:00</span></p>
     <div class="ore-ribbon" id="ore-ribbon"></div>
     <p class="home-hint" id="home-hint"></p>
 
     <div class="mode-list">
       <button class="mode-card" id="btn-solo">
         <span class="mc-ic">⛏️</span>
-        <span class="mc-tx"><b>혼자 탐험</b><i>60초 스피드 채굴 · 하트 3개</i></span>
+        <span class="mc-tx"><b>혼자 탐험</b><i>4던전 × 하루 5판 · 15문제 완주</i><span class="mc-daily" id="home-daily">오늘 남은 탐험 20 / 20</span></span>
         <span class="mc-arrow">▶</span>
       </button>
       <button class="mode-card" id="btn-vs">
@@ -992,7 +1035,7 @@
       </button>
     </div>
 
-    <p class="foot-note">던전은 끝없이 이어져요 · 모은 광물은 이 폰에 저장돼요</p>
+    <p class="foot-note">매일 18:00에 4개 던전 광맥이 다시 열려요 · 모은 광물은 이 폰에 저장돼요</p>
   </section>
 
   <!-- ============ SOLO SETUP ============ -->
@@ -1005,13 +1048,17 @@
       <button data-lv="g5">하드<i>고난도 · +20% 보너스</i></button>
     </div>
     <p class="seg-label">던전 선택</p>
+    <div class="daily-bar">
+      <div class="db-head"><span>⏳ 오늘의 탐험</span><b id="daily-left">20 / 20</b></div>
+      <span class="db-sub" data-reset-sub>다음 리셋 18:00 · 0시간 00분 남음</span>
+    </div>
     <div class="stage-list" id="solo-stages"></div>
     <button class="focus-toggle" id="focus-solo" type="button" aria-pressed="false">
       <span class="ft-ic">EN</span>
       <span class="ft-tx"><b>영어 집중</b><i>켜면 영단어·영문장 위주로 출제</i></span>
       <span class="ft-sw"><s></s></span>
     </button>
-    <p class="foot-note">60초 동안 최대한 많은 퀘스트를 해결하세요.<br>틀리면 하트가 하나 줄고, 3개를 잃으면 끝!</p>
+    <p class="foot-note">한 판 = 15문제 완주형(약 4분 30초).<br>4던전 × 하루 5판 = 약 1시간 30분 코스 · 매일 18:00에 충전!<br>틀리면 하트가 하나 줄고, 다 잃으면 끝이에요.</p>
   </section>
 
   <!-- ============ VS SETUP ============ -->
@@ -1055,6 +1102,7 @@
       <div class="hud-mid">
         <div class="hud-top"><span id="hud-label">암산 광산</span><span class="numpx" id="hud-score">0</span></div>
         <div class="bar" id="bar"><i id="bar-fill"></i></div>
+        <div class="hud-prog"><b id="hud-prog">1 / 15</b><span id="hud-runs"></span></div>
       </div>
       <div class="hearts" id="hearts"></div>
     </div>
@@ -1085,7 +1133,7 @@
     <div class="res-hero">
       <div class="res-badge" id="res-badge">⛏️</div>
       <h2 id="res-title">채굴 완료!</h2>
-      <p id="res-sub">60초 동안 이만큼 캤어요</p>
+      <p id="res-sub">15문제 완주! 이만큼 캤어요</p>
     </div>
     <div class="card">
       <div class="rs-main"><span class="numpx" id="res-score">0</span><span>점</span></div>
@@ -1094,6 +1142,7 @@
       <div class="rs-row"><span>캔 광물</span><b id="res-ore">0</b></div>
       <div class="rs-row"><span>곡괭이 보너스</span><b id="res-pick">Lv.1 +0%</b></div>
       <div class="rs-row"><span>탐험가 XP</span><b id="res-xp">+0 XP</b></div>
+      <div class="rs-row"><span>오늘 남은 탐험</span><b id="res-runs">5 / 5</b></div>
     </div>
     <div class="ore-drop" id="res-ore-list"></div>
     <div class="learned" id="res-learned"></div>
@@ -1189,7 +1238,7 @@
   <div class="overlay" id="pause-overlay">
     <div class="ov-box card">
       <h2 style="margin:0 0 6px; font-size:20px; text-align:center">잠깐 멈춤</h2>
-      <p style="margin:0 0 14px; color:var(--muted); font-size:12.5px; text-align:center">시간이 멈췄어요. 준비되면 이어서!</p>
+      <p style="margin:0 0 14px; color:var(--muted); font-size:12.5px; text-align:center">던전을 잠시 멈췄어요. 준비되면 이어서!</p>
       <div class="btn-row" style="margin-top:0">
         <button class="btn primary" id="btn-resume">계속하기</button>
         <button class="btn ghost" id="btn-quit">그만하기</button>
@@ -1855,6 +1904,53 @@ function numGet(k){
 }
 
 /* =========================================================
+   1-1. 일일 탐험 (v5) — 던전별 하루 5판 · 매일 18:00 KST 리셋
+   ========================================================= */
+var DAILY_MAX = 5;
+var SOLO_QN = 15;                 /* 한 판 = 15문제 완주형 */
+var RESET_HOUR = 18;              /* 매일 저녁 6시에 4던전 동시 충전 */
+var DK = {                        /* 새 키만 추가 — 기존 저장값은 손대지 않음 */
+  cycle: 'bd.daily.cycle',
+  math:  'bd.daily.math',
+  word:  'bd.daily.word',
+  quiz:  'bd.daily.quiz',
+  crea:  'bd.daily.crea'
+};
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+/* 18:00 경계: 오늘 18:00 ~ 내일 17:59:59 를 한 '게임 하루'로 묶습니다 (KST 고정, 서머타임 없음) */
+function cycleStartMs(ms){
+  var t = (ms === undefined) ? Date.now() : ms;
+  var k = new Date(t + 9 * 3600000);
+  var midnight = Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) - 9 * 3600000;
+  var start = midnight + RESET_HOUR * 3600000;
+  if(t < start) start -= 86400000;
+  return start;
+}
+function cycleId(ms){
+  var k = new Date(cycleStartMs(ms) + 9 * 3600000);
+  return k.getUTCFullYear() + '-' + pad2(k.getUTCMonth() + 1) + '-' + pad2(k.getUTCDate());
+}
+function cycleNextMs(ms){ return cycleStartMs(ms) + 86400000; }
+function cycleLeftMs(ms){ return Math.max(0, cycleNextMs(ms) - ((ms === undefined) ? Date.now() : ms)); }
+function leftText(ms){
+  var m = Math.floor(ms / 60000), h = Math.floor(m / 60);
+  return h + '시간 ' + pad2(m % 60) + '분';
+}
+function dailySync(){
+  var id = cycleId();
+  if(lsGet(DK.cycle, '') !== id){
+    lsSet(DK.cycle, id);
+    STAGE_KEYS.forEach(function(k){ lsSet(DK[k], 0); });
+  }
+  return id;
+}
+function runsUsed(stage){ dailySync(); return Math.max(0, numGet(DK[stage] || DK.math)); }
+function runsLeft(stage){ return Math.max(0, DAILY_MAX - runsUsed(stage)); }
+function runsTotalLeft(){ var t = 0; STAGE_KEYS.forEach(function(k){ t += runsLeft(k); }); return t; }
+function consumeRun(stage){ dailySync(); lsSet(DK[stage] || DK.math, Math.min(DAILY_MAX, runsUsed(stage) + 1)); }
+function refundRun(stage){ dailySync(); lsSet(DK[stage] || DK.math, Math.max(0, runsUsed(stage) - 1)); }
+
+/* =========================================================
    2. 광물 정의 (개당 판매가)
    ========================================================= */
 var ORES = [
@@ -2004,6 +2100,42 @@ function pickLv(){
   return lv;
 }
 function pickCur(){ return PICKAXES[pickLv()-1]; }
+
+/* v5: Lv.7은 기존처럼 골드만 (기존 유저가 바로 막히지 않게). Lv.8부터 4던전 전용 광물이 조금씩 필요해요. */
+var UP_ORES = {
+  8:  { orichal:3,  mithril:2,  stardust:1 },
+  9:  { orichal:5,  mithril:3,  stardust:2 },
+  10: { orichal:8,  mithril:5,  stardust:3,  chronos:1 },
+  11: { orichal:10, mithril:7,  stardust:4,  chronos:1 },
+  12: { orichal:14, mithril:9,  stardust:5,  chronos:2 },
+  13: { orichal:18, mithril:12, stardust:7,  chronos:2 },
+  14: { orichal:22, mithril:15, stardust:9,  chronos:3 },
+  15: { orichal:26, mithril:18, stardust:11, chronos:3 },
+  16: { orichal:30, mithril:22, stardust:13, chronos:4 },
+  17: { orichal:34, mithril:26, stardust:15, chronos:4 },
+  18: { orichal:38, mithril:30, stardust:18, chronos:5 },
+  19: { orichal:42, mithril:34, stardust:20, chronos:5 },
+  20: { orichal:48, mithril:40, stardust:24, chronos:6 }
+};
+function upgradeOres(lv){ return UP_ORES[lv] || null; }
+function missingOres(lv){
+  var need = upgradeOres(lv), out = [];
+  if(!need) return out;
+  Object.keys(need).forEach(function(k){ if(numGet(ORE_KEY(k)) < need[k]) out.push(k); });
+  return out;
+}
+function canUpgradePick(nx){
+  if(!nx) return false;
+  if(goldGet() < nx.cost) return false;
+  return missingOres(nx.lv).length === 0;
+}
+function spendUpgradeOres(lv){
+  var need = upgradeOres(lv);
+  if(!need) return true;
+  if(missingOres(lv).length) return false;
+  Object.keys(need).forEach(function(k){ lsSet(ORE_KEY(k), numGet(ORE_KEY(k)) - need[k]); });
+  return true;
+}
 
 var THEMES = [
   { k:'blue',   name:'푸른 모험가', skin:'#f3c9a2', armor:'#3f6fd6', accent:'#f5c542', pants:'#2b3450', boots:'#171c28' },
@@ -2558,9 +2690,9 @@ function migrateXp(){
 /* 영구 능력 — 골드로 사는 패시브 */
 var PERKS = [
   { k:'hourglass', sk:'bd.perk.hourglass', icon:'⏳', name:'모래시계', max:5,
-    desc:'혼자 탐험 제한 시간이 늘어나요',
+    desc:'실수 1회를 막아 주는 모래 방패 · 문제마다 점수 보너스',
     prices:[30000, 80000, 180000, 380000, 700000],
-    now:function(lv){ return '+'+ (lv*3) +'초 (60초 → '+(60 + lv*3)+'초)'; } },
+    now:function(lv){ return '실수 방어 ' + shieldFor(lv) + '회 · 점수 +' + (lv*3) + '%'; } },
   { k:'magnet', sk:'bd.perk.magnet', icon:'🧲', name:'황금 자석', max:5,
     desc:'광물을 팔 때 골드를 더 받아요',
     prices:[25000, 70000, 160000, 340000, 650000],
@@ -2582,7 +2714,9 @@ function perkLv(k){
   return v;
 }
 function heartsMax(){ return 3 + perkLv('potion'); }
-function soloTime(){ return 60000 + 3000 * perkLv('hourglass'); }
+function shieldFor(lv){ return lv > 0 ? (1 + Math.floor(lv / 2)) : 0; }   /* 모래 방패 */
+function soloShieldMax(){ return shieldFor(perkLv('hourglass')); }
+function soloPerkPct(){ return perkLv('hourglass') * 3; }
 function critPct(){ return (pickCur().crit || 0) + perkLv('clover') * 2; }
 function luckyPct(){ return (pickCur().lucky || 0) + perkLv('clover') * 2; }
 function oreXp(k){ var o = ORE_BY_KEY[k]; return o ? (o.xp || 2) : 2; }
@@ -2659,7 +2793,8 @@ function makeBoss(playNo){
   var tier = Math.floor((num - 1) / BOSSES.length);
   var def = BOSSES[(num - 1) % BOSSES.length];
   var segs = Math.min(7, 5 + Math.floor((pickLv() - 1) / 5) + tier);
-  var hp = segs * 600 + tier * 300;
+  /* 15문제 안에서 싸우도록 곡괭이 공격력에 맞춰 HP를 잡습니다(평균 콤보 ×3, 10~13방) */
+  var hp = Math.round((120 + pickCur().bonus * 1.6) * (20 + tier * 2.5) * (1 + (num - 1) * 0.04));
   return {
     name:def.name, map:def.map, colors:def.colors, num:num, tier:tier,
     segs:segs, hp:hp, max:hp, playNo:playNo, down:false,
@@ -2767,14 +2902,27 @@ function bossDown(){
     if(state.mode === 'solo' && state.run && !state.ended) endSolo();
   }, 1450);
 }
+function weightedRarePick(stage){
+  var pool = [], w = [], total = 0;
+  ORES.forEach(function(o){
+    if(o.price < 1000) return;
+    var ww = oreWeight(o.k, stage);
+    if(ww <= 0) return;
+    pool.push(o); w.push(ww); total += ww;
+  });
+  if(!pool.length){
+    pool = ORES.filter(function(o){ return o.price >= 400; });
+    if(!pool.length) pool = [ORES[ORES.length - 1]];
+    return pick(pool);
+  }
+  var rr = Math.random() * total;
+  for(var i=0;i<pool.length;i++){ rr -= w[i]; if(rr <= 0) return pool[i]; }
+  return pool[0];
+}
 function luckyDrop(r){
-  var t = pickCur().table;
-  var pool = ORES.filter(function(o){ return (t[o.k] || 0) > 0 && o.price >= 1000; });
-  if(!pool.length) pool = ORES.filter(function(o){ return o.price >= 400; });
-  if(!pool.length) pool = [ORES[ORES.length - 1]];
   var n = ri(2, 4), out = [];
   for(var i=0;i<n;i++){
-    var o = pick(pool);
+    var o = weightedRarePick(r.stage);
     r.ores[o.k] = (r.ores[o.k] || 0) + 1;
     r.xp += oreXp(o.k);
     out.push(o);
@@ -2783,10 +2931,9 @@ function luckyDrop(r){
 }
 function bossRewardOres(r){
   var b = r.boss;
-  var pool = ORES.filter(function(o){ return o.price >= 1000; });
   var n = 3 + b.tier * 2, i, o;
   for(i=0;i<n;i++){
-    o = pick(pool);
+    o = weightedRarePick(r.stage);
     r.ores[o.k] = (r.ores[o.k] || 0) + 1;
     r.xp += oreXp(o.k);
   }
@@ -3063,6 +3210,7 @@ function show(name){
   var el = document.getElementById('scr-' + name);
   if(el) el.classList.add('active');
   $('#pause-overlay').classList.remove('open');
+  if(name === 'solo' && typeof renderDaily === 'function') renderDaily();
   try{ window.scrollTo(0,0); }catch(e){}
 }
 
@@ -3190,13 +3338,38 @@ function breakBlock(oreKey, count){
 }
 
 /* =========================================================
-   10. 광물 획득 — 곡괭이 등급별 확률표
+   10. 광물 획득 — 던전별 전용 광물 확률표 (v5)
+   암산=철·오리할콘 / 영단어=금·스타더스트 / 역사=에메랄드·미스릴 / 창의력=다이아·크로노스
    ========================================================= */
-function rollOre(){
-  var t = pickCur().table, total = 0, i, boost = perkLv('clover') * 0.08, w = [];
+var STAGE_ORES = {
+  math: { main:'iron',    rare:'orichal',  rareW:8 },
+  word: { main:'gold',    rare:'stardust', rareW:3 },
+  quiz: { main:'emerald', rare:'mithril',  rareW:6 },
+  crea: { main:'diamond', rare:'chronos',  rareW:0.8 }
+};
+var ORE_SOURCE = {
+  coal:'모든 던전', abyss:'모든 던전',
+  iron:'암산 광산', orichal:'암산 광산',
+  gold:'영단어 숲', stardust:'영단어 숲',
+  emerald:'역사·인문학 성', mithril:'역사·인문학 성',
+  diamond:'창의력 탑', chronos:'창의력 탑'
+};
+var EXCLUSIVE_ORES = ['orichal', 'stardust', 'mithril', 'chronos'];
+
+function stageInfo(stage){ return STAGE_ORES[stage] || STAGE_ORES.math; }
+function oreWeight(k, stage){
+  var si = stageInfo(stage), lv = pickLv();
+  if(k === 'coal')  return 45;                                   /* 잡석 — 어디서나 */
+  if(k === si.main) return 34 + 3 * (lv - 1);                    /* 그 던전 주력 광물 */
+  if(k === si.rare) return (lv >= 7) ? si.rareW * (1 + (lv - 7) * 0.16) : 0;  /* 곡괭이 Lv.7부터 */
+  if(k === 'abyss') return (lv >= 4) ? Math.min(14, 2 + (lv - 4) * 4) : 0;    /* 심연석 — 아주 가끔 */
+  return 0;
+}
+function rollOre(stage){
+  var st = stage || state.stage, total = 0, i, boost = 1 + perkLv('clover') * 0.08, w = [];
   for(i=0;i<ORES.length;i++){
-    var base = t[ORES[i].k] || 0;
-    if(base > 0 && ORES[i].price >= 1000) base = base * (1 + boost);
+    var base = oreWeight(ORES[i].k, st);
+    if(base > 0 && ORES[i].price >= 1000) base = base * boost;
     w.push(base);
     total += base;
   }
@@ -3209,7 +3382,7 @@ function rollOre(){
   return 'coal';
 }
 function awardOre(run, mult){
-  var key = rollOre();
+  var key = rollOre(run.stage);
   run.ores[key] = (run.ores[key] || 0) + mult;
   return { type:key, count:mult };
 }
@@ -3249,17 +3422,30 @@ function renderTurnChip(){
   var t = state.vs ? state.vs.turn : 1;
   h.innerHTML = '<span class="turn-chip">' + t + 'P</span>';
 }
+function paintProgress(){
+  var r = state.run, fill = $('#bar-fill'), bar = $('#bar');
+  if(!r) return;
+  if(fill) fill.style.width = Math.max(0, Math.min(1, r.total / SOLO_QN)) * 100 + '%';
+  if(bar) bar.classList.remove('low');
+  var pr = $('#hud-prog');
+  if(pr) pr.textContent = Math.min(SOLO_QN, r.total + 1) + ' / ' + SOLO_QN;
+}
 function updateHud(){
-  var lbl = $('#hud-label'), sc = $('#hud-score');
+  var lbl = $('#hud-label'), sc = $('#hud-score'), pr = $('#hud-prog'), rn = $('#hud-runs');
   if(state.mode === 'solo' && state.run){
     lbl.textContent = state.run.boss
       ? ('🔥 보스 레이드 · ' + LV[state.run.level])
       : (STAGES[state.run.stage].icon + ' ' + STAGES[state.run.stage].name + ' · ' + LV[state.run.level]);
     sc.textContent = state.run.score;
+    paintProgress();
+    if(rn) rn.textContent = (state.run.shield > 0 ? ('⏳' + state.run.shield + ' · ') : '') +
+      ('남은 ' + runsLeft(state.run.stage) + '/' + DAILY_MAX);
   }else if(state.vs){
     var p = state.vs.turn === 1 ? state.vs.p1 : state.vs.p2;
     lbl.textContent = state.vs.turn + 'P · 퀘스트 ' + state.vs.qi + '/5';
-    sc.textContent = p.score;
+    sc.textContent = state.vs.score;
+    if(pr) pr.textContent = '20초 안에';
+    if(rn) rn.textContent = '';
   }
 }
 
@@ -3388,7 +3574,7 @@ function soloResolve(ok){
     var mult = comboMult(r.combo);
     var crit = Math.random() * 100 < critPct();
     var lucky = !crit && Math.random() * 100 < luckyPct();
-    var bonusPct = pickBonusPct() + explorerBonusPct();
+    var bonusPct = pickBonusPct() + explorerBonusPct() + soloPerkPct();
     var gain = Math.round(100 * mult * (1 + bonusPct / 100) * (crit ? 2 : 1));
     r.score += gain;
     r.xp += questXp();
@@ -3424,6 +3610,16 @@ function soloResolve(ok){
     var wallEl = $('#wall');
     if(wallEl) wallEl.classList.toggle('fever', r.combo >= 8);
     setTimeout(function(){ if(!state.ended && state.mode === 'solo') nextQuestion(); }, 720);
+  }else if(r.shield > 0){
+    /* 모래시계 — 모래 방패가 실수 1회를 막아요 (하트 유지) */
+    r.shield--;
+    r.combo = 0;
+    var w3 = $('#wall');
+    if(w3) w3.classList.remove('fever');
+    popBadge('모래 방패!', 'shield');
+    SFX.lucky();
+    updateHud();
+    setTimeout(function(){ if(!state.ended && state.mode === 'solo') nextQuestion(); }, 860);
   }else{
     r.combo = 0;
     r.hearts--;
@@ -3480,17 +3676,27 @@ function newRun(){
   return {
     stage: state.stage, level: state.level,
     score:0, combo:0, maxCombo:0, correct:0, total:0, hearts:heartsMax(),
-    ores:{}, tips:[], xp:0, boss:null
+    ores:{}, tips:[], xp:0, boss:null, qi:0, shield:0
   };
 }
 
 function startSolo(){
+  if(!state.stage) state.stage = 'math';
+  if(runsLeft(state.stage) <= 0){      /* 오늘 판수를 다 쓴 던전은 못 들어가요 */
+    SFX.wrong();
+    toast('⏰ ' + STAGES[state.stage].name + '은 오늘 다 캤어요 · 18:00에 다시 열려요', 'warn');
+    refreshSoloList();
+    show('solo');
+    return;
+  }
   state.mode = 'solo';
   state.ended = false;
   state.locked = false;
   state.run = newRun();
+  state.run.shield = soloShieldMax();
   state.q = null;
   lowBeeped = false;
+  consumeRun(state.stage);             /* 들어갈 때 한 판 사용 */
   var playNo = bossPlayNo();
   if(playNo % 5 === 0) state.run.boss = makeBoss(playNo);   /* 5판마다 보스 레이드 */
   buildWall();
@@ -3519,14 +3725,15 @@ function startSolo(){
     }, 280);
   }
   nextQuestion();
-  startTimer(soloTime(), function(){ if(!state.ended) endSolo(); });
 }
 
 function nextQuestion(){
   if(state.ended) return;
+  if(state.mode === 'solo' && state.run && state.run.total >= SOLO_QN){ endSolo(); return; }
   state.locked = false;
   state.q = makeQuestion(state.run.stage, state.run.level);
   renderQ(state.q);
+  if(state.mode === 'solo') updateHud();
   if(state.mode === 'vs') startTimer(20000, timeoutAnswer);
 }
 
@@ -3573,6 +3780,8 @@ function endSolo(){
   $('#res-correct').textContent = r.correct + ' / ' + r.total;
   $('#res-combo').textContent = 'x' + r.maxCombo;
   $('#res-ore').textContent = oreTotal + '개';
+  var rr = $('#res-runs');
+  if(rr) rr.textContent = runsLeft(r.stage) + ' / ' + DAILY_MAX;
   var rp = $('#res-pick');
   if(rp) rp.textContent = 'Lv.' + pickLv() + ' +' + pickBonusPct() + '%';
   var rx = $('#res-xp');
@@ -3607,12 +3816,12 @@ function endSolo(){
   }else if(r.hearts <= 0){
     badge.textContent = '💀';
     title.textContent = '하트를 다 잃었어요!';
-    sub.textContent = '괜찮아요, 다시 도전하면 돼요';
+    sub.textContent = r.total + '문제 풀고 쓰러졌어요 · 다시 도전하면 돼요';
     SFX.lose();
   }else{
     badge.textContent = '⛏️';
-    title.textContent = '채굴 완료!';
-    sub.textContent = Math.round(soloTime() / 1000) + '초 동안 이만큼 캤어요';
+    title.textContent = '던전 완주!';
+    sub.textContent = SOLO_QN + '문제를 모두 풀었어요 · 이만큼 캤어요';
     SFX.win();
   }
 
@@ -3819,6 +4028,7 @@ function renderHomeStats(){
   var hint = $('#home-hint');
   if(hint) hint.textContent = (oreTotalHold() > 0 && goldGet() < 80)
     ? '🎒 광물 창고에서 광물을 팔면 골드가 돼요' : '';
+  updateDailySub();
   renderOreRibbon();
 }
 
@@ -3845,7 +4055,7 @@ function renderPickTab(){
   if(!box) return;
   var lv = pickLv(), cur = pickCur();
   var nx = (lv < PICKAXES.length) ? PICKAXES[lv] : null;
-  var can = nx ? (goldGet() >= nx.cost) : false;
+  var can = nx ? canUpgradePick(nx) : false;
   var h = [];
   h.push('<div class="card forge-now">');
   h.push('  <div class="forge-fig">' + myHeroSVG(86) + '</div>');
@@ -3856,23 +4066,35 @@ function renderPickTab(){
   h.push('  </div>');
   h.push('</div>');
 
-  h.push('<div class="card drop-card"><h3>지금 나오는 광물</h3><div class="drop-grid">');
-  ORES.forEach(function(o){
-    var w = cur.table[o.k] || 0;
-    h.push('<span class="drop-cell' + (w ? '' : ' zero') + '">' + oreBlockSVG(o, 15) +
-           '<b>' + o.name + '</b><i>' + w + '%</i></span>');
+  h.push('<div class="card drop-card"><h3>던전별로 나오는 광물</h3>');
+  STAGE_KEYS.forEach(function(sk){
+    var si = stageInfo(sk), total = 0, ws = {};
+    ORES.forEach(function(o){ var w = oreWeight(o.k, sk); ws[o.k] = w; total += w; });
+    h.push('<div class="drop-dun"><div class="dd-h">' + STAGES[sk].icon + ' <b>' + STAGES[sk].name + '</b>' +
+           '<i>' + ORE_BY_KEY[si.main].name + ' · ' + ORE_BY_KEY[si.rare].name + ' 전용</i></div><div class="dd-row">');
+    ORES.forEach(function(o){
+      if(ws[o.k] <= 0) return;
+      h.push('<span class="dd-cell">' + oreBlockSVG(o, 13) + '<b>' + o.name + '</b><i>' +
+             Math.round(ws[o.k] / total * 100) + '%</i></span>');
+    });
+    h.push('</div></div>');
   });
-  h.push('</div><p class="drop-note">광물은 콤보가 오르면 한 번에 더 많이 나와요.</p></div>');
+  h.push('<p class="drop-note">전용 광물은 그 던전에서만 잘 나와요. 콤보가 오르면 한 번에 더 많이!</p></div>');
 
   if(nx){
     h.push('<div class="card up-card">');
     h.push('  <div class="up-head"><span>다음 강화</span><b>Lv.' + nx.lv + ' ' + nx.name + '</b></div>');
     h.push('  <div class="up-diff">점수 <span>+' + cur.bonus + '%</span> → <b>+' + nx.bonus + '%</b></div>');
     h.push('  <div class="up-diff">드랍 <span>' + cur.up + '</span> → <b>' + nx.up + '</b></div>');
-    h.push('  <button class="btn primary' + (can ? '' : ' need') + '" id="btn-upgrade">' +
-           (can ? ('⚒️ ' + comma(nx.cost) + ' G로 강화하기') : ('골드가 ' + comma(nx.cost - goldGet()) + ' G 모자라요')) +
-           '</button>');
-    h.push('  <p class="drop-note">광물을 팔아 골드를 모으면 강화할 수 있어요.</p>');
+    h.push(renderUpgradeReq(nx));
+    var label;
+    if(goldGet() < nx.cost) label = '골드가 ' + comma(nx.cost - goldGet()) + ' G 모자라요';
+    else if(missingOres(nx.lv).length) label = '던전 전용 광물이 부족해요';
+    else label = '⚒️ ' + comma(nx.cost) + ' G로 강화하기';
+    h.push('  <button class="btn primary' + (can ? '' : ' need') + '" id="btn-upgrade">' + label + '</button>');
+    h.push('  <p class="drop-note">' + (nx.lv >= 8
+      ? 'Lv.8부터는 4개 던전에서만 나오는 전용 광물이 조금씩 필요해요. 팔지 말고 모아 두세요!'
+      : '광물을 팔아 골드를 모으면 강화할 수 있어요.') + '</p>');
     h.push('</div>');
   }else{
     h.push('<div class="card up-card"><div class="up-head"><span>최고 등급</span><b>' + PICKAXES[PICKAXES.length-1].name + '</b></div>' +
@@ -3882,7 +4104,7 @@ function renderPickTab(){
   h.push('<div class="ladder">');
   PICKAXES.forEach(function(pk){
     var cls = (pk.lv === lv) ? 'current' : (pk.lv < lv ? 'done' : 'later');
-    var right = (pk.lv === lv) ? '사용 중' : (pk.lv < lv ? '완료' : comma(pk.cost) + ' G');
+    var right = (pk.lv === lv) ? '사용 중' : (pk.lv < lv ? '완료' : (comma(pk.cost) + ' G' + (UP_ORES[pk.lv] ? ' +재료' : '')));
     h.push('<div class="ladder-row ' + cls + '">' +
            '<span class="lr-lv">Lv.' + pk.lv + '</span>' +
            '<span class="lr-tx"><b>' + pk.name + '</b><i>점수 +' + pk.bonus + '% · ' + pk.up + '</i></span>' +
@@ -4054,6 +4276,22 @@ function tapOutfit(k){
   toast('🛒 ' + item.name + ' 구매 완료! 바로 입었어요');
 }
 
+function renderUpgradeReq(nx){
+  var need = upgradeOres(nx.lv);
+  if(!need){
+    return '<div class="req-box"><span class="req-h">Lv.' + nx.lv + ' 강화는 골드만 있으면 돼요</span></div>';
+  }
+  var keys = Object.keys(need), srcs = [], h = [];
+  h.push('<div class="req-box"><span class="req-h">필요한 전용 광물</span><div class="req-list">');
+  keys.forEach(function(k){
+    var o = ORE_BY_KEY[k], have = numGet(ORE_KEY(k)), req = need[k];
+    if(srcs.indexOf(ORE_SOURCE[k]) === -1) srcs.push(ORE_SOURCE[k]);
+    h.push('<span class="req' + (have >= req ? ' ok' : ' no') + '">' + oreBlockSVG(o, 15) +
+           '<b>' + o.name + '</b><i>' + comma(have) + '/' + comma(req) + '</i></span>');
+  });
+  h.push('</div><p class="drop-note">획득: ' + srcs.join(' · ') + ' — 던전 1판에 조금씩</p></div>');
+  return h.join('');
+}
 function upgradePick(){
   var lv = pickLv();
   if(lv >= PICKAXES.length){ toast('이미 최고 등급이에요'); return; }
@@ -4061,6 +4299,11 @@ function upgradePick(){
   if(goldGet() < nx.cost){
     SFX.wrong();
     toast('골드가 ' + comma(nx.cost - goldGet()) + ' G 부족해요 · 광물 창고에서 팔아 보세요', 'warn');
+    return;
+  }
+  if(!spendUpgradeOres(nx.lv)){
+    SFX.wrong();
+    toast('전용 광물이 부족해요 · 4개 던전에서 모아 오세요', 'warn');
     return;
   }
   goldSet(goldGet() - nx.cost);
@@ -4092,7 +4335,8 @@ function renderWarehouse(){
     row.innerHTML =
       '<span class="or-ic">' + oreBlockSVG(o, 34) + '</span>' +
       '<span class="or-tx"><b>' + o.name + '</b>' +
-        '<i>' + o.rank + ' · 개당 ' + comma(sellPrice(o)) + ' G</i>' +
+        '<i>' + o.rank + ' · 개당 ' + comma(sellPrice(o)) + ' G' +
+        (EXCLUSIVE_ORES.indexOf(o.k) !== -1 ? ' · <span class="or-src">' + ORE_SOURCE[o.k] + ' 한정</span>' : '') + '</i>' +
         '<span class="or-nums">보유 <b>' + comma(n) + '</b> · 총 <b>' + comma(total) + '</b></span></span>' +
       '<span class="or-btns">' +
         '<button class="sell-btn" data-sell="' + o.k + '" data-n="1"' + (n ? '' : ' disabled') + '>1개 팔기</button>' +
@@ -4141,19 +4385,46 @@ function sellAllOres(){
 /* =========================================================
    20. 스테이지 카드
    ========================================================= */
-function renderStageList(container, level, onPick, selected){
+function stageOreChips(key){
+  var si = stageInfo(key), out = '';
+  [si.main, si.rare].forEach(function(k){
+    var o = ORE_BY_KEY[k];
+    if(!o) return;
+    out += '<span class="sto">' + oreBlockSVG(o, 13) + o.name + '</span>';
+  });
+  return out;
+}
+function renderStageList(container, level, onPick, selected, dailyMode){
+  var unlimited = (dailyMode === false);
   container.innerHTML = '';
   STAGE_KEYS.forEach(function(key){
     var st = STAGES[key];
+    var left = runsLeft(key);
+    var locked = !unlimited && left <= 0;
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'stage' + (key === selected ? ' sel' : '');
+    b.className = 'stage' + (key === selected && !locked ? ' sel' : '') + (locked ? ' locked' : '');
+    var pips = '';
+    for(var i=0;i<DAILY_MAX;i++) pips += '<s class="' + (i < left ? 'on' : '') + '"></s>';
+    var runLine = '';
+    if(!unlimited){
+      runLine = locked
+        ? '<span class="st-lock">오늘의 광맥이 소진됐어요! 18:00에 다시 열려요</span>'
+        : '<span class="st-runs"><span class="st-pips">' + pips + '</span>남은 탐험 <b>' + left + ' / ' + DAILY_MAX + '</b></span>';
+    }
     b.innerHTML =
       '<span class="st-ic">' + st.icon + '</span>' +
       '<span class="st-tx"><b>' + st.name + '</b><i>' + st[level] +
-        (key === 'word' && vqCount() ? ' · 🔁 복습 ' + vqCount() + '개' : '') + '</i></span>' +
-      '<span class="st-badge">' + LV[level] + '</span>';
+        (key === 'word' && vqCount() ? ' · 🔁 복습 ' + vqCount() + '개' : '') + '</i>' +
+        '<span class="st-ores">' + stageOreChips(key) + '</span>' + runLine +
+      '</span>' +
+      '<span class="st-badge">' + (locked ? '🔒' : LV[level]) + '</span>';
     b.addEventListener('click', function(){
+      if(!unlimited && runsLeft(key) <= 0){
+        SFX.wrong();
+        toast('⏰ ' + st.name + '은 오늘 다 캤어요 · 18:00에 다시 열려요', 'warn');
+        return;
+      }
       $$('.stage', container).forEach(function(x){ x.classList.remove('sel'); });
       b.classList.add('sel');
       onPick(key);
@@ -4161,6 +4432,28 @@ function renderStageList(container, level, onPick, selected){
     container.appendChild(b);
   });
 }
+function soloPick(key){ state.stage = key; startSolo(); }
+function refreshSoloList(){
+  var box = $('#solo-stages');
+  if(box) renderStageList(box, state.level, soloPick, state.stage);
+  renderDaily();
+}
+function renderDaily(){
+  dailySync();
+  var tot = runsTotalLeft();
+  var el = $('#daily-left');
+  if(el) el.textContent = tot + ' / ' + (DAILY_MAX * STAGE_KEYS.length);
+  updateDailySub();
+}
+function updateDailySub(){
+  var s = '다음 리셋 ' + pad2(RESET_HOUR) + ':00 · ' + leftText(cycleLeftMs()) + ' 남음';
+  $$('[data-reset-sub]').forEach(function(el){ el.textContent = s; });
+  var hd = $('#hs-runleft');
+  if(hd) hd.textContent = runsTotalRemain();
+  var hdl = $('#home-daily');
+  if(hdl) hdl.textContent = '오늘 남은 탐험 ' + runsTotalRemain() + ' / ' + (DAILY_MAX * STAGE_KEYS.length);
+}
+function runsTotalRemain(){ return runsTotalLeft(); }
 
 /* =========================================================
    21. 이벤트 연결
@@ -4205,10 +4498,7 @@ function init(){
     state.level = 'g3';
     var seg = $('#seg-solo');
     $$('button', seg).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lv') === 'g3'); });
-    renderStageList($('#solo-stages'), state.level, function(key){
-      state.stage = key;
-      startSolo();
-    }, state.stage);
+    renderStageList($('#solo-stages'), state.level, soloPick, state.stage);
     show('solo');
   });
   $('#btn-vs').addEventListener('click', function(){
@@ -4217,7 +4507,7 @@ function init(){
       $$('button', $('#' + id)).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-lv') === 'g3'); });
     });
     state.stage = 'math';
-    renderStageList($('#vs-stages'), 'g3', function(key){ state.stage = key; }, 'math');
+    renderStageList($('#vs-stages'), 'g3', function(key){ state.stage = key; }, 'math', false);
     show('vs');
   });
   $('#btn-bag').addEventListener('click', function(){
@@ -4250,10 +4540,7 @@ function init(){
     if(!b) return;
     state.level = b.getAttribute('data-lv');
     $$('button', $('#seg-solo')).forEach(function(x){ x.classList.toggle('on', x === b); });
-    renderStageList($('#solo-stages'), state.level, function(key){
-      state.stage = key;
-      startSolo();
-    }, state.stage);
+    renderStageList($('#solo-stages'), state.level, soloPick, state.stage);
   });
   $('#seg-p1').addEventListener('click', function(e){
     var b = e.target.closest('button');
@@ -4271,12 +4558,17 @@ function init(){
   $('#btn-vs-start').addEventListener('click', function(){ startVs(); });
 
   // 결과 화면
-  $('#btn-retry').addEventListener('click', function(){ startSolo(); });
+  $('#btn-retry').addEventListener('click', function(){
+    if(runsLeft(state.stage) <= 0){
+      toast('⏰ 오늘 이 던전은 다 캤어요 · 다른 던전을 골라 보세요', 'warn');
+      refreshSoloList();
+      show('solo');
+      return;
+    }
+    startSolo();
+  });
   $('#btn-again-stage').addEventListener('click', function(){
-    renderStageList($('#solo-stages'), state.level, function(key){
-      state.stage = key;
-      startSolo();
-    }, state.stage);
+    refreshSoloList();
     show('solo');
   });
   $('#btn-home').addEventListener('click', function(){ renderHomeStats(); show('home'); });
@@ -4343,6 +4635,7 @@ function init(){
     if(state.mode === 'solo' && state.run && !state.ended){
       state.ended = true;
       var r = state.run;
+      if(r.total === 0) refundRun(r.stage);   /* 한 문제도 안 풀고 나가면 판수는 돌려줘요 */
       addOresToSave(r.ores);
       lsSet(K.games, numGet(K.games) + 1);
       lsSet(K.correct, numGet(K.correct) + r.correct);
@@ -4395,6 +4688,21 @@ function init(){
 
   $('#btn-sound').addEventListener('click', toggleSound);
   paintSound();
+
+  /* 18:00 이 지나면 판수가 저절로 충전 — 화면도 바로 갱신 */
+  setInterval(function(){
+    var before = lsGet(DK.cycle, '');
+    dailySync();
+    var after = lsGet(DK.cycle, '');
+    if(before && before !== after){
+      refreshSoloList();
+      renderHomeStats();
+      if(state.screen === 'play' && state.run) updateHud();
+      toast('🌅 18:00 리셋! 4개 던전 광맥이 다시 열렸어요');
+    }else{
+      updateDailySub();
+    }
+  }, 1000);
 
   migrateMined();
   migrateXp();
