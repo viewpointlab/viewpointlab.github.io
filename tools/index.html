@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>부동산 무료 계산기 4종 모음 (취득세·청약가점·전월세·인테리어) | 뷰포인트랩</title>
+  <meta name="description" content="매매 취득세와 중개보수, 청약 가점, 전월세 전환율과 적정 월세, 인테리어 평당 견적까지 — 로그인·결제 없이 바로 쓰는 부동산 계산기 4종을 한곳에 모았습니다." />
+  <link rel="canonical" href="https://viewpointlab.github.io/tools/" />
+  <meta name="robots" content="index,follow" />
+  <meta property="og:title" content="부동산 무료 계산기 4종 모음 | 뷰포인트랩" />
+  <meta property="og:description" content="취득세·중개보수, 청약 가점, 전월세 전환율, 인테리어 견적 — 로그인 없이 바로 쓰는 무료 계산기 4종." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://viewpointlab.github.io/tools/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="부동산 무료 계산기 4종 모음 | 뷰포인트랩" />
+  <meta name="twitter:description" content="취득세·중개보수·청약가점·전월세·인테리어 견적을 10초에 계산." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "부동산 무료 계산기 4종 모음",
+    "url": "https://viewpointlab.github.io/tools/",
+    "inLanguage": "ko-KR",
+    "description": "취득세·중개보수·대출이자, 아파트 청약 가점, 전월세 전환율·적정 월세, 인테리어 평당 견적을 로그인 없이 계산하는 무료 도구 모음",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "뷰포인트랩 (Viewpoint Lab)",
+      "url": "https://viewpointlab.github.io/"
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "name": "무료 부동산 계산기 4종",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "부동산 취득세·중개보수·대출이자 한방 계산기",
+          "url": "https://viewpointlab.github.io/calc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "아파트 청약 가점(84점) 자가진단 계산기",
+          "url": "https://viewpointlab.github.io/score/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "전월세 전환율·적정 월세·중개보수 계산기",
+          "url": "https://viewpointlab.github.io/rent/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "인테리어 평당 견적 계산기",
+          "url": "https://viewpointlab.github.io/quote/"
+        }
+      ]
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "계산기는 무료인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네, 4종 모두 로그인과 결제 없이 무료로 쓸 수 있습니다. 회원가입도 필요 없습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "어떤 계산기가 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "취득세·중개보수·대출이자 한방 계산기(calc), 아파트 청약 가점 자가진단(score), 전월세 전환율·적정 월세·중개보수 계산기(rent), 인테리어 평당 견적 계산기(quote) 4종입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "계산 결과를 그대로 계약에 써도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "계산 결과는 공개된 요율과 기준으로 계산한 참고용 추정치입니다. 실제 취득세·중개보수·공사비는 지역, 주택 수, 계약 조건과 협의에 따라 달라지므로 계약 전에 관할 기관이나 전문가에게 확인하세요."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --line: #1f2937;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --green: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 24px 16px 56px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 26px; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.02em;
+    }
+    h1 { font-size: 25px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; line-height: 1.35; }
+    header p { color: var(--muted); font-size: 14px; }
+    header p .hl { color: var(--green); font-weight: 700; }
+
+    .sec-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin: 0 0 10px 2px;
+    }
+
+    .tool-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+    .tool {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 18px 16px;
+      transition: border-color .15s, transform .15s;
+    }
+    .tool:hover, .tool:focus { border-color: var(--accent); }
+    .tool:active { transform: scale(0.995); }
+    .tool-top { display: flex; align-items: flex-start; gap: 12px; }
+    .tool-ico {
+      flex: 0 0 auto;
+      width: 40px; height: 40px;
+      display: grid; place-items: center;
+      font-size: 20px;
+      background: #172033;
+      border: 1px solid #2a3954;
+      border-radius: 11px;
+    }
+    .tool-body { min-width: 0; flex: 1; }
+    .tool-tag { font-size: 11px; font-weight: 800; color: var(--green); margin-bottom: 3px; }
+    .tool h2 { font-size: 16px; font-weight: 800; margin-bottom: 4px; line-height: 1.4; }
+    .tool p { font-size: 13px; color: var(--muted); }
+    .tool-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px; padding-top: 11px;
+      border-top: 1px solid #1a2334;
+      font-size: 12.5px; color: #94a3b8;
+    }
+    .tool-foot .go { color: var(--accent); font-weight: 800; white-space: nowrap; }
+
+    .note {
+      font-size: 12px;
+      color: #94a3b8;
+      margin: 12px 0 0;
+      line-height: 1.65;
+    }
+
+    .flow {
+      margin-top: 28px;
+      background: #0f172a;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .flow h2 { font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+    .flow ol { padding-left: 18px; }
+    .flow li { font-size: 13px; color: #cbd5e1; margin-bottom: 7px; }
+    .flow li b { color: var(--text); }
+    .flow li a { color: var(--accent); text-decoration: none; }
+
+    .cta-head {
+      margin: 30px 0 10px;
+      font-size: 13px; font-weight: 800; color: var(--muted); letter-spacing: 0.06em;
+    }
+    .promo-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .promo {
+      display: block;
+      text-decoration: none;
+      background: #172033;
+      border: 1px solid #2a3954;
+      border-radius: 14px;
+      padding: 16px 17px;
+      color: var(--text);
+    }
+    .promo:hover { border-color: var(--gold); }
+    .promo .tag { font-size: 11px; font-weight: 800; color: var(--gold); margin-bottom: 4px; }
+    .promo .t { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .promo .d { font-size: 13px; color: var(--muted); }
+
+    .nav-links { text-align: center; margin-top: 26px; font-size: 13px; color: var(--muted); }
+    .nav-links a { color: var(--accent); text-decoration: none; display: inline-block; margin: 3px 8px; }
+    footer {
+      text-align: center; font-size: 12px; color: #64748b;
+      margin-top: 22px; line-height: 1.7;
+    }
+
+    @media (min-width: 620px) {
+      h1 { font-size: 30px; }
+      .tool-grid { grid-template-columns: 1fr 1fr; }
+      .promo-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 420px) {
+      h1 { font-size: 22px; }
+      .tool { padding: 16px 15px 14px; }
+      .tool h2 { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">VIEWPOINT LAB · 무료 도구 모음</div>
+      <h1>부동산 계산기 4종,<br />한곳에 모았습니다</h1>
+      <p>로그인·결제 없이 바로 쓰는 <span class="hl">무료</span> 계산기 · 필요한 것만 골라 10초면 끝</p>
+    </header>
+
+    <div class="sec-title">무엇을 계산하시나요?</div>
+
+    <div class="tool-grid">
+      <a class="tool" href="https://viewpointlab.github.io/calc/">
+        <div class="tool-top">
+          <div class="tool-ico">🧾</div>
+          <div class="tool-body">
+            <div class="tool-tag">매매 · 매수 전 필수</div>
+            <h2>취득세 · 중개보수 · 대출이자</h2>
+            <p>집을 살 때 드는 취득세(생애최초 감면 포함)와 복비, 주담대 월 상환금을 한 화면에서.</p>
+          </div>
+        </div>
+        <div class="tool-foot"><span>주택 수·가격·대출 기간 입력</span><span class="go">계산하기 →</span></div>
+      </a>
+
+      <a class="tool" href="https://viewpointlab.github.io/score/">
+        <div class="tool-top">
+          <div class="tool-ico">📋</div>
+          <div class="tool-body">
+            <div class="tool-tag">청약 · 내 집 마련 준비</div>
+            <h2>청약 가점 84점 자가진단</h2>
+            <p>무주택 기간·부양가족 수·청약통장 기간만 넣으면 내 가점과 당첨 가능권을 바로.</p>
+          </div>
+        </div>
+        <div class="tool-foot"><span>3개 항목 입력 · 30초</span><span class="go">계산하기 →</span></div>
+      </a>
+
+      <a class="tool" href="https://viewpointlab.github.io/rent/">
+        <div class="tool-top">
+          <div class="tool-ico">🔁</div>
+          <div class="tool-body">
+            <div class="tool-tag">전월세 · 계약 전 확인</div>
+            <h2>전월세 전환율 · 적정 월세</h2>
+            <p>전세를 월세로 돌릴 때 적용되는 전환율과 법정 상한 초과 여부, 적정 월세·중개보수까지.</p>
+          </div>
+        </div>
+        <div class="tool-foot"><span>보증금만 넣으면 판정</span><span class="go">계산하기 →</span></div>
+      </a>
+
+      <a class="tool" href="https://viewpointlab.github.io/quote/">
+        <div class="tool-top">
+          <div class="tool-ico">🛠️</div>
+          <div class="tool-body">
+            <div class="tool-tag">인테리어 · 입주 전 견적</div>
+            <h2>인테리어 평당 견적</h2>
+            <p>평수와 시공 등급(실속·표준·고급), 샷시·확장 여부로 예상 공사비와 평당 단가를.</p>
+          </div>
+        </div>
+        <div class="tool-foot"><span>평수 + 등급 선택</span><span class="go">계산하기 →</span></div>
+      </a>
+    </div>
+
+    <p class="note">※ 4종 모두 회원가입·결제 없이 무료입니다. 결과는 공개된 요율 기준의 참고용 추정치이므로, 실제 금액은 계약 조건·지역·중개사 협의에 따라 달라집니다.</p>
+
+    <div class="flow">
+      <h2>이 순서로 쓰면 편합니다</h2>
+      <ol>
+        <li><b>살 때</b> — <a href="https://viewpointlab.github.io/calc/">취득세·중개보수 계산기</a>로 총비용을 먼저 잡습니다.</li>
+        <li><b>청약 전</b> — <a href="https://viewpointlab.github.io/score/">청약 가점 계산기</a>로 내 위치를 확인합니다.</li>
+        <li><b>전세·월세 고민</b> — <a href="https://viewpointlab.github.io/rent/">전월세 전환율 계산기</a>로 월세 부담을 비교합니다.</li>
+        <li><b>입주 전</b> — <a href="https://viewpointlab.github.io/quote/">인테리어 견적 계산기</a>로 공사비를 가늠합니다.</li>
+      </ol>
+    </div>
+
+    <div class="cta-head">계산만으로 부족할 때</div>
+    <div class="promo-grid">
+      <a class="promo" href="https://viewpointlab.github.io/kit/">
+        <div class="tag">현장·매장 사장님 · 39,000원</div>
+        <div class="t">📘 《사장님 AI 실전 키트》</div>
+        <div class="d">"비싸요" "생각해볼게요" — 40가지 상황의 응대 문장과 복붙 프롬프트, 30일 플래너 (A4 56쪽 PDF)</div>
+      </a>
+      <a class="promo" href="https://viewpointlab.github.io/saju/">
+        <div class="tag">2027 정미년 · 5,900원~</div>
+        <div class="t">🔮 1:1 맞춤 사주 리포트</div>
+        <div class="d">2027년 이사운·계약운·재물운을 10쪽 PDF로. 분양·중개 종사자는 계약운 중심으로</div>
+      </a>
+    </div>
+
+    <div class="nav-links">
+      <a href="https://viewpointlab.github.io/">뷰포인트랩 홈</a>
+      <a href="https://viewpointlab.github.io/calc/">취득세 계산기</a>
+      <a href="https://viewpointlab.github.io/score/">청약 가점</a>
+      <a href="https://viewpointlab.github.io/rent/">전월세</a>
+      <a href="https://viewpointlab.github.io/quote/">인테리어 견적</a>
+    </div>
+
+    <footer>
+      뷰포인트랩 (Viewpoint Lab) · 분양현장 홍보 홈페이지 &amp; AI 응대<br />
+      계산 결과는 참고용 추정치이며 법적 효력이 없습니다.
+    </footer>
+  </div>
+</body>
+</html>
