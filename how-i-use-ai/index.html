@@ -3298,10 +3298,10 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       if(cntEl) cntEl.textContent = (142 + regList.length).toLocaleString('ko-KR');
     }
     applySpecial(h);
-    logFunnel('가입완료', '@' + h, code, how || '체험');
     var code = '';
     var refEl = document.getElementById('refCode');
     code = refEl ? String(refEl.value || '').trim().toUpperCase() : '';
+    logFunnel('가입완료', '@' + h, code, how || '체험');
     var bonus = 0;
     if(code && /^[A-Z0-9]{4,12}$/.test(code) && state.refUsed !== code){
       state.refUsed = code;
@@ -3406,7 +3406,12 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     m.classList.add('open');
     document.body.style.overflow = 'hidden';
     if(id === 'modal-login'){
-      logFunnel('가입창열림', '방문객', '', location.pathname);
+      try{
+        if(!sessionStorage.getItem('hiuai.modalLogged')){
+          sessionStorage.setItem('hiuai.modalLogged', '1');
+          logFunnel('가입창열림', '방문객', '', location.pathname);
+        }
+      }catch(e){}
       var err = document.getElementById('handleErr');
       if(err) err.hidden = true;
       setTimeout(function(){ var i = document.getElementById('handle'); if(i) i.focus(); }, 60);
