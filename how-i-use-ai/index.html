@@ -883,6 +883,78 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 .notice .ic{width:14px;height:14px;flex:none;color:var(--gold-deep);margin-top:2px}
 .notice b{color:var(--ink);font-weight:800}
 
+/* --- 아바타 계급·스킨 프레임 --- */
+.avf{position:relative;display:inline-grid;flex:none;line-height:0;padding:2.5px;border-radius:13px;background:linear-gradient(150deg,#E6ECF3,#CBD5E1)}
+.avf .avatar{line-height:1;box-shadow:0 0 0 1.5px rgba(255,255,255,.96)}
+.avf.sm{padding:2px;border-radius:10px}
+.avf.md{padding:3.5px;border-radius:17px}
+.avf .emb{position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-size:8px;line-height:1;background:#fff;border:1px solid rgba(11,31,58,.10);box-shadow:0 1px 3px rgba(11,31,58,.22);z-index:1}
+.avf.sm .emb{width:11px;height:11px;font-size:6.5px;right:-2px;bottom:-2px}
+.avf.md .emb{width:16px;height:16px;font-size:9px}
+.avf.fr-bronze{background:linear-gradient(150deg,#E3BB91,#8E5A2A)}
+.avf.fr-silver{background:linear-gradient(150deg,#E4EAF1,#8494A7)}
+.avf.fr-gold{background:linear-gradient(150deg,#FFEFB8,#E0B14C 55%,#A9761A)}
+.avf.fr-platinum{background:linear-gradient(150deg,#B9F0E6,#2FA294 55%,#0E5C53)}
+.avf.fr-diamond{background:linear-gradient(135deg,#8CCDFF,#B9A2FF 40%,#6FE0D2 72%,#9FB2FF)}
+.avf.fr-royal{background:linear-gradient(135deg,#FFF0BC,#D2A03B 40%,#7A5407 68%,#FFD97F);box-shadow:0 0 0 1px rgba(217,174,71,.55),0 3px 10px -4px rgba(160,110,20,.75)}
+.avf.sk-gold-crown{background:conic-gradient(from 200deg,#FFE9A8,#E9B84B,#FFF6D2,#C8912B,#FFE9A8);box-shadow:0 0 0 1px rgba(200,150,40,.45),0 3px 12px -4px rgba(190,140,30,.8)}
+.avf.sk-neon{background:conic-gradient(from 160deg,#22D3EE,#7C5CFF,#22D3EE);box-shadow:0 0 0 1px rgba(34,211,238,.45),0 4px 14px -4px rgba(70,180,255,.85)}
+.avf.sk-prism{background:conic-gradient(from 120deg,#FFA3CB,#9FE8FF,#C9B6FF,#8DFFD9,#FFE59B,#FFA3CB);box-shadow:0 0 0 1px rgba(160,140,255,.4),0 4px 14px -4px rgba(150,120,255,.7)}
+.avf.sk-aura{background:conic-gradient(from 20deg,#FF7A18,#FFD166,#FF3D00,#FFB703,#FF7A18);box-shadow:0 0 0 1px rgba(255,120,20,.45),0 5px 16px -4px rgba(255,110,20,.9);animation:auraGlow 2.8s ease-in-out infinite}
+.avf.sk-aurora{background:conic-gradient(from 60deg,#7DFFC4,#7EC8FF,#C8A6FF,#FFD1F0,#7DFFC4);box-shadow:0 4px 14px -4px rgba(120,200,255,.8)}
+.avf.sk-sakura{background:linear-gradient(140deg,#FFD9E6,#FFB3CC 55%,#FFF0E4)}
+.avf.sk-midnight{background:linear-gradient(140deg,#3B4C9E,#101A45 60%,#5C6DB5);box-shadow:0 0 0 1px rgba(70,90,170,.5),0 4px 14px -4px rgba(30,40,110,.9)}
+.avf.sk-holo{background:conic-gradient(from 0deg,#FFD1F0,#C8F4FF,#D6FFB0,#FFE7A3,#FFD1F0)}
+@keyframes auraGlow{0%,100%{box-shadow:0 0 0 1px rgba(255,120,20,.4),0 4px 14px -5px rgba(255,110,20,.75)}50%{box-shadow:0 0 0 1px rgba(255,140,40,.55),0 6px 18px -4px rgba(255,120,20,.95)}}
+@media (prefers-reduced-motion:reduce){.avf.sk-aura{animation:none}}
+
+/* --- 장터 하위 분류 · 꾸미기 상점 · 리셀 거래소 --- */
+.mk-filter{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+.dec-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:20px;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.025em}
+.dec-h:first-of-type{margin-top:0}
+.dec-h span{font-size:11px;font-weight:700;color:var(--faint);letter-spacing:0}
+.dec-p{font-size:11.8px;color:var(--muted);line-height:1.6;margin-top:5px}
+.skin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.sk-item{display:flex;flex-direction:column;gap:9px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow-sm);transition:.18s}
+.sk-item:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#DCE4EF}
+.sk-item.on{border-color:#0FA37B;box-shadow:0 0 0 3px rgba(15,163,123,.13),var(--shadow)}
+.sk-item.owned{background:#F8FDFB;border-color:#BFE8DA}
+.sk-top{display:flex;align-items:center;gap:10px}
+.sk-t{min-width:0;flex:1}
+.sk-t h3{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.025em;line-height:1.35}
+.sk-t p{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.sk-item .cost{flex:none;font-size:13.5px;font-weight:900;color:#B4842A;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sk-item .item-foot{padding-top:0}
+.sk-item .item-foot .stock{line-height:1.45}
+.resale{display:grid;gap:9px;margin-top:12px}
+.rl{display:flex;align-items:center;gap:11px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;box-shadow:var(--shadow-sm)}
+.rl-main{min-width:0;flex:1}
+.rl b{display:block;font-size:12.8px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.4;overflow-wrap:anywhere}
+.rl-sub{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:10.5px;color:var(--faint);margin-top:3px;line-height:1.5}
+.rl-sub .rl-who{font-weight:700;color:#5A687E}
+.rl-buy{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.rl-buy .cost{font-size:13px;font-weight:900;color:#B4842A;font-variant-numeric:tabular-nums;line-height:1}
+.rl.sold{background:#FAFCFD;border-color:#E7EDF4;box-shadow:none}
+.rl.sold b,.rl.sold .rl-buy .cost{color:#93A1B4}
+.rl-tag{font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:5px;background:#EEEAFE;color:#5B3DF5;border:1px solid #DED6FF}
+.rl-tag.mine{background:#E7F6F1;color:#0A8062;border-color:#CDEADF}
+.rl-tag.off{background:#F1F4F8;color:#7E8DA3;border-color:#E2E8F0}
+.skinbox{display:grid;gap:8px;margin-top:12px}
+.skin-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 12px;box-shadow:var(--shadow-sm)}
+.skin-row.on{border-color:#BFE8DA;background:#F8FDFB}
+.sr-t{min-width:0;flex:1}
+.sr-t b{display:block;font-size:12.3px;font-weight:800;color:var(--ink);line-height:1.4;overflow-wrap:anywhere}
+.sr-t span{font-size:10.5px;color:var(--faint)}
+.skin-row .acts{display:flex;gap:6px;flex:none}
+.sell-form{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#F8FAFD;border:1px dashed #D7E1EC;border-radius:11px;padding:10px 12px}
+.sell-form .sf-l{font-size:11px;font-weight:800;color:#5A687E}
+.sell-form select,.sell-form input{font:inherit;font-size:12px;color:var(--ink);background:#fff;border:1px solid #DCE4EF;border-radius:8px;padding:6px 8px;min-width:0}
+.sell-form select{flex:1 1 140px;max-width:100%}
+.sell-form input{width:96px}
+.sell-form .sf-p{font-size:11.5px;font-weight:800;color:#8A6100;margin-left:-4px}
+.sec-tools .skin-cnt{font-size:11px;font-weight:800;color:#0A8062;background:#E7F6F1;border:1px solid #CDEADF;border-radius:999px;padding:2px 9px;white-space:nowrap}
+@media (max-width:760px){.skin-grid{grid-template-columns:1fr;gap:10px}.rl{gap:9px;padding:10px 11px}.rl-buy .btn{padding:6px 10px;font-size:12px}}
+
 /* --- 만들어주세요 --- */
 .badge-ic.violet{background:#EEEAFE;color:#5B3DF5}
 .rq-compose{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow-sm);margin-top:16px}
@@ -1361,19 +1433,50 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
           </div>
         </div>
 
+        <div class="mk-filter" id="mkFilters" role="tablist" aria-label="장터 분류">
+          <button type="button" class="chip on" data-mkfilter="all" role="tab" aria-selected="true">전체</button>
+          <button type="button" class="chip" data-mkfilter="deco" role="tab" aria-selected="false">🎨 계급·프로필 꾸미기</button>
+          <button type="button" class="chip" data-mkfilter="reward" role="tab" aria-selected="false">🎁 실용 보상·사주</button>
+        </div>
+
         <div class="mypts" id="myPts"></div>
 
-        <div class="sec">
+        <!-- 5-1. 계급·프로필 꾸미기 : 공식 상점 + 유저 리셀 거래소 -->
+        <div class="sec" id="secDeco">
           <div class="sec-head">
             <div>
-              <div class="sec-title"><span class="badge-ic"><svg class="ic"><use href="#i-gift"/></svg></span>교환 가능한 아이템</div>
+              <div class="sec-title"><span class="badge-ic"><svg class="ic"><use href="#i-medal"/></svg></span>🎨 계급·프로필 꾸미기</div>
+              <div class="sec-sub">아바타 테두리를 바꿉니다. 구매한 스킨은 헤더·내 글·댓글 아바타에 바로 적용됩니다.</div>
+            </div>
+            <div class="sec-tools">
+              <span class="skin-cnt" id="skinCountTxt">0종 보유</span>
+              <button type="button" class="btn btn-outline btn-sm" id="btnSellOpen" data-sellopen>거래소에 판매 등록</button>
+            </div>
+          </div>
+
+          <div class="dec-h"><svg class="ic" style="width:14px;height:14px;color:#B4842A"><use href="#i-shop"/></svg>공식 꾸미기 상점<span>포인트로 구매 · 즉시 장착</span></div>
+          <div class="skin-grid" id="decoShop"></div>
+
+          <div class="dec-h" style="margin-top:22px">🔁 한정판 유저 리셀 거래소<span>C2C · 선착순 한정 스킨</span></div>
+          <p class="dec-p">유저가 내놓은 한정판 스킨을 포인트로 삽니다. 내가 보유한 스킨도 원하는 가격에 내놓을 수 있어요.</p>
+          <div class="resale" id="resale"></div>
+
+          <div class="dec-h" style="margin-top:22px">🎒 내 스킨 보관함<span id="skinCountSub"></span></div>
+          <div class="skinbox" id="skinBox"></div>
+        </div>
+
+        <!-- 5-2. 실용 보상·사주 -->
+        <div class="sec" id="secReward">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title"><span class="badge-ic"><svg class="ic"><use href="#i-gift"/></svg></span>🎁 실용 보상·사주</div>
               <div class="sec-sub">글 +50P · 투표 +10P · 주문서 복사 +5P · 출석 +10P 로 쌓입니다.</div>
             </div>
           </div>
           <div class="shop" id="shop"></div>
         </div>
 
-        <div class="sec">
+        <div class="sec" id="secWallet">
           <div class="sec-head">
             <div>
               <div class="sec-title"><span class="badge-ic"><svg class="ic"><use href="#i-wallet"/></svg></span>내 보관함</div>
@@ -1383,7 +1486,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
           <div class="wallet" id="wallet"></div>
         </div>
 
-        <div class="notice"><svg class="ic"><use href="#i-info"/></svg><span><b>현금 충전·환전은 지원하지 않습니다.</b> 포인트는 활동으로만 쌓이고, 계정 탈퇴 시 사라집니다. 아이템은 교환일로부터 30일 안에 사용해 주세요. (시제품이라 실제 결제·배송은 없습니다)</span></div>
+        <div class="notice"><svg class="ic"><use href="#i-info"/></svg><span><b>현금 충전·환전은 지원하지 않습니다.</b> 포인트는 활동으로만 쌓이고, 계정 탈퇴 시 사라집니다. 꾸미기 스킨은 이 브라우저에 저장되고, 아이템은 교환일로부터 30일 안에 사용해 주세요. (시제품이라 실제 결제·배송·정산은 없습니다)</span></div>
       </section>
 
       <!-- ============ 6. 만들어주세요 ============ -->
@@ -1945,6 +2048,12 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     ledger: load('ledger', []),
     att: load('att', {last:null, streak:0, total:0}),
     redeems: load('redeems', []),
+    skins: load('skins', []),
+    equipped: load('equipped', null),
+    resale: load('resale', []),
+    resaleSold: load('resaleSold', {}),
+    mkFilter: 'all',
+    sellOpen: false,
     reqVotes: load('reqVotes', {}),
     myReqs: load('myReqs', []),
     myVerify: load('myVerify', []),
@@ -2004,6 +2113,69 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   }
   function mySpecial(){ return state.me ? specialOf(state.me.handle) : null; }
   function rankLabel(){ var sp = mySpecial(); return sp ? sp.name : tierOf(state.points).name; }
+
+  /* ---------------- 아바타 계급 프레임 · 스킨 ---------------- */
+  var NICK_FAM = null;
+  function nickFam(nick, tierName){
+    var h = '@' + String(nick || '').replace(/^@/, '').toLowerCase();
+    if(SPECIAL[h]) return 'special';
+    var t = tierName || '';
+    if(t) return famOf(t);
+    if(!NICK_FAM){
+      NICK_FAM = {
+        '@alex_k':'platinum', '@david_kim':'diamond', '@jin_builder':'diamond',
+        '@sora_hair':'gold', '@junsu_kim':'gold', '@minho_p':'gold', '@kevin_p':'gold',
+        '@sunny_lee':'gold', '@mapo_eats':'silver', '@copy_kim':'gold'
+      };
+      POSTS.forEach(function(p){ if(p.tier) NICK_FAM['@' + String(p.nick).replace(/^@/, '').toLowerCase()] = famOf(p.tier); });
+      Object.keys(SAMPLE_CMTS).forEach(function(k){
+        SAMPLE_CMTS[k].forEach(function(c){ if(c.tier) NICK_FAM['@' + String(c.nick).replace(/^@/, '').toLowerCase()] = famOf(c.tier); });
+      });
+    }
+    return NICK_FAM[h] || '';
+  }
+  function skinDef(id){
+    var all = SKINS.concat(LIMITED), hit = null;
+    all.forEach(function(s){ if(s.id === id) hit = s; });
+    return hit;
+  }
+  function hasSkin(id){ return ownedSkins().indexOf(id) !== -1; }
+  function ownedSkins(){
+    if(!Array.isArray(state.skins)) state.skins = [];
+    return state.skins;
+  }
+  function myListings(){
+    if(!Array.isArray(state.resale)) state.resale = [];
+    return state.resale;
+  }
+  function soldMap(){
+    if(!state.resaleSold || typeof state.resaleSold !== 'object' || Array.isArray(state.resaleSold)) state.resaleSold = {};
+    return state.resaleSold;
+  }
+  function isMe(nick){
+    if(!state.me) return false;
+    return '@' + String(nick || '').replace(/^@/, '').toLowerCase() === '@' + String(state.me.handle).replace(/^@/, '').toLowerCase();
+  }
+  function frameHTML(fam, emb){
+    if(!fam && !emb) return '';
+    return ' fr-' + (fam === 'special' ? 'royal' : fam);
+  }
+  function avatarHTML(nick, av, tierName, size){
+    var frame = '', emb = '';
+    if(isMe(nick)){
+      var sk = state.equipped ? skinDef(state.equipped) : null;
+      if(sk){ frame = ' ' + sk.cls; emb = sk.emb; }
+      else { var mf = famOf(rankLabel()); frame = frameHTML(mf); if(mf === 'special') emb = '👑'; }
+    } else {
+      var f = nickFam(nick, tierName);
+      frame = frameHTML(f); if(f === 'special') emb = '👑';
+    }
+    var sz = size === 'sm' ? ' sm' : (size === 'md' ? ' md' : '');
+    return '<span class="avf' + sz + frame + '">' +
+      '<span class="avatar av-' + (av || 1) + '">' + esc(initials(nick)) + '</span>' +
+      (emb ? '<span class="emb" aria-hidden="true">' + emb + '</span>' : '') +
+      '</span>';
+  }
   function applySpecial(handle){
     var sp = specialOf(handle);
     if(!sp) return;
@@ -2210,7 +2382,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     {id:'b1', tag:'트렌드 · 이번 주 대결', title:'2027년, 직장인이 가장 먼저 배울 AI 스킬은?', end:'D-2', total:32,
      a:{ai:'피클', nick:'@alex_k', lines:['단순 대화 챗봇 말고 내 업무 대신하는 자동화 에이전트.','코딩 몰라도 업무 시트·도구 직접 짜서 부리는 능력.','결론: 지시를 프롬프트로 번역하는 사람이 살아남습니다.']},
      b:{ai:'챗GPT', nick:'@jinwoo82', lines:['프롬프트보다 데이터 정리·분석 역량이 우선.','영상·이미지 생성 툴 하나는 손에 익혀둘 것.','결론: 텍스트보다 멀티모달 도구 먼저 익히세요.']},
-     votes:[19,13], cmts:[{nick:'@boss_lee', text:'A가 실무에서 바로 써먹기엔 훨씬 와닿네요.'},{nick:'@seo_jun', text:'둘 다 돌려 봤는데 B가 표를 더 잘 뽑아줬습니다.'}]},
+     votes:[19,13], cmts:[{nick:'@boss_lee', tier:'골드 I', text:'A가 실무에서 바로 써먹기엔 훨씬 와닿네요.'},{nick:'@seo_jun', tier:'실버 I', text:'둘 다 돌려 봤는데 B가 표를 더 잘 뽑아줬습니다.'}]},
 
     {id:'b2', tag:'마케팅 · 독자 대결', title:'인스타 릴스 첫 3초 후킹 멘트, 25자 안에 뽑아라', end:'D-4', total:27,
      a:{ai:'뮤즈', nick:'@minho_p', lines:['“퇴근길 10분 아끼는 사람들의 비밀”','“아직도 엑셀에 손으로 치고 계세요?”','“월급 빼고 다 오를 때 딱 1개 챙길 것”']},
@@ -2251,6 +2423,26 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     {id:'s3', emoji:'🎨', name:'피드 상단 노출권', cost:300, desc:'내 자랑글 24시간 상단 고정', stock:'주 8명'},
     {id:'s4', emoji:'🏷️', name:'실전 키트 할인권 30%', cost:500, desc:'《사장님 AI 실전 키트》 결제 시 사용', stock:'월 10장'},
     {id:'s5', emoji:'⚡', name:'피클리본 우선 심사권', cost:1000, desc:'내 제보 24시간 내 심사', stock:'월 3명'}
+  ];
+
+  /* ---------------- 데이터: 계급·프로필 꾸미기 ---------------- */
+  var SKINS = [
+    {id:'sk-gold', emoji:'👑', name:'황금 왕관 링', cost:1500, cls:'sk-gold-crown', emb:'👑', desc:'로열 골드 링 + 왕관 엠블럼'},
+    {id:'sk-neon', emoji:'⚡', name:'사이버 네온 링', cost:2000, cls:'sk-neon', emb:'⚡', desc:'시안·바이올렛 네온 글로우'},
+    {id:'sk-prism', emoji:'💎', name:'다이아 프리즘 링', cost:3500, cls:'sk-prism', emb:'💎', desc:'보는 각도에 따라 색이 도는 프리즘'},
+    {id:'sk-aura', emoji:'🔥', name:'불꽃 아우라 링', cost:5000, cls:'sk-aura', emb:'🔥', desc:'불꽃 그라데이션 + 은은한 아우라'}
+  ];
+  var LIMITED = [
+    {id:'sk-aurora', emoji:'🌌', name:'한정판 #03/10 오로라 글로우', cls:'sk-aurora', emb:'✨', desc:'북극광 그라데이션 · 10장 한정'},
+    {id:'sk-sakura', emoji:'🌸', name:'한정판 #07/10 벚꽃 크림', cls:'sk-sakura', emb:'🌸', desc:'벚꽃 크림 핑크 · 10장 한정'},
+    {id:'sk-midnight', emoji:'🌙', name:'한정판 #01/05 미드나잇 사파이어', cls:'sk-midnight', emb:'🌙', desc:'심야 사파이어 · 5장 한정'},
+    {id:'sk-holo', emoji:'🪩', name:'한정판 #10/10 홀로그램 스파클', cls:'sk-holo', emb:'🪩', desc:'홀로그램 스파클 · 10장 한정'}
+  ];
+  var RESALE_SEED = [
+    {id:'rl1', sk:'sk-aurora', seller:'@jin_builder', sellerTier:'다이아 I', price:4200, time:'12분 전'},
+    {id:'rl2', sk:'sk-sakura', seller:'@sora_hair', sellerTier:'골드 II', price:2800, time:'38분 전'},
+    {id:'rl3', sk:'sk-holo', seller:'@copy_kim', sellerTier:'골드 II', price:3900, time:'1시간 전'},
+    {id:'rl4', sk:'sk-midnight', seller:'@david_kim', sellerTier:'다이아 II', price:6500, time:'2시간 전'}
   ];
 
   /* ---------------- 데이터: 만들어주세요 ---------------- */
@@ -2384,12 +2576,11 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var followed = !!state.follows[p.id];
     var likeN = (p.likes||0) + (liked ? 1 : 0);
     var followN = (p.follows||0) + (followed ? 1 : 0);
-    var av = 'av-' + (p.av || 1);
     var tags = (p.tags || []).map(tagHTML).join('');
     var streak = p.streak ? '<span class="streak"><svg class="ic"><use href="#i-fire"/></svg>' + p.streak + '일</span>' : '';
     return '<article class="post" data-id="' + p.id + '">' +
       '<div class="post-head">' +
-        '<div class="avatar ' + av + '">' + esc(initials(p.nick)) + '</div>' +
+        avatarHTML(p.nick, p.av, p.tier) +
         '<div class="who"><div class="who-top"><span class="nick">' + esc(p.nick) + '</span>' +
           (p.mine ? tierBadge(rankLabel()) + ' <span class="tier mine">내 글</span>' : tierBadge(p.tier || '브론즈 III')) + streak +
         '</div><div class="meta">' + esc(p.time) + ' · ' + aiChip(p.ai) + '</div></div>' +
@@ -2588,7 +2779,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       '</div>' +
       '<div class="cmt-box">' +
         '<div class="cmt-list">' + cmts.map(function(c){
-          return '<div class="cmt"><span class="avatar av-' + (c.mine ? '2' : '1') + '">' + esc(initials(c.nick)) + '</span><div><b>' + esc(c.nick) + '</b>' + esc(c.text) + '</div></div>';
+          return '<div class="cmt">' + avatarHTML(c.nick, c.mine ? 2 : 1, c.mine ? null : c.tier, 'sm') + '<div><b>' + esc(c.nick) + '</b>' + esc(c.text) + '</div></div>';
         }).join('') + '</div>' +
         '<form class="cmt-form" data-cmt="' + b.id + '"><input type="text" placeholder="한 줄 의견 남기기" aria-label="댓글"><button class="btn btn-outline btn-sm" type="submit">등록</button></form>' +
       '</div>' +
@@ -2723,6 +2914,212 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
                        : r.name + ' 사용 처리했어요 · 매장에서 아이디를 보여 주세요');
   }
 
+  /* ---------------- 렌더: 계급·프로필 꾸미기 ---------------- */
+  function skinPreviewHTML(sk, size, who){
+    var name = who || (state.me ? state.me.handle : '@preview');
+    return '<span class="avf' + (size ? ' ' + size : '') + ' ' + sk.cls + '">' +
+      '<span class="avatar av-2">' + esc(initials(name)) + '</span>' +
+      (sk.emb ? '<span class="emb" aria-hidden="true">' + sk.emb + '</span>' : '') +
+      '</span>';
+  }
+
+  function applyMarketFilter(){
+    var f = state.mkFilter || 'all';
+    [['secDeco','deco'],['secReward','reward'],['secWallet','reward']].forEach(function(pair){
+      var el = document.getElementById(pair[0]);
+      if(!el) return;
+      el.hidden = !(f === 'all' || f === pair[1]);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#mkFilters .chip'), function(c){
+      var on = c.getAttribute('data-mkfilter') === f;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function renderDeco(){
+    var shop = document.getElementById('decoShop');
+    if(!shop) return;
+    shop.innerHTML = SKINS.map(function(sk){
+      var owned = hasSkin(sk.id), on = state.equipped === sk.id;
+      var note = on ? '장착 중 · 모든 화면에 적용' : (owned ? '보유 중 · 장착할 수 있어요' : '공식 상점 · 영구 소장');
+      var right = on ? '<button type="button" class="btn btn-outline btn-sm" data-unequip="1">장착 해제</button>'
+        : (owned ? '<button type="button" class="btn btn-emerald btn-sm" data-equip="' + sk.id + '">장착하기</button>'
+                 : '<button type="button" class="btn btn-primary btn-sm" data-buysk="' + sk.id + '">구매하기</button>');
+      return '<article class="sk-item' + (owned ? ' owned' : '') + (on ? ' on' : '') + '" data-skin="' + sk.id + '">' +
+        '<div class="sk-top">' + skinPreviewHTML(sk) +
+          '<div class="sk-t"><h3>' + esc(sk.name) + '</h3><p>' + esc(sk.desc) + '</p></div>' +
+          '<span class="cost">' + num(sk.cost) + 'P</span></div>' +
+        '<div class="item-foot"><span class="stock">' + note + '</span>' + right + '</div></article>';
+    }).join('');
+    renderResale();
+    renderSkinBox();
+  }
+
+  function resaleItems(){
+    var mine = myListings().map(function(l){
+      return {id:l.id, sk:l.sk, price:l.price, seller: state.me ? state.me.handle : '@나', mine:true, sold:!!l.sold, time:'방금 등록'};
+    });
+    var seed = RESALE_SEED.map(function(r){
+      return {id:r.id, sk:r.sk, price:r.price, seller:r.seller, sellerTier:r.sellerTier, time:r.time, mine:false, sold:!!soldMap()[r.id]};
+    });
+    return mine.concat(seed);
+  }
+
+  function renderResale(){
+    var host = document.getElementById('resale');
+    if(!host) return;
+    var rows = resaleItems().filter(function(r){ return !!skinDef(r.sk); });
+    if(!rows.length){ host.innerHTML = '<div class="empty"><b>지금 올라온 매물이 없어요</b><span>내 스킨을 거래소에 내놓으면 여기에 보입니다.</span></div>'; return; }
+    host.innerHTML = rows.map(function(r){
+      var sk = skinDef(r.sk);
+      var who = r.mine ? '<span class="rl-tag mine">내 매물</span>' : '<span class="rl-who">' + esc(r.seller) + (r.sellerTier ? ' · ' + esc(r.sellerTier) : '') + '</span>';
+      var right;
+      if(r.sold) right = '<span class="cost" style="text-decoration:line-through">' + num(r.price) + 'P</span><span class="rl-tag off">거래 완료</span>';
+      else if(r.mine) right = '<span class="cost">' + num(r.price) + 'P</span><button type="button" class="btn btn-outline btn-sm" data-cancellist="' + r.id + '">판매 취소</button>';
+      else right = '<span class="cost">' + num(r.price) + 'P</span><button type="button" class="btn btn-primary btn-sm" data-buylist="' + r.id + '">구매하기</button>';
+      return '<div class="rl' + (r.sold ? ' sold' : '') + '">' + skinPreviewHTML(sk, 'sm', r.mine ? null : r.seller) +
+        '<div class="rl-main"><b>' + esc(sk.name) + '</b>' +
+          '<div class="rl-sub">' + who + '<span>' + esc(r.time || '') + '</span><span>· ' + esc(sk.desc) + '</span></div></div>' +
+        '<div class="rl-buy">' + right + '</div></div>';
+    }).join('');
+  }
+
+  function renderSkinBox(){
+    var host = document.getElementById('skinBox');
+    if(!host) return;
+    var owned = ownedSkins();
+    var cnt = document.getElementById('skinCountTxt');
+    if(cnt) cnt.textContent = owned.length + '종 보유';
+    var sub = document.getElementById('skinCountSub');
+    if(sub) sub.textContent = owned.length ? '장착은 1종만 가능' : '';
+    var btn = document.getElementById('btnSellOpen');
+    if(btn) btn.disabled = !owned.length;
+    if(!owned.length){
+      host.innerHTML = '<div class="empty"><b>아직 보유한 스킨이 없어요</b><span>공식 상점에서 구매하거나 거래소에서 한정판을 사면 여기에 담깁니다.</span></div>';
+      return;
+    }
+    var html = owned.map(function(id){
+      var sk = skinDef(id); if(!sk) return '';
+      var on = state.equipped === id;
+      var listed = myListings().some(function(l){ return l.sk === id; });
+      return '<div class="skin-row' + (on ? ' on' : '') + '">' + skinPreviewHTML(sk, 'sm') +
+        '<div class="sr-t"><b>' + esc(sk.name) + '</b><span>' + (on ? '장착 중 · 헤더·글·댓글 적용' : (listed ? '거래소 판매 중' : '보유 중')) + '</span></div>' +
+        '<div class="acts">' + (on ? '<button type="button" class="btn btn-outline btn-sm" data-unequip="1">해제</button>'
+          : '<button type="button" class="btn btn-emerald btn-sm" data-equip="' + id + '">장착</button>') + '</div></div>';
+    }).join('');
+    if(state.sellOpen){
+      var avail = owned.filter(function(id){ return !myListings().some(function(l){ return l.sk === id; }); });
+      if(!avail.length){
+        html += '<div class="sell-form"><span class="sf-l">보유 스킨이 모두 거래소에 올라가 있어요</span>' +
+          '<button type="button" class="btn btn-outline btn-sm" data-sellcancel>닫기</button></div>';
+      } else {
+        html += '<div class="sell-form">' +
+          '<label class="sf-l" for="sellSkin">내놓을 스킨</label>' +
+          '<select id="sellSkin">' + avail.map(function(id){ return '<option value="' + id + '">' + esc(skinDef(id).name) + '</option>'; }).join('') + '</select>' +
+          '<label class="sf-l" for="sellPrice">가격</label>' +
+          '<input id="sellPrice" type="number" inputmode="numeric" min="100" max="99999" step="100" value="2500" aria-label="판매 가격(P)"><span class="sf-p">P</span>' +
+          '<button type="button" class="btn btn-primary btn-sm" data-sellsubmit>등록</button>' +
+          '<button type="button" class="btn btn-outline btn-sm" data-sellcancel>취소</button></div>';
+      }
+    }
+    host.innerHTML = html;
+  }
+
+  function refreshAfterSkin(){
+    renderPoints();
+    renderDeco();
+    renderMe();
+    renderFeed();
+    renderRibbon();
+    renderVerify();
+  }
+
+  function logSkin(label, amount){
+    state.ledger.unshift({label: label, amount: amount, at: Date.now()});
+    if(state.ledger.length > 24) state.ledger.length = 24;
+    save('ledger', state.ledger);
+  }
+
+  function buySkin(id){
+    if(!isMember()){ needLogin('꾸미기 상점은 로그인 후 이용할 수 있어요'); return; }
+    var sk = skinDef(id);
+    if(!sk) return;
+    if(hasSkin(id)){ equipSkin(id); return; }
+    if(state.points < sk.cost){
+      toast(num(sk.cost - state.points) + 'P 부족해요 · 글 1편(+50P)씩 모으면 채울 수 있어요');
+      return;
+    }
+    state.points -= sk.cost;
+    save('points', state.points);
+    state.skins = ownedSkins().concat([id]);
+    save('skins', state.skins);
+    state.equipped = id;
+    save('equipped', id);
+    logSkin('꾸미기 구매 · ' + sk.name, -sk.cost);
+    refreshAfterSkin();
+    toast('-' + num(sk.cost) + 'P · ' + sk.name + ' 구매 완료 · 헤더·내 글에 바로 장착했어요');
+  }
+
+  function equipSkin(id){
+    if(!isMember()){ needLogin('스킨 장착은 로그인 후 가능합니다'); return; }
+    if(!hasSkin(id)) return;
+    state.equipped = (state.equipped === id) ? null : id;
+    save('equipped', state.equipped);
+    refreshAfterSkin();
+    toast(state.equipped ? skinDef(id).name + ' 장착 완료 · 헤더·내 글·댓글에 적용됐어요'
+                         : '스킨을 해제했어요 · 내 계급 프레임으로 돌아갑니다');
+  }
+
+  function buyListing(id){
+    if(!isMember()){ needLogin('거래소는 로그인 후 이용할 수 있어요'); return; }
+    var r = null;
+    RESALE_SEED.forEach(function(x){ if(x.id === id) r = x; });
+    if(!r) return;
+    if(soldMap()[id]){ toast('이미 거래가 끝난 매물이에요'); return; }
+    if(hasSkin(r.sk)){ toast('이미 보유한 스킨이에요 · 내 보관함에서 장착하세요'); return; }
+    if(state.points < r.price){
+      toast(num(r.price - state.points) + 'P 부족해요 · 내 글 1편(+50P)씩 모으면 채울 수 있어요');
+      return;
+    }
+    var sk = skinDef(r.sk);
+    state.points -= r.price;
+    save('points', state.points);
+    state.resaleSold[id] = true;
+    save('resaleSold', state.resaleSold);
+    state.skins = ownedSkins().concat([r.sk]);
+    save('skins', state.skins);
+    state.equipped = r.sk;
+    save('equipped', r.sk);
+    logSkin('거래소 구매 · ' + (sk ? sk.name : r.sk), -r.price);
+    refreshAfterSkin();
+    toast('-' + num(r.price) + 'P · ' + (sk ? sk.name : '한정판 스킨') + ' 거래 성사 · 바로 장착했어요');
+  }
+
+  function submitSell(){
+    if(!isMember()){ needLogin('판매 등록은 로그인 후 가능합니다'); return; }
+    var sel = document.getElementById('sellSkin');
+    var inp = document.getElementById('sellPrice');
+    if(!sel) return;
+    var id = sel.value;
+    var price = Math.round(Number(inp ? inp.value : 0));
+    if(!skinDef(id) || !hasSkin(id)){ toast('내놓을 스킨을 선택해 주세요'); return; }
+    if(!price || price < 100 || price > 99999){ toast('가격은 100P ~ 99,999P 사이로 입력해 주세요'); if(inp) inp.focus(); return; }
+    if(myListings().some(function(l){ return l.sk === id; })){ toast('이미 거래소에 올린 스킨이에요'); return; }
+    myListings().unshift({id:'my' + Date.now(), sk:id, price:price, at:Date.now(), sold:false});
+    save('resale', state.resale);
+    state.sellOpen = false;
+    renderDeco();
+    toast(skinDef(id).name + ' · ' + num(price) + 'P로 거래소에 올렸어요');
+  }
+
+  function cancelListing(id){
+    state.resale = myListings().filter(function(l){ return l.id !== id; });
+    save('resale', state.resale);
+    renderDeco();
+    toast('판매 등록을 취소했어요 · 스킨은 그대로 보관됩니다');
+  }
+
   /* ---------------- 렌더: 만들어주세요 ---------------- */
   function reqList(){
     return REQUESTS.concat(state.myReqs).map(function(r){
@@ -2773,7 +3170,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var corner = null;
     VCORNERS.forEach(function(c){ if(c.key === v.kind) corner = c; });
     return '<article class="vpost" data-vid="' + v.id + '">' +
-      '<div class="vp-head"><span class="avatar av-' + (v.av || 1) + '">' + esc(initials(v.nick)) + '</span>' +
+      '<div class="vp-head">' + avatarHTML(v.nick, v.av, v.tier, 'sm') +
         '<div><b>' + esc(v.nick) + '</b><span>' + esc(v.time) + '</span></div>' +
         '<span class="vp-ok">적립 완료</span></div>' +
       '<p>' + esc(v.text) + '</p>' +
@@ -2921,7 +3318,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var box = document.createElement('div');
     box.className = 'me-box';
     box.id = 'meBox';
-    box.innerHTML = '<span class="avatar av-2">' + esc(initials(state.me.handle)) + '</span><b>' + esc(state.me.handle) + '</b>' +
+    box.innerHTML = avatarHTML(state.me.handle, 2, null, 'sm') + '<b>' + esc(state.me.handle) + '</b>' +
       '<button class="out" id="logout">나가기</button>';
     host.appendChild(box);
     document.getElementById('logout').addEventListener('click', function(){
@@ -2940,9 +3337,11 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     renderPrompts();
     renderRank();
     renderShop();
+    renderDeco();
     renderRequests();
     renderVerify();
     renderMe();
+    applyMarketFilter();
   }
 
   /* ---------------- 탭 ---------------- */
@@ -3122,7 +3521,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   }
   function pdCommentHTML(c){
     return '<div class="pd-cmt' + (c.mine ? ' mine' : '') + '">' +
-      '<span class="avatar av-' + (c.av || 1) + '">' + esc(initials(c.nick)) + '</span>' +
+      avatarHTML(c.nick, c.av, c.tier, 'sm') +
       '<div class="cb"><div class="ch"><b>' + esc(pdNick(c.nick)) + '</b>' +
         (c.mine ? tierBadge(c.tier || rankLabel()) + '<span class="pd-cbadge">내 댓글</span>' : (c.tier ? tierBadge(c.tier) : '')) +
         '<span>' + esc(c.time || '방금 전') + '</span></div>' +
@@ -3144,7 +3543,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     return '' +
       (p.id === BEST.id ? '<div class="pd-best"><svg class="ic"><use href="#i-trophy"/></svg>금주의 BEST 선정글 · 보너스 +' + BEST.bonus + 'P</div>' : '') +
       '<div class="pd-who">' +
-        '<div class="avatar av-' + (p.av || 1) + '">' + esc(initials(p.nick)) + '</div>' +
+        avatarHTML(p.nick, p.av, p.mine ? null : p.tier, 'md') +
         '<div class="who"><div class="who-top"><span class="nick">' + esc(pdNick(p.nick)) + '</span>' +
           (p.mine ? tierBadge(rankLabel()) + ' <span class="tier mine">내 글</span>' : tierBadge(p.tier || '브론즈 III')) + streak +
         '</div><div class="pd-meta">' + esc(p.time) + ' · ' + aiChip(p.ai) + '</div></div>' +
@@ -3262,6 +3661,32 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       return;
     }
     if((t = e.target.closest('[data-buy]'))){ e.preventDefault(); buy(t.getAttribute('data-buy')); return; }
+    if((t = e.target.closest('[data-mkfilter]'))){
+      e.preventDefault();
+      state.mkFilter = t.getAttribute('data-mkfilter');
+      applyMarketFilter();
+      return;
+    }
+    if((t = e.target.closest('[data-buysk]'))){ e.preventDefault(); buySkin(t.getAttribute('data-buysk')); return; }
+    if((t = e.target.closest('[data-equip]'))){ e.preventDefault(); equipSkin(t.getAttribute('data-equip')); return; }
+    if((t = e.target.closest('[data-unequip]'))){ e.preventDefault(); if(state.equipped) equipSkin(state.equipped); return; }
+    if((t = e.target.closest('[data-buylist]'))){ e.preventDefault(); buyListing(t.getAttribute('data-buylist')); return; }
+    if((t = e.target.closest('[data-cancellist]'))){ e.preventDefault(); cancelListing(t.getAttribute('data-cancellist')); return; }
+    if((t = e.target.closest('[data-sellopen]'))){
+      e.preventDefault();
+      if(!isMember()){ needLogin('판매 등록은 로그인 후 가능합니다'); return; }
+      if(!ownedSkins().length){ toast('먼저 스킨을 하나 보유해야 판매할 수 있어요'); return; }
+      state.sellOpen = !state.sellOpen;
+      renderDeco();
+      if(state.sellOpen){
+        var form = document.getElementById('sellSkin');
+        var box = form ? form.closest('.sell-form') : null;
+        if(box) box.scrollIntoView({behavior:'smooth', block:'center'});
+      }
+      return;
+    }
+    if((t = e.target.closest('[data-sellsubmit]'))){ e.preventDefault(); submitSell(); return; }
+    if((t = e.target.closest('[data-sellcancel]'))){ e.preventDefault(); state.sellOpen = false; renderDeco(); return; }
     if((t = e.target.closest('[data-ruse]'))){ e.preventDefault(); useRedeem(t.getAttribute('data-ruse')); return; }
     if((t = e.target.closest('[data-rvote]'))){ e.preventDefault(); cheer(t.getAttribute('data-rvote')); return; }
     if((t = e.target.closest('[data-best]'))){ e.preventDefault(); gotBest(); return; }
