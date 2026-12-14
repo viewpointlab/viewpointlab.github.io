@@ -12,7 +12,7 @@
 
 <style>
 /* ============================================================
-   나는 AI 이렇게 쓴다 — 시제품 v0.2
+   나는 AI 이렇게 쓴다 — 오픈 베타 v0.6 (v0.6: NEW·BEST 배지 · 계급 15단계 개편 · 실사용자 시드)
    화이트 베이스 + 딥네이비 + 에메랄드/골드
    ============================================================ */
 :root{
@@ -791,6 +791,18 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 .streak .ic{width:9px;height:9px;stroke-width:2.5}
 .tier.mine{background:#E7F6F1;color:#0A8062;border-color:#CDEADF}
 
+/* --- NEW · BEST 배지 (글 작성 12시간 기준) --- */
+.new-badge{display:inline-flex;align-items:center;font-size:9px;font-weight:900;letter-spacing:.06em;color:#fff;background:linear-gradient(180deg,#FF7A59,#E2452B);border-radius:6px;padding:1px 5px;line-height:1.6;box-shadow:0 2px 7px -4px rgba(200,50,30,.95);white-space:nowrap}
+.best-tag{display:inline-flex;align-items:center;font-size:9px;font-weight:900;letter-spacing:.06em;color:#5A3E06;background:linear-gradient(180deg,#FBE7AF,#E9C264);border:1px solid #D9AE47;border-radius:6px;padding:0 5px;line-height:1.6;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 7px -4px rgba(180,132,42,.9);white-space:nowrap}
+.pd-who .new-badge,.pd-who .best-tag{font-size:10px;padding:2px 7px}
+
+/* --- 가입 7일 승급 조건 안내 --- */
+.pw-gate{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:6px;font-size:10.5px;font-weight:700;color:#8A6100;background:#FFF8E8;border:1px dashed #E9C979;border-radius:8px;padding:5px 7px;line-height:1.5}
+.pw-gate b{font-weight:900;color:#7A5407}
+.pw-gate span{color:#9A7A2E;font-weight:700}
+.rk-gate{margin-top:7px;font-size:10.5px;color:#7A5407;border-style:dashed}
+.rk-gate b{font-weight:900}
+
 /* --- 피클리본 알짜(잠금) --- */
 .rs{margin-top:1px;border:1px solid #F0DFB6;background:#FFFCF3;border-radius:12px;padding:9px 11px;position:relative;overflow:hidden}
 .rs-head{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:#8A6100;margin-bottom:6px}
@@ -1214,7 +1226,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 <div class="strip" id="strip">
   <div class="wrap strip-in">
     <span class="dot-live" aria-hidden="true"></span>
-    <span><span class="strip-full"><b>시제품 v0.2</b> <span class="sep">|</span> 포인트·출석·잠금까지 직접 눌러 보는 데모 · 실제 결제 없음</span><span class="strip-mini"><b>시제품 v0.2</b> <span class="sep">|</span> 눌러 보는 데모 · 결제 없음</span></span>
+    <span><span class="strip-full"><b>오픈 베타 v0.6</b> <span class="sep">|</span> 포인트·출석·잠금까지 직접 눌러 보는 데모 · 실제 결제 없음</span><span class="strip-mini"><b>오픈 베타 v0.6</b> <span class="sep">|</span> 눌러 보는 데모 · 결제 없음</span></span>
     <button class="x" id="stripClose" aria-label="안내 닫기"><svg class="ic" style="width:14px;height:14px"><use href="#i-x"/></svg></button>
   </div>
 </div>
@@ -1225,7 +1237,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     <a href="#feed" class="brand" data-tab="feed" aria-label="나는 AI 이렇게 쓴다 홈">
       <span class="brand-mark"><span>AI</span></span>
       <span class="brand-text">
-        <b>나는 AI 이렇게 쓴다<span class="beta">v0.3</span></b>
+        <b>나는 AI 이렇게 쓴다<span class="beta">v0.6</span></b>
         <small>피클·뮤즈·GPT 실전 놀이터</small>
       </span>
     </a>
@@ -1257,7 +1269,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     <div class="actions">
       <button class="btn btn-rules" id="btnRules" data-open="rules" aria-haspopup="dialog" aria-controls="modal-rules" aria-label="커뮤니티 이용 규칙 보기"><span aria-hidden="true">📌</span><span class="rl-lbl">이용 규칙</span></button>
       <button class="btn btn-primary" id="btnWrite" aria-label="글 올리기"><svg class="ic"><use href="#i-plus"/></svg><span class="bw-t">글 올리기</span></button>
-      <button class="pt-pill" id="ptPill" aria-label="내 포인트"><span class="pt-i">P</span><b>0P</b><span class="pt-t bronze">브론즈 III</span></button>
+      <button class="pt-pill" id="ptPill" aria-label="내 포인트"><span class="pt-i">P</span><b>0P</b><span class="pt-t bronze">루키 III</span></button>
       <button class="btn btn-outline" id="btnLogin">로그인/가입</button>
     </div>
   </div>
@@ -1349,12 +1361,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
           </div>
 
           <div class="filters" id="filters" role="group" aria-label="분류 필터">
-            <button class="chip on" data-filter="all">전체 <span class="c">44</span></button>
+            <button class="chip on" data-filter="all">전체 <span class="c">13</span></button>
             <button class="chip ribbon" data-filter="ribbon"><svg class="ic"><use href="#i-medal"/></svg>피클리본 <span class="c">5</span></button>
-            <button class="chip" data-filter="pickle">피클 <span class="c">15</span></button>
-            <button class="chip" data-filter="muse">뮤즈 <span class="c">8</span></button>
-            <button class="chip" data-filter="gpt">챗GPT·클로드 <span class="c">11</span></button>
-            <button class="chip" data-filter="auto">업무자동화 <span class="c">5</span></button>
+            <button class="chip" data-filter="pickle">피클 <span class="c">3</span></button>
+            <button class="chip" data-filter="muse">뮤즈 <span class="c">2</span></button>
+            <button class="chip" data-filter="gpt">챗GPT·클로드 <span class="c">2</span></button>
+            <button class="chip" data-filter="auto">업무자동화 <span class="c">1</span></button>
           </div>
 
           <div class="feed" id="feed" style="margin-top:14px"></div>
@@ -1841,7 +1853,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       <div class="field">
         <label for="refCode">추천인 코드<span class="opt">선택</span></label>
         <input class="inp" id="refCode" maxlength="12" placeholder="예: CLAIRE100" autocomplete="off" autocapitalize="characters" spellcheck="false">
-        <div class="hint">추천인 코드를 넣으면 가입 즉시 <b>+100P</b> — 바로 <b>브론즈 II</b>로 승급합니다.</div>
+        <div class="hint">추천인 코드를 넣으면 가입 즉시 <b>+100P</b> — 바로 <b>루키 II</b>로 승급합니다.</div>
       </div>
       <button class="btn btn-primary btn-block" id="handleLogin">이 아이디로 시작 (+ 잠금 해제)</button>
 
@@ -1875,7 +1887,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       </div>
       <div class="field">
         <label for="wTitle">제목<span class="req">*</span></label>
-        <input class="inp" id="wTitle" maxlength="60" placeholder="예: 상세페이지 헤드카피 10개, 3분 만에 뽑았습니다">
+        <input class="inp" id="wTitle" maxlength="60" placeholder="예: 클로드랑 챗GPT 서로 반박시켰더니 구멍 7개">
       </div>
       <div class="field">
         <label for="wBody">어떻게 시켰고, 뭐가 나왔나요?</label>
@@ -1945,7 +1957,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     <div class="d-head">
       <div>
         <h3 id="rulesTitle">📌 커뮤니티 이용 규칙 · 계급표</h3>
-        <p>광고·복붙 글이 섞이면 이곳은 금방 값어치를 잃습니다. 네 가지만 지켜 주세요. 계급장은 활동 포인트로 오르고, 골드부터는 조금 더디게 오릅니다.</p>
+        <p>광고·복붙 글이 섞이면 이곳은 금방 값어치를 잃습니다. 네 가지만 지켜 주세요. 계급장은 활동 포인트로 오르고, 설계자부터는 조금 더디게 오릅니다.</p>
       </div>
       <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
     </div>
@@ -1986,46 +1998,47 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         <div class="rk-title"><span aria-hidden="true">🏅</span>회원 계급장 구조 <small>5등급 × 3단계 = 15단계</small></div>
         <div class="rk-groups">
           <div class="rk-g">
-            <div class="rk-g-head"><span class="tier bronze">브론즈</span><span class="rk-g-range">초반 쾌속 · 0 ~ 499P</span></div>
+            <div class="rk-g-head"><span class="tier bronze">루키</span><span class="rk-g-range">처음 붙어 보는 단계 · 0 ~ 499P</span></div>
             <div class="rk-cells">
-              <div class="rk-cell"><span class="tier bronze">브론즈 III</span><span>0 ~ 99P</span></div>
-              <div class="rk-cell"><span class="tier bronze">브론즈 II</span><span>100 ~ 249P</span></div>
-              <div class="rk-cell"><span class="tier bronze">브론즈 I</span><span>250 ~ 499P</span></div>
+              <div class="rk-cell"><span class="tier bronze">루키 III</span><span>0 ~ 99P</span></div>
+              <div class="rk-cell"><span class="tier bronze">루키 II</span><span>100 ~ 249P</span></div>
+              <div class="rk-cell"><span class="tier bronze">루키 I</span><span>250 ~ 499P</span></div>
             </div>
           </div>
           <div class="rk-g">
-            <div class="rk-g-head"><span class="tier silver">실버</span><span class="rk-g-range">성장기 · 500 ~ 2,499P</span></div>
+            <div class="rk-g-head"><span class="tier silver">프롬프터</span><span class="rk-g-range">지시문을 쓰기 시작 · 500 ~ 2,499P</span></div>
             <div class="rk-cells">
-              <div class="rk-cell"><span class="tier silver">실버 III</span><span>500 ~ 899P</span></div>
-              <div class="rk-cell"><span class="tier silver">실버 II</span><span>900 ~ 1,499P</span></div>
-              <div class="rk-cell"><span class="tier silver">실버 I</span><span>1,500 ~ 2,499P</span></div>
+              <div class="rk-cell"><span class="tier silver">프롬프터 III</span><span>500 ~ 899P</span></div>
+              <div class="rk-cell"><span class="tier silver">프롬프터 II</span><span>900 ~ 1,499P</span></div>
+              <div class="rk-cell"><span class="tier silver">프롬프터 I</span><span>1,500 ~ 2,499P</span></div>
             </div>
           </div>
           <div class="rk-g">
-            <div class="rk-g-head"><span class="tier gold">골드</span><span class="rk-g-range">병목 시작 · 2,500 ~ 9,999P</span></div>
+            <div class="rk-g-head"><span class="tier gold">설계자</span><span class="rk-g-range">업무 설계 · 병목 구간 · 2,500 ~ 9,999P</span></div>
             <div class="rk-cells">
-              <div class="rk-cell"><span class="tier gold">골드 III</span><span>2,500 ~ 4,499P</span></div>
-              <div class="rk-cell"><span class="tier gold">골드 II</span><span>4,500 ~ 6,999P</span></div>
-              <div class="rk-cell"><span class="tier gold">골드 I</span><span>7,000 ~ 9,999P</span></div>
+              <div class="rk-cell"><span class="tier gold">설계자 III</span><span>2,500 ~ 4,499P</span></div>
+              <div class="rk-cell"><span class="tier gold">설계자 II</span><span>4,500 ~ 6,999P</span></div>
+              <div class="rk-cell"><span class="tier gold">설계자 I</span><span>7,000 ~ 9,999P</span></div>
             </div>
           </div>
           <div class="rk-g">
-            <div class="rk-g-head"><span class="tier platinum">플래티넘</span><span class="rk-g-range">10,000 ~ 24,999P</span></div>
+            <div class="rk-g-head"><span class="tier platinum">조련사</span><span class="rk-g-range">모델 길들이기 · 10,000 ~ 24,999P</span></div>
             <div class="rk-cells">
-              <div class="rk-cell"><span class="tier platinum">플래티넘 III</span><span>10,000 ~ 13,999P</span></div>
-              <div class="rk-cell"><span class="tier platinum">플래티넘 II</span><span>14,000 ~ 18,999P</span></div>
-              <div class="rk-cell"><span class="tier platinum">플래티넘 I</span><span>19,000 ~ 24,999P</span></div>
+              <div class="rk-cell"><span class="tier platinum">조련사 III</span><span>10,000 ~ 13,999P</span></div>
+              <div class="rk-cell"><span class="tier platinum">조련사 II</span><span>14,000 ~ 18,999P</span></div>
+              <div class="rk-cell"><span class="tier platinum">조련사 I</span><span>19,000 ~ 24,999P</span></div>
             </div>
           </div>
           <div class="rk-g">
-            <div class="rk-g-head"><span class="tier diamond">다이아</span><span class="rk-g-range">25,000P 이상</span></div>
+            <div class="rk-g-head"><span class="tier diamond">아키텍트</span><span class="rk-g-range">시스템 설계 · 25,000P 이상</span></div>
             <div class="rk-cells">
-              <div class="rk-cell"><span class="tier diamond">다이아 III</span><span>25,000 ~ 32,999P</span></div>
-              <div class="rk-cell"><span class="tier diamond">다이아 II</span><span>33,000 ~ 44,999P</span></div>
-              <div class="rk-cell"><span class="tier diamond">다이아 I</span><span>45,000P 이상</span></div>
+              <div class="rk-cell"><span class="tier diamond">아키텍트 III</span><span>25,000 ~ 32,999P</span></div>
+              <div class="rk-cell"><span class="tier diamond">아키텍트 II</span><span>33,000 ~ 44,999P</span></div>
+              <div class="rk-cell"><span class="tier diamond">아키텍트 I</span><span>45,000P 이상</span></div>
             </div>
           </div>
         </div>
+        <div class="rk-note rk-gate"><b>가입 7일 경과 시 루키 I 승급</b> — 가입 7일 미만 계정은 활동 포인트가 높아도 최대 <b>루키 II</b>까지만 표시됩니다. 7일이 지나는 순간 포인트에 맞는 계급으로 올라갑니다.</div>
         <div class="rk-note"><span class="tier special">총괄 디렉터</span><b>@viewpointlab</b> — 특별 직위는 포인트와 별도로 운영합니다. 계정마다 포인트·출석·보유 아이템은 따로 저장됩니다.</div>
       </div>
     </div>
@@ -2088,7 +2101,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
 <script>
 /* =========================================================
-   나는 AI 이렇게 쓴다 — 시제품 v0.2 스크립트
+   나는 AI 이렇게 쓴다 — 오픈 베타 v0.6 스크립트
    모든 상태는 이 브라우저(localStorage)에만 저장됩니다.
    ========================================================= */
 (function(){
@@ -2136,6 +2149,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     posts: load('posts', []),
     me: load('me', null),
     points: load('points', 0),
+    joinedAt: 0,
     ledger: load('ledger', []),
     att: load('att', {last:null, streak:0, total:0}),
     redeems: load('redeems', []),
@@ -2176,8 +2190,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var rec = {points: 0, ledger: [], pendingPts: [], att: {last:null, streak:0, total:0},
                dailyPts: null, awardedKeys: {}, redeems: [], skins: [], equipped: null,
                joinedAt: Date.now(), refCode: codeFromHandle(key)};
-    /* @badarogan 은 최초 생성 시에만 7,850P · 연속 42일 시드 */
-    if(key === 'badarogan'){ rec.points = 7850; rec.att = {last:null, streak:42, total:42}; }
+    /* @badarogan 은 최초 생성 시에만 7,850P · 연속 42일 시드 (가입 42일 경과로 기록) */
+    if(key === 'badarogan'){ rec.points = 7850; rec.att = {last:null, streak:42, total:42}; rec.joinedAt = Date.now() - 42 * 86400000; }
+    if(key === 'viewpointlab'){ rec.joinedAt = Date.now() - 90 * 86400000; }
     return rec;
   }
   function ensureAccounts(){
@@ -2199,7 +2214,11 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if(!Array.isArray(rec.skins)) rec.skins = [];
     if(rec.equipped === undefined) rec.equipped = null;
     if(!rec.joinedAt) rec.joinedAt = Date.now();
+    /* 시드 계정은 가입 경과일을 고정한다 (가입 7일 조건 통과) */
+    if(key === 'badarogan' && Date.now() - rec.joinedAt < 42 * 86400000) rec.joinedAt = Date.now() - 42 * 86400000;
+    if(key === 'viewpointlab' && Date.now() - rec.joinedAt < 90 * 86400000) rec.joinedAt = Date.now() - 90 * 86400000;
     if(!rec.refCode) rec.refCode = codeFromHandle(key);
+    state.joinedAt = rec.joinedAt;
     state.points = rec.points;
     state.ledger = rec.ledger;
     state.pendingPts = rec.pendingPts;
@@ -2224,7 +2243,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   }
   /* 로그아웃 시 화면에서 계정 값을 지운다(계정 기록은 accounts에 남아 있음) */
   function resetAcctView(){
-    state.points = 0; state.ledger = []; state.pendingPts = []; state.att = {last:null, streak:0, total:0};
+    state.points = 0; state.joinedAt = 0; state.ledger = []; state.pendingPts = []; state.att = {last:null, streak:0, total:0};
     state.dailyPts = null; state.awardedKeys = {}; state.redeems = []; state.skins = []; state.equipped = null;
     state.refCode = '';
     /* 로그아웃 상태에서는 이 기기 캐시에도 계정 값을 남기지 않는다 */
@@ -2243,47 +2262,63 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
   /* ---------------- 포인트 · 계급 ---------------- */
   var TIERS = [
-    {name:'브론즈 III', min:0, max:99, fam:'bronze'},
-    {name:'브론즈 II', min:100, max:249, fam:'bronze'},
-    {name:'브론즈 I', min:250, max:499, fam:'bronze'},
-    {name:'실버 III', min:500, max:899, fam:'silver'},
-    {name:'실버 II', min:900, max:1499, fam:'silver'},
-    {name:'실버 I', min:1500, max:2499, fam:'silver'},
-    {name:'골드 III', min:2500, max:4499, fam:'gold'},
-    {name:'골드 II', min:4500, max:6999, fam:'gold'},
-    {name:'골드 I', min:7000, max:9999, fam:'gold'},
-    {name:'플래티넘 III', min:10000, max:13999, fam:'platinum'},
-    {name:'플래티넘 II', min:14000, max:18999, fam:'platinum'},
-    {name:'플래티넘 I', min:19000, max:24999, fam:'platinum'},
-    {name:'다이아 III', min:25000, max:32999, fam:'diamond'},
-    {name:'다이아 II', min:33000, max:44999, fam:'diamond'},
-    {name:'다이아 I', min:45000, max:null, fam:'diamond'}
+    {name:'루키 III', min:0, max:99, fam:'bronze'},
+    {name:'루키 II', min:100, max:249, fam:'bronze'},
+    {name:'루키 I', min:250, max:499, fam:'bronze'},
+    {name:'프롬프터 III', min:500, max:899, fam:'silver'},
+    {name:'프롬프터 II', min:900, max:1499, fam:'silver'},
+    {name:'프롬프터 I', min:1500, max:2499, fam:'silver'},
+    {name:'설계자 III', min:2500, max:4499, fam:'gold'},
+    {name:'설계자 II', min:4500, max:6999, fam:'gold'},
+    {name:'설계자 I', min:7000, max:9999, fam:'gold'},
+    {name:'조련사 III', min:10000, max:13999, fam:'platinum'},
+    {name:'조련사 II', min:14000, max:18999, fam:'platinum'},
+    {name:'조련사 I', min:19000, max:24999, fam:'platinum'},
+    {name:'아키텍트 III', min:25000, max:32999, fam:'diamond'},
+    {name:'아키텍트 II', min:33000, max:44999, fam:'diamond'},
+    {name:'아키텍트 I', min:45000, max:null, fam:'diamond'}
   ];
   var SPECIAL = {
-    '@viewpointlab': {name:'총괄 디렉터', gold:true},
-    '@badarogan': {gold:true}
+    '@viewpointlab': {name:'총괄 디렉터', gold:true}
   };
+  /* 가입 7일 승급 조건 — 가입 7일 미만은 포인트가 높아도 루키 II 상한 */
+  var JOIN_GATE_MS = 7 * 24 * 60 * 60 * 1000;
+  var JOIN_CAP_INDEX = 1;   /* 루키 II */
+  function joinGateInfo(){
+    var j = state && state.joinedAt ? state.joinedAt : 0;
+    if(!state.me || !j) return {on:false, left:0};
+    var pass = j + JOIN_GATE_MS;
+    if(Date.now() >= pass) return {on:false, left:0};
+    return {on:true, left:Math.max(1, Math.ceil((pass - Date.now()) / 86400000))};
+  }
+  function tierIndexOf(p){
+    var i = 0;
+    for(var k=0;k<TIERS.length;k++){ if(p >= TIERS[k].min) i = k; }
+    return i;
+  }
   function tierOf(p){
-    var t = TIERS[0];
-    for(var i=0;i<TIERS.length;i++){ if(p >= TIERS[i].min) t = TIERS[i]; }
-    return t;
+    var i = tierIndexOf(p);
+    if(joinGateInfo().on && i > JOIN_CAP_INDEX) i = JOIN_CAP_INDEX;
+    return TIERS[i];
   }
   function nextTier(p){
-    for(var i=0;i<TIERS.length;i++){ if(TIERS[i].min > p) return TIERS[i]; }
+    var i = tierIndexOf(p);
+    if(joinGateInfo().on && i > JOIN_CAP_INDEX) i = JOIN_CAP_INDEX;
+    for(var k=0;k<TIERS.length;k++){ if(TIERS[k].min > TIERS[i].min) return TIERS[k]; }
     return null;
   }
   function famOf(name){
     var s = String(name || '');
-    if(s.indexOf('브론즈') === 0 || s.indexOf('인턴') >= 0) return 'bronze';
-    if(s.indexOf('실버') === 0 || s.indexOf('주임') >= 0) return 'silver';
-    if(s.indexOf('골드') === 0 || s.indexOf('과장') >= 0) return 'gold';
-    if(s.indexOf('플래티넘') === 0 || s.indexOf('실장') >= 0) return 'platinum';
-    if(s.indexOf('다이아') === 0 || s.indexOf('본부장') >= 0) return 'diamond';
+    if(s.indexOf('루키') === 0 || s.indexOf('브론즈') === 0 || s.indexOf('인턴') >= 0) return 'bronze';
+    if(s.indexOf('프롬프터') === 0 || s.indexOf('실버') === 0 || s.indexOf('주임') >= 0) return 'silver';
+    if(s.indexOf('설계자') === 0 || s.indexOf('골드') === 0 || s.indexOf('과장') >= 0) return 'gold';
+    if(s.indexOf('조련사') === 0 || s.indexOf('플래티넘') === 0 || s.indexOf('실장') >= 0) return 'platinum';
+    if(s.indexOf('아키텍트') === 0 || s.indexOf('다이아') === 0 || s.indexOf('본부장') >= 0) return 'diamond';
     if(s.indexOf('총괄') >= 0 || s.indexOf('수석') >= 0) return 'special';
     return '';
   }
   function tierBadge(name){
-    var label = name || '브론즈 III', f = famOf(label);
+    var label = name || '루키 III', f = famOf(label);
     return '<span class="tier' + (f ? ' ' + f : '') + '">' + esc(label) + '</span>';
   }
   function specialOf(handle){
@@ -2304,9 +2339,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if(t) return famOf(t);
     if(!NICK_FAM){
       NICK_FAM = {
-        '@alex_k':'gold', '@david_kim':'silver', '@jin_builder':'silver',
+        '@alex_k':'gold', '@david_kim':'silver', '@jin_builder':'diamond', '@copy_kim':'gold',
         '@sora_hair':'bronze', '@junsu_kim':'bronze', '@minho_p':'silver', '@kevin_p':'bronze',
-        '@sunny_lee':'silver', '@mapo_eats':'bronze', '@copy_kim':'silver'
+        '@sunny_lee':'silver', '@mapo_eats':'bronze'
       };
       POSTS.forEach(function(p){ if(p.tier) NICK_FAM['@' + String(p.nick).replace(/^@/, '').toLowerCase()] = famOf(p.tier); });
       Object.keys(SAMPLE_CMTS).forEach(function(k){
@@ -2619,155 +2654,163 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   }
 
   /* ---------------- 데이터: 자랑방 ---------------- */
-  var POSTS = [
-    {id:'p1', nick:'@alex_k', tier:'골드 III', av:1, time:'12분 전', ai:'피클', key:'pickle', streak:12,
-     title:'상세페이지 헤드카피 10개, 3분 만에 뽑았습니다',
-     body:'제품 장점 다섯 줄만 넣고 “3040 직장인 타깃, 뻔한 미사여구 금지”를 조건으로 걸었습니다. 바로 쓸 수 있는 카피 3개가 나와서 상세페이지에 바로 넣었어요.',
-     shot:'doc', tags:[['clock','2시간 절약'],['trend','문의 3건 증가']], likes:89, follows:41, cmts:12},
+  /* 시드 글의 작성 시각 — NEW 배지는 최근 12시간 글에만 붙는다 */
+  var HOUR = 3600000;
+  function ago(h){ return Date.now() - h * HOUR; }
+  var NEW_MS = 12 * HOUR;
+  function isNewPost(p){ return !!p && !!p.at && (Date.now() - p.at) < NEW_MS; }
 
-    {id:'r1', nick:'@sunny_lee', tier:'실버 I', av:4, time:'25분 전', ai:'피클', key:'ribbon', sit:'family', streak:21,
-     title:'부모님 모시기 좋은 한식 — 서촌 한옥 삼계탕, 주차까지 확인',
-     body:'“주말에 부모님 모실 곳, 주차 되고 조용한 한식”으로 물었더니 토속촌삼계탕을 골라 줬습니다. 1983년부터 같은 자리에서 하는 집이라 실패 확률이 낮고, 주차 1시간 무료인 것까지 확인해 줬어요.',
+  var POSTS = [
+    /* --- NEW 3개: 2시간 · 5시간 · 8시간 --- */
+    {id:'p1', nick:'@alex_k', tier:'설계자 III', av:1, at:ago(2), ai:'피클', key:'pickle', streak:12,
+     title:'클로드랑 챗GPT 서로 반박시켰더니 보고서 구멍이 7개 나왔습니다',
+     body:'비서한테 클로드가 쓴 초안을 챗GPT한테 반박시켜 달라고 시켰습니다. 조건은 “근거 없는 수치, 과장된 표현, 빠진 리스크만” 세 가지. 세 번 돌렸더니 제가 못 본 게 7개 나왔어요. 혼자 붙잡고 있었으면 그대로 사장님한테 올렸을 겁니다.',
+     shot:'doc', tags:[['clock','반나절 절약'],['trend','수정 7건']], likes:89, follows:41, cmts:12},
+
+    {id:'r1', nick:'@sunny_lee', tier:'프롬프터 I', av:4, at:ago(5), ai:'피클', key:'ribbon', sit:'family', streak:21,
+     title:'부모님 모실 집, 비서가 전화로 예약하고 녹취까지 남겼습니다',
+     body:'“주말에 부모님 모실 곳, 주차 되고 조용한 한식”으로 알아보게 했더니 토속촌삼계탕을 골라 줬습니다. 예약 전화까지 시켰는데 AI 목소리라 사장님이 보이스피싱인 줄 아실까 봐 통화 녹취록을 꼭 확인했어요 ㅋㅋ 1983년부터 하는 집이고 주차 1시간 무료인 것까지 확인해 줬습니다.',
      shot:'place',
      place:{badge:'가족 외식 · 한식', name:'토속촌삼계탕 · 서촌', stars:'12.14 확인', meta:['주차 1시간 무료','한옥 좌석','10:00 오픈'], rate:96, foot:'1983년부터 · 네이버 4.33 · 리뷰 1.5만'},
      secret:{tip:'10시 오픈 직후에 들어가면 대기 거의 없음 · 일행이 다 모여야 입장'},
      tags:[['medal','피클리본'],['users','부모님·가족'],['won','삼계탕 2만원']], likes:64, follows:28, cmts:11},
 
-    {id:'p2', nick:'@jinwoo82', tier:'실버 II', av:2, time:'38분 전', ai:'뮤즈', key:'muse', streak:6,
-     title:'고객 상담 답변을 카톡 말투로 바꿔 주니 회신률이 달라졌어요',
-     body:'딱딱한 안내문을 “친근하지만 신뢰는 잃지 않게, 이모티콘 없이”로 시켰습니다. 재계약 안내에 써 봤는데 회신이 확실히 빨라졌네요.',
-     shot:'chat', tags:[['clock','하루 40분'],['chat','회신률 2배']], likes:58, follows:22, cmts:9},
+    {id:'p2', nick:'@jinwoo82', tier:'프롬프터 II', av:2, at:ago(8), ai:'뮤즈', key:'muse', streak:6,
+     title:'“내일 이거 해줘” 대신 ‘유튜브 매니저’라는 역할을 줬습니다',
+     body:'일을 하나씩 시키면 매번 설명을 다시 해야 해서 역할부터 정해 줬어요. “너는 내 유튜브 매니저다. 아침마다 어제 성과 보고 오늘 올릴 것 3개를 정리해라.” 그랬더니 아침 7시에 안건표를 들고 옵니다. 지시문 쓰는 시간이 확 줄었습니다.',
+     shot:'chat', tags:[['clock','매일 15분'],['spark','역할 부여']], likes:58, follows:22, cmts:9},
 
-    {id:'p3', nick:'@minho_p', tier:'실버 III', av:3, time:'1시간 전', ai:'챗GPT', key:'gpt', streak:15,
-     title:'주간 보고, 표만 던져 주면 3줄 요약까지',
-     body:'매주 월요일 30분씩 붙잡히던 보고서가 5분으로 줄었습니다. “숫자만, 형용사 금지”가 핵심이었어요. 팀원들에게 같은 주문서를 돌렸습니다.',
-     shot:'table', tags:[['clock','주 2시간 절약']], likes:47, follows:19, cmts:7},
+    /* --- 12시간 초과: NEW 없음 --- */
+    {id:'p3', nick:'@minho_p', tier:'프롬프터 III', av:3, at:ago(16), ai:'클로드', key:'gpt', streak:15,
+     title:'토큰 아까워서 잡무는 제미나이, 기획안만 클로드로 돌립니다',
+     body:'클로드한테 번역·요약·표 정리까지 다 시키니까 하루에 한도가 훅 닳더라고요. 그래서 잡무는 제미나이로 넘기고, 고객사 기획안처럼 한 번 잘못 쓰면 큰일 나는 것만 클로드로 검수 돌립니다. 한 달 써 보니 비용은 절반, 결과물은 그대로였습니다.',
+     shot:'table', tags:[['won','월 2만원 절약'],['clock','주 2시간']], likes:47, follows:19, cmts:7},
 
-    {id:'r2', nick:'@david_kim', tier:'실버 I', av:1, time:'2시간 전', ai:'피클', key:'ribbon', sit:'group', streak:9,
-     title:'일행 많을 때 갈 고기집 — 신당동 연탄구이, 미쉐린 등재집',
-     body:'“여럿이 갈 고기집, 예약 복잡하지 않은 데”로 조건을 걸었습니다. 층마다 좌석 형태가 달라 인원에 따라 나뉘어 앉아야 하지만, 예약을 받지 않고 현장 대기만 돌리는 집이라 시간 약속이 오히려 편했습니다.',
+    {id:'r2', nick:'@david_kim', tier:'프롬프터 I', av:1, at:ago(20), ai:'피클', key:'ribbon', sit:'group', streak:9,
+     title:'6명 회식 고기집, 예약 안 받는 집이라 오히려 편했습니다',
+     body:'“여럿이 갈 고기집, 예약 복잡하지 않은 데”로 조건을 걸었더니 금돼지식당을 골라 줬습니다. 예약을 안 받고 현장 대기만 돌리는 집이라 시간 약속이 오히려 편했어요. 층마다 좌석이 달라서 6명은 나뉘어 앉아야 한다는 것도 미리 알려 줬습니다.',
      shot:'place',
      place:{badge:'단체 모임 · 고기', name:'금돼지식당 · 신당', stars:'12.14 확인', meta:['약수역 도보 3분','연중무휴','주차 없음'], rate:91, foot:'미쉐린 가이드 등재 · 본삼겹 19,000원'},
      secret:{tip:'대기 등록은 10:00부터 현장만 · 오픈 직후나 평일 늦은 저녁이 가장 짧음'},
      tags:[['medal','피클리본'],['users','일행 6인+'],['won','본삼겹 1.9만원']], likes:41, follows:17, cmts:6},
 
-    {id:'r3', nick:'@yeonwoo99', tier:'브론즈 I', av:6, time:'3시간 전', ai:'피클', key:'ribbon', sit:'date', streak:33,
-     title:'주말 데이트 > 브런치 — 북촌 베이글, 요일별 대기 규칙까지',
-     body:'“토요일 오전, 줄 서는 시간 아까운 데이트 코스”로 물었더니 북촌 베이글집을 골라 줬습니다. 요일마다 대기 방식이 달라서 그 규칙까지 같이 정리해 줘야 쓸모가 있더라고요.',
+    {id:'r3', nick:'@yeonwoo99', tier:'루키 I', av:6, at:ago(26), ai:'피클', key:'ribbon', sit:'date', streak:33,
+     title:'토요일 브런치, 줄 서는 시간 아까워서 대기 규칙부터 확인했습니다',
+     body:'“토요일 오전, 줄 서는 시간 아까운 데이트 코스”로 물었더니 런던베이글뮤지엄 안국점을 골라 줬습니다. 요일마다 대기 방식이 달라서 그 규칙까지 같이 정리해 줘야 쓸모가 있더라고요. 금~일·공휴일은 앱 원격 줄서기가 안 되고 현장만 된다는 게 제일 중요한 정보였습니다.',
      shot:'place',
      place:{badge:'데이트 · 브런치', name:'런던베이글뮤지엄 안국점', stars:'12.14 확인', meta:['안국역 도보 4분','포장 가능','주차 불가'], rate:88, foot:'2021년 1호점 · 감자치즈 5,500원'},
      secret:{tip:'평일은 앱 원격 줄서기, 금~일·공휴일은 현장만 · 오후 4시 이후가 짧음'},
      tags:[['medal','피클리본'],['spark','데이트'],['clock','대기 40분 절약']], likes:38, follows:15, cmts:5},
 
-    {id:'r4', nick:'@jiwoo_lee', tier:'브론즈 II', av:3, time:'5시간 전', ai:'피클', key:'ribbon', sit:'solo', streak:7,
-     title:'혼밥 > 냉면 — 염리동 40년 노포, 회전 빠른 곳',
-     body:'“혼자 들어가도 눈치 없고, 12시만 피하면 바로 앉는 냉면집”으로 물었습니다. 물냉면 16,000원에 녹두전 13,500원이라 혼자 먹어도 3만원 아래로 끝나고, 회전이 빨라 기다림이 거의 없습니다.',
+    {id:'r4', nick:'@jiwoo_lee', tier:'루키 II', av:3, at:ago(30), ai:'피클', key:'ribbon', sit:'solo', streak:7,
+     title:'혼밥 냉면, 12시만 피하면 바로 앉는 집',
+     body:'“혼자 들어가도 눈치 없고 12시만 피하면 바로 앉는 냉면집”으로 물었습니다. 물냉면 16,000원에 녹두전 13,500원이라 혼자 먹어도 3만원 아래로 끝납니다. 회전이 빨라서 실제로 10분 만에 앉았어요.',
      shot:'place',
      place:{badge:'혼밥 · 냉면', name:'을밀대 평양냉면 · 염리동', stars:'12.14 확인', meta:['대흥역 410m','명절 휴무','11:00 오픈'], rate:94, foot:'블루리본 서베이 2027 · 네이버 4.37'},
      secret:{tip:'12:00~13:00만 피하면 대기 없음 · 회전 빨라 10분 안에 앉음'},
      tags:[['medal','피클리본'],['users','혼밥 가능'],['won','냉면 1.6만원']], likes:26, follows:9, cmts:3},
 
-    {id:'r5', nick:'@mapo_eats', tier:'브론즈 III', av:5, time:'6시간 전', ai:'피클', key:'ribbon', sit:'quick', streak:5,
-     title:'즉석요리 > 마포 떡볶이골목 노포, 인원별 메뉴가 따로 있는 집',
-     body:'“여럿이 같이 끓여 먹는 즉석떡볶이, 가격 부담 없는 데”로 물었습니다. 마포 떡볶이골목에서 오래된 집이라 즉석·쟁반이 2·3·4인 단위로 나뉘어 있고, 사리와 볶음밥까지 붙여도 1인당 만원대에서 끝납니다.',
+    {id:'r5', nick:'@mapo_eats', tier:'루키 III', av:5, at:ago(36), ai:'피클', key:'ribbon', sit:'quick', streak:5,
+     title:'여럿이 끓여 먹는 즉석떡볶이, 인원별로 가격이 따로 있습니다',
+     body:'“여럿이 같이 끓여 먹는 즉석떡볶이, 1인당 만원대”로 물었습니다. 마포 떡볶이골목 다락은 즉석·쟁반이 2·3·4인 단위로 나뉘어 있고, 사리와 볶음밥까지 붙여도 1인당 만원대에서 끝납니다. 휴무일이 달마다 달라서 그것만 미리 확인하면 됩니다.',
      shot:'place',
      place:{badge:'즉석요리 · 분식', name:'다락 · 마포 도화동', stars:'12.14 확인', meta:['마포역 3번 출구 297m','즉석 2인 12,000원','1·3째 일요일 휴무'], rate:89, foot:'도화동 떡볶이골목 노포 · 09:30~22:00'},
      secret:{tip:'인원에 맞춰 즉석 2·3·4인으로 주문 · 매달 첫째·셋째 일요일은 정기휴무'},
      tags:[['medal','피클리본'],['won','2인 1.2만원'],['users','즉석요리']], likes:19, follows:6, cmts:2},
 
-    {id:'p4', nick:'@haeun_j', tier:'브론즈 II', av:4, time:'3시간 전', ai:'피클', key:'pickle', streak:4,
-     title:'제품 실물 사진 20장, 찐 후기 블로그 글로',
-     body:'사진만 올리고 “실제 사용감 중심, 과장 없이, 광고 문구는 마지막 한 줄만”이라고 했습니다. 초안 그대로 올렸는데 체류 시간이 늘었어요.',
-     shot:'kpi', tags:[['trend','조회 2.4배'],['clock','3시간 절약']], likes:33, follows:12, cmts:4},
+    {id:'p4', nick:'@haeun_j', tier:'루키 II', av:4, at:ago(40), ai:'피클', key:'pickle', streak:4,
+     title:'AI 구독 요금 6개 비교시켰더니 가족공유가 답이었습니다',
+     body:'제미나이·챗GPT·코파일럿 요금제를 표로 비교시켰습니다. “우리 집 6명이 같이 쓴다”는 조건을 넣으니까 가족공유가 1인당 제일 싸게 나왔어요. 반대로 회사 코파일럿은 번역만 시키라고 적어 놨습니다. 없는 출처를 자꾸 만들어서요 ㅠ',
+     shot:'table', tags:[['won','1인당 4천원'],['clock','비교 3시간']], likes:33, follows:12, cmts:4},
 
-    {id:'p5', nick:'@seo_jun', tier:'실버 III', av:5, time:'5시간 전', ai:'뮤즈', key:'muse', streak:11,
-     title:'쇼츠 대본 10편, 주말에 미리 다 뽑아 뒀습니다',
-     body:'주제 10개만 던지고 “0~3초 훅, 숫자 1개, 반전 1개” 형식을 고정했습니다. 월요일부터 하루 한 편씩 올리고 있어요.',
-     shot:'script', tags:[['clock','10편 = 40분']], likes:29, follows:11, cmts:4},
+    {id:'p5', nick:'@seo_jun', tier:'프롬프터 III', av:5, at:ago(44), ai:'뮤즈', key:'muse', streak:11,
+     title:'쇼츠 대본 10편, 주말 두 시간에 다 뽑아 뒀습니다',
+     body:'주제 10개만 던지고 “0~3초 훅, 숫자 1개, 반전 1개” 형식을 고정했습니다. 형식을 매번 설명 안 하니까 편차가 확 줄었어요. 월요일부터 하루 한 편씩 올리고 있습니다.',
+     shot:'script', tags:[['clock','10편 2시간']], likes:29, follows:11, cmts:4},
 
-    {id:'p6', nick:'@yeonwoo99', tier:'브론즈 I', av:6, time:'어제', ai:'업무자동화', key:'auto', streak:33,
-     title:'매일 아침 7시, 뉴스 3건 요약이 자동으로 옵니다',
-     body:'예약 실행 하나 걸어 뒀을 뿐인데 출근길에 폰으로 3줄 요약이 와 있습니다. 광고성 기사는 빼라고 조건을 넣었어요.',
-     shot:'notif', tags:[['clock','매일 20분'],['spark','자동']], likes:22, follows:8, cmts:5},
+    {id:'p6', nick:'@yeonwoo99', tier:'루키 I', av:6, at:ago(48), ai:'업무자동화', key:'auto', streak:33,
+     title:'KTX 매진 취소표, 새로고침 대신 감시를 맡겼습니다',
+     body:'금요일 저녁 표가 매진이라 하루 종일 앱만 봤습니다. 지겨워서 비서한테 “이 시간대 취소표 뜨면 바로 알려 줘”라고 맡겨 놓고 다른 일 했더니, 자리 나자마자 알림이 와서 그대로 잡았습니다. 이제 새로고침은 안 합니다.',
+     shot:'notif', tags:[['clock','하루 2시간'],['spark','자동 감시']], likes:22, follows:8, cmts:5},
 
-    {id:'p7', nick:'@kevin_p', tier:'브론즈 II', av:2, time:'어제', ai:'챗GPT', key:'gpt', streak:3,
-     title:'계약서 특약 조항, 전문가 전에 한 번 걸러 봤습니다',
-     body:'“나에게 불리한 조항만, 조항 번호와 수정 제안까지”라고 했더니 3개를 짚어 줍니다. 최종 판단은 전문가에게 맡겼지만 놓치는 게 확 줄었어요.',
-     shot:'doc', tags:[['shield','리스크 3건 발견']], likes:18, follows:6, cmts:8},
+    {id:'p7', nick:'@kevin_p', tier:'루키 II', av:2, at:ago(60), ai:'챗GPT', key:'gpt', streak:3,
+     title:'계약서 특약, 전문가한테 가기 전에 한 번 걸렀습니다',
+     body:'“나에게 불리한 조항만, 조항 번호와 수정 제안까지”로 시켰더니 3개를 짚어 줬습니다. 최종 판단은 전문가한테 맡겼지만, 뭘 물어봐야 하는지 정리돼 있어서 상담이 30분에 끝났습니다.',
+     shot:'doc', tags:[['shield','리스크 3건'],['clock','상담 30분']], likes:18, follows:6, cmts:8},
 
-    {id:'p8', nick:'@jiwoo_lee', tier:'브론즈 II', av:3, time:'2일 전', ai:'피클', key:'pickle', streak:7,
-     title:'학부모 상담 스크립트, 상황별 12가지로 정리',
-     body:'“항의 / 문의 / 재등록” 세 갈래로 나눠 달라고 했더니 상황별 첫 문장까지 만들어 줍니다. 새 선생님 교육 자료로 쓰고 있어요.',
+    {id:'p8', nick:'@jiwoo_lee', tier:'루키 II', av:3, at:ago(66), ai:'피클', key:'pickle', streak:7,
+     title:'학부모 상담 스크립트, 상황별 12가지로 나눠 뒀습니다',
+     body:'“항의 / 문의 / 재등록” 세 갈래로 나눠 달라고 했더니 상황별 첫 문장까지 만들어 줍니다. 신규 선생님 교육 자료로 쓰고 있는데, 말 고르는 시간이 확 줄었다고 하네요.',
      shot:'table', tags:[['clock','교육 2시간 단축']], likes:14, follows:5, cmts:3}
   ];
-
-  var BEST = {id:'p1', nick:'@alex_k', tier:'골드 III', title:'상세페이지 헤드카피 10개, 3분 만에 뽑았습니다',
+  var BEST = {id:'p1', nick:'@alex_k', tier:'설계자 III', title:'클로드랑 챗GPT 서로 반박시켰더니 보고서 구멍이 7개 나왔습니다',
               likes:89, follows:41, cmts:12, bonus:300};
 
   /* ---------------- 데이터: 글별 샘플 댓글 ---------------- */
+  /* ---------------- 데이터: 글별 샘플 댓글 ---------------- */
   var SAMPLE_CMTS = {
     p1: [
-      {nick:'@brand_mia', tier:'브론즈 I', av:4, time:'6분 전', text:'3분이라니… 저는 하루 종일 씨름했는데요 ㅋㅋ “미사여구 금지” 한 줄이 이렇게 다르네요.'},
-      {nick:'@copy_kim', tier:'실버 II', av:2, time:'9분 전', text:'추천 3개 중 두 번째 문구 그대로 상단에 올렸습니다. 클릭률이 눈에 보이게 올랐어요.'},
-      {nick:'@eunsol_park', tier:'브론즈 III', av:6, time:'7분 전', text:'제품 장점 다섯 줄은 어떤 형식으로 넣으셨는지 궁금해요. 표로 정리해서 넣으셨나요?'}
+      {nick:'@brand_mia', tier:'루키 I', av:4, text:'반박시키는 게 핵심이네요. 저는 한 놈한테만 물어서 칭찬만 계속 들었습니다 ㅋㅋ'},
+      {nick:'@copy_kim', tier:'프롬프터 II', av:2, text:'그 7개가 뭐였는지 궁금합니다. 수치 근거였나요?'},
+      {nick:'@eunsol_park', tier:'루키 III', av:6, text:'세 번 돌리면 토큰이 아깝지 않나요? 어떤 모델로 돌리셨어요?'}
     ],
     r1: [
-      {nick:'@family_first', tier:'실버 III', av:1, time:'18분 전', text:'주말에 부모님 모시고 다녀왔어요. 주차 1시간 무료 맞고 한옥 좌석이라 어머니가 좋아하셨습니다.'},
-      {nick:'@trip_hyun', tier:'브론즈 I', av:5, time:'21분 전', text:'10시 오픈 직후 대기 없다는 팁 덕에 바로 들어갔어요. 감사합니다!'},
-      {nick:'@soo_yeon', tier:'브론즈 III', av:3, time:'16분 전', text:'일행이 다 모여야 입장하는 건 몰랐네요 ㅠㅠ 조금 기다렸습니다.'}
+      {nick:'@family_first', tier:'프롬프터 III', av:1, text:'저도 부모님 모시고 다녀왔는데 주차 1시간 무료 맞습니다. 한옥 좌석이라 어머니가 좋아하셨어요.'},
+      {nick:'@trip_hyun', tier:'루키 I', av:5, text:'녹취까지 확인하시는 꼼꼼함 ㅋㅋ 저는 그냥 믿고 갔다가 예약이 안 잡혀 있었습니다.'},
+      {nick:'@soo_yeon', tier:'루키 III', av:3, text:'일행이 다 모여야 입장하는 건 저도 몰랐네요. 10시에 딱 맞춰 갔어야 했는데.'}
     ],
     p2: [
-      {nick:'@sales_choi', tier:'실버 I', av:1, time:'32분 전', text:'“이모티콘 없이”가 핵심이네요. 저는 이모티콘 넣었다가 고객이 부담스러워해서 뺐습니다.'},
-      {nick:'@reply_lee', tier:'브론즈 II', av:4, time:'28분 전', text:'재계약 안내 문구에 써 봤는데 회신이 진짜 빨라졌어요. 감사합니다.'},
-      {nick:'@marketing_jo', tier:'브론즈 I', av:2, time:'24분 전', text:'바꾸기 전 안내문 예시도 하나 보여 주실 수 있나요? 비교해 보고 싶습니다.'}
+      {nick:'@sales_choi', tier:'프롬프터 I', av:1, text:'역할부터 정해 주는 게 맞네요. 저는 매번 지시문 새로 쓰느라 시간 다 썼습니다.'},
+      {nick:'@reply_lee', tier:'루키 II', av:4, text:'유튜브 말고 고객응대 매니저로도 되나요?'},
+      {nick:'@marketing_jo', tier:'루키 I', av:2, text:'역할 프롬프트 전문 좀 보여 주실 수 있나요? 그대로 써 보고 싶습니다.'}
     ],
     p3: [
-      {nick:'@team_lead_park', tier:'실버 II', av:1, time:'52분 전', text:'형용사 금지… 이거 하나로 보고서가 확실히 깔끔해지네요.'},
-      {nick:'@office_min', tier:'브론즈 II', av:5, time:'47분 전', text:'팀원들한테 같은 주문서 돌렸다는 부분이 제일 현실적입니다 ㅋㅋ'},
-      {nick:'@data_hyun', tier:'브론즈 III', av:3, time:'41분 전', text:'숫자만 던지면 된다니, 표는 어떤 형식으로 넘기시나요?'}
+      {nick:'@team_lead_park', tier:'프롬프터 II', av:1, text:'잡무는 싼 모델, 검수는 비싼 모델. 저희도 그렇게 나눴더니 비용이 확 줄었습니다.'},
+      {nick:'@office_min', tier:'루키 II', av:5, text:'제미나이가 표 정리는 진짜 빠르죠 ㅋㅋ'},
+      {nick:'@data_hyun', tier:'루키 III', av:3, text:'한도가 하루에 얼마나 닳던가요? 저는 사흘 만에 끝났습니다.'}
     ],
     r2: [
-      {nick:'@dinner_kim', tier:'실버 III', av:2, time:'1시간 전', text:'6명이라 층이 나뉘어 앉았는데 회식하기엔 오히려 편했습니다.'},
-      {nick:'@seoul_eats', tier:'브론즈 II', av:6, time:'1시간 전', text:'예약을 안 받아서 시간 약속이 편하다는 관점이 신선하네요.'},
-      {nick:'@jae_ho', tier:'브론즈 III', av:1, time:'58분 전', text:'주차가 없다는 건 미리 알고 가야겠네요 ㅎㅎ'}
+      {nick:'@dinner_kim', tier:'프롬프터 III', av:2, text:'6명이라 층이 나뉘어 앉았는데 회식하기엔 오히려 편했습니다.'},
+      {nick:'@seoul_eats', tier:'루키 II', av:6, text:'예약을 안 받아서 시간 약속이 편하다는 관점이 신선하네요.'},
+      {nick:'@jae_ho', tier:'루키 III', av:1, text:'주차가 없다는 건 미리 알고 가야겠네요 ㅎㅎ'}
     ],
     r3: [
-      {nick:'@brunch_lee', tier:'브론즈 II', av:4, time:'2시간 전', text:'금요일 오후 4시에 갔는데 15분 만에 들어갔습니다. 팁 감사해요.'},
-      {nick:'@date_min', tier:'브론즈 I', av:3, time:'2시간 전', text:'평일엔 앱으로 원격 줄서기가 된다는 것도 처음 알았어요.'},
-      {nick:'@yoon_a', tier:'브론즈 III', av:5, time:'1시간 전', text:'감자치즈 베이글 강추합니다. 웨이팅 있어도 먹을 만해요.'}
+      {nick:'@brunch_lee', tier:'루키 II', av:4, text:'금요일 오후 4시에 갔는데 15분 만에 들어갔습니다. 팁 감사해요.'},
+      {nick:'@date_min', tier:'루키 I', av:3, text:'평일엔 앱 원격 줄서기가 된다는 것도 처음 알았어요.'},
+      {nick:'@yoon_a', tier:'루키 III', av:5, text:'감자치즈 베이글 강추합니다. 웨이팅 있어도 먹을 만해요.'}
     ],
     r4: [
-      {nick:'@solo_diner', tier:'브론즈 II', av:1, time:'3시간 전', text:'혼밥 눈치 없다는 말 정확해요. 12시만 피하면 바로 앉습니다.'},
-      {nick:'@noodle_park', tier:'실버 III', av:6, time:'3시간 전', text:'을밀대 좋아하는데 회전이 빨랐다는 건 몰랐네요. 다음엔 점심에 가 봐야겠습니다.'}
+      {nick:'@solo_diner', tier:'루키 II', av:1, text:'혼밥 눈치 없다는 말 정확해요. 12시만 피하면 바로 앉습니다.'},
+      {nick:'@noodle_park', tier:'프롬프터 III', av:6, text:'을밀대 회전이 빨랐다는 건 저도 몰랐네요. 다음엔 점심에 가 봐야겠습니다.'}
     ],
     r5: [
-      {nick:'@mapo_mom', tier:'브론즈 I', av:2, time:'5시간 전', text:'3명이 가서 즉석 3인에 볶음밥까지 했는데 1인당 만원대 초반이었어요.'},
-      {nick:'@night_snack', tier:'브론즈 III', av:4, time:'4시간 전', text:'일요일 휴무인 줄 모르고 갔다가 돌아온 적 있습니다. 이것만 미리 알았어도 ㅠㅠ'}
+      {nick:'@mapo_mom', tier:'루키 I', av:2, text:'3명이 가서 즉석 3인에 볶음밥까지 했는데 1인당 만원대 초반이었어요.'},
+      {nick:'@night_snack', tier:'루키 III', av:4, text:'1·3째 일요일 휴무인 줄 모르고 갔다가 돌아온 적 있습니다 ㅠㅠ'}
     ],
     p4: [
-      {nick:'@blog_ha', tier:'브론즈 II', av:4, time:'2시간 전', text:'실제 사용감 중심으로 쓰면 체류 시간이 늘어난다는 게 신기하네요.'},
-      {nick:'@seller_kim', tier:'브론즈 I', av:2, time:'2시간 전', text:'광고 문구를 마지막 한 줄만 넣는 것, 저도 그대로 따라해 보겠습니다.'}
+      {nick:'@blog_ha', tier:'루키 II', av:4, text:'가족공유 조건을 넣는 걸 생각 못 했네요. 저는 혼자 쓰면서 제일 비싼 걸 결제하고 있었습니다.'},
+      {nick:'@seller_kim', tier:'루키 I', av:2, text:'코파일럿은 번역만 시킨다는 것 저도 동감합니다 ㅋㅋ'}
     ],
     p5: [
-      {nick:'@shorts_do', tier:'실버 III', av:3, time:'3시간 전', text:'0~3초 훅, 숫자 1개, 반전 1개. 형식 고정이 결국 답이네요.'},
-      {nick:'@creator_yun', tier:'브론즈 II', av:5, time:'3시간 전', text:'10편에 40분이면 진짜 빠른데요. 주제는 어디서 모으시나요?'}
+      {nick:'@shorts_do', tier:'프롬프터 III', av:3, text:'0~3초 훅, 숫자 1개, 반전 1개. 형식 고정이 결국 답이네요.'},
+      {nick:'@creator_yun', tier:'루키 II', av:5, text:'10편을 두 시간이면 진짜 빠른데요. 주제는 어디서 모으시나요?'}
     ],
     p6: [
-      {nick:'@auto_jang', tier:'실버 II', av:1, time:'어제', text:'예약 실행 하나로 매일 20분이면 큰 차이입니다. 저도 세팅해 봤어요.'},
-      {nick:'@morning_choi', tier:'브론즈 III', av:6, time:'어제', text:'광고성 기사 빼는 조건, 이건 꼭 넣어야겠네요.'}
+      {nick:'@auto_jang', tier:'프롬프터 II', av:1, text:'취소표 감시는 진짜 쓸모 있습니다. 저는 새벽에 알림 받고 잡았어요.'},
+      {nick:'@morning_choi', tier:'루키 III', av:6, text:'알림 오면 결제까지 자동으로 되나요? 거기까진 안 되죠?'}
     ],
     p7: [
-      {nick:'@law_kim', tier:'실버 I', av:2, time:'어제', text:'전문가를 대체하진 못하지만 1차 필터로는 충분히 유용합니다. 저도 실무에서 씁니다.'},
-      {nick:'@realty_park', tier:'브론즈 I', av:4, time:'어제', text:'“나에게 불리한 조항만”이라는 조건이 핵심이네요. 그냥 요약해 달라고 하면 다 좋게만 써 줍니다.'}
+      {nick:'@law_kim', tier:'프롬프터 I', av:2, text:'전문가를 대체하진 못하지만 1차 필터로는 충분합니다. 저도 실무에서 씁니다.'},
+      {nick:'@realty_park', tier:'루키 I', av:4, text:'“나에게 불리한 조항만”이라는 조건이 핵심이네요. 그냥 요약해 달라고 하면 다 좋게만 써 줍니다.'}
     ],
     p8: [
-      {nick:'@teacher_lee', tier:'브론즈 II', av:3, time:'2일 전', text:'상황별 첫 문장까지 만들어 준다니, 신규 선생님 교육 자료로 딱이네요.'},
-      {nick:'@edu_choi', tier:'브론즈 I', av:5, time:'2일 전', text:'항의·문의·재등록 세 갈래로 나누는 게 포인트인 것 같습니다.'}
+      {nick:'@teacher_lee', tier:'루키 II', av:3, text:'상황별 첫 문장까지 만들어 준다니, 신규 선생님 교육 자료로 딱이네요.'},
+      {nick:'@edu_choi', tier:'루키 I', av:5, text:'항의·문의·재등록 세 갈래로 나누는 게 포인트인 것 같습니다.'}
     ]
   };
 
   var RANK = [
-    {nick:'@alex_k', desc:'상세페이지 카피 10개', val:130},
+    {nick:'@alex_k', desc:'클로드·챗GPT 반박 검수', val:130},
     {nick:'@sunny_lee', desc:'서촌 한옥 삼계탕', val:92},
     {nick:'@jinwoo82', desc:'카톡 말투 상담 답변', val:80},
     {nick:'@minho_p', desc:'주간 보고 3줄 요약', val:66},
@@ -2779,7 +2822,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     {id:'b1', tag:'트렌드 · 이번 주 대결', title:'2027년, 직장인이 가장 먼저 배울 AI 스킬은?', end:'D-2', total:32,
      a:{ai:'피클', nick:'@alex_k', lines:['단순 대화 챗봇 말고 내 업무 대신하는 자동화 에이전트.','코딩 몰라도 업무 시트·도구 직접 짜서 부리는 능력.','결론: 지시를 프롬프트로 번역하는 사람이 살아남습니다.']},
      b:{ai:'챗GPT', nick:'@jinwoo82', lines:['프롬프트보다 데이터 정리·분석 역량이 우선.','영상·이미지 생성 툴 하나는 손에 익혀둘 것.','결론: 텍스트보다 멀티모달 도구 먼저 익히세요.']},
-     votes:[19,13], cmts:[{nick:'@boss_lee', tier:'실버 II', text:'A가 실무에서 바로 써먹기엔 훨씬 와닿네요.'},{nick:'@seo_jun', tier:'브론즈 I', text:'둘 다 돌려 봤는데 B가 표를 더 잘 뽑아줬습니다.'}]},
+     votes:[19,13], cmts:[{nick:'@boss_lee', tier:'프롬프터 II', text:'A가 실무에서 바로 써먹기엔 훨씬 와닿네요.'},{nick:'@seo_jun', tier:'루키 I', text:'둘 다 돌려 봤는데 B가 표를 더 잘 뽑아줬습니다.'}]},
 
     {id:'b2', tag:'마케팅 · 독자 대결', title:'인스타 릴스 첫 3초 후킹 멘트, 25자 안에 뽑아라', end:'D-4', total:27,
      a:{ai:'뮤즈', nick:'@minho_p', lines:['“퇴근길 10분 아끼는 사람들의 비밀”','“아직도 엑셀에 손으로 치고 계세요?”','“월급 빼고 다 오를 때 딱 1개 챙길 것”']},
@@ -2836,10 +2879,10 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     {id:'sk-holo', emoji:'🪩', name:'한정판 #10/10 홀로그램 스파클', cls:'sk-holo', emb:'🪩', desc:'홀로그램 스파클 · 10장 한정'}
   ];
   var RESALE_SEED = [
-    {id:'rl1', sk:'sk-aurora', seller:'@jin_builder', sellerTier:'다이아 I', price:4200, time:'12분 전'},
-    {id:'rl2', sk:'sk-sakura', seller:'@sora_hair', sellerTier:'골드 II', price:2800, time:'38분 전'},
-    {id:'rl3', sk:'sk-holo', seller:'@copy_kim', sellerTier:'골드 II', price:3900, time:'1시간 전'},
-    {id:'rl4', sk:'sk-midnight', seller:'@david_kim', sellerTier:'다이아 II', price:6500, time:'2시간 전'}
+    {id:'rl1', sk:'sk-aurora', seller:'@jin_builder', sellerTier:'아키텍트 I', price:4200, time:'12분 전'},
+    {id:'rl2', sk:'sk-sakura', seller:'@sora_hair', sellerTier:'설계자 II', price:2800, time:'38분 전'},
+    {id:'rl3', sk:'sk-holo', seller:'@copy_kim', sellerTier:'설계자 II', price:3900, time:'1시간 전'},
+    {id:'rl4', sk:'sk-midnight', seller:'@david_kim', sellerTier:'아키텍트 II', price:6500, time:'2시간 전'}
   ];
 
   /* ---------------- 데이터: 만들어주세요 ---------------- */
@@ -2968,6 +3011,13 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       '</div>';
   }
 
+  function postBadges(p){
+    var h = '';
+    if(p && p.id === BEST.id) h += '<span class="best-tag">BEST</span>';
+    if(isNewPost(p)) h += '<span class="new-badge">NEW</span>';
+    return h;
+  }
+
   function postCard(p){
     var why = blindWhy(p.id);
     if(why) return blindCard(p, why);
@@ -2981,8 +3031,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       '<div class="post-head">' +
         avatarHTML(p.nick, p.av, p.tier) +
         '<div class="who"><div class="who-top"><span class="nick">' + esc(p.nick) + '</span>' +
-          (p.mine ? tierBadge(rankLabel()) + ' <span class="tier mine">내 글</span>' : tierBadge(p.tier || '브론즈 III')) + streak +
-        '</div><div class="meta">' + esc(p.time) + ' · ' + aiChip(p.ai) + '</div></div>' +
+          (p.mine ? tierBadge(rankLabel()) + ' <span class="tier mine">내 글</span>' : tierBadge(p.tier || '루키 III')) + postBadges(p) + streak +
+        '</div><div class="meta">' + aiChip(p.ai) + '</div></div>' +
       '</div>' +
       '<h3><button type="button" class="post-open" data-open-post="' + p.id + '" aria-label="' + esc(p.title) + ' — 상세보기">' + esc(p.title) + '</button></h3>' +
       '<p class="body">' + esc(p.body) + '</p>' +
@@ -3001,14 +3051,26 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
   function allPosts(){
     return state.posts.map(function(p){
-      return {id:p.id, nick:p.nick, tier:p.tier, av:p.av, time:p.time, ai:p.ai, key:p.key, sit:p.sit,
+      return {id:p.id, nick:p.nick, tier:p.tier, av:p.av, at:p.at, time:p.time, ai:p.ai, key:p.key, sit:p.sit,
               title:p.title, body:p.body, shot:p.shot, tags:p.tags, likes:p.likes||0,
               follows:p.follows||0, cmts:0, img:p.img, mine:true, streak:p.streak};
     }).concat(POSTS);
   }
 
   /* ---------------- 렌더: 피드 ---------------- */
+  function updateFilterCounts(){
+    var host = document.getElementById('filters');
+    if(!host) return;
+    var list = allPosts();
+    Array.prototype.forEach.call(host.querySelectorAll('[data-filter]'), function(btn){
+      var f = btn.getAttribute('data-filter');
+      var n = (f === 'all') ? list.length : list.filter(function(p){ return p.key === f; }).length;
+      var c = btn.querySelector('.c');
+      if(c) c.textContent = n;
+    });
+  }
   function renderFeed(){
+    updateFilterCounts();
     var list = allPosts();
     if(state.filter !== 'all'){
       list = list.filter(function(p){ return p.key === state.filter; });
@@ -3068,7 +3130,16 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var pendBadge = pend ? ('<div class="pw-pend">⏳ 확정 대기 +' + num(pend) + 'P <small>24시간 후 사용 가능</small></div>') : '';
     var sp = mySpecial(), title = myTitle(), label = title || t.name, fam = title ? 'special' : (t.fam || famOf(t.name));
     var spNote = title ? '특별 직위 · 계급표와 별도 운영' : '';
-    var nxText = sp ? spNote : (nx ? nx.name + '까지 ' + num(nx.min - p) + 'P' : '최고 티어입니다');
+    var gate = joinGateInfo();
+    var nxText, nxTextMp;
+    if(sp){ nxText = spNote; nxTextMp = spNote; }
+    else if(gate.on){
+      nxText = (p >= 250) ? ('가입 7일 경과 시 루키 I 승급 · ' + gate.left + '일 남음')
+                          : ('루키 I까지 ' + num(250 - p) + 'P · 가입 7일 후 승급');
+      nxTextMp = nxText;
+    }
+    else if(nx){ nxText = nx.name + '까지 ' + num(nx.min - p) + 'P'; nxTextMp = nx.name + '까지 ' + num(nx.min - p) + 'P 남았습니다'; }
+    else { nxText = '최고 티어입니다'; nxTextMp = '최고 티어 · 아키텍트 I입니다'; }
 
     var pill = document.getElementById('ptPill');
     if(pill){
@@ -3084,6 +3155,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
           '<b class="pw-pt">' + num(p) + 'P</b></div>' +
         '<div class="prog" style="margin-top:8px"><i style="width:' + pct + '%"></i></div>' +
         '<div class="pw-nx">' + nxText + '</div>' +
+        (gate.on ? '<div class="pw-gate"><b>🔒 가입 7일 경과 시 루키 I 승급</b><span>' +
+          (p >= 250 ? '포인트는 이미 충족 · 가입 ' + gate.left + '일 남으면 자동 승급됩니다'
+                    : '남은 ' + gate.left + '일 · 그때까지는 최대 루키 II까지') + '</span></div>' : '') +
         pendBadge +
         (isMember() ? '<div class="pw-log">내 추천코드 <b>' + myCode() + '</b> · 공유 카드에 자동으로 붙습니다</div>' : '') +
         '<div class="pw-log">' + (last ? '최근 적립 · ' + esc(last.label) + ' <b>' + (last.amount > 0 ? '+' : '') + num(last.amount) + 'P</b>' :
@@ -3102,7 +3176,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         '<div class="mp-a"><span class="lbl">내 포인트</span>' +
           '<div class="big">' + num(p) + '<small>P</small></div>' +
           '<span class="tier ' + fam + '"><svg class="ic"><use href="#i-medal"/></svg>' + label + '</span></div>' +
-        '<div class="mp-b"><div class="nx">' + (sp ? spNote : (nx ? nx.name + '까지 ' + num(nx.min - p) + 'P 남았습니다' : '최고 티어 · 다이아 I입니다')) + '</div>' +
+        '<div class="mp-b"><div class="nx">' + nxTextMp + '</div>' +
           '<div class="prog on-dark"><i style="width:' + pct + '%"></i></div>' +
           '<div class="nx2">' + num(t.min) + 'P → ' + (nx ? num(nx.min) + 'P' : 'MAX') + '</div>' +
           (pend ? '<div class="mp-pend">⏳ 확정 대기 +' + num(pend) + 'P <small>24시간 후 사용 가능</small></div>' : '') + '</div>' +
@@ -4055,7 +4129,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       avatarHTML(c.nick, c.av, c.tier, 'sm') +
       '<div class="cb"><div class="ch"><b>' + esc(pdNick(c.nick)) + '</b>' +
         (c.mine ? tierBadge(c.tier || rankLabel()) + '<span class="pd-cbadge">내 댓글</span>' : (c.tier ? tierBadge(c.tier) : '')) +
-        '<span>' + esc(c.time || '방금 전') + '</span></div>' +
+        '</div>' +
       '<div class="ct">' + esc(c.text) + '</div></div></div>';
   }
   function postComments(p){
@@ -4076,8 +4150,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       '<div class="pd-who">' +
         avatarHTML(p.nick, p.av, p.mine ? null : p.tier, 'md') +
         '<div class="who"><div class="who-top"><span class="nick">' + esc(pdNick(p.nick)) + '</span>' +
-          (p.mine ? tierBadge(rankLabel()) + ' <span class="tier mine">내 글</span>' : tierBadge(p.tier || '브론즈 III')) + streak +
-        '</div><div class="pd-meta">' + esc(p.time) + ' · ' + aiChip(p.ai) + '</div></div>' +
+          (p.mine ? tierBadge(rankLabel()) + ' <span class="tier mine">내 글</span>' : tierBadge(p.tier || '루키 III')) + postBadges(p) + streak +
+        '</div><div class="pd-meta">' + aiChip(p.ai) + '</div></div>' +
       '</div>' +
       '<h2 class="pd-title" id="pdTitle">' + esc(p.title) + '</h2>' +
       '<div class="pd-text">' + esc(p.body) + '</div>' +
@@ -4166,7 +4240,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if(list){
       var empty = list.querySelector('.pd-empty');
       if(empty) empty.remove();
-      list.insertAdjacentHTML('afterbegin', pdCommentHTML({nick: state.me.handle, text: txt, mine: true, av: 2, time: '방금 전'}));
+      list.insertAdjacentHTML('afterbegin', pdCommentHTML({nick: state.me.handle, text: txt, mine: true, av: 2}));
     }
     refreshCmtCounts(pid);
     var ckey = 'cmt:' + pid;
@@ -4503,7 +4577,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var post = {
       id: 'my' + Date.now(),
       nick: state.me.handle,
-      tier: rankLabel(), av: 2, time: '방금', streak: state.att.streak || 0,
+      tier: rankLabel(), av: 2, at: Date.now(), streak: state.att.streak || 0,
       ai: pickedAi, key: keyMap[pickedAi] || 'pickle',
       title: title, body: body || '한 줄 노하우는 아직 안 적었어요.',
       shot: 'doc', tags: tags, img: uploadedImg, likes: 0, follows: 0
@@ -4587,6 +4661,20 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   }catch(e){}
   /* 확정 대기 포인트 자동 해제 */
   setInterval(function(){ if(releasePending(false)) renderPoints(); }, 60000);
+  /* NEW 배지는 작성 12시간이 지나면 자동으로 사라진다 */
+  var newCountCache = POSTS.filter(isNewPost).length;
+  setInterval(function(){
+    var n = POSTS.filter(isNewPost).length;
+    if(n !== newCountCache){ newCountCache = n; renderFeed(); renderRibbon(); }
+  }, 60000);
+  /* 가입 7일 조건이 막 지나면 계급 표시도 자동으로 올라간다 */
+  var gateWasOn = null;
+  setInterval(function(){
+    if(!state.me){ gateWasOn = null; return; }
+    var on = joinGateInfo().on;
+    if(gateWasOn === true && !on) renderPoints();
+    gateWasOn = on;
+  }, 60000);
 })();
 
 </script>
