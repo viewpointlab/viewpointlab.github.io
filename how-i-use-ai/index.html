@@ -4997,6 +4997,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     Array.prototype.forEach.call(document.querySelectorAll('#filters .chip'), function(c, i){ c.classList.toggle('on', i === 0); });
     Array.prototype.forEach.call(document.querySelectorAll('.sort button'), function(b){ b.classList.toggle('on', b.getAttribute('data-sort') === 'new'); });
     renderFeed();
+    renderHeroStats();   /* 홈·피드 숫자(내 글이 늘면 전체·오늘 카운트도 같이) */
     closeModals();
     setTab('feed', {silent: true});
     var first = document.querySelector('.post');
