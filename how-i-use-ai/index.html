@@ -886,6 +886,15 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 /* --- 아바타 계급·스킨 프레임 --- */
 .avf{position:relative;display:inline-grid;flex:none;line-height:0;padding:2.5px;border-radius:13px;background:linear-gradient(150deg,#E6ECF3,#CBD5E1)}
 .avf .avatar{line-height:1;box-shadow:0 0 0 1.5px rgba(255,255,255,.96)}
+.avf .avatar.tier-em{display:grid;place-items:center;padding:3px}
+.avf.sm .avatar.tier-em{padding:2px}
+.avf .avatar.tier-em svg{width:100%;height:100%;display:block}
+.avf .avatar.em-bronze{background:linear-gradient(155deg,#5E3A1B,#361E0A)}
+.avf .avatar.em-silver{background:linear-gradient(155deg,#48586E,#232E3D)}
+.avf .avatar.em-gold{background:linear-gradient(155deg,#4C3308,#1E1202)}
+.avf .avatar.em-platinum{background:linear-gradient(155deg,#124E47,#072723)}
+.avf .avatar.em-diamond{background:linear-gradient(155deg,#1B3470,#0B1636)}
+.avf .avatar.em-special{background:linear-gradient(155deg,#0B1F3A,#1F3B68)}
 .avf.sm{padding:2px;border-radius:10px}
 .avf.md{padding:3.5px;border-radius:17px}
 .avf .emb{position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-size:8px;line-height:1;background:#fff;border:1px solid rgba(11,31,58,.10);box-shadow:0 1px 3px rgba(11,31,58,.22);z-index:1}
@@ -1545,7 +1554,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
             <span class="vz-reward">+500P</span>
             <button class="btn btn-gold btn-sm vz-cta" data-verify="share">인증 올리기</button>
           </div>
-          <p class="vz-desc">우리 사이트·계산기·키트 링크를 블로그·SNS·단톡방에 공유한 화면을 캡처해 올려 주세요. 1순위라 가장 빨리 적립되고, 한 번에 500P가 들어옵니다.</p>
+          <p class="vz-desc">이 커뮤니티 주소나 마음에 든 자랑글·주문서 링크를 블로그·SNS·단톡방에 공유한 화면을 캡처해 올려 주세요. 1순위라 가장 빨리 적립되고, 한 번에 500P가 들어옵니다.</p>
           <div class="vz-guide">
             <b>공유 주소</b>
             <code>viewpointlab.github.io/how-i-use-ai</code>
@@ -2123,9 +2132,9 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     if(t) return famOf(t);
     if(!NICK_FAM){
       NICK_FAM = {
-        '@alex_k':'platinum', '@david_kim':'diamond', '@jin_builder':'diamond',
-        '@sora_hair':'gold', '@junsu_kim':'gold', '@minho_p':'gold', '@kevin_p':'gold',
-        '@sunny_lee':'gold', '@mapo_eats':'silver', '@copy_kim':'gold'
+        '@alex_k':'gold', '@david_kim':'silver', '@jin_builder':'silver',
+        '@sora_hair':'bronze', '@junsu_kim':'bronze', '@minho_p':'silver', '@kevin_p':'bronze',
+        '@sunny_lee':'silver', '@mapo_eats':'bronze', '@copy_kim':'silver'
       };
       POSTS.forEach(function(p){ if(p.tier) NICK_FAM['@' + String(p.nick).replace(/^@/, '').toLowerCase()] = famOf(p.tier); });
       Object.keys(SAMPLE_CMTS).forEach(function(k){
@@ -2160,19 +2169,28 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     if(!fam && !emb) return '';
     return ' fr-' + (fam === 'special' ? 'royal' : fam);
   }
+  function tierEmblemSVG(fam){
+    if(fam === 'gold') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v2H3v-2zm1-2L2.5 7.5l5.2 4L12 5l4.3 6.5 5.2-4L20 16H4z" fill="#FFD86B" stroke="#FFF4C2" stroke-width="1" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="1.4" fill="#FF7A18"/></svg>';
+    if(fam === 'silver') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5L4.5 5.5v6c0 4.8 3.2 8.7 7.5 10 4.3-1.3 7.5-5.2 7.5-10v-6L12 2.5z" fill="#E2E8F0" stroke="#fff" stroke-width="1.2"/><path d="M12 6.8l1.6 3.3 3.4.5-2.5 2.4.6 3.4-3.1-1.6-3.1 1.6.6-3.4L7 10.6l3.4-.5L12 6.8z" fill="#64748B"/></svg>';
+    if(fam === 'platinum') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.2L21 9.5l-4.8 4.4 1.3 6.6L12 17.2 6.5 20.5l1.3-6.6L3 9.5l6.4-1.3L12 2z" fill="#7FF4E2" stroke="#E0FFF9" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" fill="#0F766E"/></svg>';
+    if(fam === 'diamond') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4h11l4 5.5L12 20.5 2.5 9.5 6.5 4z" fill="#7DD3FC" stroke="#E0F2FE" stroke-width="1.2" stroke-linejoin="round"/><path d="M2.5 9.5h19M9 4l-1.5 5.5L12 20.5l4.5-11L15 4" stroke="#E0F2FE" stroke-width="1" fill="none"/></svg>';
+    if(fam === 'special') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.3 4.8 5.2.8-3.8 3.7.9 5.2-4.6-2.4-4.6 2.4.9-5.2-3.8-3.7 5.2-.8L12 2.5z" fill="#FFD666" stroke="#FFF6D1" stroke-width="1.2"/><rect x="6" y="19" width="12" height="2" rx="1" fill="#FFD666"/></svg>';
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L5 6v5.8c0 4.5 3 8.1 7 9.2 4-1.1 7-4.7 7-9.2V6l-7-3z" fill="#E3A872" stroke="#FFE0C2" stroke-width="1.2"/><path d="M8.5 11.5L12 8.5l3.5 3" stroke="#5C320E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>';
+  }
   function avatarHTML(nick, av, tierName, size){
-    var frame = '', emb = '';
+    var frame = '', emb = '', fam = '';
     if(isMe(nick)){
       var sk = state.equipped ? skinDef(state.equipped) : null;
+      fam = famOf(rankLabel()) || 'bronze';
       if(sk){ frame = ' ' + sk.cls; emb = sk.emb; }
-      else { var mf = famOf(rankLabel()); frame = frameHTML(mf); if(mf === 'special') emb = '👑'; }
+      else { frame = frameHTML(fam); if(fam === 'special') emb = '👑'; }
     } else {
-      var f = nickFam(nick, tierName);
-      frame = frameHTML(f); if(f === 'special') emb = '👑';
+      fam = nickFam(nick, tierName) || 'bronze';
+      frame = frameHTML(fam); if(fam === 'special') emb = '👑';
     }
     var sz = size === 'sm' ? ' sm' : (size === 'md' ? ' md' : '');
-    return '<span class="avf' + sz + frame + '">' +
-      '<span class="avatar av-' + (av || 1) + '">' + esc(initials(nick)) + '</span>' +
+    return '<span class="avf' + sz + frame + '" title="' + esc(tierName || fam) + '">' +
+      '<span class="avatar tier-em em-' + fam + '">' + tierEmblemSVG(fam) + '</span>' +
       (emb ? '<span class="emb" aria-hidden="true">' + emb + '</span>' : '') +
       '</span>';
   }
@@ -2223,12 +2241,12 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 
   /* ---------------- 데이터: 자랑방 ---------------- */
   var POSTS = [
-    {id:'p1', nick:'@alex_k', tier:'플래티넘 II', av:1, time:'12분 전', ai:'피클', key:'pickle', streak:12,
+    {id:'p1', nick:'@alex_k', tier:'골드 III', av:1, time:'12분 전', ai:'피클', key:'pickle', streak:12,
      title:'상세페이지 헤드카피 10개, 3분 만에 뽑았습니다',
      body:'제품 장점 다섯 줄만 넣고 “3040 직장인 타깃, 뻔한 미사여구 금지”를 조건으로 걸었습니다. 바로 쓸 수 있는 카피 3개가 나와서 상세페이지에 바로 넣었어요.',
      shot:'doc', tags:[['clock','2시간 절약'],['trend','문의 3건 증가']], likes:89, follows:41, cmts:12},
 
-    {id:'r1', nick:'@sunny_lee', tier:'골드 II', av:4, time:'25분 전', ai:'피클', key:'ribbon', sit:'family', streak:21,
+    {id:'r1', nick:'@sunny_lee', tier:'실버 I', av:4, time:'25분 전', ai:'피클', key:'ribbon', sit:'family', streak:21,
      title:'부모님 모시기 좋은 한식 — 서촌 한옥 삼계탕, 주차까지 확인',
      body:'“주말에 부모님 모실 곳, 주차 되고 조용한 한식”으로 물었더니 토속촌삼계탕을 골라 줬습니다. 1983년부터 같은 자리에서 하는 집이라 실패 확률이 낮고, 주차 1시간 무료인 것까지 확인해 줬어요.',
      shot:'place',
@@ -2236,17 +2254,17 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
      secret:{tip:'10시 오픈 직후에 들어가면 대기 거의 없음 · 일행이 다 모여야 입장'},
      tags:[['medal','피클리본'],['users','부모님·가족'],['won','삼계탕 2만원']], likes:64, follows:28, cmts:11},
 
-    {id:'p2', nick:'@jinwoo82', tier:'플래티넘 II', av:2, time:'38분 전', ai:'뮤즈', key:'muse', streak:6,
+    {id:'p2', nick:'@jinwoo82', tier:'실버 II', av:2, time:'38분 전', ai:'뮤즈', key:'muse', streak:6,
      title:'고객 상담 답변을 카톡 말투로 바꿔 주니 회신률이 달라졌어요',
      body:'딱딱한 안내문을 “친근하지만 신뢰는 잃지 않게, 이모티콘 없이”로 시켰습니다. 재계약 안내에 써 봤는데 회신이 확실히 빨라졌네요.',
      shot:'chat', tags:[['clock','하루 40분'],['chat','회신률 2배']], likes:58, follows:22, cmts:9},
 
-    {id:'p3', nick:'@minho_p', tier:'골드 II', av:3, time:'1시간 전', ai:'챗GPT', key:'gpt', streak:15,
+    {id:'p3', nick:'@minho_p', tier:'실버 III', av:3, time:'1시간 전', ai:'챗GPT', key:'gpt', streak:15,
      title:'주간 보고, 표만 던져 주면 3줄 요약까지',
      body:'매주 월요일 30분씩 붙잡히던 보고서가 5분으로 줄었습니다. “숫자만, 형용사 금지”가 핵심이었어요. 팀원들에게 같은 주문서를 돌렸습니다.',
      shot:'table', tags:[['clock','주 2시간 절약']], likes:47, follows:19, cmts:7},
 
-    {id:'r2', nick:'@david_kim', tier:'다이아 II', av:1, time:'2시간 전', ai:'피클', key:'ribbon', sit:'group', streak:9,
+    {id:'r2', nick:'@david_kim', tier:'실버 I', av:1, time:'2시간 전', ai:'피클', key:'ribbon', sit:'group', streak:9,
      title:'일행 많을 때 갈 고기집 — 신당동 연탄구이, 미쉐린 등재집',
      body:'“여럿이 갈 고기집, 예약 복잡하지 않은 데”로 조건을 걸었습니다. 층마다 좌석 형태가 달라 인원에 따라 나뉘어 앉아야 하지만, 예약을 받지 않고 현장 대기만 돌리는 집이라 시간 약속이 오히려 편했습니다.',
      shot:'place',
@@ -2254,7 +2272,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
      secret:{tip:'대기 등록은 10:00부터 현장만 · 오픈 직후나 평일 늦은 저녁이 가장 짧음'},
      tags:[['medal','피클리본'],['users','일행 6인+'],['won','본삼겹 1.9만원']], likes:41, follows:17, cmts:6},
 
-    {id:'r3', nick:'@yeonwoo99', tier:'실버 II', av:6, time:'3시간 전', ai:'피클', key:'ribbon', sit:'date', streak:33,
+    {id:'r3', nick:'@yeonwoo99', tier:'브론즈 I', av:6, time:'3시간 전', ai:'피클', key:'ribbon', sit:'date', streak:33,
      title:'주말 데이트 > 브런치 — 북촌 베이글, 요일별 대기 규칙까지',
      body:'“토요일 오전, 줄 서는 시간 아까운 데이트 코스”로 물었더니 북촌 베이글집을 골라 줬습니다. 요일마다 대기 방식이 달라서 그 규칙까지 같이 정리해 줘야 쓸모가 있더라고요.',
      shot:'place',
@@ -2262,7 +2280,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
      secret:{tip:'평일은 앱 원격 줄서기, 금~일·공휴일은 현장만 · 오후 4시 이후가 짧음'},
      tags:[['medal','피클리본'],['spark','데이트'],['clock','대기 40분 절약']], likes:38, follows:15, cmts:5},
 
-    {id:'r4', nick:'@jiwoo_lee', tier:'실버 II', av:3, time:'5시간 전', ai:'피클', key:'ribbon', sit:'solo', streak:7,
+    {id:'r4', nick:'@jiwoo_lee', tier:'브론즈 II', av:3, time:'5시간 전', ai:'피클', key:'ribbon', sit:'solo', streak:7,
      title:'혼밥 > 냉면 — 염리동 40년 노포, 회전 빠른 곳',
      body:'“혼자 들어가도 눈치 없고, 12시만 피하면 바로 앉는 냉면집”으로 물었습니다. 물냉면 16,000원에 녹두전 13,500원이라 혼자 먹어도 3만원 아래로 끝나고, 회전이 빨라 기다림이 거의 없습니다.',
      shot:'place',
@@ -2270,7 +2288,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
      secret:{tip:'12:00~13:00만 피하면 대기 없음 · 회전 빨라 10분 안에 앉음'},
      tags:[['medal','피클리본'],['users','혼밥 가능'],['won','냉면 1.6만원']], likes:26, follows:9, cmts:3},
 
-    {id:'r5', nick:'@mapo_eats', tier:'실버 II', av:5, time:'6시간 전', ai:'피클', key:'ribbon', sit:'quick', streak:5,
+    {id:'r5', nick:'@mapo_eats', tier:'브론즈 III', av:5, time:'6시간 전', ai:'피클', key:'ribbon', sit:'quick', streak:5,
      title:'즉석요리 > 마포 떡볶이골목 노포, 인원별 메뉴가 따로 있는 집',
      body:'“여럿이 같이 끓여 먹는 즉석떡볶이, 가격 부담 없는 데”로 물었습니다. 마포 떡볶이골목에서 오래된 집이라 즉석·쟁반이 2·3·4인 단위로 나뉘어 있고, 사리와 볶음밥까지 붙여도 1인당 만원대에서 끝납니다.',
      shot:'place',
@@ -2278,17 +2296,17 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
      secret:{tip:'인원에 맞춰 즉석 2·3·4인으로 주문 · 매달 첫째·셋째 일요일은 정기휴무'},
      tags:[['medal','피클리본'],['won','2인 1.2만원'],['users','즉석요리']], likes:19, follows:6, cmts:2},
 
-    {id:'p4', nick:'@haeun_j', tier:'실버 II', av:4, time:'3시간 전', ai:'피클', key:'pickle', streak:4,
+    {id:'p4', nick:'@haeun_j', tier:'브론즈 II', av:4, time:'3시간 전', ai:'피클', key:'pickle', streak:4,
      title:'제품 실물 사진 20장, 찐 후기 블로그 글로',
      body:'사진만 올리고 “실제 사용감 중심, 과장 없이, 광고 문구는 마지막 한 줄만”이라고 했습니다. 초안 그대로 올렸는데 체류 시간이 늘었어요.',
      shot:'kpi', tags:[['trend','조회 2.4배'],['clock','3시간 절약']], likes:33, follows:12, cmts:4},
 
-    {id:'p5', nick:'@seo_jun', tier:'골드 II', av:5, time:'5시간 전', ai:'뮤즈', key:'muse', streak:11,
+    {id:'p5', nick:'@seo_jun', tier:'실버 III', av:5, time:'5시간 전', ai:'뮤즈', key:'muse', streak:11,
      title:'쇼츠 대본 10편, 주말에 미리 다 뽑아 뒀습니다',
      body:'주제 10개만 던지고 “0~3초 훅, 숫자 1개, 반전 1개” 형식을 고정했습니다. 월요일부터 하루 한 편씩 올리고 있어요.',
      shot:'script', tags:[['clock','10편 = 40분']], likes:29, follows:11, cmts:4},
 
-    {id:'p6', nick:'@yeonwoo99', tier:'실버 II', av:6, time:'어제', ai:'업무자동화', key:'auto', streak:33,
+    {id:'p6', nick:'@yeonwoo99', tier:'브론즈 I', av:6, time:'어제', ai:'업무자동화', key:'auto', streak:33,
      title:'매일 아침 7시, 뉴스 3건 요약이 자동으로 옵니다',
      body:'예약 실행 하나 걸어 뒀을 뿐인데 출근길에 폰으로 3줄 요약이 와 있습니다. 광고성 기사는 빼라고 조건을 넣었어요.',
      shot:'notif', tags:[['clock','매일 20분'],['spark','자동']], likes:22, follows:8, cmts:5},
@@ -2298,74 +2316,74 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
      body:'“나에게 불리한 조항만, 조항 번호와 수정 제안까지”라고 했더니 3개를 짚어 줍니다. 최종 판단은 전문가에게 맡겼지만 놓치는 게 확 줄었어요.',
      shot:'doc', tags:[['shield','리스크 3건 발견']], likes:18, follows:6, cmts:8},
 
-    {id:'p8', nick:'@jiwoo_lee', tier:'실버 II', av:3, time:'2일 전', ai:'피클', key:'pickle', streak:7,
+    {id:'p8', nick:'@jiwoo_lee', tier:'브론즈 II', av:3, time:'2일 전', ai:'피클', key:'pickle', streak:7,
      title:'학부모 상담 스크립트, 상황별 12가지로 정리',
      body:'“항의 / 문의 / 재등록” 세 갈래로 나눠 달라고 했더니 상황별 첫 문장까지 만들어 줍니다. 새 선생님 교육 자료로 쓰고 있어요.',
      shot:'table', tags:[['clock','교육 2시간 단축']], likes:14, follows:5, cmts:3}
   ];
 
-  var BEST = {id:'p1', nick:'@alex_k', tier:'플래티넘 II', title:'상세페이지 헤드카피 10개, 3분 만에 뽑았습니다',
+  var BEST = {id:'p1', nick:'@alex_k', tier:'골드 III', title:'상세페이지 헤드카피 10개, 3분 만에 뽑았습니다',
               likes:89, follows:41, cmts:12, bonus:300};
 
   /* ---------------- 데이터: 글별 샘플 댓글 ---------------- */
   var SAMPLE_CMTS = {
     p1: [
-      {nick:'@brand_mia', tier:'실버 II', av:4, time:'6분 전', text:'3분이라니… 저는 하루 종일 씨름했는데요 ㅋㅋ “미사여구 금지” 한 줄이 이렇게 다르네요.'},
-      {nick:'@copy_kim', tier:'골드 II', av:2, time:'9분 전', text:'추천 3개 중 두 번째 문구 그대로 상단에 올렸습니다. 클릭률이 눈에 보이게 올랐어요.'},
-      {nick:'@eunsol_park', tier:'브론즈 II', av:6, time:'7분 전', text:'제품 장점 다섯 줄은 어떤 형식으로 넣으셨는지 궁금해요. 표로 정리해서 넣으셨나요?'}
+      {nick:'@brand_mia', tier:'브론즈 I', av:4, time:'6분 전', text:'3분이라니… 저는 하루 종일 씨름했는데요 ㅋㅋ “미사여구 금지” 한 줄이 이렇게 다르네요.'},
+      {nick:'@copy_kim', tier:'실버 II', av:2, time:'9분 전', text:'추천 3개 중 두 번째 문구 그대로 상단에 올렸습니다. 클릭률이 눈에 보이게 올랐어요.'},
+      {nick:'@eunsol_park', tier:'브론즈 III', av:6, time:'7분 전', text:'제품 장점 다섯 줄은 어떤 형식으로 넣으셨는지 궁금해요. 표로 정리해서 넣으셨나요?'}
     ],
     r1: [
-      {nick:'@family_first', tier:'골드 II', av:1, time:'18분 전', text:'주말에 부모님 모시고 다녀왔어요. 주차 1시간 무료 맞고 한옥 좌석이라 어머니가 좋아하셨습니다.'},
-      {nick:'@trip_hyun', tier:'실버 II', av:5, time:'21분 전', text:'10시 오픈 직후 대기 없다는 팁 덕에 바로 들어갔어요. 감사합니다!'},
-      {nick:'@soo_yeon', tier:'브론즈 II', av:3, time:'16분 전', text:'일행이 다 모여야 입장하는 건 몰랐네요 ㅠㅠ 조금 기다렸습니다.'}
+      {nick:'@family_first', tier:'실버 III', av:1, time:'18분 전', text:'주말에 부모님 모시고 다녀왔어요. 주차 1시간 무료 맞고 한옥 좌석이라 어머니가 좋아하셨습니다.'},
+      {nick:'@trip_hyun', tier:'브론즈 I', av:5, time:'21분 전', text:'10시 오픈 직후 대기 없다는 팁 덕에 바로 들어갔어요. 감사합니다!'},
+      {nick:'@soo_yeon', tier:'브론즈 III', av:3, time:'16분 전', text:'일행이 다 모여야 입장하는 건 몰랐네요 ㅠㅠ 조금 기다렸습니다.'}
     ],
     p2: [
-      {nick:'@sales_choi', tier:'플래티넘 II', av:1, time:'32분 전', text:'“이모티콘 없이”가 핵심이네요. 저는 이모티콘 넣었다가 고객이 부담스러워해서 뺐습니다.'},
-      {nick:'@reply_lee', tier:'실버 II', av:4, time:'28분 전', text:'재계약 안내 문구에 써 봤는데 회신이 진짜 빨라졌어요. 감사합니다.'},
-      {nick:'@marketing_jo', tier:'골드 II', av:2, time:'24분 전', text:'바꾸기 전 안내문 예시도 하나 보여 주실 수 있나요? 비교해 보고 싶습니다.'}
+      {nick:'@sales_choi', tier:'실버 I', av:1, time:'32분 전', text:'“이모티콘 없이”가 핵심이네요. 저는 이모티콘 넣었다가 고객이 부담스러워해서 뺐습니다.'},
+      {nick:'@reply_lee', tier:'브론즈 II', av:4, time:'28분 전', text:'재계약 안내 문구에 써 봤는데 회신이 진짜 빨라졌어요. 감사합니다.'},
+      {nick:'@marketing_jo', tier:'브론즈 I', av:2, time:'24분 전', text:'바꾸기 전 안내문 예시도 하나 보여 주실 수 있나요? 비교해 보고 싶습니다.'}
     ],
     p3: [
-      {nick:'@team_lead_park', tier:'플래티넘 II', av:1, time:'52분 전', text:'형용사 금지… 이거 하나로 보고서가 확실히 깔끔해지네요.'},
-      {nick:'@office_min', tier:'실버 II', av:5, time:'47분 전', text:'팀원들한테 같은 주문서 돌렸다는 부분이 제일 현실적입니다 ㅋㅋ'},
-      {nick:'@data_hyun', tier:'브론즈 II', av:3, time:'41분 전', text:'숫자만 던지면 된다니, 표는 어떤 형식으로 넘기시나요?'}
+      {nick:'@team_lead_park', tier:'실버 II', av:1, time:'52분 전', text:'형용사 금지… 이거 하나로 보고서가 확실히 깔끔해지네요.'},
+      {nick:'@office_min', tier:'브론즈 II', av:5, time:'47분 전', text:'팀원들한테 같은 주문서 돌렸다는 부분이 제일 현실적입니다 ㅋㅋ'},
+      {nick:'@data_hyun', tier:'브론즈 III', av:3, time:'41분 전', text:'숫자만 던지면 된다니, 표는 어떤 형식으로 넘기시나요?'}
     ],
     r2: [
-      {nick:'@dinner_kim', tier:'골드 II', av:2, time:'1시간 전', text:'6명이라 층이 나뉘어 앉았는데 회식하기엔 오히려 편했습니다.'},
-      {nick:'@seoul_eats', tier:'실버 II', av:6, time:'1시간 전', text:'예약을 안 받아서 시간 약속이 편하다는 관점이 신선하네요.'},
-      {nick:'@jae_ho', tier:'브론즈 II', av:1, time:'58분 전', text:'주차가 없다는 건 미리 알고 가야겠네요 ㅎㅎ'}
+      {nick:'@dinner_kim', tier:'실버 III', av:2, time:'1시간 전', text:'6명이라 층이 나뉘어 앉았는데 회식하기엔 오히려 편했습니다.'},
+      {nick:'@seoul_eats', tier:'브론즈 II', av:6, time:'1시간 전', text:'예약을 안 받아서 시간 약속이 편하다는 관점이 신선하네요.'},
+      {nick:'@jae_ho', tier:'브론즈 III', av:1, time:'58분 전', text:'주차가 없다는 건 미리 알고 가야겠네요 ㅎㅎ'}
     ],
     r3: [
-      {nick:'@brunch_lee', tier:'실버 II', av:4, time:'2시간 전', text:'금요일 오후 4시에 갔는데 15분 만에 들어갔습니다. 팁 감사해요.'},
-      {nick:'@date_min', tier:'골드 II', av:3, time:'2시간 전', text:'평일엔 앱으로 원격 줄서기가 된다는 것도 처음 알았어요.'},
-      {nick:'@yoon_a', tier:'브론즈 II', av:5, time:'1시간 전', text:'감자치즈 베이글 강추합니다. 웨이팅 있어도 먹을 만해요.'}
+      {nick:'@brunch_lee', tier:'브론즈 II', av:4, time:'2시간 전', text:'금요일 오후 4시에 갔는데 15분 만에 들어갔습니다. 팁 감사해요.'},
+      {nick:'@date_min', tier:'브론즈 I', av:3, time:'2시간 전', text:'평일엔 앱으로 원격 줄서기가 된다는 것도 처음 알았어요.'},
+      {nick:'@yoon_a', tier:'브론즈 III', av:5, time:'1시간 전', text:'감자치즈 베이글 강추합니다. 웨이팅 있어도 먹을 만해요.'}
     ],
     r4: [
-      {nick:'@solo_diner', tier:'실버 II', av:1, time:'3시간 전', text:'혼밥 눈치 없다는 말 정확해요. 12시만 피하면 바로 앉습니다.'},
-      {nick:'@noodle_park', tier:'골드 II', av:6, time:'3시간 전', text:'을밀대 좋아하는데 회전이 빨랐다는 건 몰랐네요. 다음엔 점심에 가 봐야겠습니다.'}
+      {nick:'@solo_diner', tier:'브론즈 II', av:1, time:'3시간 전', text:'혼밥 눈치 없다는 말 정확해요. 12시만 피하면 바로 앉습니다.'},
+      {nick:'@noodle_park', tier:'실버 III', av:6, time:'3시간 전', text:'을밀대 좋아하는데 회전이 빨랐다는 건 몰랐네요. 다음엔 점심에 가 봐야겠습니다.'}
     ],
     r5: [
-      {nick:'@mapo_mom', tier:'골드 II', av:2, time:'5시간 전', text:'3명이 가서 즉석 3인에 볶음밥까지 했는데 1인당 만원대 초반이었어요.'},
-      {nick:'@night_snack', tier:'브론즈 II', av:4, time:'4시간 전', text:'일요일 휴무인 줄 모르고 갔다가 돌아온 적 있습니다. 이것만 미리 알았어도 ㅠㅠ'}
+      {nick:'@mapo_mom', tier:'브론즈 I', av:2, time:'5시간 전', text:'3명이 가서 즉석 3인에 볶음밥까지 했는데 1인당 만원대 초반이었어요.'},
+      {nick:'@night_snack', tier:'브론즈 III', av:4, time:'4시간 전', text:'일요일 휴무인 줄 모르고 갔다가 돌아온 적 있습니다. 이것만 미리 알았어도 ㅠㅠ'}
     ],
     p4: [
-      {nick:'@blog_ha', tier:'실버 II', av:4, time:'2시간 전', text:'실제 사용감 중심으로 쓰면 체류 시간이 늘어난다는 게 신기하네요.'},
-      {nick:'@seller_kim', tier:'골드 II', av:2, time:'2시간 전', text:'광고 문구를 마지막 한 줄만 넣는 것, 저도 그대로 따라해 보겠습니다.'}
+      {nick:'@blog_ha', tier:'브론즈 II', av:4, time:'2시간 전', text:'실제 사용감 중심으로 쓰면 체류 시간이 늘어난다는 게 신기하네요.'},
+      {nick:'@seller_kim', tier:'브론즈 I', av:2, time:'2시간 전', text:'광고 문구를 마지막 한 줄만 넣는 것, 저도 그대로 따라해 보겠습니다.'}
     ],
     p5: [
-      {nick:'@shorts_do', tier:'골드 II', av:3, time:'3시간 전', text:'0~3초 훅, 숫자 1개, 반전 1개. 형식 고정이 결국 답이네요.'},
-      {nick:'@creator_yun', tier:'실버 II', av:5, time:'3시간 전', text:'10편에 40분이면 진짜 빠른데요. 주제는 어디서 모으시나요?'}
+      {nick:'@shorts_do', tier:'실버 III', av:3, time:'3시간 전', text:'0~3초 훅, 숫자 1개, 반전 1개. 형식 고정이 결국 답이네요.'},
+      {nick:'@creator_yun', tier:'브론즈 II', av:5, time:'3시간 전', text:'10편에 40분이면 진짜 빠른데요. 주제는 어디서 모으시나요?'}
     ],
     p6: [
-      {nick:'@auto_jang', tier:'플래티넘 II', av:1, time:'어제', text:'예약 실행 하나로 매일 20분이면 큰 차이입니다. 저도 세팅해 봤어요.'},
-      {nick:'@morning_choi', tier:'브론즈 II', av:6, time:'어제', text:'광고성 기사 빼는 조건, 이건 꼭 넣어야겠네요.'}
+      {nick:'@auto_jang', tier:'실버 II', av:1, time:'어제', text:'예약 실행 하나로 매일 20분이면 큰 차이입니다. 저도 세팅해 봤어요.'},
+      {nick:'@morning_choi', tier:'브론즈 III', av:6, time:'어제', text:'광고성 기사 빼는 조건, 이건 꼭 넣어야겠네요.'}
     ],
     p7: [
-      {nick:'@law_kim', tier:'플래티넘 II', av:2, time:'어제', text:'전문가를 대체하진 못하지만 1차 필터로는 충분히 유용합니다. 저도 실무에서 씁니다.'},
-      {nick:'@realty_park', tier:'골드 II', av:4, time:'어제', text:'“나에게 불리한 조항만”이라는 조건이 핵심이네요. 그냥 요약해 달라고 하면 다 좋게만 써 줍니다.'}
+      {nick:'@law_kim', tier:'실버 I', av:2, time:'어제', text:'전문가를 대체하진 못하지만 1차 필터로는 충분히 유용합니다. 저도 실무에서 씁니다.'},
+      {nick:'@realty_park', tier:'브론즈 I', av:4, time:'어제', text:'“나에게 불리한 조항만”이라는 조건이 핵심이네요. 그냥 요약해 달라고 하면 다 좋게만 써 줍니다.'}
     ],
     p8: [
-      {nick:'@teacher_lee', tier:'실버 II', av:3, time:'2일 전', text:'상황별 첫 문장까지 만들어 준다니, 신규 선생님 교육 자료로 딱이네요.'},
-      {nick:'@edu_choi', tier:'골드 II', av:5, time:'2일 전', text:'항의·문의·재등록 세 갈래로 나누는 게 포인트인 것 같습니다.'}
+      {nick:'@teacher_lee', tier:'브론즈 II', av:3, time:'2일 전', text:'상황별 첫 문장까지 만들어 준다니, 신규 선생님 교육 자료로 딱이네요.'},
+      {nick:'@edu_choi', tier:'브론즈 I', av:5, time:'2일 전', text:'항의·문의·재등록 세 갈래로 나누는 게 포인트인 것 같습니다.'}
     ]
   };
 
@@ -2382,7 +2400,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     {id:'b1', tag:'트렌드 · 이번 주 대결', title:'2027년, 직장인이 가장 먼저 배울 AI 스킬은?', end:'D-2', total:32,
      a:{ai:'피클', nick:'@alex_k', lines:['단순 대화 챗봇 말고 내 업무 대신하는 자동화 에이전트.','코딩 몰라도 업무 시트·도구 직접 짜서 부리는 능력.','결론: 지시를 프롬프트로 번역하는 사람이 살아남습니다.']},
      b:{ai:'챗GPT', nick:'@jinwoo82', lines:['프롬프트보다 데이터 정리·분석 역량이 우선.','영상·이미지 생성 툴 하나는 손에 익혀둘 것.','결론: 텍스트보다 멀티모달 도구 먼저 익히세요.']},
-     votes:[19,13], cmts:[{nick:'@boss_lee', tier:'골드 I', text:'A가 실무에서 바로 써먹기엔 훨씬 와닿네요.'},{nick:'@seo_jun', tier:'실버 I', text:'둘 다 돌려 봤는데 B가 표를 더 잘 뽑아줬습니다.'}]},
+     votes:[19,13], cmts:[{nick:'@boss_lee', tier:'실버 II', text:'A가 실무에서 바로 써먹기엔 훨씬 와닿네요.'},{nick:'@seo_jun', tier:'브론즈 I', text:'둘 다 돌려 봤는데 B가 표를 더 잘 뽑아줬습니다.'}]},
 
     {id:'b2', tag:'마케팅 · 독자 대결', title:'인스타 릴스 첫 3초 후킹 멘트, 25자 안에 뽑아라', end:'D-4', total:27,
      a:{ai:'뮤즈', nick:'@minho_p', lines:['“퇴근길 10분 아끼는 사람들의 비밀”','“아직도 엑셀에 손으로 치고 계세요?”','“월급 빼고 다 오를 때 딱 1개 챙길 것”']},
@@ -2471,9 +2489,9 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 
   var VERIFY = [
     {id:'v1', kind:'share', nick:'@sora_hair', av:2, time:'2시간 전', shot:'share', likes:19,
-     text:'오픈카톡 미용실 사장님방에 계산기 링크 공유했어요. “예약 문의가 이렇게 바로?” 하고 답장 3개 왔습니다.'},
+     text:'오픈카톡 미용실 사장님방에 여기 있는 ‘고객 응대 주문서’ 링크 공유했어요. 바로 써보겠다고 답장 3개 왔습니다.'},
     {id:'v2', kind:'share', nick:'@junsu_kim', av:5, time:'5시간 전', shot:'kpi', likes:14,
-     text:'블로그에 실전 키트 후기 올리고 링크 걸었어요. 하루 조회 340, 링크 클릭 41번이었습니다.'},
+     text:'블로그에 ‘AI 비서 자랑방’ 후기 올리고 커뮤니티 주소 걸었어요. 하루 조회 340, 링크 클릭 41번이었습니다.'},
     {id:'v3', kind:'share', nick:'@yeonwoo99', av:6, time:'어제', shot:'share', likes:9,
      text:'회사 단톡방(48명)에 공유했어요. “이거 뭐냐”는 답장 6개, 그중 2명이 가입했대요.'},
     {id:'v4', kind:'share', nick:'@minho_p', av:3, time:'어제', shot:'kpi', likes:6,
@@ -2532,7 +2550,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       inner = '<div class="m-share">' +
               '<div class="sh-row"><span class="sh-av">김</span><span class="sh-bub">사장님 이거 한번 보세요' +
                 '<span class="sh-link"><b>나는 AI 이렇게 쓴다</b><span>viewpointlab.github.io/how-i-use-ai</span></span></span></div>' +
-              '<div class="sh-row"><span class="sh-bub me">계산기 4종 무료래요</span></div>' +
+              '<div class="sh-row"><span class="sh-bub me">여기 주문서 무료로 복붙돼요</span></div>' +
               '</div>';
     } else if(type === 'notif'){
       inner = '<div class="m-notif">' +
