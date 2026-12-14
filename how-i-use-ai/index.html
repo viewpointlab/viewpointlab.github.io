@@ -677,6 +677,55 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   .att-streak{order:4;margin-left:auto}
 }
 
+/* --- 커뮤니티 이용 규칙 공지 바 --- */
+.rule-bar{display:flex;align-items:center;gap:9px;width:100%;margin-top:14px;padding:10px 13px;border-radius:12px;background:linear-gradient(135deg,#F4F8FF 0%,#ECF2FC 100%);border:1px solid #D8E3F4;color:#1D3B63;text-align:left;font-size:12.3px;line-height:1.5;letter-spacing:-.01em;transition:border-color .16s,background .16s,transform .16s;box-shadow:0 1px 2px rgba(15,27,45,.04)}
+.rule-bar:hover{border-color:#BDD1EB;background:#EBF2FD;transform:translateY(-1px)}
+.rb-pin{width:24px;height:24px;border-radius:8px;background:#fff;border:1px solid #D8E3F4;display:grid;place-items:center;font-size:12px;line-height:1;flex:none}
+.rb-txt{flex:1;min-width:0;font-weight:700;color:#2A4A74}
+.rb-tag{display:inline-block;font-size:10.5px;font-weight:900;color:#fff;background:var(--navy);border-radius:999px;padding:1px 7px;margin-right:5px;line-height:1.6;letter-spacing:0}
+.rb-go{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:800;color:var(--emerald-dark);white-space:nowrap;flex:none}
+.rb-go .ic{width:12px;height:12px;stroke-width:2.5}
+@media (max-width:520px){
+  .rule-bar{align-items:flex-start;gap:8px;padding:10px 11px}
+  .rb-txt{font-size:11.6px;line-height:1.5}
+  .rb-go-lbl{display:none}
+}
+
+/* --- 이용 규칙 모달 --- */
+.rl-list{list-style:none;margin:0;padding:0}
+.rl-item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#FBFCFE}
+.rl-item+.rl-item{margin-top:8px}
+.rl-num{width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;margin-top:1px;font-variant-numeric:tabular-nums}
+.rl-item>div>b{display:block;font-size:12.8px;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.45}
+.rl-item p{font-size:11.8px;color:#5A687E;line-height:1.6;margin-top:3px}
+.rl-item p b{color:#B94A2E;font-weight:800}
+.rl-x{display:inline-block;font-size:10.5px;font-weight:800;color:#B94A2E;background:#FDEEEA;border:1px solid #F6D6CD;border-radius:5px;padding:0 5px;line-height:1.7;white-space:nowrap}
+.rl-foot{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--faint);margin-top:11px;line-height:1.5}
+.rl-foot .ic{width:12px;height:12px;flex:none}
+
+/* --- 피클리본 탭 --- */
+.rib-hero{display:flex;gap:16px;align-items:center;margin-top:12px;padding:18px 20px;border-radius:var(--r);background:linear-gradient(135deg,#FFFDF6 0%,#FBF2DD 60%,#FFF9EC 100%);border:1.5px solid #E9C979;box-shadow:0 14px 30px -24px rgba(180,132,42,.7);position:relative;overflow:hidden}
+.rib-hero::after{content:"";position:absolute;width:200px;height:200px;right:-70px;top:-110px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.2),transparent 65%);pointer-events:none}
+.rh-main{position:relative;flex:1;min-width:0}
+.rh-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:900;color:#5A3E06;background:linear-gradient(180deg,#F3D18B,#E4B85C);border-radius:999px;padding:3px 10px;letter-spacing:-.02em;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.rh-badge .ic{width:12px;height:12px;stroke-width:2.4}
+.rib-hero h2{margin-top:9px;font-size:17px;font-weight:800;color:#3A2703;letter-spacing:-.035em;line-height:1.4}
+.rib-hero p{margin-top:5px;font-size:12.3px;color:#8A6100;line-height:1.6}
+.rib-hero p b{color:#5A3E06}
+.rh-facts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rh-facts span{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#8A6100;background:#fff;border:1px solid #F0DFB6;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.rh-facts b{color:#5A3E06;font-weight:900}
+.rh-side{position:relative;display:flex;flex-direction:column;gap:7px;flex:none}
+.rh-side .btn{font-size:12.5px;padding:9px 13px}
+#ribFeed{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1020px){#ribFeed{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .rib-hero{flex-direction:column;align-items:stretch;padding:15px 14px;gap:12px}
+  .rib-hero h2{font-size:15px}
+  .rh-side{flex-direction:row}
+  .rh-side .btn{flex:1;padding:9px 6px;font-size:12px}
+}
+
 /* --- 피드: 금주의 BEST --- */
 .best{position:relative;overflow:hidden;margin-top:12px;border-radius:var(--r);padding:14px 16px 15px;background:linear-gradient(135deg,#FFFCF2 0%,#FDF7E6 55%,#FFFBF0 100%);border:1.5px solid #E9C979;box-shadow:0 12px 28px -20px rgba(180,132,42,.6)}
 .best::after{content:"";position:absolute;width:190px;height:190px;right:-62px;top:-96px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.22),transparent 65%);pointer-events:none}
@@ -1009,17 +1058,20 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       <button class="tab" role="tab" id="tab-feed" aria-controls="panel-feed" aria-selected="true" data-tab="feed">
         <svg class="ic"><use href="#i-trophy"/></svg><span class="t-full">자랑방</span><span class="t-mini">자랑방</span>
       </button>
+      <button class="tab" role="tab" id="tab-ribbon" aria-controls="panel-ribbon" aria-selected="false" data-tab="ribbon">
+        <svg class="ic"><use href="#i-medal"/></svg><span class="t-full">피클리본</span><span class="t-mini">피클리본</span>
+      </button>
       <button class="tab" role="tab" id="tab-battle" aria-controls="panel-battle" aria-selected="false" data-tab="battle">
-        <svg class="ic"><use href="#i-duel"/></svg><span class="t-full">비서 대결</span><span class="t-mini">대결</span>
+        <svg class="ic"><use href="#i-duel"/></svg><span class="t-full">대결</span><span class="t-mini">대결</span>
       </button>
       <button class="tab" role="tab" id="tab-prompts" aria-controls="panel-prompts" aria-selected="false" data-tab="prompts">
-        <svg class="ic"><use href="#i-clip"/></svg><span class="t-full">주문서 창고</span><span class="t-mini">주문서</span>
+        <svg class="ic"><use href="#i-clip"/></svg><span class="t-full">주문서</span><span class="t-mini">주문서</span>
       </button>
       <button class="tab" role="tab" id="tab-market" aria-controls="panel-market" aria-selected="false" data-tab="market">
-        <span class="t-full">🛍️ 포인트 장터</span><span class="t-mini">장터</span>
+        <span class="t-full">🛍️ 장터</span><span class="t-mini">장터</span>
       </button>
       <button class="tab" role="tab" id="tab-req" aria-controls="panel-req" aria-selected="false" data-tab="req">
-        <span class="t-full">🛠️ 만들어주세요</span><span class="t-mini">요청</span>
+        <span class="t-full">🛠️ 요청</span><span class="t-mini">요청</span>
       </button>
       <button class="tab" role="tab" id="tab-verify" aria-controls="panel-verify" aria-selected="false" data-tab="verify">
         <span class="t-full">📢 인증</span><span class="t-mini">인증</span>
@@ -1090,6 +1142,12 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
           </div>
         </div>
 
+        <button type="button" class="rule-bar" data-open="rules" aria-haspopup="dialog" aria-controls="modal-rules">
+          <span class="rb-pin" aria-hidden="true">📌</span>
+          <span class="rb-txt"><span class="rb-tag">필독</span>광고·개인 제휴 링크 금지 등 커뮤니티 이용 규칙</span>
+          <span class="rb-go"><span class="rb-go-lbl">규칙 보기</span><svg class="ic"><use href="#i-arrow"/></svg></span>
+        </button>
+
         <div class="best" id="bestCard"></div>
         <div class="att-card" id="attCard"></div>
 
@@ -1124,7 +1182,60 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
         </div>
       </section>
 
-      <!-- ============ 2. 대결 ============ -->
+      <!-- ============ 2. 피클리본 ============ -->
+      <section id="panel-ribbon" role="tabpanel" aria-labelledby="tab-ribbon" hidden>
+        <div class="page-head">
+          <span class="badge-ic"><svg class="ic" style="width:20px;height:20px"><use href="#i-medal"/></svg></span>
+          <div>
+            <h1>🏅 피클리본</h1>
+            <p>광고 받은 곳은 없습니다. 다녀온 사람이 확인한 곳만, 대기 피하는 법까지.</p>
+          </div>
+          <div class="ph-right">
+            <span class="pill"><svg class="ic"><use href="#i-shield"/></svg>광고 0건</span>
+            <span class="pill"><svg class="ic"><use href="#i-check"/></svg>영수증 인증제</span>
+          </div>
+        </div>
+
+        <div class="rib-hero">
+          <div class="rh-main">
+            <span class="rh-badge"><svg class="ic"><use href="#i-medal"/></svg>실제 검증 기반 찐맛집</span>
+            <h2>광고 0건 · 실제 검증 기반 찐맛집 추천</h2>
+            <p>영수증과 다녀온 날짜로 확인한 곳만 올립니다. 주차·대기·가격은 12.14 확인값이고, <b>핵심 꿀팁은 회원에게만</b> 열립니다.</p>
+            <div class="rh-facts">
+              <span><b>광고 0건</b> 협찬·제휴 없음</span>
+              <span><b>실제 검증</b> 영수증 인증 +200P</span>
+              <span><b>꿀팁 공개</b> 회원 전용</span>
+            </div>
+          </div>
+          <div class="rh-side">
+            <button class="btn btn-gold" data-verify="receipt">다녀온 영수증 인증</button>
+            <button class="btn btn-outline" data-tab="verify">인증 안내 보기</button>
+          </div>
+        </div>
+
+        <div class="filters" id="ribFilters" role="group" aria-label="상황별 필터" style="margin-top:14px">
+          <button class="chip on" data-sit="all">전체 <span class="c" id="ribAllCount">5</span></button>
+          <button class="chip" data-sit="family">부모님·가족</button>
+          <button class="chip" data-sit="group">단체·회식</button>
+          <button class="chip" data-sit="date">데이트·브런치</button>
+          <button class="chip" data-sit="solo">혼밥</button>
+          <button class="chip" data-sit="quick">즉석요리</button>
+        </div>
+
+        <div class="sec" style="margin-top:16px">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title"><span class="badge-ic"><svg class="ic"><use href="#i-medal"/></svg></span>검증된 피클리본 맛집</div>
+              <div class="sec-sub">다녀온 사람의 영수증과 한 줄 후기로 확인한 곳만 모았습니다.</div>
+            </div>
+          </div>
+          <div class="feed" id="ribFeed"></div>
+        </div>
+
+        <div class="notice"><svg class="ic"><use href="#i-shield"/></svg><span>피클리본에는 <b>광고·제휴 링크</b>를 올릴 수 없습니다. 협찬을 받았거나 대가를 받은 글은 내려가고, 반복하면 활동이 정지됩니다. 방문 전 영업시간·휴무는 매장 공지를 한 번 더 확인하세요.</span></div>
+      </section>
+
+      <!-- ============ 3. 대결 ============ -->
       <section id="panel-battle" role="tabpanel" aria-labelledby="tab-battle" hidden>
         <div class="page-head">
           <span class="badge-ic"><svg class="ic" style="width:20px;height:20px"><use href="#i-duel"/></svg></span>
@@ -1152,7 +1263,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
         </div>
       </section>
 
-      <!-- ============ 3. 주문서 창고 ============ -->
+      <!-- ============ 4. 주문서 창고 ============ -->
       <section id="panel-prompts" role="tabpanel" aria-labelledby="tab-prompts" hidden>
         <div class="page-head">
           <span class="badge-ic"><svg class="ic" style="width:20px;height:20px"><use href="#i-clip"/></svg></span>
@@ -1191,7 +1302,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
         </div>
       </section>
 
-      <!-- ============ 4. 포인트 장터 ============ -->
+      <!-- ============ 5. 포인트 장터 ============ -->
       <section id="panel-market" role="tabpanel" aria-labelledby="tab-market" hidden>
         <div class="page-head">
           <span class="badge-ic"><svg class="ic" style="width:20px;height:20px"><use href="#i-coin"/></svg></span>
@@ -1230,7 +1341,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
         <div class="notice"><svg class="ic"><use href="#i-info"/></svg><span><b>현금 충전·환전은 지원하지 않습니다.</b> 포인트는 활동으로만 쌓이고, 계정 탈퇴 시 사라집니다. 아이템은 교환일로부터 30일 안에 사용해 주세요. (시제품이라 실제 결제·배송은 없습니다)</span></div>
       </section>
 
-      <!-- ============ 5. 만들어주세요 ============ -->
+      <!-- ============ 6. 만들어주세요 ============ -->
       <section id="panel-req" role="tabpanel" aria-labelledby="tab-req" hidden>
         <div class="page-head">
           <span class="badge-ic violet"><svg class="ic" style="width:20px;height:20px"><use href="#i-wrench"/></svg></span>
@@ -1265,7 +1376,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 
         <div class="notice"><svg class="ic"><use href="#i-shield"/></svg><span>채택된 요청은 주문서 창고에 무료로 공개됩니다. <b>고객 이름·연락처·회사 기밀</b>이 담긴 내용은 올리지 마세요. 공감은 1인 1회, 마감 전까지 취소할 수 있습니다.</span></div>
       </section>
-      <!-- ============ 6. 인증 ============ -->
+      <!-- ============ 7. 인증 ============ -->
       <section id="panel-verify" role="tabpanel" aria-labelledby="tab-verify" hidden>
         <div class="page-head">
           <span class="badge-ic"><svg class="ic" style="width:20px;height:20px"><use href="#i-shield"/></svg></span>
@@ -1343,6 +1454,28 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
           <h4>《사장님 AI 실전 키트》</h4>
           <p>주문서 60개 + 세팅 영상. 이번 달 오픈 예정입니다.</p>
           <button class="btn btn-ghost-dark btn-sm btn-block" data-tab="prompts">미리 구경하기</button>
+        </div>
+      </div>
+
+      <div id="side-ribbon" hidden>
+        <div class="widget">
+          <div class="w-head"><svg class="ic"><use href="#i-medal"/></svg><h4>피클리본은 이렇게 검증합니다</h4></div>
+          <ul class="sc-list" style="font-size:11.8px;color:#5A687E;list-style:none">
+            <li>다녀온 사람의 <b>영수증</b>과 날짜로 확인</li>
+            <li>협찬·제휴를 받은 곳은 <b>올릴 수 없음</b></li>
+            <li>대기·주차·가격은 <b>방문 시점 값</b>으로 표기</li>
+            <li>핵심 꿀팁은 <b>회원에게만</b> 공개</li>
+          </ul>
+          <div class="w-note">영업시간·휴무는 매장 공지로 한 번 더 확인하세요.</div>
+        </div>
+        <div class="widget">
+          <div class="w-head"><svg class="ic"><use href="#i-gift"/></svg><h4>다녀온 영수증 인증</h4><span class="more">+200P</span></div>
+          <p style="font-size:11.8px;color:#5A687E;line-height:1.6">영수증과 대기 시간 한 줄이면 내 피클리본이 올라갑니다. 하루 3건까지 인증할 수 있어요.</p>
+          <button class="btn btn-emerald btn-sm btn-block" style="margin-top:10px" data-verify="receipt">영수증 인증 올리기</button>
+        </div>
+        <div class="widget">
+          <div class="w-head"><svg class="ic"><use href="#i-coin"/></svg><h4>내 계급 · 포인트</h4><span class="more">활동 적립</span></div>
+          <div id="ptWidgetRib"></div>
         </div>
       </div>
 
@@ -1445,6 +1578,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       <div class="f-copy">© 2026 나는 AI 이렇게 쓴다 · 만든 곳 · 뷰포인트랩</div>
     </div>
     <div class="f-links">
+      <button type="button" data-open="rules">커뮤니티 이용 규칙</button>
       <button type="button" data-open="policy">이용약관</button>
       <button type="button" data-open="policy">개인정보처리방침</button>
       <button type="button" data-open="policy">문의</button>
@@ -1587,6 +1721,56 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   </div>
 </div>
 
+<!-- ============ 커뮤니티 이용 규칙 모달 ============ -->
+<div class="modal" id="modal-rules" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="dialog">
+    <div class="d-head">
+      <div>
+        <h3 id="rulesTitle">📌 커뮤니티 회원 이용 규칙</h3>
+        <p>광고·복붙 글이 섞이면 이곳은 금방 값어치를 잃습니다. 네 가지만 지켜 주세요.</p>
+      </div>
+      <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="d-body">
+      <ol class="rl-list">
+        <li class="rl-item">
+          <span class="rl-num">1</span>
+          <div>
+            <b>개인 제휴·홍보 링크 절대 금지</b>
+            <p>내 제휴 코드·추천 링크·내 가게·내 블로그 링크를 글·댓글·프로필에 남기는 것 모두 해당됩니다. <span class="rl-x">적발 시 글 삭제 및 영구 정지</span></p>
+          </div>
+        </li>
+        <li class="rl-item">
+          <span class="rl-num">2</span>
+          <div>
+            <b>허위 캡처·복붙 도배 금지</b>
+            <p>남의 캡처를 내 결과물처럼 올리거나, 같은 글·댓글을 반복해서 도배하지 마세요. <span class="rl-x">적립 포인트 전액 회수</span></p>
+          </div>
+        </li>
+        <li class="rl-item">
+          <span class="rl-num">3</span>
+          <div>
+            <b>영문·숫자 깔끔한 아이디 &amp; 실전 중심 피드백</b>
+            <p>아이디는 영문 소문자·숫자(_ 포함) 4~15자로 만듭니다. 실명·전화번호는 쓰지 않습니다. 피드백은 확인한 사실과 내 경험에 기대어 주세요. <span class="rl-x">무근거 비방 금지</span></p>
+          </div>
+        </li>
+        <li class="rl-item">
+          <span class="rl-num">4</span>
+          <div>
+            <b>활동 포인트 운영 원칙</b>
+            <p>포인트는 글·댓글·인증 같은 활동 기여에 대한 보상입니다. <b>현금 충전·현금 환전은 없고</b>, 회원 간 거래도 인정되지 않습니다.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="rl-foot"><svg class="ic"><use href="#i-info"/></svg>운영자는 규칙을 어긴 게시물을 사전 통보 없이 내릴 수 있습니다.</div>
+    </div>
+    <div class="d-foot">
+      <button class="btn btn-primary" data-close>확인했습니다</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ 인증 올리기 모달 ============ -->
 <div class="modal" id="modal-verify" role="dialog" aria-modal="true" aria-labelledby="verifyTitle">
   <div class="modal-bg" data-close></div>
@@ -1655,6 +1839,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     filter: 'all',
     sort: 'new',
     cat: 'all',
+    ribSit: 'all',
     reqCat: '고객응대',
     tab: 'feed',
     likes: load('likes', {}),
@@ -1727,7 +1912,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
      body:'제품 장점 다섯 줄만 넣고 “3040 직장인 타깃, 뻔한 미사여구 금지”를 조건으로 걸었습니다. 바로 쓸 수 있는 카피 3개가 나와서 상세페이지에 바로 넣었어요.',
      shot:'doc', tags:[['clock','2시간 절약'],['trend','문의 3건 증가']], likes:89, follows:41, cmts:12},
 
-    {id:'r1', nick:'@sunny_lee', tier:'AI 과장', av:4, time:'25분 전', ai:'피클', key:'ribbon', streak:21,
+    {id:'r1', nick:'@sunny_lee', tier:'AI 과장', av:4, time:'25분 전', ai:'피클', key:'ribbon', sit:'family', streak:21,
      title:'부모님 모시기 좋은 한식 — 서촌 한옥 삼계탕, 주차까지 확인',
      body:'“주말에 부모님 모실 곳, 주차 되고 조용한 한식”으로 물었더니 토속촌삼계탕을 골라 줬습니다. 1983년부터 같은 자리에서 하는 집이라 실패 확률이 낮고, 주차 1시간 무료인 것까지 확인해 줬어요.',
      shot:'place',
@@ -1745,7 +1930,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
      body:'매주 월요일 30분씩 붙잡히던 보고서가 5분으로 줄었습니다. “숫자만, 형용사 금지”가 핵심이었어요. 팀원들에게 같은 주문서를 돌렸습니다.',
      shot:'table', tags:[['clock','주 2시간 절약']], likes:47, follows:19, cmts:7},
 
-    {id:'r2', nick:'@david_kim', tier:'AI 본부장', av:1, time:'2시간 전', ai:'피클', key:'ribbon', streak:9,
+    {id:'r2', nick:'@david_kim', tier:'AI 본부장', av:1, time:'2시간 전', ai:'피클', key:'ribbon', sit:'group', streak:9,
      title:'일행 많을 때 갈 고기집 — 신당동 연탄구이, 미쉐린 등재집',
      body:'“여럿이 갈 고기집, 예약 복잡하지 않은 데”로 조건을 걸었습니다. 층마다 좌석 형태가 달라 인원에 따라 나뉘어 앉아야 하지만, 예약을 받지 않고 현장 대기만 돌리는 집이라 시간 약속이 오히려 편했습니다.',
      shot:'place',
@@ -1753,7 +1938,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
      secret:{tip:'대기 등록은 10:00부터 현장만 · 오픈 직후나 평일 늦은 저녁이 가장 짧음'},
      tags:[['medal','피클리본'],['users','일행 6인+'],['won','본삼겹 1.9만원']], likes:41, follows:17, cmts:6},
 
-    {id:'r3', nick:'@yeonwoo99', tier:'AI 주임', av:6, time:'3시간 전', ai:'피클', key:'ribbon', streak:33,
+    {id:'r3', nick:'@yeonwoo99', tier:'AI 주임', av:6, time:'3시간 전', ai:'피클', key:'ribbon', sit:'date', streak:33,
      title:'주말 데이트 > 브런치 — 북촌 베이글, 요일별 대기 규칙까지',
      body:'“토요일 오전, 줄 서는 시간 아까운 데이트 코스”로 물었더니 북촌 베이글집을 골라 줬습니다. 요일마다 대기 방식이 달라서 그 규칙까지 같이 정리해 줘야 쓸모가 있더라고요.',
      shot:'place',
@@ -1761,13 +1946,21 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
      secret:{tip:'평일은 앱 원격 줄서기, 금~일·공휴일은 현장만 · 오후 4시 이후가 짧음'},
      tags:[['medal','피클리본'],['spark','데이트'],['clock','대기 40분 절약']], likes:38, follows:15, cmts:5},
 
-    {id:'r4', nick:'@jiwoo_lee', tier:'AI 주임', av:3, time:'5시간 전', ai:'피클', key:'ribbon', streak:7,
+    {id:'r4', nick:'@jiwoo_lee', tier:'AI 주임', av:3, time:'5시간 전', ai:'피클', key:'ribbon', sit:'solo', streak:7,
      title:'혼밥 > 냉면 — 염리동 40년 노포, 회전 빠른 곳',
      body:'“혼자 들어가도 눈치 없고, 12시만 피하면 바로 앉는 냉면집”으로 물었습니다. 물냉면 16,000원에 녹두전 13,500원이라 혼자 먹어도 3만원 아래로 끝나고, 회전이 빨라 기다림이 거의 없습니다.',
      shot:'place',
      place:{badge:'혼밥 · 냉면', name:'을밀대 평양냉면 · 염리동', stars:'12.14 확인', meta:['대흥역 410m','명절 휴무','11:00 오픈'], rate:94, foot:'블루리본 서베이 2027 · 네이버 4.37'},
      secret:{tip:'12:00~13:00만 피하면 대기 없음 · 회전 빨라 10분 안에 앉음'},
      tags:[['medal','피클리본'],['users','혼밥 가능'],['won','냉면 1.6만원']], likes:26, follows:9, cmts:3},
+
+    {id:'r5', nick:'@mapo_eats', tier:'AI 주임', av:5, time:'6시간 전', ai:'피클', key:'ribbon', sit:'quick', streak:5,
+     title:'즉석요리 > 마포 떡볶이골목 노포, 인원별 메뉴가 따로 있는 집',
+     body:'“여럿이 같이 끓여 먹는 즉석떡볶이, 가격 부담 없는 데”로 물었습니다. 마포 떡볶이골목에서 오래된 집이라 즉석·쟁반이 2·3·4인 단위로 나뉘어 있고, 사리와 볶음밥까지 붙여도 1인당 만원대에서 끝납니다.',
+     shot:'place',
+     place:{badge:'즉석요리 · 분식', name:'다락 · 마포 도화동', stars:'12.14 확인', meta:['마포역 3번 출구 297m','즉석 2인 12,000원','1·3째 일요일 휴무'], rate:89, foot:'도화동 떡볶이골목 노포 · 09:30~22:00'},
+     secret:{tip:'인원에 맞춰 즉석 2·3·4인으로 주문 · 매달 첫째·셋째 일요일은 정기휴무'},
+     tags:[['medal','피클리본'],['won','2인 1.2만원'],['users','즉석요리']], likes:19, follows:6, cmts:2},
 
     {id:'p4', nick:'@haeun_j', tier:'AI 주임', av:4, time:'3시간 전', ai:'피클', key:'pickle', streak:4,
      title:'제품 실물 사진 20장, 찐 후기 블로그 글로',
@@ -1833,6 +2026,10 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     r4: [
       {nick:'@solo_diner', tier:'AI 주임', av:1, time:'3시간 전', text:'혼밥 눈치 없다는 말 정확해요. 12시만 피하면 바로 앉습니다.'},
       {nick:'@noodle_park', tier:'AI 과장', av:6, time:'3시간 전', text:'을밀대 좋아하는데 회전이 빨랐다는 건 몰랐네요. 다음엔 점심에 가 봐야겠습니다.'}
+    ],
+    r5: [
+      {nick:'@mapo_mom', tier:'AI 과장', av:2, time:'5시간 전', text:'3명이 가서 즉석 3인에 볶음밥까지 했는데 1인당 만원대 초반이었어요.'},
+      {nick:'@night_snack', tier:'AI 인턴', av:4, time:'4시간 전', text:'일요일 휴무인 줄 모르고 갔다가 돌아온 적 있습니다. 이것만 미리 알았어도 ㅠㅠ'}
     ],
     p4: [
       {nick:'@blog_ha', tier:'AI 주임', av:4, time:'2시간 전', text:'실제 사용감 중심으로 쓰면 체류 시간이 늘어난다는 게 신기하네요.'},
@@ -2068,7 +2265,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 
   function allPosts(){
     return state.posts.map(function(p){
-      return {id:p.id, nick:p.nick, tier:p.tier, av:p.av, time:p.time, ai:p.ai, key:p.key,
+      return {id:p.id, nick:p.nick, tier:p.tier, av:p.av, time:p.time, ai:p.ai, key:p.key, sit:p.sit,
               title:p.title, body:p.body, shot:p.shot, tags:p.tags, likes:p.likes||0,
               follows:p.follows||0, cmts:0, img:p.img, mine:true, streak:p.streak};
     }).concat(POSTS);
@@ -2089,6 +2286,24 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       return;
     }
     host.innerHTML = list.map(postCard).join('');
+  }
+
+  /* ---------------- 렌더: 피클리본 ---------------- */
+  function ribbonPosts(){
+    return allPosts().filter(function(p){ return p.key === 'ribbon'; });
+  }
+
+  function renderRibbon(){
+    var host = document.getElementById('ribFeed');
+    if(!host) return;
+    var list = ribbonPosts();
+    var all = document.getElementById('ribAllCount');
+    if(all) all.textContent = list.length;
+    if(state.ribSit !== 'all'){
+      list = list.filter(function(p){ return p.sit === state.ribSit; });
+    }
+    host.innerHTML = list.length ? list.map(postCard).join('') :
+      '<div class="empty"><b>이 상황의 피클리본은 아직 없어요</b><span>다녀온 영수증으로 인증하면 +200P와 함께 여기에 올라갑니다.</span></div>';
   }
 
   /* ---------------- 렌더: BEST ---------------- */
@@ -2131,6 +2346,8 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
           (isMember() ? '아직 적립 내역이 없어요 · 출석부터 해 보세요' : '로그인하면 포인트가 쌓입니다')) + '</div>' +
         attButtonHTML('side');
     }
+    var ribW = document.getElementById('ptWidgetRib');
+    if(ribW && w) ribW.innerHTML = w.innerHTML;
 
     var m = document.getElementById('myPts');
     if(m){
@@ -2567,6 +2784,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     renderPoints();
     renderAttendance();
     renderFeed();
+    renderRibbon();
     renderPrompts();
     renderRank();
     renderShop();
@@ -2576,7 +2794,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   }
 
   /* ---------------- 탭 ---------------- */
-  var TABS = ['feed','battle','prompts','market','req','verify'];
+  var TABS = ['feed','ribbon','battle','prompts','market','req','verify'];
   function setTab(name, opts){
     opts = opts || {};
     if(TABS.indexOf(name) < 0) name = 'feed';
@@ -2928,6 +3146,15 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     if((t = e.target.closest('[data-open-post]'))){ e.preventDefault(); openPost(t.getAttribute('data-open-post')); return; }
     if((t = e.target.closest('.post[data-id]'))){ openPost(t.getAttribute('data-id')); return; }
 
+    if((t = e.target.closest('[data-sit]'))){
+      e.preventDefault();
+      state.ribSit = t.getAttribute('data-sit');
+      Array.prototype.forEach.call(document.querySelectorAll('#ribFilters .chip'), function(c){
+        c.classList.toggle('on', c === t);
+      });
+      renderRibbon();
+      return;
+    }
     if((t = e.target.closest('[data-filter]'))){
       e.preventDefault();
       Array.prototype.forEach.call(document.querySelectorAll('#filters .chip'), function(c){ c.classList.remove('on'); });
