@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>나는 AI 이렇게 쓴다 — 내 비서 자랑하고, 남의 주문서 살펴보는 곳</title>
 <meta name="description" content="피클·뮤즈·GPT, 내 비서 자랑하고 남의 주문서 살펴보는 실전 놀이터. AI 사용기·비서 대결·복붙 주문서 창고.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="나는 AI 이렇게 쓴다">
+<meta property="og:title" content="나는 AI 이렇게 쓴다 — 내 비서 자랑하고, 남의 주문서 살펴보는 곳">
+<meta property="og:description" content="피클·뮤즈·GPT, 내 비서 자랑하고 남의 주문서 살펴보는 실전 놀이터. AI 사용기·비서 대결·복붙 주문서 창고.">
+<meta property="og:url" content="https://viewpointlab.github.io/how-i-use-ai/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="나는 AI 이렇게 쓴다 — 내 비서 자랑하고, 남의 주문서 살펴보는 곳">
+<meta name="twitter:description" content="피클·뮤즈·GPT, 내 비서 자랑하고 남의 주문서 살펴보는 실전 놀이터. AI 사용기·비서 대결·복붙 주문서 창고.">
 <meta name="theme-color" content="#0B1F3A">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -3795,6 +3804,81 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     }
   }
 
+  /* ---------------- 공용 누적 회원 카운터 (Cloudflare Worker + D1) ---------------- */
+  /* 전 세계 공용 값. 가입할 때만 +1, 로그아웃·새로고침·다른 기기에서도 줄지 않는다. */
+  var COUNTER_API = 'https://hiuai-counter.badarogan33.workers.dev/';
+  var COUNTER_BASE = 142;
+  function counterPaint(n){
+    var el = document.getElementById('rollingUserCount');
+    var v = Number(n);
+    if(!el || !isFinite(v) || v <= 0) return;
+    counterAnimSeq++;            /* 진행 중이던 롤링을 멈춘다 */
+    el.textContent = Math.round(v).toLocaleString('ko-KR');
+  }
+  var counterAnimSeq = 0;
+  function counterRollTo(to, dur, fromStart){
+    var el = document.getElementById('rollingUserCount');
+    if(!el) return;
+    var from = fromStart ? 0 : (Number(String(el.textContent).replace(/[^0-9]/g, '')) || 0);
+    to = Math.round(Number(to));
+    if(!isFinite(to) || to <= 0) return;
+    var gen = ++counterAnimSeq;
+    var dur2 = Math.max(200, dur || 600), t0 = null;
+    function step(ts){
+      if(gen !== counterAnimSeq) return;   /* 더 새 애니메이션이 시작되면 중단 */
+      if(!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur2);
+      var ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(from + (to - from) * ease).toLocaleString('ko-KR');
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = to.toLocaleString('ko-KR');
+    }
+    requestAnimationFrame(step);
+  }
+  /* 이 기기에 남은 마지막 공용 값 (오프라인·차단 시 폴백) */
+  function counterCached(){
+    var c = Number(load('liveCount', 0));
+    return (isFinite(c) && c > 0) ? c : 0;
+  }
+  function counterLocalFloor(){
+    var r = load('regHandles', []);
+    return COUNTER_BASE + (Array.isArray(r) ? r.length : 0);
+  }
+  /* 서버의 최신 누적 수를 받아 화면에 반영 */
+  function counterSync(animate){
+    try{
+      fetch(COUNTER_API + '?t=' + Date.now(), {cache: 'no-store', mode: 'cors'})
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if(d && typeof d.count === 'number' && d.count > 0){
+            save('liveCount', d.count);
+            if(animate) counterRollTo(d.count, 700); else counterPaint(d.count);
+          }
+        })
+        .catch(function(){});
+    }catch(e){}
+  }
+  /* 가입 시 서버 누적 수 +1 (같은 handle은 서버가 중복으로 세지 않는다) */
+  function counterJoin(handle, onFail){
+    var failed = function(){ try{ if(onFail) onFail(); }catch(e){} };
+    try{
+      fetch(COUNTER_API, {
+        method: 'POST',
+        mode: 'cors',
+        headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+        body: JSON.stringify({handle: String(handle || '').replace(/^@/, '')})
+      })
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if(d && typeof d.count === 'number' && d.count > 0){
+            save('liveCount', d.count);
+            counterRollTo(d.count, 700);
+          } else { failed(); }
+        })
+        .catch(failed);
+    }catch(e){ failed(); }
+  }
+
   /* ---------------- 로그인 / 내 정보 ---------------- */
   var HANDLE_RE = /^[a-z0-9_]{4,15}$/;
 
@@ -3839,8 +3923,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       save('dailyAccounts', acc2);
       regList.push(h);
       save('regHandles', regList);
-      var cntEl = document.getElementById('rollingUserCount');
-      if(cntEl) cntEl.textContent = (142 + regList.length).toLocaleString('ko-KR');
+      /* 서버 공용 값 +1 (서버에 닿지 않으면 이 기기 값으로만 올린다) */
+      counterJoin(h, function(){ counterPaint(COUNTER_BASE + regList.length); });
     }
     applySpecial(h);
     var code = '';
@@ -4629,23 +4713,19 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if(el) el.textContent = liveViewers;
   }, 7000);
 
-  /* 실시간 회원 롤링 카운트업 (예시 오픈 베타 수치 + 신규 가입 반영) */
+  /* 실시간 회원 롤링 카운트업 — 공용 누적 카운터(서버) 값을 먼저 그리고 최신 값으로 맞춘다 */
   (function(){
     var el = document.getElementById('rollingUserCount');
     if(!el) return;
-    var regInit = load('regHandles', []);
-    var target = 142 + (Array.isArray(regInit) ? regInit.length : 0);
-    var dur = 1400;
-    var t0 = null;
-    function step(ts){
-      if(!t0) t0 = ts;
-      var p = Math.min(1, (ts - t0) / dur);
-      var ease = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.floor(target * ease).toLocaleString('ko-KR');
-      if(p < 1) requestAnimationFrame(step);
-      else el.textContent = target.toLocaleString('ko-KR');
-    }
-    requestAnimationFrame(step);
+    /* 첫 화면: 이 기기에 남은 공용 값(없으면 142 + 이 기기 가입 수)에서 0→롤링 */
+    var target = counterCached() || counterLocalFloor();
+    counterRollTo(target, 1400, true);
+    /* 서버 공용 값 동기화 (실패하면 위 폴백 값 유지) */
+    counterSync(true);
+    /* 탭으로 돌아왔을 때 최신 값으로 갱신 */
+    document.addEventListener('visibilitychange', function(){
+      if(document.visibilityState === 'visible') counterSync(false);
+    });
   })();
 
   var hash = (location.hash || '').replace(/^#\/?/, '');
