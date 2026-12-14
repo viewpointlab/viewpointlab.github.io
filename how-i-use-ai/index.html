@@ -188,6 +188,11 @@ img{max-width:100%;display:block}
 .feed{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .post{display:flex;flex-direction:column;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s,border-color .18s}
 .post:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#DCE4EF}
+.post{cursor:pointer}
+.post:hover h3{color:#0A8062}
+.post h3 .post-open{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;width:100%;text-align:left;font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;overflow-wrap:anywhere}
+.post h3 .post-open:focus-visible{outline:2px solid #0FA37B;outline-offset:3px;border-radius:4px}
+.post:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(15,163,123,.3),var(--shadow)}
 .post.is-new{border-color:#BDE9DA;box-shadow:0 0 0 3px rgba(15,163,123,.12),var(--shadow)}
 @keyframes popIn{from{opacity:0;transform:translateY(-8px) scale(.99)}to{opacity:1;transform:none}}
 .post.is-new{animation:popIn .35s ease-out}
@@ -481,6 +486,63 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 .upload #upText{min-width:0}
 .upload img{width:44px;height:44px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
 .upload input{display:none}
+
+/* ---------- 글 상세 모달 (v0.3) ---------- */
+.modal .pd-d{margin:22px auto 34px;max-height:calc(100dvh - 56px);display:flex;flex-direction:column;overflow:hidden}
+.pd-top{display:flex;align-items:center;gap:8px;padding:11px 14px 11px 18px;border-bottom:1px solid var(--line-2);background:#fff;flex:none}
+.pd-k{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:var(--faint);letter-spacing:.01em}
+.pd-k .ic{width:12px;height:12px;color:var(--gold-deep)}
+.pd-x{margin-left:auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#8C9AAE;flex:none}
+.pd-x:hover{background:var(--line-2);color:var(--ink)}
+.pd-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 22px 22px}
+.pd-best{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#5A3E06;background:linear-gradient(135deg,#FFF8E6,#FBEECB);border:1px solid #E9C979;border-radius:10px;padding:8px 11px;margin-bottom:14px}
+.pd-best .ic{width:13px;height:13px;flex:none}
+.pd-who{display:flex;align-items:center;gap:11px}
+.pd-who .avatar{width:44px;height:44px;border-radius:13px;font-size:15px}
+.pd-who .who{min-width:0;flex:1}
+.pd-who .nick{font-size:14.5px}
+.pd-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;font-size:11.5px;color:var(--faint)}
+.pd-meta .ai-chip{vertical-align:middle;transform:translateY(-1px)}
+.pd-title{font-size:20px;line-height:1.45;font-weight:800;color:var(--ink);letter-spacing:-.035em;margin-top:16px;overflow-wrap:anywhere}
+.pd-text{font-size:13.6px;line-height:1.8;color:#3C4C63;margin-top:10px;white-space:pre-line;overflow-wrap:anywhere}
+.pd-gap{margin-top:14px}
+.pd-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:15px}
+.pd-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line-2)}
+.pd-acts .act{padding:8px 12px;font-size:12.5px}
+.pd-acts .pd-share{margin-left:auto}
+.pd-cmts{margin-top:18px;border-top:1px solid var(--line-2);padding-top:15px}
+.pd-cmts-head{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.pd-cmts-head .ic{width:15px;height:15px;color:#0A8062}
+.pd-cmts-head b{color:#0A8062;font-variant-numeric:tabular-nums}
+.pd-cmts-head span{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--faint)}
+.pd-cmt-list{display:grid;gap:12px;margin-top:13px}
+.pd-cmt{display:flex;gap:9px;align-items:flex-start}
+.pd-cmt .avatar{width:28px;height:28px;border-radius:8px;font-size:11px}
+.pd-cmt .cb{min-width:0;flex:1}
+.pd-cmt .ch{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--faint)}
+.pd-cmt .ch b{font-size:12.3px;font-weight:800;color:var(--ink)}
+.pd-cmt .ct{font-size:12.8px;line-height:1.65;color:#45566D;margin-top:3px;overflow-wrap:anywhere}
+.pd-cmt.mine .ct{color:#123B30}
+.pd-cbadge{font-size:9.5px;font-weight:800;color:#0A8062;background:var(--emerald-soft);border:1px solid #CDEADF;border-radius:5px;padding:0 4px;line-height:1.7}
+.pd-empty{font-size:12.2px;color:var(--faint);padding:12px 0 2px;line-height:1.6}
+.pd-form{display:flex;gap:7px;margin-top:14px}
+.pd-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;background:#FBFCFE;outline:none;transition:.16s;color:var(--ink)}
+.pd-form input::placeholder{color:#A9B5C5}
+.pd-form input:focus{border-color:#A7D9C9;background:#fff;box-shadow:0 0 0 3px rgba(15,163,123,.11)}
+.pd-form .btn{flex:none;white-space:nowrap}
+.pd-formnote{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--faint);margin-top:8px;line-height:1.5}
+.pd-formnote .ic{width:11px;height:11px;flex:none}
+@media (max-width:520px){
+  .modal .pd-d{margin:6px auto 10px;max-height:calc(100dvh - 22px);border-radius:16px}
+  .pd-scroll{padding:15px 16px 20px}
+  .pd-title{font-size:17.5px;margin-top:13px}
+  .pd-text{font-size:13.2px}
+  .pd-who .avatar{width:40px;height:40px;border-radius:12px}
+  .pd-acts .act{flex:1;justify-content:center}
+  .pd-acts .pd-share{margin-left:0}
+  .pd-form{flex-wrap:wrap}
+  .pd-form .btn{width:100%;justify-content:center}
+}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);background:#0B1F3A;color:#fff;border-radius:12px;padding:11px 16px;font-size:12.8px;font-weight:700;box-shadow:0 20px 40px -20px rgba(6,16,30,.8);display:flex;align-items:center;gap:8px;opacity:0;pointer-events:none;transition:.26s;z-index:200;max-width:calc(100% - 32px)}
@@ -1390,6 +1452,18 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   </div>
 </footer>
 
+<!-- ============ 글 상세 모달 ============ -->
+<div class="modal" id="modal-post" role="dialog" aria-modal="true" aria-labelledby="pdTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="dialog wide pd-d">
+    <div class="pd-top">
+      <span class="pd-k"><svg class="ic"><use href="#i-trophy"/></svg><span id="pdKicker">자랑방 · 상세보기</span></span>
+      <button class="d-x pd-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="pd-scroll" id="pdBody"></div>
+  </div>
+</div>
+
 <!-- ============ 로그인 모달 ============ -->
 <div class="modal" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div class="modal-bg" data-close></div>
@@ -1724,6 +1798,64 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   var BEST = {id:'p1', nick:'@alex_k', tier:'AI 실장', title:'상세페이지 헤드카피 10개, 3분 만에 뽑았습니다',
               likes:89, follows:41, cmts:12, bonus:300};
 
+  /* ---------------- 데이터: 글별 샘플 댓글 ---------------- */
+  var SAMPLE_CMTS = {
+    p1: [
+      {nick:'@brand_mia', tier:'AI 주임', av:4, time:'6분 전', text:'3분이라니… 저는 하루 종일 씨름했는데요 ㅋㅋ “미사여구 금지” 한 줄이 이렇게 다르네요.'},
+      {nick:'@copy_kim', tier:'AI 과장', av:2, time:'9분 전', text:'추천 3개 중 두 번째 문구 그대로 상단에 올렸습니다. 클릭률이 눈에 보이게 올랐어요.'},
+      {nick:'@eunsol_park', tier:'AI 인턴', av:6, time:'7분 전', text:'제품 장점 다섯 줄은 어떤 형식으로 넣으셨는지 궁금해요. 표로 정리해서 넣으셨나요?'}
+    ],
+    r1: [
+      {nick:'@family_first', tier:'AI 과장', av:1, time:'18분 전', text:'주말에 부모님 모시고 다녀왔어요. 주차 1시간 무료 맞고 한옥 좌석이라 어머니가 좋아하셨습니다.'},
+      {nick:'@trip_hyun', tier:'AI 주임', av:5, time:'21분 전', text:'10시 오픈 직후 대기 없다는 팁 덕에 바로 들어갔어요. 감사합니다!'},
+      {nick:'@soo_yeon', tier:'AI 인턴', av:3, time:'16분 전', text:'일행이 다 모여야 입장하는 건 몰랐네요 ㅠㅠ 조금 기다렸습니다.'}
+    ],
+    p2: [
+      {nick:'@sales_choi', tier:'AI 실장', av:1, time:'32분 전', text:'“이모티콘 없이”가 핵심이네요. 저는 이모티콘 넣었다가 고객이 부담스러워해서 뺐습니다.'},
+      {nick:'@reply_lee', tier:'AI 주임', av:4, time:'28분 전', text:'재계약 안내 문구에 써 봤는데 회신이 진짜 빨라졌어요. 감사합니다.'},
+      {nick:'@marketing_jo', tier:'AI 과장', av:2, time:'24분 전', text:'바꾸기 전 안내문 예시도 하나 보여 주실 수 있나요? 비교해 보고 싶습니다.'}
+    ],
+    p3: [
+      {nick:'@team_lead_park', tier:'AI 실장', av:1, time:'52분 전', text:'형용사 금지… 이거 하나로 보고서가 확실히 깔끔해지네요.'},
+      {nick:'@office_min', tier:'AI 주임', av:5, time:'47분 전', text:'팀원들한테 같은 주문서 돌렸다는 부분이 제일 현실적입니다 ㅋㅋ'},
+      {nick:'@data_hyun', tier:'AI 인턴', av:3, time:'41분 전', text:'숫자만 던지면 된다니, 표는 어떤 형식으로 넘기시나요?'}
+    ],
+    r2: [
+      {nick:'@dinner_kim', tier:'AI 과장', av:2, time:'1시간 전', text:'6명이라 층이 나뉘어 앉았는데 회식하기엔 오히려 편했습니다.'},
+      {nick:'@seoul_eats', tier:'AI 주임', av:6, time:'1시간 전', text:'예약을 안 받아서 시간 약속이 편하다는 관점이 신선하네요.'},
+      {nick:'@jae_ho', tier:'AI 인턴', av:1, time:'58분 전', text:'주차가 없다는 건 미리 알고 가야겠네요 ㅎㅎ'}
+    ],
+    r3: [
+      {nick:'@brunch_lee', tier:'AI 주임', av:4, time:'2시간 전', text:'금요일 오후 4시에 갔는데 15분 만에 들어갔습니다. 팁 감사해요.'},
+      {nick:'@date_min', tier:'AI 과장', av:3, time:'2시간 전', text:'평일엔 앱으로 원격 줄서기가 된다는 것도 처음 알았어요.'},
+      {nick:'@yoon_a', tier:'AI 인턴', av:5, time:'1시간 전', text:'감자치즈 베이글 강추합니다. 웨이팅 있어도 먹을 만해요.'}
+    ],
+    r4: [
+      {nick:'@solo_diner', tier:'AI 주임', av:1, time:'3시간 전', text:'혼밥 눈치 없다는 말 정확해요. 12시만 피하면 바로 앉습니다.'},
+      {nick:'@noodle_park', tier:'AI 과장', av:6, time:'3시간 전', text:'을밀대 좋아하는데 회전이 빨랐다는 건 몰랐네요. 다음엔 점심에 가 봐야겠습니다.'}
+    ],
+    p4: [
+      {nick:'@blog_ha', tier:'AI 주임', av:4, time:'2시간 전', text:'실제 사용감 중심으로 쓰면 체류 시간이 늘어난다는 게 신기하네요.'},
+      {nick:'@seller_kim', tier:'AI 과장', av:2, time:'2시간 전', text:'광고 문구를 마지막 한 줄만 넣는 것, 저도 그대로 따라해 보겠습니다.'}
+    ],
+    p5: [
+      {nick:'@shorts_do', tier:'AI 과장', av:3, time:'3시간 전', text:'0~3초 훅, 숫자 1개, 반전 1개. 형식 고정이 결국 답이네요.'},
+      {nick:'@creator_yun', tier:'AI 주임', av:5, time:'3시간 전', text:'10편에 40분이면 진짜 빠른데요. 주제는 어디서 모으시나요?'}
+    ],
+    p6: [
+      {nick:'@auto_jang', tier:'AI 실장', av:1, time:'어제', text:'예약 실행 하나로 매일 20분이면 큰 차이입니다. 저도 세팅해 봤어요.'},
+      {nick:'@morning_choi', tier:'AI 인턴', av:6, time:'어제', text:'광고성 기사 빼는 조건, 이건 꼭 넣어야겠네요.'}
+    ],
+    p7: [
+      {nick:'@law_kim', tier:'AI 실장', av:2, time:'어제', text:'전문가를 대체하진 못하지만 1차 필터로는 충분히 유용합니다. 저도 실무에서 씁니다.'},
+      {nick:'@realty_park', tier:'AI 과장', av:4, time:'어제', text:'“나에게 불리한 조항만”이라는 조건이 핵심이네요. 그냥 요약해 달라고 하면 다 좋게만 써 줍니다.'}
+    ],
+    p8: [
+      {nick:'@teacher_lee', tier:'AI 주임', av:3, time:'2일 전', text:'상황별 첫 문장까지 만들어 준다니, 신규 선생님 교육 자료로 딱이네요.'},
+      {nick:'@edu_choi', tier:'AI 과장', av:5, time:'2일 전', text:'항의·문의·재등록 세 갈래로 나누는 게 포인트인 것 같습니다.'}
+    ]
+  };
+
   var RANK = [
     {nick:'@alex_k', desc:'상세페이지 카피 10개', val:130},
     {nick:'@sunny_lee', desc:'서촌 한옥 삼계탕', val:92},
@@ -1920,7 +2052,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
           (p.mine ? '<span class="tier mine">내 글</span>' : '<span class="tier">' + esc(p.tier || 'AI 인턴') + '</span>') + streak +
         '</div><div class="meta">' + esc(p.time) + ' · ' + aiChip(p.ai) + '</div></div>' +
       '</div>' +
-      '<h3>' + esc(p.title) + '</h3>' +
+      '<h3><button type="button" class="post-open" data-open-post="' + p.id + '" aria-label="' + esc(p.title) + ' — 상세보기">' + esc(p.title) + '</button></h3>' +
       '<p class="body">' + esc(p.body) + '</p>' +
       shotHTML(p.shot, p.img, p.place) +
       secretHTML(p.secret) +
@@ -1930,7 +2062,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
           '<svg class="ic"><use href="#i-thumb"/></svg><span class="n">' + num(likeN) + '</span></button>' +
         '<button class="act follow ' + (followed ? 'on' : '') + '" data-act="follow" data-id="' + p.id + '">' +
           '<svg class="ic"><use href="#i-repeat"/></svg>따라하기 <span class="n">' + num(followN) + '</span></button>' +
-        '<span class="foot-right"><svg class="ic" style="width:13px;height:13px;vertical-align:-2px;margin-right:2px"><use href="#i-chat"/></svg>' + (p.cmts||0) + '</span>' +
+        '<span class="foot-right"><svg class="ic" style="width:13px;height:13px;vertical-align:-2px;margin-right:2px"><use href="#i-chat"/></svg>' + cmtTotal(p) + '</span>' +
       '</div></article>';
   }
 
@@ -2390,8 +2522,12 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       if(state.ledger.length > 24) state.ledger.length = 24;
       save('ledger', state.ledger);
     }
+    var reopen = null;
+    var pdModal = document.getElementById('modal-post');
+    if(pdModal && pdModal.classList.contains('open')) reopen = openPostId;
     closeModals();
     renderAll();
+    if(reopen) openPost(reopen);
     var tierNow = tierOf(state.points).name;
     var msg = '@' + h + ' 님 환영합니다 · 잠긴 주문서와 꿀팁이 열렸어요';
     if(bonus && tierNow !== beforeTier) msg = '@' + h + ' 님 환영합니다 · 추천인 +100P, ' + tierNow + '으로 승급!';
@@ -2480,11 +2616,25 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     }
   }
   function closeModals(){
-    Array.prototype.forEach.call(document.querySelectorAll('.modal.open'), function(m){ m.classList.remove('open'); });
+    var open = Array.prototype.slice.call(document.querySelectorAll('.modal.open'));
+    if(open.length > 1){
+      open[open.length - 1].classList.remove('open');
+      return;
+    }
+    open.forEach(function(m){ m.classList.remove('open'); });
     document.body.style.overflow = '';
   }
 
   /* ---------------- 좋아요 / 따라하기 ---------------- */
+  function syncAct(kind, id, on, count){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-act="' + kind + '"][data-id="' + id + '"]'), function(b){
+      b.classList.toggle('on', on);
+      if(kind === 'like') b.setAttribute('aria-pressed', String(on));
+      var n = b.querySelector('.n');
+      if(n) n.textContent = num(count);
+    });
+  }
+
   function toggleAct(btn, kind){
     var id = btn.getAttribute('data-id');
     if(kind === 'like'){
@@ -2493,9 +2643,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       save('likes', state.likes);
       var base = 0;
       allPosts().forEach(function(p){ if(p.id === id) base = p.likes; });
-      btn.classList.toggle('on', liked);
-      btn.setAttribute('aria-pressed', liked);
-      btn.querySelector('.n').textContent = num(base + (liked ? 1 : 0));
+      syncAct('like', id, liked, base + (liked ? 1 : 0));
       btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump');
       toast(liked ? '좋아요를 눌렀어요' : '좋아요를 취소했어요');
     } else {
@@ -2504,8 +2652,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       save('follows', state.follows);
       var b2 = 0;
       allPosts().forEach(function(p){ if(p.id === id) b2 = p.follows; });
-      btn.classList.toggle('on', on);
-      btn.querySelector('.n').textContent = num(b2 + (on ? 1 : 0));
+      syncAct('follow', id, on, b2 + (on ? 1 : 0));
       toast(on ? '이 주문서를 내 창고에 담았어요' : '따라하기를 취소했어요');
     }
   }
@@ -2581,19 +2728,139 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     award(5, '주문서 복사');
   }
 
+  /* ---------------- 글 상세보기 모달 ---------------- */
+  var openPostId = null;
+
+  function pdNick(n){
+    n = String(n || '');
+    return n.charAt(0) === '@' ? n : '@' + n;
+  }
+  function cmtTotal(p){
+    return (p.cmts || 0) + ((state.comments[p.id] || []).length);
+  }
+  function pdTimeAgo(at){
+    if(!at) return '방금 전';
+    var m = Math.floor(Math.max(0, Date.now() - at) / 60000);
+    if(m < 1) return '방금 전';
+    if(m < 60) return m + '분 전';
+    var h = Math.floor(m / 60);
+    if(h < 24) return h + '시간 전';
+    return new Date(at).toLocaleDateString('ko-KR');
+  }
+  function myCommentHTML(c){
+    return {nick: pdNick(c.nick), text: c.text, mine: true, av: 2, time: c.at ? pdTimeAgo(c.at) : '방금 전'};
+  }
+  function pdCommentHTML(c){
+    return '<div class="pd-cmt' + (c.mine ? ' mine' : '') + '">' +
+      '<span class="avatar av-' + (c.av || 1) + '">' + esc(initials(c.nick)) + '</span>' +
+      '<div class="cb"><div class="ch"><b>' + esc(pdNick(c.nick)) + '</b>' +
+        (c.mine ? '<span class="pd-cbadge">내 댓글</span>' : (c.tier ? '<span class="tier">' + esc(c.tier) + '</span>' : '')) +
+        '<span>' + esc(c.time || '방금 전') + '</span></div>' +
+      '<div class="ct">' + esc(c.text) + '</div></div></div>';
+  }
+  function postComments(p){
+    var mine = (state.comments[p.id] || []).map(myCommentHTML);
+    return mine.reverse().concat(SAMPLE_CMTS[p.id] || []);
+  }
+
+  function postDetailHTML(p){
+    var liked = !!state.likes[p.id], followed = !!state.follows[p.id];
+    var likeN = (p.likes || 0) + (liked ? 1 : 0);
+    var followN = (p.follows || 0) + (followed ? 1 : 0);
+    var list = postComments(p);
+    var total = cmtTotal(p);
+    var tags = (p.tags || []).map(tagHTML).join('');
+    var streak = p.streak ? '<span class="streak"><svg class="ic"><use href="#i-fire"/></svg>' + p.streak + '일</span>' : '';
+    return '' +
+      (p.id === BEST.id ? '<div class="pd-best"><svg class="ic"><use href="#i-trophy"/></svg>금주의 BEST 선정글 · 보너스 +' + BEST.bonus + 'P</div>' : '') +
+      '<div class="pd-who">' +
+        '<div class="avatar av-' + (p.av || 1) + '">' + esc(initials(p.nick)) + '</div>' +
+        '<div class="who"><div class="who-top"><span class="nick">' + esc(pdNick(p.nick)) + '</span>' +
+          (p.mine ? '<span class="tier mine">내 글</span>' : '<span class="tier">' + esc(p.tier || 'AI 인턴') + '</span>') + streak +
+        '</div><div class="pd-meta">' + esc(p.time) + ' · ' + aiChip(p.ai) + '</div></div>' +
+      '</div>' +
+      '<h2 class="pd-title" id="pdTitle">' + esc(p.title) + '</h2>' +
+      '<div class="pd-text">' + esc(p.body) + '</div>' +
+      '<div class="pd-gap">' + shotHTML(p.shot, p.img, p.place) + '</div>' +
+      (p.secret ? '<div class="pd-gap">' + secretHTML(p.secret) + '</div>' : '') +
+      (tags ? '<div class="pd-tags">' + tags + '</div>' : '') +
+      '<div class="pd-acts">' +
+        '<button class="act ' + (liked ? 'on' : '') + '" data-act="like" data-id="' + p.id + '" aria-pressed="' + liked + '">' +
+          '<svg class="ic"><use href="#i-thumb"/></svg>좋아요 <span class="n">' + num(likeN) + '</span></button>' +
+        '<button class="act follow ' + (followed ? 'on' : '') + '" data-act="follow" data-id="' + p.id + '">' +
+          '<svg class="ic"><use href="#i-repeat"/></svg>따라하기 <span class="n">' + num(followN) + '</span></button>' +
+        '<button class="act pd-share" data-share="' + p.id + '"><svg class="ic"><use href="#i-copy"/></svg>공유하기</button>' +
+      '</div>' +
+      '<div class="pd-cmts">' +
+        '<div class="pd-cmts-head"><svg class="ic"><use href="#i-chat"/></svg>댓글 <b data-cmts="' + p.id + '">' + num(total) + '</b>' +
+          '<span data-cmtsn="' + p.id + '">최근 ' + list.length + '개</span></div>' +
+        '<div class="pd-cmt-list" id="pdCmtList">' +
+          (list.length ? list.map(pdCommentHTML).join('') : '<div class="pd-empty">아직 댓글이 없어요. 첫 번째 댓글을 남겨 보세요.</div>') +
+        '</div>' +
+        '<form class="pd-form" data-pcmt="' + p.id + '">' +
+          '<input type="text" maxlength="120" autocomplete="off" aria-label="댓글" placeholder="' +
+            (isMember() ? '댓글을 남겨 주세요 (최대 120자)' : '로그인하고 댓글 남기면 +10P') + '">' +
+          '<button class="btn btn-primary btn-sm" type="submit">댓글 등록 (+10P)</button>' +
+        '</form>' +
+        '<div class="pd-formnote"><svg class="ic"><use href="#i-info"/></svg>정중한 댓글은 글 쓴 사람에게 힘이 됩니다. 광고·비방은 삭제됩니다.</div>' +
+      '</div>';
+  }
+
+  function openPost(id){
+    var p = null;
+    allPosts().forEach(function(x){ if(x.id === id) p = x; });
+    if(!p) return;
+    var host = document.getElementById('pdBody');
+    if(!host) return;
+    openPostId = id;
+    host.innerHTML = postDetailHTML(p);
+    host.scrollTop = 0;
+    var kicker = document.getElementById('pdKicker');
+    if(kicker) kicker.textContent = (p.id === BEST.id ? '금주의 BEST · 상세보기' : '자랑방 · 상세보기');
+    openModal('modal-post');
+  }
+
+  /* ---------------- 글 상세: 공유 · 댓글 등록 ---------------- */
+  function sharePost(id){
+    copyText('https://viewpointlab.github.io/how-i-use-ai/#post/' + id);
+    toast('글 링크를 복사했어요 · 붙여넣기로 공유하세요');
+  }
+
+  function refreshCmtCounts(id){
+    var p = null;
+    allPosts().forEach(function(x){ if(x.id === id) p = x; });
+    if(!p) return;
+    var total = cmtTotal(p), shown = postComments(p).length;
+    Array.prototype.forEach.call(document.querySelectorAll('b[data-cmts="' + id + '"]'), function(el){ el.textContent = num(total); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cmtsn="' + id + '"]'), function(el){ el.textContent = '최근 ' + shown + '개'; });
+    var card = document.querySelector('.post[data-id="' + id + '"] .foot-right');
+    if(card) card.innerHTML = '<svg class="ic" style="width:13px;height:13px;vertical-align:-2px;margin-right:2px"><use href="#i-chat"/></svg>' + total;
+  }
+
+  function submitPostComment(form){
+    var pid = form.getAttribute('data-pcmt');
+    var input = form.querySelector('input');
+    var txt = (input.value || '').trim();
+    if(!isMember()){ needLogin('댓글은 로그인 후 남길 수 있어요 · 등록하면 +10P'); return; }
+    if(txt.length < 2){ input.focus(); toast('댓글을 한 글자 더 적어 주세요'); return; }
+    if(txt.length > 120) txt = txt.slice(0, 120);
+    if(!state.comments[pid]) state.comments[pid] = [];
+    state.comments[pid].push({nick: state.me.handle, text: txt, mine: true, at: Date.now()});
+    save('comments', state.comments);
+    input.value = '';
+    var list = document.getElementById('pdCmtList');
+    if(list){
+      var empty = list.querySelector('.pd-empty');
+      if(empty) empty.remove();
+      list.insertAdjacentHTML('afterbegin', pdCommentHTML({nick: state.me.handle, text: txt, mine: true, av: 2, time: '방금 전'}));
+    }
+    refreshCmtCounts(pid);
+    award(10, '댓글 작성');
+  }
+
   /* ---------------- BEST 카드 → 글 보기 ---------------- */
   function gotBest(){
-    setTab('feed', {silent:true});
-    state.filter = 'all';
-    state.sort = 'new';
-    renderFeed();
-    var chips = document.querySelectorAll('#filters .chip');
-    Array.prototype.forEach.call(chips, function(c){ c.classList.toggle('on', c.getAttribute('data-filter') === 'all'); });
-    var card = document.querySelector('.post[data-id="' + BEST.id + '"]');
-    if(card){
-      card.classList.add('is-new');
-      card.scrollIntoView({behavior: 'smooth', block: 'center'});
-    }
+    openPost(BEST.id);
   }
 
   /* ---------------- 이벤트 ---------------- */
@@ -2656,6 +2923,10 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       return;
     }
     if((t = e.target.closest('[data-copy]'))){ e.preventDefault(); copyPrompt(t); return; }
+
+    if((t = e.target.closest('[data-share]'))){ e.preventDefault(); sharePost(t.getAttribute('data-share')); return; }
+    if((t = e.target.closest('[data-open-post]'))){ e.preventDefault(); openPost(t.getAttribute('data-open-post')); return; }
+    if((t = e.target.closest('.post[data-id]'))){ openPost(t.getAttribute('data-id')); return; }
 
     if((t = e.target.closest('[data-filter]'))){
       e.preventDefault();
@@ -2727,6 +2998,8 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   }
 
   document.addEventListener('submit', function(e){
+    var pform = e.target.closest('[data-pcmt]');
+    if(pform){ e.preventDefault(); submitPostComment(pform); return; }
     var form = e.target.closest('[data-cmt]');
     if(!form) return;
     e.preventDefault();
