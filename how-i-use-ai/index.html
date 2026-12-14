@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>나는 AI 이렇게 쓴다 — 내 비서 자랑하고, 남의 주문서 훔쳐보는 곳</title>
-<meta name="description" content="피클·뮤즈·GPT, 내 비서 자랑하고 남의 주문서 훔쳐보는 실전 놀이터. AI 사용기·비서 대결·복붙 주문서 창고.">
+<title>나는 AI 이렇게 쓴다 — 내 비서 자랑하고, 남의 주문서 살펴보는 곳</title>
+<meta name="description" content="피클·뮤즈·GPT, 내 비서 자랑하고 남의 주문서 살펴보는 실전 놀이터. AI 사용기·비서 대결·복붙 주문서 창고.">
 <meta name="theme-color" content="#0B1F3A">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -1119,6 +1119,56 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 .strip-mini{display:none}
 @media (max-width:760px){.strip-full{display:none}.strip-mini{display:inline}}
 
+/* --- 방어: 불펌 방지(본문 선택·복사 잠금) · 신고 · 확정 대기 배지 --- */
+.post h3, .post .body, .post .p-body, .post .tags, .post .streak,
+.pd-title, .pd-text, .pd-body, .pd-tags,
+.rs, .rs-v, .rs-k,
+.battle-title, .sc-list, .sc-list li, .sc-nick,
+.best-card h3, .cmt, .pd-cmt .ct{
+  -webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;
+  -webkit-touch-callout:none;-webkit-user-drag:none;
+}
+input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .prompt .pl{
+  -webkit-user-select:text;-moz-user-select:text;user-select:text;-webkit-touch-callout:default;
+}
+.act.rep{color:#B03A1E}
+.act.rep.on{color:#fff;background:#C2410C;border-color:#C2410C}
+.post.blind{padding:0;border-style:dashed;background:#FBFCFE;cursor:default}
+.post.blind:hover{transform:none;box-shadow:var(--shadow-sm);border-color:#E3E9F2}
+.post.blind:hover h3{color:inherit}
+.blind-in{display:flex;flex-direction:column;align-items:center;gap:5px;padding:26px 16px;text-align:center}
+.blind-in b{font-size:13.5px;color:#3F4F66;letter-spacing:-.02em}
+.blind-in span{font-size:11.5px;color:var(--faint);line-height:1.5}
+.blind-in .btn{margin-top:6px}
+.pw-pend,.mp-pend{display:flex;align-items:center;gap:5px;margin-top:8px;padding:7px 9px;border-radius:9px;background:#FFF8E8;border:1px solid #EFD9A4;color:#8A6100;font-size:11px;font-weight:800;letter-spacing:-.01em}
+.mp-pend{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#FFE6AE;margin-top:10px}
+.pw-pend small,.mp-pend small{font-weight:600;color:#A98A45}
+.mp-pend small{color:#E6CFA0}
+.guard-note{display:flex;gap:6px;align-items:flex-start;font-size:11px;color:#7A8899;line-height:1.55;margin-top:2px}
+.guard-note b{color:#0A8062;font-weight:800}
+
+/* --- 이용 규칙 강조 배지 · 1줄 공지 바 · 제출 전 경고 --- */
+.btn-rules{background:linear-gradient(135deg,#1D3B63,#2A4A74);color:#FFE3A8;border:1px solid #3D5D88;font-weight:900;letter-spacing:-.02em;padding:0 10px;font-size:12.5px;box-shadow:0 2px 8px rgba(29,59,99,.18)}
+.btn-rules:hover{background:linear-gradient(135deg,#254A7A,#33588B);color:#FFF3D6;border-color:#54749E;transform:translateY(-1px)}
+.btn-rules:focus-visible{outline:2px solid #FFC83D;outline-offset:2px}
+.notice-bar{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 12px;padding:9px 12px;border-radius:11px;background:linear-gradient(135deg,#FFF6E4 0%,#FFF0D6 100%);border:1px solid #EFD5A2;color:#6B4A0B;text-align:left;font-size:12.2px;letter-spacing:-.01em;line-height:1.45;transition:border-color .16s,box-shadow .16s}
+.notice-bar:hover{border-color:#E3BE78;box-shadow:0 2px 10px rgba(180,132,42,.14)}
+.nb-pin{font-size:12px;line-height:1;flex:none}
+.nb-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:#6B4A0B}
+.nb-txt b{color:#B03A1E;font-weight:900}
+.nb-txt b:first-child{color:#8A6100}
+.nb-go{flex:none;font-size:11.5px;font-weight:900;color:#0A8062;white-space:nowrap}
+.warn-line{font-size:11px;font-weight:800;color:#B45309;background:#FFF7E8;border:1px solid #F3DDB2;border-radius:9px;padding:7px 10px;margin-top:10px;line-height:1.5;letter-spacing:-.01em}
+@media (max-width:1520px){
+  .tab{padding:8px 9px}
+}
+@media (max-width:760px){
+  .btn-rules{padding:7px 8px;font-size:11px;gap:2px}
+  .btn-rules .rl-lbl{display:inline}
+  .notice-bar{padding:8px 10px;font-size:11.4px;gap:6px}
+  .nb-go{font-size:10.5px}
+}
+
 </style>
 </head>
 <body>
@@ -1205,6 +1255,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     </nav>
 
     <div class="actions">
+      <button class="btn btn-rules" id="btnRules" data-open="rules" aria-haspopup="dialog" aria-controls="modal-rules" aria-label="커뮤니티 이용 규칙 보기"><span aria-hidden="true">📌</span><span class="rl-lbl">이용 규칙</span></button>
       <button class="btn btn-primary" id="btnWrite" aria-label="글 올리기"><svg class="ic"><use href="#i-plus"/></svg><span class="bw-t">글 올리기</span></button>
       <button class="pt-pill" id="ptPill" aria-label="내 포인트"><span class="pt-i">P</span><b>0P</b><span class="pt-t bronze">브론즈 III</span></button>
       <button class="btn btn-outline" id="btnLogin">로그인/가입</button>
@@ -1216,6 +1267,12 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   <div class="wrap layout">
     <div class="content">
 
+      <button type="button" class="notice-bar" data-open="rules" aria-haspopup="dialog" aria-controls="modal-rules">
+        <span class="nb-pin" aria-hidden="true">📌</span>
+        <span class="nb-txt"><b>[필독]</b> 외부 홍보·제휴 링크·도배·불펌 적발 시 <b>포인트 회수 및 영구 정지</b></span>
+        <span class="nb-go">규칙 보기 →</span>
+      </button>
+
       <!-- ============ 1. 자랑방 ============ -->
       <section id="panel-feed" role="tabpanel" aria-labelledby="tab-feed">
         <div class="hero">
@@ -1223,7 +1280,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
             <div>
               <span class="eyebrow"><svg class="ic"><use href="#i-spark"/></svg>AI 비서 사용기 커뮤니티</span>
               <h1>내 비서는,<br><em>이렇게</em> 일한다.</h1>
-              <p class="hero-sub">피클·뮤즈·GPT, 잘 부리는 사람의 <b>사용기</b>를 훔쳐보고 내 <b>주문서</b>는 자랑하세요. 가입 1초, 서버비 0원.</p>
+              <p class="hero-sub">피클·뮤즈·GPT, 잘 부리는 사람의 <b>사용기</b>를 살펴보고 내 <b>주문서</b>는 자랑하세요. 가입 1초, 서버비 0원.</p>
               <div class="hero-cta">
                 <button class="btn btn-gold" data-open="write"><svg class="ic"><use href="#i-plus"/></svg>내 비서 자랑하기</button>
                 <button class="btn btn-ghost-dark" data-tab="prompts"><svg class="ic"><use href="#i-clip"/></svg>주문서 구경하기</button>
@@ -1523,6 +1580,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
             <button type="button" data-rcat="기타">기타</button>
           </div>
           <textarea class="inp" id="reqText" maxlength="160" placeholder="예: 미용실 노쇼 방지 리마인드 카톡 자동 문구 만들어 주세요"></textarea>
+          <div class="warn-line">※ 홍보 링크·도배·허위 캡처 등록 시 자동 차단됩니다</div>
           <div class="rc-foot">
             <span class="rc-reward">요청 1건 +50P · 공감 1회 +10P</span>
             <button class="btn btn-emerald btn-sm" id="reqSubmit">요청 올리기</button>
@@ -1730,7 +1788,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   <div class="wrap footer-in">
     <div>
       <div class="f-brand"><span class="brand-mark"><span>AI</span></span><b>나는 AI 이렇게 쓴다</b></div>
-      <p>피클·뮤즈·GPT, 내 비서 자랑하고 남의 주문서 훔쳐보는 실전 놀이터.<br>
+      <p>피클·뮤즈·GPT, 내 비서 자랑하고 남의 주문서 살펴보는 실전 놀이터.<br>
       이 화면은 시제품(MVP)입니다. 실제 서비스에서는 Firebase / Supabase 무료 플랜으로 구글·카카오·이메일 로그인을 붙이고, 서버비 0원으로 운영하는 구조를 목표로 합니다.</p>
       <div class="f-copy">© 2026 나는 AI 이렇게 쓴다 · 만든 곳 · 뷰포인트랩</div>
     </div>
@@ -1844,6 +1902,8 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
         <div class="hint">캡처가 있으면 피드에서 눈에 훨씬 잘 띕니다.</div>
       </div>
       <div class="demo-note"><svg class="ic"><use href="#i-info"/></svg>시제품이라 글이 이 브라우저에만 저장됩니다. 새로고침해도 남아 있어요.</div>
+      <div class="warn-line">※ 홍보 링크·도배·허위 캡처 등록 시 자동 차단됩니다</div>
+      <div class="guard-note"><b>등록 기준</b> 본문 20자 이상, 같은 글 30초 간격, 하루 글쓰기 포인트 10회까지. 외부 홍보 링크·연락처·금지 표현이 들어가면 등록되지 않습니다.</div>
     </div>
     <div class="d-foot">
       <button class="btn btn-outline" data-close>취소</button>
@@ -1966,11 +2026,12 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
             </div>
           </div>
         </div>
-        <div class="rk-note"><span class="tier special">총괄 디렉터</span><b>@viewpointlab</b> · <span class="tier special">👑 수석 파트너</span><b>@badarogan</b> — 특별 직위는 포인트와 별도로 운영합니다.</div>
+        <div class="rk-note"><span class="tier special">총괄 디렉터</span><b>@viewpointlab</b> — 특별 직위는 포인트와 별도로 운영합니다. 계정마다 포인트·출석·보유 아이템은 따로 저장됩니다.</div>
       </div>
     </div>
     <div class="d-foot">
-      <button class="btn btn-primary" data-close>확인했습니다</button>
+      <button class="btn btn-outline" data-close>나중에 볼게요</button>
+      <button class="btn btn-primary" data-rules-ack>이용 규칙 확인하고 시작하기</button>
     </div>
   </div>
 </div>
@@ -1999,6 +2060,11 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
         <label for="vText">한 줄 설명<span class="req">*</span></label>
         <textarea class="inp" id="vText" maxlength="120" placeholder="예: 오픈카톡 사장님방에 공유했어요 / 상세페이지 카피 30분이 4분으로 줄었습니다"></textarea>
       </div>
+      <div class="field" id="vUrlField" hidden>
+        <label for="vUrl">공유한 링크 (URL)<span class="req">*</span></label>
+        <input class="inp" id="vUrl" type="url" inputmode="url" maxlength="300" placeholder="https://www.threads.net/@... / https://blog.naver.com/..." autocomplete="off" autocapitalize="none" spellcheck="false">
+        <div class="hint">스레드·인스타·네이버블로그·카페·유튜브·티스토리·밴드·페이스북·X 링크만 인정합니다. 같은 링크는 1회만 인증됩니다.</div>
+      </div>
       <div class="field">
         <label>인증 캡처 (선택)</label>
         <label class="upload" for="vFile" id="vUpBox">
@@ -2007,7 +2073,9 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
           <input type="file" id="vFile" accept="image/*">
         </label>
       </div>
-      <div class="demo-note"><svg class="ic"><use href="#i-info"/></svg>시제품이라 이미지는 이 브라우저에만 저장되고, 올리는 즉시 포인트가 적립됩니다.</div>
+      <div class="demo-note"><svg class="ic"><use href="#i-info"/></svg>시제품이라 이미지는 이 브라우저에만 저장됩니다. 인증 포인트는 24시간 뒤 확정되어 바로 쓸 수 있습니다.</div>
+      <div class="warn-line">※ 홍보 링크·도배·허위 캡처 등록 시 자동 차단됩니다</div>
+      <div class="guard-note"><b>적립 기준</b> 소문내기 인증은 하루 10회(최대 5,000P)까지, 칼퇴·성과·영수증 인증은 각 1회까지입니다. 인증 포인트는 24시간 뒤 확정됩니다. 같은 글·링크의 반복 인증은 인정되지 않습니다.</div>
     </div>
     <div class="d-foot">
       <button class="btn btn-outline" data-close>취소</button>
@@ -2028,7 +2096,21 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 
   var LS = 'hiuai.v2.';
   function load(k, d){ try{ var v = localStorage.getItem(LS+k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } }
-  function save(k, v){ try{ localStorage.setItem(LS+k, JSON.stringify(v)); }catch(e){} }
+  /* 계정별로 분리 저장해야 하는 상태 키 (아이디가 바뀌어도 따라오면 안 되는 값) */
+  var ACCT_KEYS = {points:1, ledger:1, att:1, pendingPts:1, dailyPts:1, awardedKeys:1, redeems:1, skins:1, equipped:1};
+  function save(k, v){
+    try{ localStorage.setItem(LS+k, JSON.stringify(v)); }catch(e){}
+    try{
+      if(ACCT_KEYS[k] && state && state.me && state.me.handle){
+        if(!state.accounts || typeof state.accounts !== 'object' || Array.isArray(state.accounts)) state.accounts = {};
+        var hk = String(state.me.handle).replace(/^@/, '').toLowerCase();
+        var rec = state.accounts[hk] || (state.accounts[hk] = newAccount(hk));
+        rec[k] = v;
+        rec.updatedAt = Date.now();
+        localStorage.setItem(LS+'accounts', JSON.stringify(state.accounts));
+      }
+    }catch(e){}
+  }
   function esc(s){
     return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
@@ -2067,8 +2149,97 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     myReqs: load('myReqs', []),
     myVerify: load('myVerify', []),
     vLikes: load('vLikes', {}),
-    refUsed: load('refUsed', null)
+    refUsed: load('refUsed', null),
+    refBonusClaimed: load('refBonusClaimed', false),
+    dailyPts: load('dailyPts', null),
+    dailyAccounts: load('dailyAccounts', null),
+    awardedKeys: load('awardedKeys', {}),
+    usedVerifyUrls: load('usedVerifyUrls', []),
+    reportedPosts: load('reportedPosts', {}),
+    reports: load('reports', {}),
+    unblind: load('unblind', {}),
+    lastSubmitAt: load('lastSubmitAt', {}),
+    recent: load('recent', {}),
+    pendingPts: load('pendingPts', []),
+    rulesAck: load('rulesAck', false),
+    accounts: load('accounts', {}),
+    refCode: ''
   };
+
+  /* ---------------- 계정별 상태 분리 ---------------- */
+  function codeFromHandle(h){
+    var c = String(h || '').replace(/^@/, '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 9);
+    return c ? c + '100' : '';
+  }
+  function newAccount(h){
+    var key = String(h || '').replace(/^@/, '').toLowerCase();
+    var rec = {points: 0, ledger: [], pendingPts: [], att: {last:null, streak:0, total:0},
+               dailyPts: null, awardedKeys: {}, redeems: [], skins: [], equipped: null,
+               joinedAt: Date.now(), refCode: codeFromHandle(key)};
+    /* @badarogan 은 최초 생성 시에만 7,850P · 연속 42일 시드 */
+    if(key === 'badarogan'){ rec.points = 7850; rec.att = {last:null, streak:42, total:42}; }
+    return rec;
+  }
+  function ensureAccounts(){
+    if(!state.accounts || typeof state.accounts !== 'object' || Array.isArray(state.accounts)) state.accounts = {};
+    return state.accounts;
+  }
+  function loadAccount(h){
+    var acc = ensureAccounts();
+    var key = String(h || '').replace(/^@/, '').toLowerCase();
+    var rec = acc[key];
+    if(!rec || typeof rec !== 'object'){ rec = newAccount(key); acc[key] = rec; }
+    if(typeof rec.points !== 'number') rec.points = 0;
+    if(!Array.isArray(rec.ledger)) rec.ledger = [];
+    if(!Array.isArray(rec.pendingPts)) rec.pendingPts = [];
+    if(!rec.att || typeof rec.att !== 'object') rec.att = {last:null, streak:0, total:0};
+    if(!rec.dailyPts || typeof rec.dailyPts !== 'object') rec.dailyPts = null;
+    if(!rec.awardedKeys || typeof rec.awardedKeys !== 'object' || Array.isArray(rec.awardedKeys)) rec.awardedKeys = {};
+    if(!Array.isArray(rec.redeems)) rec.redeems = [];
+    if(!Array.isArray(rec.skins)) rec.skins = [];
+    if(rec.equipped === undefined) rec.equipped = null;
+    if(!rec.joinedAt) rec.joinedAt = Date.now();
+    if(!rec.refCode) rec.refCode = codeFromHandle(key);
+    state.points = rec.points;
+    state.ledger = rec.ledger;
+    state.pendingPts = rec.pendingPts;
+    state.att = rec.att;
+    state.dailyPts = rec.dailyPts;
+    state.awardedKeys = rec.awardedKeys;
+    state.redeems = rec.redeems;
+    state.skins = rec.skins;
+    state.equipped = rec.equipped;
+    state.refCode = rec.refCode;
+    acc[key] = rec;
+    try{ localStorage.setItem(LS+'accounts', JSON.stringify(acc)); }catch(e){}
+    /* 이 기기의 최근 값 캐시도 현재 계정 값으로 맞춰 둔다(새로고침 직후 복원용) */
+    try{
+      [['points', state.points], ['ledger', state.ledger], ['att', state.att], ['pendingPts', state.pendingPts],
+       ['dailyPts', state.dailyPts], ['awardedKeys', state.awardedKeys], ['redeems', state.redeems],
+       ['skins', state.skins], ['equipped', state.equipped]].forEach(function(kv){
+        localStorage.setItem(LS + kv[0], JSON.stringify(kv[1]));
+      });
+    }catch(e){}
+    return rec;
+  }
+  /* 로그아웃 시 화면에서 계정 값을 지운다(계정 기록은 accounts에 남아 있음) */
+  function resetAcctView(){
+    state.points = 0; state.ledger = []; state.pendingPts = []; state.att = {last:null, streak:0, total:0};
+    state.dailyPts = null; state.awardedKeys = {}; state.redeems = []; state.skins = []; state.equipped = null;
+    state.refCode = '';
+    /* 로그아웃 상태에서는 이 기기 캐시에도 계정 값을 남기지 않는다 */
+    try{
+      localStorage.setItem(LS+'points', '0');
+      localStorage.setItem(LS+'ledger', '[]');
+      localStorage.setItem(LS+'pendingPts', '[]');
+      localStorage.setItem(LS+'att', JSON.stringify({last:null, streak:0, total:0}));
+      localStorage.setItem(LS+'dailyPts', 'null');
+      localStorage.setItem(LS+'awardedKeys', '{}');
+      localStorage.setItem(LS+'redeems', '[]');
+      localStorage.setItem(LS+'skins', '[]');
+      localStorage.setItem(LS+'equipped', 'null');
+    }catch(e){}
+  }
 
   /* ---------------- 포인트 · 계급 ---------------- */
   var TIERS = [
@@ -2090,7 +2261,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   ];
   var SPECIAL = {
     '@viewpointlab': {name:'총괄 디렉터', gold:true},
-    '@badarogan': {name:'👑 수석 파트너', gold:true, points:7850, streak:42}
+    '@badarogan': {gold:true}
   };
   function tierOf(p){
     var t = TIERS[0];
@@ -2121,13 +2292,14 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     return SPECIAL[h] || null;
   }
   function mySpecial(){ return state.me ? specialOf(state.me.handle) : null; }
-  function rankLabel(){ var sp = mySpecial(); return sp ? sp.name : tierOf(state.points).name; }
+  function myTitle(){ var sp = mySpecial(); return (sp && sp.name) ? sp.name : ''; }
+  function rankLabel(){ return myTitle() || tierOf(state.points).name; }
 
   /* ---------------- 아바타 계급 프레임 · 스킨 ---------------- */
   var NICK_FAM = null;
   function nickFam(nick, tierName){
     var h = '@' + String(nick || '').replace(/^@/, '').toLowerCase();
-    if(SPECIAL[h]) return 'special';
+    if(SPECIAL[h] && SPECIAL[h].name) return 'special';
     var t = tierName || '';
     if(t) return famOf(t);
     if(!NICK_FAM){
@@ -2195,21 +2367,9 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       '</span>';
   }
   function applySpecial(handle){
-    var sp = specialOf(handle);
-    if(!sp) return;
-    if(sp.points && state.points < sp.points){
-      var diff = sp.points - state.points;
-      state.points = sp.points;
-      save('points', state.points);
-      state.ledger.unshift({label: sp.name + ' 활동 적립', amount: diff, at: Date.now()});
-      if(state.ledger.length > 24) state.ledger.length = 24;
-      save('ledger', state.ledger);
-    }
-    if(sp.streak && (state.att.streak || 0) < sp.streak){
-      var y = new Date(); y.setDate(y.getDate() - 1);
-      state.att = {last: state.att.last || dayKey(y), streak: sp.streak, total: Math.max(state.att.total || 0, sp.streak)};
-      save('att', state.att);
-    }
+    /* 특별 시드 포인트·연속출석은 계정 최초 생성(newAccount) 때 한 번만 넣는다.
+       로그인할 때마다 다시 올려 주면 포인트를 써도 복구되는 버그가 된다. */
+    return specialOf(handle);
   }
   function isMember(){ return !!(state.me && state.me.handle); }
   function needLogin(msg){
@@ -2235,8 +2395,227 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var after = tierOf(state.points).name;
     renderPoints();
     renderShop();
-    toast('+' + n + 'P 적립 · ' + label + (!mySpecial() && after !== before ? ' · ' + after + '으로 승진!' : ''));
+    toast('+' + n + 'P 적립 · ' + label + (!myTitle() && after !== before ? ' · ' + after + '으로 승진!' : ''));
     return true;
+  }
+
+  /* =========================================================
+     방어막 — 포인트 한도 · 중복 적립 · 도배·홍보·불펌 · 신고 블라인드
+     ========================================================= */
+  var LIMITS = {
+    share: 10,          /* 소문내기 인증 1일 10회 (+500P × 10 = 5,000P) */
+    write: 10,          /* 자랑 + 제작요청 1일 10회 (+50P × 10 = 500P) */
+    copy: 3,            /* 주문서 복사 1일 3회 (+5P × 3 = 15P) */
+    accounts: 2,        /* 기기당 1일 신규 아이디 2개 */
+    cooldown: 30000,    /* 제출 쿨타임 30초 */
+    minBody: 20,        /* 글 본문 최소 20자 */
+    minComment: 5,      /* 댓글 최소 5자 */
+    blindAt: 3          /* 신고 누적 블라인드 기준 */
+  };
+  var ESCROW_MS = 24 * 60 * 60 * 1000;   /* 인증 포인트 24시간 확정 대기 */
+  var URL_RE = /(https?:\/\/|www\.|bit\.ly|open\.kakao|link\.coupang|t\.me\/|me2\.do|han\.gl)/i;
+  var BAD_WORD_RE = /(카지노|바카라|토토|도박|성인|야동|음란|불법|대출광고|리딩방|원금보장|고수익|조건만남|폰섹|작업대출|casino|baccarat|porn|betting|gambl)/i;
+  var PHONE_RE = /01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}/;
+  var CONTACT_RE = /(카톡\s*(아이디|id|아뒤|주세요)|카톡\s*아|오픈\s*채팅|오픈채팅|텔레\s*그램|텔레그램|라인\s*(id|아이디)|dm\s*주세요|디엠\s*주세요|디엠주세요|연락\s*주세요|연락처\s*남|번호\s*남)/i;
+  var REPEAT_RE = /(.)\1{3,}/;
+  var JAMO_ONLY_RE = /^[\u3131-\u318E\s~!?.,]+$/;
+  var VERIFY_HOSTS = ['threads.net','threads.com','instagram.com','blog.naver.com','cafe.naver.com','youtube.com','youtu.be','tistory.com','band.us','facebook.com','x.com','twitter.com'];
+
+  function dailyPts(){
+    var t = dayKey();
+    if(!state.dailyPts || typeof state.dailyPts !== 'object' || state.dailyPts.d !== t){
+      state.dailyPts = {d: t, share: 0, achieve: 0, receipt: 0, write: 0, copy: 0};
+      save('dailyPts', state.dailyPts);
+    }
+    ['share','achieve','receipt','write','copy'].forEach(function(k){ if(typeof state.dailyPts[k] !== 'number') state.dailyPts[k] = 0; });
+    return state.dailyPts;
+  }
+  function addDaily(k, n){
+    var p = dailyPts();
+    p[k] = (p[k] || 0) + (n == null ? 1 : n);
+    save('dailyPts', p);
+    return p[k];
+  }
+  function dailyAccounts(){
+    var t = dayKey();
+    if(!state.dailyAccounts || typeof state.dailyAccounts !== 'object' || state.dailyAccounts.d !== t){
+      state.dailyAccounts = {d: t, n: 0};
+      save('dailyAccounts', state.dailyAccounts);
+    }
+    if(typeof state.dailyAccounts.n !== 'number') state.dailyAccounts.n = 0;
+    return state.dailyAccounts;
+  }
+  function awarded(key){
+    if(!state.awardedKeys || typeof state.awardedKeys !== 'object' || Array.isArray(state.awardedKeys)) state.awardedKeys = {};
+    return !!state.awardedKeys[key];
+  }
+  function markAwarded(key){
+    if(!state.awardedKeys || typeof state.awardedKeys !== 'object' || Array.isArray(state.awardedKeys)) state.awardedKeys = {};
+    state.awardedKeys[key] = Date.now();
+    save('awardedKeys', state.awardedKeys);
+  }
+  function coolLeft(kind){
+    if(!state.lastSubmitAt || typeof state.lastSubmitAt !== 'object') state.lastSubmitAt = {};
+    var t = state.lastSubmitAt[kind] || 0;
+    return Math.max(0, Math.ceil((LIMITS.cooldown - (Date.now() - t)) / 1000));
+  }
+  function stampSubmit(kind){
+    if(!state.lastSubmitAt || typeof state.lastSubmitAt !== 'object') state.lastSubmitAt = {};
+    state.lastSubmitAt[kind] = Date.now();
+    save('lastSubmitAt', state.lastSubmitAt);
+  }
+  function normTxt(s){
+    /* 눈에 보이지 않는 문자(제로폭·소프트하이픈)로 중복 검사를 피하는 우회를 막는다 */
+    return String(s == null ? '' : s)
+      .replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g, '')
+      .replace(/\s+/g, '').toLowerCase();
+  }
+  function isDup(kind, txt){
+    if(!state.recent || typeof state.recent !== 'object') state.recent = {};
+    var arr = state.recent[kind] || [], n = normTxt(txt);
+    return !!n && arr.indexOf(n) !== -1;
+  }
+  function pushRecent(kind, txt){
+    if(!state.recent || typeof state.recent !== 'object') state.recent = {};
+    var arr = state.recent[kind] || [];
+    arr.unshift(normTxt(txt));
+    state.recent[kind] = arr.slice(0, 5);
+    save('recent', state.recent);
+  }
+  /* 입력 문구 검사: 외부 링크 · 금칙어 · 우회 연락처 · 무의미 반복 */
+  function checkText(txt, allowUrl){
+    var s = String(txt == null ? '' : txt);
+    var flat = s.replace(/\s+/g, ' ');
+    if(!allowUrl && URL_RE.test(s)) return '외부 홍보·제휴 링크는 남길 수 없어요';
+    if(BAD_WORD_RE.test(s)) return '금지된 표현이 포함되어 등록할 수 없어요';
+    if(CONTACT_RE.test(s)) return '연락처·홍보 유도 표현은 남길 수 없어요';
+    if(PHONE_RE.test(s)) return '전화번호가 포함된 글은 남길 수 없어요';
+    if(REPEAT_RE.test(flat)) return '같은 문자를 반복한 문구는 등록할 수 없어요';
+    if(JAMO_ONLY_RE.test(s.trim())) return '자음·모음만으로는 등록할 수 없어요';
+    return '';
+  }
+  /* 공통 제출 가드: 쿨타임 → 중복 문구 → 문구 검사 */
+  function guardSubmit(kind, text, opts){
+    opts = opts || {};
+    var left = coolLeft(kind);
+    if(left > 0){ toast('도배 방지를 위해 ' + left + '초 후에 다시 시도해 주세요'); return false; }
+    if(isDup(kind, text + ' ' + (opts.dup || ''))){ toast('같은 문구를 연속으로 올릴 수 없어요 · 내용을 조금 바꿔 주세요'); return false; }
+    var err = checkText(text, opts.allowUrl);
+    if(err){ toast(err); return false; }
+    return true;
+  }
+
+  /* --- 소문내기 인증: 실제 플랫폼 링크 검사 · 중복 링크 차단 --- */
+  function usedVerifyUrls(){
+    if(!Array.isArray(state.usedVerifyUrls)) state.usedVerifyUrls = [];
+    return state.usedVerifyUrls;
+  }
+  function verifyUrlKey(u){
+    try{
+      var x = new URL(String(u).trim());
+      return (x.hostname + x.pathname).toLowerCase().replace(/\/+$/, '');
+    }catch(e){ return String(u == null ? '' : u).trim().toLowerCase(); }
+  }
+  function verifyUrlOk(u){
+    var s = String(u == null ? '' : u).trim();
+    if(!/^https:\/\//i.test(s)) return 'https:// 로 시작하는 공유 링크를 넣어 주세요';
+    var h = '';
+    try{ h = new URL(s).hostname.toLowerCase(); }catch(e){ return '주소 형식이 올바르지 않아요'; }
+    var ok = VERIFY_HOSTS.some(function(d){ return h === d || h.slice(-(d.length + 1)) === '.' + d; });
+    if(!ok) return '인정되는 플랫폼 링크가 아니에요 · 스레드·인스타·네이버블로그·카페·유튜브·티스토리·밴드·페이스북·X';
+    var path = '';
+    try{ path = new URL(s).pathname; }catch(e){}
+    if(!path || path === '/') return '공유한 게시물 주소(전체 주소)를 붙여 주세요';
+    if(BAD_WORD_RE.test(s)) return '금지된 표현이 포함된 링크는 인정되지 않아요';
+    return '';
+  }
+  function addUsedVerifyUrl(u){
+    var list = usedVerifyUrls();
+    list.push(verifyUrlKey(u));
+    if(list.length > 300) list = list.slice(-300);
+    state.usedVerifyUrls = list;
+    save('usedVerifyUrls', list);
+  }
+
+  /* --- 인증 포인트 24시간 확정 대기(에스크로) --- */
+  function pendingList(){
+    if(!Array.isArray(state.pendingPts)) state.pendingPts = [];
+    return state.pendingPts;
+  }
+  function pendingTotal(){
+    return pendingList().reduce(function(s, x){ return s + (Number(x.pts) || 0); }, 0);
+  }
+  function addPending(pts, label){
+    var list = pendingList();
+    list.push({id: 'pd' + Date.now() + '_' + Math.floor(Math.random() * 1000), pts: pts, label: label, releaseAt: Date.now() + ESCROW_MS});
+    state.pendingPts = list;
+    save('pendingPts', list);
+  }
+  var releasingNow = false;
+  function releasePending(silent){
+    if(releasingNow) return 0;
+    releasingNow = true;
+    var done = 0;
+    try{
+      var now = Date.now(), keep = [], names = [];
+      pendingList().forEach(function(x){
+        if((Number(x.releaseAt) || 0) <= now){ done += Number(x.pts) || 0; names.push(x.label || '인증'); }
+        else keep.push(x);
+      });
+      if(!done) return 0;
+      state.pendingPts = keep;
+      save('pendingPts', keep);
+      state.points += done;
+      save('points', state.points);
+      state.ledger.unshift({label: '확정 대기 포인트 확정', amount: done, at: now});
+      if(state.ledger.length > 24) state.ledger.length = 24;
+      save('ledger', state.ledger);
+      if(!silent) toast('확정 대기 ' + num(done) + 'P가 사용 가능 포인트로 전환됐어요');
+    }catch(e){}finally{ releasingNow = false; }
+    return done;
+  }
+
+  /* --- 신고 · 자동 블라인드 --- */
+  function repCount(id){
+    if(!state.reports || typeof state.reports !== 'object') state.reports = {};
+    var n = state.reports[id];
+    return typeof n === 'number' ? n : 0;
+  }
+  function blindWhy(id){
+    if(state.unblind && state.unblind[id]) return '';
+    if(repCount(id) >= LIMITS.blindAt) return 'many';
+    if(state.reportedPosts && state.reportedPosts[id]) return 'mine';
+    return '';
+  }
+  function blindCard(p, why){
+    return '<article class="post blind" data-id="' + p.id + '">' +
+      '<div class="blind-in">' +
+        '<b>🚨 신고가 누적되어 검토 중인 게시글입니다</b>' +
+        '<span>' + (why === 'many' ? '신고 ' + repCount(p.id) + '건 누적 · 운영자 확인 후 다시 공개됩니다' : '내가 신고한 글이라 가려 뒀어요 · 필요하면 다시 열어 볼 수 있습니다') + '</span>' +
+        '<button class="btn btn-outline btn-sm" type="button" data-unblind="' + p.id + '">내용 보기</button>' +
+      '</div></article>';
+  }
+  function reportPost(id){
+    if(!isMember()){ needLogin('신고는 로그인 후 접수돼요 · 1초면 됩니다'); return; }
+    if(!state.reportedPosts || typeof state.reportedPosts !== 'object') state.reportedPosts = {};
+    if(state.reportedPosts[id]){ toast('이미 신고한 글이에요 · 운영자가 확인 중입니다'); return; }
+    state.reportedPosts[id] = Date.now();
+    save('reportedPosts', state.reportedPosts);
+    if(!state.reports || typeof state.reports !== 'object') state.reports = {};
+    state.reports[id] = repCount(id) + 1;
+    save('reports', state.reports);
+    closeModals();
+    renderFeed();
+    renderRibbon();
+    var n = repCount(id);
+    toast(n >= LIMITS.blindAt ? '신고가 ' + n + '건 쌓여 이 글은 자동으로 가려졌어요' : '신고가 접수됐어요 · ' + LIMITS.blindAt + '건이 쌓이면 자동으로 가려집니다');
+  }
+
+  /* --- 공유 카드(추천코드 포함) --- */
+  function myCode(){
+    if(!state.me) return '';
+    if(state.refCode) return state.refCode;
+    return codeFromHandle(state.me.handle);
   }
 
   /* ---------------- 데이터: 자랑방 ---------------- */
@@ -2590,6 +2969,8 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   }
 
   function postCard(p){
+    var why = blindWhy(p.id);
+    if(why) return blindCard(p, why);
     var liked = !!state.likes[p.id];
     var followed = !!state.follows[p.id];
     var likeN = (p.likes||0) + (liked ? 1 : 0);
@@ -2613,6 +2994,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
           '<svg class="ic"><use href="#i-thumb"/></svg><span class="n">' + num(likeN) + '</span></button>' +
         '<button class="act follow ' + (followed ? 'on' : '') + '" data-act="follow" data-id="' + p.id + '">' +
           '<svg class="ic"><use href="#i-repeat"/></svg>따라하기 <span class="n">' + num(followN) + '</span></button>' +
+        '<button class="act rep' + (state.reportedPosts && state.reportedPosts[p.id] ? ' on' : '') + '" data-report="' + p.id + '" aria-label="신고"><span class="rn">🚨</span> 신고</button>' +
         '<span class="foot-right"><svg class="ic" style="width:13px;height:13px;vertical-align:-2px;margin-right:2px"><use href="#i-chat"/></svg>' + cmtTotal(p) + '</span>' +
       '</div></article>';
   }
@@ -2680,9 +3062,12 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 
   /* ---------------- 렌더: 포인트 · 출석 ---------------- */
   function renderPoints(){
+    releasePending(true);
     var p = state.points, t = tierOf(p), nx = nextTier(p), pct = tierProgress(p);
-    var sp = mySpecial(), label = sp ? sp.name : t.name, fam = sp ? 'special' : (t.fam || famOf(t.name));
-    var spNote = sp ? ('특별 직위 · ' + (sp.streak ? '연속 ' + state.att.streak + '일 출석' : '계급표와 별도 운영')) : '';
+    var pend = pendingTotal();
+    var pendBadge = pend ? ('<div class="pw-pend">⏳ 확정 대기 +' + num(pend) + 'P <small>24시간 후 사용 가능</small></div>') : '';
+    var sp = mySpecial(), title = myTitle(), label = title || t.name, fam = title ? 'special' : (t.fam || famOf(t.name));
+    var spNote = title ? '특별 직위 · 계급표와 별도 운영' : '';
     var nxText = sp ? spNote : (nx ? nx.name + '까지 ' + num(nx.min - p) + 'P' : '최고 티어입니다');
 
     var pill = document.getElementById('ptPill');
@@ -2699,6 +3084,8 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
           '<b class="pw-pt">' + num(p) + 'P</b></div>' +
         '<div class="prog" style="margin-top:8px"><i style="width:' + pct + '%"></i></div>' +
         '<div class="pw-nx">' + nxText + '</div>' +
+        pendBadge +
+        (isMember() ? '<div class="pw-log">내 추천코드 <b>' + myCode() + '</b> · 공유 카드에 자동으로 붙습니다</div>' : '') +
         '<div class="pw-log">' + (last ? '최근 적립 · ' + esc(last.label) + ' <b>' + (last.amount > 0 ? '+' : '') + num(last.amount) + 'P</b>' :
           (isMember() ? '아직 적립 내역이 없어요 · 출석부터 해 보세요' : '로그인하면 포인트가 쌓입니다')) + '</div>' +
         attButtonHTML('side');
@@ -2717,7 +3104,8 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
           '<span class="tier ' + fam + '"><svg class="ic"><use href="#i-medal"/></svg>' + label + '</span></div>' +
         '<div class="mp-b"><div class="nx">' + (sp ? spNote : (nx ? nx.name + '까지 ' + num(nx.min - p) + 'P 남았습니다' : '최고 티어 · 다이아 I입니다')) + '</div>' +
           '<div class="prog on-dark"><i style="width:' + pct + '%"></i></div>' +
-          '<div class="nx2">' + num(t.min) + 'P → ' + (nx ? num(nx.min) + 'P' : 'MAX') + '</div></div>' +
+          '<div class="nx2">' + num(t.min) + 'P → ' + (nx ? num(nx.min) + 'P' : 'MAX') + '</div>' +
+          (pend ? '<div class="mp-pend">⏳ 확정 대기 +' + num(pend) + 'P <small>24시간 후 사용 가능</small></div>' : '') + '</div>' +
         '<div class="mp-c"><div class="mp-c-t">최근 적립</div>' +
           (rows || '<div class="mp-empty">' + (isMember() ? '아직 적립 내역이 없어요' : '로그인하면 적립 내역이 보입니다') + '</div>') +
         '</div>';
@@ -3227,7 +3615,16 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     Array.prototype.forEach.call(document.querySelectorAll('#vpick button'), function(b){
       b.classList.toggle('on', b.getAttribute('data-vkind') === vKind);
     });
+    syncVUrlField();
     openModal('modal-verify');
+  }
+
+  function syncVUrlField(){
+    var box = document.getElementById('vUrlField');
+    if(!box) return;
+    var on = (vKind === 'share');
+    box.hidden = !on;
+    if(!on){ var i = document.getElementById('vUrl'); if(i) i.value = ''; }
   }
 
   function submitVerify(){
@@ -3238,18 +3635,49 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var corner = null;
     VCORNERS.forEach(function(c){ if(c.key === vKind) corner = c; });
     if(!corner) return;
+    var urlEl = document.getElementById('vUrl');
+    var vurl = urlEl ? String(urlEl.value || '').trim() : '';
+    if(vKind === 'share' && !vurl){ if(urlEl) urlEl.focus(); toast('소문내기 인증은 공유한 링크(URL)가 필요해요'); return; }
+    if(vurl){
+      var uerr = verifyUrlOk(vurl);
+      if(uerr){ if(urlEl) urlEl.focus(); toast(uerr); return; }
+      if(usedVerifyUrls().indexOf(verifyUrlKey(vurl)) !== -1){ toast('이미 인증에 사용한 링크예요 · 새로 공유한 링크로 인증해 주세요'); return; }
+    }
+    if(!guardSubmit('verify', txt, {dup: vurl})) return;
     state.myVerify.unshift({id:'mv' + Date.now(), kind: vKind, nick: state.me.handle, av: 2, time: '방금',
-                            shot: 'doc', img: vImg, likes: 0, text: txt, mine: true});
+                            shot: 'doc', img: vImg, likes: 0, text: txt, mine: true, url: vurl || null});
     save('myVerify', state.myVerify);
+    if(vurl) addUsedVerifyUrl(vurl);
+    stampSubmit('verify');
+    pushRecent('verify', txt + ' ' + vurl);
     vImg = null;
     el.value = '';
+    if(urlEl) urlEl.value = '';
     document.getElementById('vUpText').innerHTML = '<b>이미지 올리기</b><span>PNG·JPG · 1장 · 1.2MB 이하</span>';
     var im = document.getElementById('vUpBox').querySelector('img');
     if(im) im.remove();
     closeModals();
     setTab('verify', {silent: true});
     renderVerify();
-    award(corner.reward, corner.title + ' 인증');
+    /* 일일 한도 확인 → 통과하면 24시간 확정 대기로 적립 */
+    var d = dailyPts(), paid = 0, limitMsg = '';
+    if(vKind === 'share'){
+      if(d.share >= LIMITS.share) limitMsg = '오늘 소문내기 인증 포인트 한도(' + LIMITS.share + '회)를 다 채웠어요 · 인증은 올라갔고 포인트는 적립되지 않아요';
+      else { addDaily('share'); paid = corner.reward; }
+    } else if(vKind === 'achieve'){
+      if(d.achieve >= 1) limitMsg = '오늘 칼퇴·성과 인증 포인트는 1회까지예요 · 인증은 올라갔어요';
+      else { addDaily('achieve'); paid = corner.reward; }
+    } else {
+      if(d.receipt >= 1) limitMsg = '오늘 영수증 인증 포인트는 1회까지예요 · 인증은 올라갔어요';
+      else { addDaily('receipt'); paid = corner.reward; }
+    }
+    if(paid){
+      addPending(paid, corner.title + ' 인증');
+      renderPoints();
+      toast('인증 올렸어요 · +' + num(paid) + 'P는 24시간 뒤 확정됩니다 (확정 대기)');
+    } else {
+      toast(limitMsg);
+    }
   }
 
   function cheer(id){
@@ -3263,8 +3691,11 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     if(!on){ toast('공감을 취소했어요'); return; }
     var rank = 1;
     reqList().forEach(function(x, i){ if(x.id === id) rank = i + 1; });
-    if(isMember()) award(10, '제작 요청 공감');
-    else toast('공감 완료 · 현재 ' + rank + '위 (로그인하면 +10P)');
+    if(!isMember()){ toast('공감 완료 · 현재 ' + rank + '위 (로그인하면 +10P)'); return; }
+    var key = 'cheer:' + id;
+    if(awarded(key)){ toast('공감했어요 · 이 요청에서는 이미 공감 포인트를 받으셨어요'); return; }
+    markAwarded(key);
+    award(10, '제작 요청 공감');
   }
 
   function submitRequest(){
@@ -3272,13 +3703,22 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var el = document.getElementById('reqText');
     var txt = (el.value || '').trim();
     if(txt.length < 8){ el.focus(); toast('무엇이 필요한지 한 줄 더 적어 주세요'); return; }
+    if(!guardSubmit('req', txt)) return;
     var id = 'my' + Date.now();
     state.myReqs.unshift({id:id, cat: state.reqCat, status:'대기', title: txt.slice(0, 60), detail:'내가 올린 요청입니다. 공감이 모이면 제작 순서가 올라갑니다.',
                           by: state.me.handle, time:'방금', votes:0, new:true});
     save('myReqs', state.myReqs);
+    stampSubmit('req');
+    pushRecent('req', txt);
     el.value = '';
     renderRequests();
-    award(50, '제작 요청 올리기');
+    var d = dailyPts();
+    if(d.write >= LIMITS.write){
+      toast('오늘 글쓰기 포인트 한도(' + LIMITS.write + '회)를 다 채웠어요 · 요청은 올라갔고 포인트는 적립되지 않아요');
+    } else {
+      addDaily('write');
+      award(50, '제작 요청 올리기');
+    }
   }
 
   /* ---------------- 로그인 / 내 정보 ---------------- */
@@ -3304,12 +3744,25 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
   function doLogin(handle, how){
     var beforeTier = tierOf(state.points).name;
     var h = String(handle || '').replace(/^@/, '').trim().toLowerCase();
-    state.me = {handle: '@' + h, how: how || '체험', at: Date.now()};
-    save('me', state.me);
     var SEED_HANDLES = ['alex_k','sunny_lee','jinwoo82','minho_p','david_kim','seoyeon_c','hyeon_dev','sora_hair','boss_lee','seo_jun','kevin_p','copy_kim','jin_builder'];
     var regList = load('regHandles', []);
     if(!Array.isArray(regList)) regList = [];
-    if(h && SEED_HANDLES.indexOf(h) < 0 && regList.indexOf(h) < 0){
+    var isNew = !!(h && SEED_HANDLES.indexOf(h) < 0 && regList.indexOf(h) < 0);
+    /* 기기당 하루 신규 아이디 2개까지 */
+    if(isNew){
+      var acc = dailyAccounts();
+      if(acc.n >= LIMITS.accounts){
+        toast('한 기기에서 하루에 만들 수 있는 새 아이디는 ' + LIMITS.accounts + '개까지예요 · 내일 다시 시도해 주세요');
+        return;
+      }
+    }
+    state.me = {handle: '@' + h, how: how || '체험', at: Date.now()};
+    save('me', state.me);
+    loadAccount(h);   /* 이 아이디의 포인트·출석·아이템만 불러온다 (신규면 0P) */
+    if(isNew){
+      var acc2 = dailyAccounts();
+      acc2.n = (acc2.n || 0) + 1;
+      save('dailyAccounts', acc2);
       regList.push(h);
       save('regHandles', regList);
       var cntEl = document.getElementById('rollingUserCount');
@@ -3319,17 +3772,24 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var code = '';
     var refEl = document.getElementById('refCode');
     code = refEl ? String(refEl.value || '').trim().toUpperCase() : '';
+    if(!code) code = String(load('refFromLink', '') || '').trim().toUpperCase();
     logFunnel('가입완료', '@' + h, code, how || '체험');
-    var bonus = 0;
+    var bonus = 0, refNote = '';
     if(code && /^[A-Z0-9]{4,12}$/.test(code) && state.refUsed !== code){
-      state.refUsed = code;
-      save('refUsed', code);
-      bonus = 100;
-      state.points += bonus;
-      save('points', state.points);
-      state.ledger.unshift({label: '추천인 코드 ' + code, amount: bonus, at: Date.now()});
-      if(state.ledger.length > 24) state.ledger.length = 24;
-      save('ledger', state.ledger);
+      if(state.refBonusClaimed){
+        refNote = '추천 보너스는 한 기기에서 1회만 지급돼요';
+      } else {
+        state.refBonusClaimed = true;
+        state.refUsed = code;
+        save('refBonusClaimed', true);
+        save('refUsed', code);
+        bonus = 100;
+        state.points += bonus;
+        save('points', state.points);
+        state.ledger.unshift({label: '추천인 코드 ' + code, amount: bonus, at: Date.now()});
+        if(state.ledger.length > 24) state.ledger.length = 24;
+        save('ledger', state.ledger);
+      }
     }
     var reopen = null;
     var pdModal = document.getElementById('modal-post');
@@ -3341,11 +3801,18 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var msg = '@' + h + ' 님 환영합니다 · 잠긴 주문서와 꿀팁이 열렸어요';
     if(bonus && tierNow !== beforeTier) msg = '@' + h + ' 님 환영합니다 · 추천인 +100P, ' + tierNow + '으로 승급!';
     else if(bonus) msg = '@' + h + ' 님 환영합니다 · 추천인 +100P 적립 (현재 ' + tierNow + ')';
+    else if(refNote) msg = '@' + h + ' 님 환영합니다 · ' + refNote;
     else if(code && state.refUsed === code) msg = '@' + h + ' 님 환영합니다 · 추천인 코드는 이미 사용했어요';
     else if(code) msg = '@' + h + ' 님 환영합니다 · 추천인 코드 형식이 맞지 않아 건너렸어요';
     var sp = specialOf(h);
-    if(sp) msg = '@' + h + ' 님 환영합니다 · ' + sp.name + ' 전용 세팅 적용 · ' + num(state.points) + 'P' + (sp.streak ? ' · 연속 ' + state.att.streak + '일 출석' : '');
+    if(sp && sp.name) msg = '@' + h + ' 님 환영합니다 · ' + sp.name + ' 전용 세팅 적용 · ' + num(state.points) + 'P';
     toast(msg);
+    /* 가입·로그인 직후 이용 규칙 1회 안내 */
+    if(!state.rulesAck){
+      setTimeout(function(){
+        try{ openModal('modal-rules'); }catch(e){}
+      }, 520);
+    }
   }
 
   function renderMe(){
@@ -3369,6 +3836,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     document.getElementById('logout').addEventListener('click', function(){
       state.me = null;
       save('me', null);
+      resetAcctView();   /* 화면에서 계정 값 제거 · 기록은 accounts에 남아 다음 로그인 때 복원 */
       renderAll();
       toast('로그아웃했어요 · 잠긴 주문서는 다시 잠깁니다');
     });
@@ -3466,6 +3934,11 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       syncAct('like', id, liked, base + (liked ? 1 : 0));
       btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump');
       toast(liked ? '좋아요를 눌렀어요' : '좋아요를 취소했어요');
+      /* 게시글당 1회만 적립 — 취소 후 다시 눌러도 재적립 없음 */
+      if(liked && isMember()){
+        var lkey = 'like:' + id;
+        if(!awarded(lkey)){ markAwarded(lkey); award(10, '게시글 좋아요'); }
+      }
     } else {
       var on = !state.follows[id];
       if(on) state.follows[id] = true; else delete state.follows[id];
@@ -3510,7 +3983,10 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       card.querySelector('.vote-note').innerHTML = '<svg class="ic"><use href="#i-info"/></svg>투표 완료 — 결과가 저장됐습니다.';
       card.querySelector('.battle-meta').innerHTML = '<svg class="ic" style="width:12px;height:12px"><use href="#i-clock"/></svg>' + b.end + ' · ' + num(tot) + '명 참여';
     }
-    if(isMember()) award(10, '비서 대결 투표');
+    if(isMember()){
+      var vkey = 'vote:' + bid;
+      if(!awarded(vkey)){ markAwarded(vkey); award(10, '비서 대결 투표'); }
+    }
     else toast('투표 완료! 로그인하면 투표할 때마다 +10P');
   }
 
@@ -3545,7 +4021,11 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       btn.classList.remove('done');
       btn.innerHTML = '<svg class="ic"><use href="#i-copy"/></svg>복사';
     }, 1900);
-    award(5, '주문서 복사');
+    /* 주문서당 1회 + 하루 3회까지 적립 */
+    var ckey = 'copy:' + pid, cd = dailyPts();
+    if(awarded(ckey)) toast('복사했어요 · 이 주문서는 이미 포인트를 받았어요');
+    else if(cd.copy >= LIMITS.copy) toast('복사했어요 · 오늘 주문서 복사 포인트 한도(' + LIMITS.copy + '회)를 다 채웠어요');
+    else { addDaily('copy'); markAwarded(ckey); award(5, '주문서 복사'); }
   }
 
   /* ---------------- 글 상세보기 모달 ---------------- */
@@ -3610,6 +4090,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
         '<button class="act follow ' + (followed ? 'on' : '') + '" data-act="follow" data-id="' + p.id + '">' +
           '<svg class="ic"><use href="#i-repeat"/></svg>따라하기 <span class="n">' + num(followN) + '</span></button>' +
         '<button class="act pd-share" data-share="' + p.id + '"><svg class="ic"><use href="#i-copy"/></svg>공유하기</button>' +
+        '<button class="act rep" data-report="' + p.id + '">🚨 신고</button>' +
       '</div>' +
       '<div class="pd-cmts">' +
         '<div class="pd-cmts-head"><svg class="ic"><use href="#i-chat"/></svg>댓글 <b data-cmts="' + p.id + '">' + num(total) + '</b>' +
@@ -3630,6 +4111,7 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var p = null;
     allPosts().forEach(function(x){ if(x.id === id) p = x; });
     if(!p) return;
+    if(blindWhy(id)){ toast('신고로 검토 중인 글입니다 · 내용을 보려면 카드의 [내용 보기]를 눌러 주세요'); return; }
     var host = document.getElementById('pdBody');
     if(!host) return;
     openPostId = id;
@@ -3640,10 +4122,19 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     openModal('modal-post');
   }
 
-  /* ---------------- 글 상세: 공유 · 댓글 등록 ---------------- */
+  /* ---------------- 글 상세: 공유 카드 · 댓글 등록 ---------------- */
   function sharePost(id){
-    copyText('https://viewpointlab.github.io/how-i-use-ai/#post/' + id);
-    toast('글 링크를 복사했어요 · 붙여넣기로 공유하세요');
+    var p = null;
+    allPosts().forEach(function(x){ if(x.id === id) p = x; });
+    var code = isMember() ? myCode() : '';
+    var link = 'https://viewpointlab.github.io/how-i-use-ai/' + (code ? '?ref=' + encodeURIComponent(code) : '') + '#post/' + id;
+    var summary = String((p && p.body) || '').replace(/\s+/g, ' ').trim();
+    if(summary.length > 80) summary = summary.slice(0, 80).replace(/[ ,.]+$/, '') + '…';
+    var card = '[나는 AI 이렇게 쓴다] ' + ((p && p.title) || '') + '\n' +
+      (summary ? '"' + summary + '"\n' : '') +
+      '👉 원문·주문서 보기' + (code ? ' (추천코드 ' + code + ' +100P)' : '') + ': ' + link;
+    copyText(card);
+    toast(code ? '출처·추천코드가 포함된 공유 카드가 복사됐어요' : '출처가 포함된 공유 카드가 복사됐어요 · 로그인하면 추천코드도 붙습니다');
   }
 
   function refreshCmtCounts(id){
@@ -3662,11 +4153,14 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var input = form.querySelector('input');
     var txt = (input.value || '').trim();
     if(!isMember()){ needLogin('댓글은 로그인 후 남길 수 있어요 · 등록하면 +10P'); return; }
-    if(txt.length < 2){ input.focus(); toast('댓글을 한 글자 더 적어 주세요'); return; }
+    if(txt.length < LIMITS.minComment){ input.focus(); toast('댓글은 ' + LIMITS.minComment + '자 이상 적어 주세요'); return; }
     if(txt.length > 120) txt = txt.slice(0, 120);
+    if(!guardSubmit('cmt', txt)) return;
     if(!state.comments[pid]) state.comments[pid] = [];
     state.comments[pid].push({nick: state.me.handle, text: txt, mine: true, at: Date.now()});
     save('comments', state.comments);
+    stampSubmit('cmt');
+    pushRecent('cmt', txt);
     input.value = '';
     var list = document.getElementById('pdCmtList');
     if(list){
@@ -3675,7 +4169,9 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       list.insertAdjacentHTML('afterbegin', pdCommentHTML({nick: state.me.handle, text: txt, mine: true, av: 2, time: '방금 전'}));
     }
     refreshCmtCounts(pid);
-    award(10, '댓글 작성');
+    var ckey = 'cmt:' + pid;
+    if(awarded(ckey)) toast('댓글을 남겼어요 · 이 글에서는 이미 댓글 포인트를 받으셨어요');
+    else { markAwarded(ckey); award(10, '댓글 작성'); }
   }
 
   /* ---------------- BEST 카드 → 글 보기 ---------------- */
@@ -3755,8 +4251,27 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
       Array.prototype.forEach.call(document.querySelectorAll('#vpick button'), function(b){
         b.classList.toggle('on', b.getAttribute('data-vkind') === vKind);
       });
+      syncVUrlField();
       return;
     }
+    if((t = e.target.closest('[data-rules-ack]'))){
+      e.preventDefault();
+      state.rulesAck = true;
+      save('rulesAck', true);
+      closeModals();
+      toast('이용 규칙 확인 완료 · 이제 자유롭게 활동하세요');
+      return;
+    }
+    if((t = e.target.closest('[data-unblind]'))){
+      e.preventDefault();
+      var uid = t.getAttribute('data-unblind');
+      if(!state.unblind || typeof state.unblind !== 'object') state.unblind = {};
+      state.unblind[uid] = true;
+      save('unblind', state.unblind);
+      renderFeed(); renderRibbon();
+      return;
+    }
+    if((t = e.target.closest('[data-report]'))){ e.preventDefault(); reportPost(t.getAttribute('data-report')); return; }
     if((t = e.target.closest('[data-act="vlike"]'))){ e.preventDefault(); likeVerify(t.getAttribute('data-vid')); return; }
     if((t = e.target.closest('[data-act]'))){
       e.preventDefault();
@@ -3827,6 +4342,26 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     if((t = e.target.closest('#vSubmit'))){ e.preventDefault(); submitVerify(); return; }
   });
 
+  /* ---------------- 불펌 방지: 본문 선택·복사·우클릭 잠금 ---------------- */
+  var LOCK_SEL = '.post h3, .post .body, .post .p-body, .pd-title, .pd-text, .pd-body, .rs, .rs-v, .sc-list, .battle-title, .best-card h3, .cmt, .pd-cmt .ct';
+  var FREE_SEL = 'input, textarea, select, [contenteditable="true"], .prompt, [data-copy]';
+  function inLocked(el){
+    try{ return !!(el && el.closest && el.closest(LOCK_SEL)); }catch(e){ return false; }
+  }
+  function isFree(el){
+    try{ return !!(el && el.closest && el.closest(FREE_SEL)); }catch(e){ return false; }
+  }
+  function guardCopyEvent(e){
+    var t = e.target;
+    if(!t || t.nodeType !== 1) return;
+    if(isFree(t) || !inLocked(t)) return;
+    e.preventDefault();
+    toast('불펌 방지를 위해 본문 복사는 제한되어 있어요');
+  }
+  document.addEventListener('copy', guardCopyEvent);
+  document.addEventListener('cut', guardCopyEvent);
+  document.addEventListener('contextmenu', guardCopyEvent);
+
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape') closeModals();
     if(e.key === 'Enter' && e.target && e.target.id === 'handle'){ e.preventDefault(); submitHandle(); }
@@ -3862,12 +4397,19 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var input = form.querySelector('input');
     var txt = (input.value || '').trim();
     if(!txt){ input.focus(); return; }
+    if(txt.length < LIMITS.minComment){ input.focus(); toast('한 줄 의견은 ' + LIMITS.minComment + '자 이상 적어 주세요'); return; }
+    if(!guardSubmit('cmt', txt)) return;
     if(!state.comments[bid]) state.comments[bid] = [];
     state.comments[bid].push({nick: isMember() ? state.me.handle : '@guest01', text: txt, mine: true});
     save('comments', state.comments);
+    stampSubmit('cmt');
+    pushRecent('cmt', txt);
     input.value = '';
     renderBattles();
-    toast('댓글을 남겼어요');
+    var bkey = 'cmt:' + bid;
+    if(!isMember()){ toast('댓글을 남겼어요 · 로그인하면 +10P'); }
+    else if(awarded(bkey)){ toast('댓글을 남겼어요 · 이 대결에서는 이미 댓글 포인트를 받으셨어요'); }
+    else { markAwarded(bkey); award(10, '대결 댓글'); }
   });
 
   var stripClose = document.getElementById('stripClose');
@@ -3952,6 +4494,8 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var t = (document.getElementById('wTime').value || '').trim();
     var m = (document.getElementById('wMoney').value || '').trim();
     if(title.length < 4){ document.getElementById('wTitle').focus(); toast('제목을 조금 더 적어 주세요'); return; }
+    if(body.length < LIMITS.minBody){ document.getElementById('wBody').focus(); toast('본문은 ' + LIMITS.minBody + '자 이상 적어 주세요 · 어떻게 시켰고 뭐가 나왔는지 한 줄 더'); return; }
+    if(!guardSubmit('post', title + ' ' + body)) return;
     var tags = [];
     if(t) tags.push(['clock', t + ' 절약']);
     if(m) tags.push(['won', m]);
@@ -3966,6 +4510,8 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     };
     state.posts.unshift(post);
     try{ save('posts', state.posts); }catch(err){ toast('저장 공간이 부족해 이미지를 줄여 주세요'); }
+    stampSubmit('post');
+    pushRecent('post', title + ' ' + body);
     uploadedImg = null;
     document.getElementById('wTitle').value = '';
     document.getElementById('wBody').value = '';
@@ -3983,11 +4529,19 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     setTab('feed', {silent: true});
     var first = document.querySelector('.post');
     if(first){ first.classList.add('is-new'); first.scrollIntoView({behavior: 'smooth', block: 'center'}); }
-    award(50, '자랑 올리기');
+    var wd = dailyPts();
+    if(wd.write >= LIMITS.write){
+      toast('오늘 글쓰기 포인트 한도(' + LIMITS.write + '회)를 다 채웠어요 · 글은 올라갔고 포인트는 적립되지 않아요');
+    } else {
+      addDaily('write');
+      award(50, '자랑 올리기');
+    }
   });
 
   /* ---------------- 첫 렌더 ---------------- */
-  if(state.me) applySpecial(state.me.handle);
+  if(state.refUsed && !state.refBonusClaimed){ state.refBonusClaimed = true; save('refBonusClaimed', true); }
+  if(state.me){ loadAccount(state.me.handle); applySpecial(state.me.handle); } else { resetAcctView(); }
+  releasePending(true);
   renderBest();
   renderAll();
   renderBattles();
@@ -4022,6 +4576,17 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 
   var hash = (location.hash || '').replace(/^#\/?/, '');
   setTab(TABS.indexOf(hash) >= 0 ? hash : 'feed', {silent: true});
+  if(hash.indexOf('post/') === 0){ try{ openPost(hash.slice(5)); }catch(e){} }
+  /* 공유 카드의 추천코드(?ref=) 자동 채우기 */
+  try{
+    var refQ = new URLSearchParams(location.search).get('ref');
+    if(refQ && /^[A-Za-z0-9]{4,12}$/.test(refQ)){
+      save('refFromLink', refQ.toUpperCase());
+      if(!isMember()){ var rf = document.getElementById('refCode'); if(rf) rf.value = refQ.toUpperCase(); }
+    }
+  }catch(e){}
+  /* 확정 대기 포인트 자동 해제 */
+  setInterval(function(){ if(releasePending(false)) renderPoints(); }, 60000);
 })();
 
 </script>
