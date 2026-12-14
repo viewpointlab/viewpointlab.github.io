@@ -3271,6 +3271,15 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     var h = String(handle || '').replace(/^@/, '').trim().toLowerCase();
     state.me = {handle: '@' + h, how: how || '체험', at: Date.now()};
     save('me', state.me);
+    var SEED_HANDLES = ['alex_k','sunny_lee','jinwoo82','minho_p','david_kim','seoyeon_c','hyeon_dev','sora_hair','boss_lee','seo_jun','kevin_p','copy_kim','jin_builder'];
+    var regList = load('regHandles', []);
+    if(!Array.isArray(regList)) regList = [];
+    if(h && SEED_HANDLES.indexOf(h) < 0 && regList.indexOf(h) < 0){
+      regList.push(h);
+      save('regHandles', regList);
+      var cntEl = document.getElementById('rollingUserCount');
+      if(cntEl) cntEl.textContent = (142 + regList.length).toLocaleString('ko-KR');
+    }
     applySpecial(h);
     var code = '';
     var refEl = document.getElementById('refCode');
@@ -3950,11 +3959,12 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
     if(el) el.textContent = liveViewers;
   }, 7000);
 
-  /* 실시간 회원 롤링 카운트업 (예시 시제품 수치) */
+  /* 실시간 회원 롤링 카운트업 (예시 시제품 수치 + 신규 가입 반영) */
   (function(){
     var el = document.getElementById('rollingUserCount');
     if(!el) return;
-    var target = 142;
+    var regInit = load('regHandles', []);
+    var target = 142 + (Array.isArray(regInit) ? regInit.length : 0);
     var dur = 1400;
     var t0 = null;
     function step(ts){
