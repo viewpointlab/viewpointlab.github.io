@@ -821,6 +821,26 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 .rs-k{font-weight:800;color:#8A6100;white-space:nowrap}
 .rs-v{min-width:0;color:#4A3A14;font-weight:700;overflow-wrap:anywhere}
 .rs.locked .rs-v{filter:blur(5px);-webkit-filter:blur(5px);user-select:none}
+.rs.locked .rs-v,.rs.locked .rs-k{user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none}
+.rs-mask{display:inline;color:#C7B47C;font-weight:700;letter-spacing:.02em;user-select:none;-webkit-user-select:none;pointer-events:none}
+
+/* --- 문의 모달 (이메일·전화) --- */
+.inq-item{display:flex;align-items:center;gap:10px;border:1px solid #E3EAF3;background:#F8FAFD;border-radius:12px;padding:11px 13px;text-decoration:none;color:#0F1B2D;transition:.15s}
+.inq-item+.inq-item{margin-top:8px}
+.inq-item:hover{border-color:#B9CBE0;background:#F1F6FC}
+.inq-ic{font-size:18px;line-height:1}
+.inq-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.inq-t b{font-size:12.5px;color:#0F1B2D;font-weight:900}
+.inq-t span{font-size:12px;color:#5A687E;font-weight:600;overflow-wrap:anywhere}
+.inq-note{margin-top:12px;font-size:11.5px;line-height:1.7;color:#6B7A8F;background:#F5F8FC;border:1px dashed #D8E2EE;border-radius:10px;padding:9px 11px}
+/* --- 1초 로그인 뱃지 --- */
+.oauth-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.oauth-btn{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:800;border-radius:12px;padding:11px 8px;border:1px solid #E1E7EF;background:#fff;color:#22303F;cursor:pointer;transition:.15s;font-family:inherit}
+.oauth-btn:hover{border-color:#B9CBE0;background:#F7FAFE}
+.oauth-btn .ob-ic{width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:#fff;flex:0 0 auto}
+.oauth-btn.g .ob-ic{background:#4285F4}
+.oauth-btn.k .ob-ic{background:#FEE500;color:#3C1E1E}
+.oauth-note{margin:0 0 12px;font-size:10.8px;color:#8A98AB;text-align:center;line-height:1.6}
 .rs-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:6px;background:linear-gradient(180deg,rgba(255,252,243,.35),rgba(255,252,243,.86))}
 @media (max-width:480px){.rs-row{grid-template-columns:1fr;gap:1px}.rs-row+.rs-row{margin-top:5px}}
 
@@ -1311,18 +1331,18 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
               <div class="member-ticker">
                 <div class="mt-header">
                   <span class="live-pulse"></span>
-                  <span class="mt-text">지금 함께하는 AI 실전 회원</span>
+                  <span class="mt-text">실전 유저</span>
                 </div>
                 <div class="mt-number-wrap">
-                  <span class="mt-number" id="rollingUserCount">0</span>
-                  <span class="mt-unit">명 참여 중</span>
+                  <span class="mt-number" id="rollingUserCount">142</span>
+                  <span class="mt-unit">명</span>
                 </div>
               </div>
 
               <div class="stats">
-                <div class="stat"><b data-count="14">14</b><span>오늘 올라온 사용기</span></div>
-                <div class="stat"><b data-count="89">89</b><span>이번 주 대결 투표</span></div>
-                <div class="stat"><b data-count="46">46</b><span>복붙 주문서</span></div>
+                <div class="stat"><b data-count="14" id="statPosts">14</b><span>오늘 올라온 사용기</span></div>
+                <div class="stat"><b data-count="89" id="statVotes">89</b><span>이번 주 대결 투표</span></div>
+                <div class="stat"><b data-count="9" id="statPrompts">9</b><span>복붙 주문서</span></div>
               </div>
             </div>
             <div class="hero-side" aria-hidden="true">
@@ -1738,9 +1758,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         <div class="widget">
           <div class="w-head"><svg class="ic"><use href="#i-search"/></svg><h4>인기 태그</h4></div>
           <div class="heat">
-            <a href="#prompts">상세페이지</a><a href="#prompts">블로그</a><a href="#prompts">쇼츠 대본</a>
-            <a href="#prompts">계약 검토</a><a href="#prompts">보고서</a><a href="#prompts">카톡 답변</a>
-            <a href="#prompts">이미지 프롬프트</a>
+            <a href="#prompts" data-ptag="마케팅·영업">상세페이지</a><a href="#prompts" data-ptag="콘텐츠">블로그</a><a href="#prompts" data-ptag="콘텐츠">쇼츠 대본</a>
+            <a href="#prompts" data-ptag="계약·법률">계약 검토</a><a href="#prompts" data-ptag="보고서·문서">보고서</a><a href="#prompts" data-ptag="고객응대">카톡 답변</a>
+            <a href="#prompts" data-ptag="이미지">이미지 프롬프트</a>
           </div>
         </div>
       </div>
@@ -1769,7 +1789,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         <div class="widget">
           <div class="w-head"><svg class="ic"><use href="#i-fire"/></svg><h4>공감 순위</h4></div>
           <ul class="rank" id="reqSide"></ul>
-          <div class="w-note">공감 200을 넘으면 다음 제작 순서로 올라갑니다.</div>
+          <div class="w-note">공감 30표를 넘으면 다음 제작 순서로 올라갑니다.</div>
         </div>
         <div class="widget">
           <div class="w-head"><svg class="ic"><use href="#i-info"/></svg><h4>요청 규칙</h4></div>
@@ -1817,7 +1837,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       <button type="button" data-open="rules">커뮤니티 이용 규칙</button>
       <button type="button" data-open="policy">이용약관</button>
       <button type="button" data-open="policy">개인정보처리방침</button>
-      <button type="button" data-open="policy">문의</button>
+      <button type="button" data-open="inquiry">문의</button>
     </div>
   </div>
 </footer>
@@ -1846,6 +1866,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
     </div>
     <div class="d-body">
+      <div class="oauth-row">
+        <button class="oauth-btn g" type="button" data-oauth="google"><span class="ob-ic" aria-hidden="true">G</span>구글 1초 로그인</button>
+        <button class="oauth-btn k" type="button" data-oauth="kakao"><span class="ob-ic" aria-hidden="true">K</span>카카오 1초 로그인</button>
+      </div>
+      <div class="oauth-note">오픈 베타 체험 — 실제 계정 연결 없이 체험 아이디로 바로 들어갑니다</div>
+
       <button class="demo-login" id="demoLogin" type="button">
         <span class="dl-ic">⚡</span>
         <span class="dl-t"><b>체험 로그인으로 바로 들어가기</b><span>@guest01 · 잠금이 즉시 풀리고 +10P 출석까지</span></span>
@@ -1855,8 +1881,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       <div class="or">또는 내 아이디로 시작</div>
       <div class="field">
         <label for="handle">아이디<span class="req">*</span></label>
-        <div class="hwrap"><span class="at">@</span><input class="inp" id="handle" maxlength="15" placeholder="alex_k" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
-        <div class="hint">영문 소문자·숫자(_ 포함) 4~15자 · 예: @alex_k</div>
+        <div class="hwrap"><span class="at">@</span><input class="inp" id="handle" maxlength="15" placeholder="user_hong" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+        <div class="hint">영문 소문자·숫자(_ 포함) 4~15자 · 예: @user_hong</div>
         <div class="herr" id="handleErr" hidden></div>
       </div>
       <div class="field">
@@ -1954,6 +1980,35 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       <p style="font-weight:800;color:#0F1B2D;margin:14px 0 6px">운영 원칙</p>
       <p>상대를 특정해 비방하는 글, 개인정보가 담긴 캡처, 광고 글은 예고 없이 내려갈 수 있습니다. 캡처 올릴 때 고객 이름·번호가 보이지 않게 가려 주세요.</p>
       <div class="secure" style="margin-top:16px"><svg class="ic"><use href="#i-lock"/></svg>인증은 Firebase / Supabase에 위탁하고, 운영자는 비밀번호를 보관하지 않습니다.</div>
+    </div>
+    <div class="d-foot"><button class="btn btn-outline" data-close>닫기</button></div>
+  </div>
+</div>
+
+<!-- ============ 문의 모달 ============ -->
+<div class="modal" id="modal-inquiry" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="dialog">
+    <div class="d-head">
+      <div>
+        <h3 id="inquiryTitle">문의하기</h3>
+        <p>운영자에게 바로 닿는 창구입니다. 영업일 기준 1~2일 안에 답장합니다.</p>
+      </div>
+      <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="d-body">
+      <a class="inq-item" href="mailto:i_fmc@naver.com?subject=%5B%EB%82%98%EB%8A%94%20AI%20%EC%9D%B4%EB%A0%87%EA%B2%8C%20%EC%93%B4%EB%8B%A4%5D%20%EB%AC%B8%EC%9D%98">
+        <span class="inq-ic" aria-hidden="true">✉️</span>
+        <span class="inq-t"><b>이메일</b><span>i_fmc@naver.com</span></span>
+      </a>
+      <a class="inq-item" href="tel:+821094693234">
+        <span class="inq-ic" aria-hidden="true">📞</span>
+        <span class="inq-t"><b>전화</b><span>010-9469-3234 · 평일 10:00~18:00</span></span>
+      </a>
+      <div class="inq-note">
+        글·주문서 내용 신고, 광고·제휴, 기능 제안 모두 이 창구로 받습니다. 캡처를 보낼 때는 고객 이름·번호가 보이지 않게 가려 주세요.
+      </div>
+      <div class="secure" style="margin-top:12px"><svg class="ic"><use href="#i-lock"/></svg>보내신 내용은 문의 답변 목적으로만 쓰고 보관합니다.</div>
     </div>
     <div class="d-foot"><button class="btn btn-outline" data-close>닫기</button></div>
   </div>
@@ -2715,7 +2770,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
      title:'혼밥 냉면, 12시만 피하면 바로 앉는 집',
      body:'“혼자 들어가도 눈치 없고 12시만 피하면 바로 앉는 냉면집”으로 물었습니다. 물냉면 16,000원에 녹두전 13,500원이라 혼자 먹어도 3만원 아래로 끝납니다. 회전이 빨라서 실제로 10분 만에 앉았어요.',
      shot:'place',
-     place:{badge:'혼밥 · 냉면', name:'을밀대 평양냉면 · 염리동', stars:'12.14 확인', meta:['대흥역 410m','명절 휴무','11:00 오픈'], rate:94, foot:'블루리본 서베이 2027 · 네이버 4.37'},
+     place:{badge:'혼밥 · 냉면', name:'을밀대 평양냉면 · 염리동', stars:'12.14 확인', meta:['대흥역 410m','명절 휴무','11:00 오픈'], rate:94, foot:'블루리본 서베이 등재 · 네이버 4.37'},
      secret:{tip:'12:00~13:00만 피하면 대기 없음 · 회전 빨라 10분 안에 앉음'},
      tags:[['medal','피클리본'],['users','혼밥 가능'],['won','냉면 1.6만원']], likes:26, follows:9, cmts:3},
 
@@ -2750,7 +2805,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     {id:'p8', nick:'@jiwoo_lee', tier:'루키 II', av:3, at:ago(66), ai:'피클', key:'pickle', streak:7,
      title:'학부모 상담 스크립트, 상황별 12가지로 나눠 뒀습니다',
      body:'“항의 / 문의 / 재등록” 세 갈래로 나눠 달라고 했더니 상황별 첫 문장까지 만들어 줍니다. 신규 선생님 교육 자료로 쓰고 있는데, 말 고르는 시간이 확 줄었다고 하네요.',
-     shot:'table', tags:[['clock','교육 2시간 단축']], likes:14, follows:5, cmts:3}
+     shot:'table', tags:[['clock','교육 2시간 단축']], likes:14, follows:5, cmts:3},
+
+    {id:'p9', nick:'@yujin_k', tier:'루키 I', av:4, at:ago(1), ai:'뮤즈', key:'muse', streak:4,
+     title:'회의 메모 정리, 40분 걸리던 게 5분 컷 났습니다',
+     body:'회의 끝나고 녹음 본 풀어서 정리하느라 매번 40분씩 잡혀 있었는데, AI한테 결정 사항·담당자·마감일만 표로 빼달라고 했습니다. 빠진 부분 두 줄만 직접 보태니 5분 만에 끝나네요.',
+     shot:'table', tags:[['clock','35분 절약'],['spark','표 정리']], likes:6, follows:2, cmts:0}
   ];
   var BEST = {id:'p1', nick:'@alex_k', tier:'설계자 III', title:'클로드랑 챗GPT 서로 반박시켰더니 보고서 구멍이 7개 나왔습니다',
               likes:89, follows:41, cmts:12, bonus:300};
@@ -2861,7 +2921,10 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     {id:'pr7', cat:'업무자동화', title:'매일 아침 7시 뉴스 브리핑 예약', author:'@yeonwoo99', uses:14,
      text:'매일 07:00에 실행해라.\n- 주요 경제·업계 뉴스 5건을 골라 3줄 요약\n- 출처 링크와 함께 표로 정리해 메일 발송\n- 광고성 기사 제외, 같은 사안은 1건으로 묶기\n- 제목은 “오늘의 핵심 뉴스 3줄”로 고정'},
     {id:'pr8', cat:'콘텐츠', title:'블로그 글, 경험담 톤으로', author:'@jiwoo_lee', uses:12,
-     text:'아래 경험을 네이버 블로그 글로 써라.\n- 도입 3문장 안에 독자의 고민을 짚기\n- 소제목 3개, 각 300자 내외\n- 홍보 문구는 마지막 1문장만, 나머지는 정보\n- 과장·보장 표현 금지\n[경험 / 주제] ...'}
+     text:'아래 경험을 네이버 블로그 글로 써라.\n- 도입 3문장 안에 독자의 고민을 짚기\n- 소제목 3개, 각 300자 내외\n- 홍보 문구는 마지막 1문장만, 나머지는 정보\n- 과장·보장 표현 금지\n[경험 / 주제] ...'},
+
+    {id:'pr9', cat:'보고서·문서', title:'긴 업무 메모, 상사 보고용 3줄 핵심 요약', author:'@yujin_k', uses:3,
+     text:'아래 내용을 핵심 결론 3줄, 근거 3개, 다음 행동 1개 순서로 정리해 줘.\n- 숫자와 고유명사는 원문 그대로 유지하고 추측은 넣지 말 것\n- 감정·형용사 빼고 사실 위주로\n[메모 원문] ...'}
   ];
 
   /* ---------------- 데이터: 포인트 장터 ---------------- */
@@ -3010,12 +3073,16 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     return '<span class="' + cls + '"><svg class="ic"><use href="#' + icon + '"/></svg>' + esc(t[1]) + '</span>';
   }
 
+  /* 잠금 영역은 실제 문구를 DOM에 넣지 않는다 (드래그·요소검사 노출 차단) */
+  function maskText(s){ return String(s || '').replace(/[^\s]/g, '•'); }
+
   function secretHTML(sec){
     if(!sec) return '';
     var locked = !isMember();
     return '<div class="rs' + (locked ? ' locked' : '') + '">' +
       '<div class="rs-head"><svg class="ic"><use href="#i-medal"/></svg>피클리본 꿀팁</div>' +
-      '<div class="rs-row"><span class="rs-k">대기 피하는 법</span><span class="rs-v">' + esc(sec.tip) + '</span></div>' +
+      '<div class="rs-row"><span class="rs-k">대기 피하는 법</span><span class="rs-v">' +
+        (locked ? '<span class="rs-mask" aria-hidden="true">' + maskText(sec.tip) + '</span><span class="sr">회원 전용 내용입니다. 로그인하면 열립니다.</span>' : esc(sec.tip)) + '</span></div>' +
       (locked ? '<div class="rs-lock"><button class="lock-btn" data-lock><svg class="ic"><use href="#i-lock"/></svg>1초 로그인하고 열기</button></div>' : '') +
       '</div>';
   }
@@ -3035,7 +3102,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var likeN = (p.likes||0) + (liked ? 1 : 0);
     var followN = (p.follows||0) + (followed ? 1 : 0);
     var tags = (p.tags || []).map(tagHTML).join('');
-    var streak = p.streak ? '<span class="streak"><svg class="ic"><use href="#i-fire"/></svg>' + p.streak + '일</span>' : '';
+    var streak = p.streak ? '<span class="streak" title="연속 출석 ' + p.streak + '일"><svg class="ic"><use href="#i-fire"/></svg>' + p.streak + '일 출석</span>' : '';
     return '<article class="post" data-id="' + p.id + '">' +
       '<div class="post-head">' +
         avatarHTML(p.nick, p.av, p.tier) +
@@ -3301,7 +3368,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     } else {
       body = '<div class="lockwrap">' +
         '<pre>' + esc(lines.slice(0, 2).join('\n')) + '</pre>' +
-        '<div class="lock-blur"><pre aria-hidden="true">' + esc(lines.slice(2).join('\n')) + '</pre>' +
+        '<div class="lock-blur"><pre aria-hidden="true">' + esc(maskText(lines.slice(2).join('\n'))) + '</pre>' +
           '<div class="lock-cover"><button class="lock-btn" data-lock><svg class="ic"><use href="#i-lock"/></svg>1초 로그인하고 열기</button></div>' +
         '</div></div>';
     }
@@ -3805,23 +3872,48 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   }
 
   /* ---------------- 공용 누적 회원 카운터 (Cloudflare Worker + D1) ---------------- */
-  /* 전 세계 공용 값. 가입할 때만 +1, 로그아웃·새로고침·다른 기기에서도 줄지 않는다. */
+  /* 전 세계 공용 값. 가입할 때만 +1, 로그아웃·새로고침·다른 기기에서도 줄지 않는다.
+     · 화면에 그리는 값은 언제나 "서버가 준 마지막 값" 이상이다 (지어낸 수를 그리지 않는다).
+     · 서버에 못 닿으면 마지막으로 받아 둔 공용 값(localStorage)을 그대로 보여 준다. */
   var COUNTER_API = 'https://hiuai-counter.badarogan33.workers.dev/';
   var COUNTER_BASE = 142;
+  var counterAnimSeq = 0;    /* 화면 롤링 세대 (새 애니메이션이 이전 것을 끊는다) */
+  var counterReqSeq = 0;     /* 조회(GET) 세대 (늦게 온 옛 응답을 버린다) */
+  function counterShown(){
+    var el = document.getElementById('rollingUserCount');
+    if(!el) return 0;
+    var v = Number(String(el.textContent).replace(/[^0-9]/g, ''));
+    return (isFinite(v) && v > 0) ? v : 0;
+  }
+  function counterCached(){
+    var c = Number(load('liveCount', 0));
+    return (isFinite(c) && c > 0) ? c : 0;
+  }
+  /* 서버 값 · 마지막 공용 값 · 기본값 중 가장 큰 값 — 숫자가 뒤로 가지 않게 */
+  function counterSafe(n){
+    n = Math.round(Number(n));
+    if(!isFinite(n) || n <= 0) return 0;
+    return Math.max(n, counterCached(), COUNTER_BASE);
+  }
   function counterPaint(n){
     var el = document.getElementById('rollingUserCount');
-    var v = Number(n);
+    var v = Math.round(Number(n));
     if(!el || !isFinite(v) || v <= 0) return;
-    counterAnimSeq++;            /* 진행 중이던 롤링을 멈춘다 */
-    el.textContent = Math.round(v).toLocaleString('ko-KR');
+    counterAnimSeq++;        /* 진행 중이던 롤링을 멈춘다 */
+    el.textContent = v.toLocaleString('ko-KR');
   }
-  var counterAnimSeq = 0;
-  function counterRollTo(to, dur, fromStart){
+  function counterRollTo(to, dur, fromValue){
     var el = document.getElementById('rollingUserCount');
     if(!el) return;
-    var from = fromStart ? 0 : (Number(String(el.textContent).replace(/[^0-9]/g, '')) || 0);
     to = Math.round(Number(to));
     if(!isFinite(to) || to <= 0) return;
+    if(to < COUNTER_BASE) to = COUNTER_BASE;
+    var from;
+    if(typeof fromValue === 'number' && isFinite(fromValue)) from = Math.round(fromValue);
+    else from = counterShown() || COUNTER_BASE;
+    if(!isFinite(from) || from < COUNTER_BASE) from = COUNTER_BASE;
+    if(from > to) from = to;             /* 내려가는 롤링은 하지 않는다 */
+    el.textContent = from.toLocaleString('ko-KR');   /* 첫 프레임까지 기다리지 않고 바로 그린다 */
     var gen = ++counterAnimSeq;
     var dur2 = Math.max(200, dur || 600), t0 = null;
     function step(ts){
@@ -3835,24 +3927,19 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     }
     requestAnimationFrame(step);
   }
-  /* 이 기기에 남은 마지막 공용 값 (오프라인·차단 시 폴백) */
-  function counterCached(){
-    var c = Number(load('liveCount', 0));
-    return (isFinite(c) && c > 0) ? c : 0;
-  }
-  function counterLocalFloor(){
-    var r = load('regHandles', []);
-    return COUNTER_BASE + (Array.isArray(r) ? r.length : 0);
-  }
   /* 서버의 최신 누적 수를 받아 화면에 반영 */
   function counterSync(animate){
+    var seq = ++counterReqSeq;
     try{
       fetch(COUNTER_API + '?t=' + Date.now(), {cache: 'no-store', mode: 'cors'})
-        .then(function(r){ return r.json(); })
+        .then(function(r){ return r.ok ? r.json() : null; })
         .then(function(d){
-          if(d && typeof d.count === 'number' && d.count > 0){
-            save('liveCount', d.count);
-            if(animate) counterRollTo(d.count, 700); else counterPaint(d.count);
+          if(seq !== counterReqSeq) return;         /* 더 새 조회가 있으면 폐기 */
+          if(d && typeof d.count === 'number'){
+            var v = counterSafe(d.count);
+            if(!v) return;
+            save('liveCount', v);
+            if(animate) counterRollTo(v, 700); else counterPaint(v);
           }
         })
         .catch(function(){});
@@ -3866,14 +3953,20 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         method: 'POST',
         mode: 'cors',
         headers: {'Content-Type': 'text/plain;charset=UTF-8'},
-        body: JSON.stringify({handle: String(handle || '').replace(/^@/, '')})
+        body: JSON.stringify({handle: String(handle || '').replace(/^@/, '').trim().toLowerCase()})
       })
-        .then(function(r){ return r.json(); })
+        .then(function(r){
+          if(r.status >= 400 && r.status < 500) return {skip: true};   /* 형식 오류 — 아무 것도 바꾸지 않는다 */
+          return r.ok ? r.json() : null;
+        })
         .then(function(d){
-          if(d && typeof d.count === 'number' && d.count > 0){
-            save('liveCount', d.count);
-            counterRollTo(d.count, 700);
-          } else { failed(); }
+          if(d && typeof d.count === 'number'){
+            var v = counterSafe(d.count);
+            if(!v) return;
+            save('liveCount', v);
+            if(v > counterShown()) counterRollTo(v, 700); else counterPaint(v);
+          } else if(d && d.skip){ /* no-op */ }
+          else { failed(); }
         })
         .catch(failed);
     }catch(e){ failed(); }
@@ -3924,7 +4017,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       regList.push(h);
       save('regHandles', regList);
       /* 서버 공용 값 +1 (서버에 닿지 않으면 이 기기 값으로만 올린다) */
-      counterJoin(h, function(){ counterPaint(COUNTER_BASE + regList.length); });
+      counterJoin(h, function(){ if(!counterShown()) counterPaint(counterCached() || COUNTER_BASE); });
     }
     applySpecial(h);
     var code = '';
@@ -4000,7 +4093,30 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     });
   }
 
+  /* 히어로 하단 숫자 3개 — 실제 데이터에서 계산 (사용기·투표·주문서) */
+  function renderHeroStats(){
+    var myPosts = (state && Array.isArray(state.posts)) ? state.posts.length : 0;
+    var posts = POSTS.length + myPosts;
+    var votes = 0;
+    for(var i = 0; i < BATTLES.length; i++){
+      var b = BATTLES[i];
+      if(Array.isArray(b.votes)) votes += (Number(b.votes[0]) || 0) + (Number(b.votes[1]) || 0);
+      else votes += Number(b.total) || 0;
+      if(state && state.votes && state.votes[b.id]) votes += 1;   /* 내가 던진 한 표 */
+    }
+    var prompts = PROMPTS.length;
+    [[document.getElementById('statPosts'), posts],
+     [document.getElementById('statVotes'), votes],
+     [document.getElementById('statPrompts'), prompts]].forEach(function(pair){
+      var el = pair[0], v = pair[1];
+      if(!el) return;
+      el.textContent = v.toLocaleString('ko-KR');
+      el.setAttribute('data-count', String(v));
+    });
+  }
+
   function renderAll(){
+    renderHeroStats();
     renderPoints();
     renderAttendance();
     renderFeed();
@@ -4146,6 +4262,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       if(!awarded(vkey)){ markAwarded(vkey); award(10, '비서 대결 투표'); }
     }
     else toast('투표 완료! 로그인하면 투표할 때마다 +10P');
+    renderHeroStats();
   }
 
   /* ---------------- 복사 ---------------- */
@@ -4228,7 +4345,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var list = postComments(p);
     var total = cmtTotal(p);
     var tags = (p.tags || []).map(tagHTML).join('');
-    var streak = p.streak ? '<span class="streak"><svg class="ic"><use href="#i-fire"/></svg>' + p.streak + '일</span>' : '';
+    var streak = p.streak ? '<span class="streak" title="연속 출석 ' + p.streak + '일"><svg class="ic"><use href="#i-fire"/></svg>' + p.streak + '일 출석</span>' : '';
     return '' +
       (p.id === BEST.id ? '<div class="pd-best"><svg class="ic"><use href="#i-trophy"/></svg>금주의 BEST 선정글 · 보너스 +' + BEST.bonus + 'P</div>' : '') +
       '<div class="pd-who">' +
@@ -4346,6 +4463,22 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if((t = e.target.closest('[data-tab]'))){
       e.preventDefault();
       setTab(t.getAttribute('data-tab'));
+      return;
+    }
+    if((t = e.target.closest('[data-ptag]'))){
+      e.preventDefault();
+      var pcat = t.getAttribute('data-ptag');
+      setTab('prompts');
+      state.cat = pcat;
+      Array.prototype.forEach.call(document.querySelectorAll('#prFilters .chip'), function(c){
+        c.classList.toggle('on', c.getAttribute('data-cat') === pcat);
+      });
+      renderPrompts();
+      return;
+    }
+    if((t = e.target.closest('[data-oauth]'))){
+      e.preventDefault();
+      doLogin('guest01', '체험');
       return;
     }
     if((t = e.target.closest('[data-open]'))){
@@ -4717,9 +4850,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   (function(){
     var el = document.getElementById('rollingUserCount');
     if(!el) return;
-    /* 첫 화면: 이 기기에 남은 공용 값(없으면 142 + 이 기기 가입 수)에서 0→롤링 */
-    var target = counterCached() || counterLocalFloor();
-    counterRollTo(target, 1400, true);
+    /* 첫 화면: 142 아래로는 절대 내려가지 않게, 목표값 5 앞에서부터 올라간다 */
+    var target = counterCached() || COUNTER_BASE;
+    counterRollTo(target, 900, Math.max(COUNTER_BASE, target - 5));
     /* 서버 공용 값 동기화 (실패하면 위 폴백 값 유지) */
     counterSync(true);
     /* 탭으로 돌아왔을 때 최신 값으로 갱신 */
