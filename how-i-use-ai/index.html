@@ -1068,11 +1068,39 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 /* --- v0.8: 4자리 PIN · 아이디 저장 --- */
 .pinwrap{display:flex;align-items:center;gap:10px}
 .inp.pin{letter-spacing:.5em;text-align:center;font-weight:800;font-size:16px;padding-left:.5em;font-variant-numeric:tabular-nums}
-.save-row{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font-size:12px;color:#5B6A7E;font-weight:600;cursor:pointer;user-select:none}
+.save-row{display:flex;align-items:center;gap:8px;margin:8px 0 13px;font-size:12px;color:#5B6A7E;font-weight:700;cursor:pointer;user-select:none;letter-spacing:-.01em}
 .save-row input{width:15px;height:15px;accent-color:#15A37B;cursor:pointer;flex:none;margin:0}
 .save-row span{line-height:1.35}
 .hint.ok{color:#0E8A67;font-weight:700}
 .hint.taken{color:#B4842A;font-weight:700}
+/* --- v0.8: 추천인 코드 박스 (로그인 후 안쪽) --- */
+.refbox{border:1px solid #E7DCC4;background:linear-gradient(180deg,#FFFDF7,#FBF6EA);border-radius:14px;padding:14px 15px}
+.ref-mine{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:#6B5A31;font-weight:700}
+.ref-mine b{color:#8A6100}
+.ref-mine b.ref-code{font-size:14px;letter-spacing:.06em;color:#3A2A05;background:#FFF3D2;border:1px solid #E8D49A;border-radius:7px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.ref-copy{margin-left:auto;font-size:11px;font-weight:800;color:#7A5B12;background:#fff;border:1px solid #E2CE9C;border-radius:7px;padding:4px 9px;cursor:pointer}
+.ref-copy:hover{border-color:#C9AE6C;background:#FFFCF2}
+.ref-row{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.ref-row .inp{flex:1 1 170px;min-width:0;background:#fff;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.ref-row .btn{flex:0 0 auto;white-space:nowrap}
+.ref-msg{font-size:11.5px;font-weight:700;margin-top:8px;line-height:1.5}
+.ref-msg.ok{color:#0E8A67}
+.ref-msg.err{color:#C2410C}
+.ref-msg.tip{color:#8A7A55;font-weight:600}
+@media (max-width:520px){
+  .ref-row .btn{flex:1 1 100%}
+}
+@media (max-width:520px){
+  /* 모바일 390×844 에서 로그인 모달이 한 화면에 들어오게 압축 */
+  .oauth-note{display:none}
+  .demo-login{padding:10px 12px}
+  .dl-ic{width:30px;height:30px;font-size:15px}
+  .dl-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .or{margin:12px 0 10px}
+  .field{margin-bottom:9px}
+  .secure,.demo-note{font-size:10.4px;padding:7px 9px;margin-top:10px}
+  .inp.pin{font-size:15px}
+}
 
 /* ============================================================
    v0.2.1 추가 — 인증 보드 · 실존 맛집 카드 · 추천인 코드
@@ -1697,6 +1725,17 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
         <div class="mypts" id="myPts"></div>
 
+        <!-- 추천인 코드 (로그인 후 안쪽에서 입력 · v0.8) -->
+        <div class="sec" id="secRef">
+          <div class="sec-head">
+            <div>
+              <div class="sec-title"><span class="badge-ic"><svg class="ic"><use href="#i-gift"/></svg></span>🎁 추천인 코드</div>
+              <div class="sec-sub">친구 코드를 넣으면 <b>+100P</b>. 내 코드를 공유해도 좋아요.</div>
+            </div>
+          </div>
+          <div class="refbox" id="refBox"></div>
+        </div>
+
         <!-- 5-1. 계급·프로필 꾸미기 : 공식 상점 + 유저 리셀 거래소 -->
         <div class="sec" id="secDeco">
           <div class="sec-head">
@@ -1844,6 +1883,10 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         <div class="widget">
           <div class="w-head"><svg class="ic"><use href="#i-coin"/></svg><h4>내 계급 · 포인트</h4><span class="more">활동 적립</span></div>
           <div id="ptWidgetHome"></div>
+        </div>
+        <div class="widget" id="refWidgetSide" hidden>
+          <div class="w-head"><svg class="ic"><use href="#i-gift"/></svg><h4>추천인 코드</h4><span class="more">+100P</span></div>
+          <div class="refbox" id="refBoxSide"></div>
         </div>
         <div class="w-kit">
           <div class="wk-t">커뮤니티 키트</div>
@@ -2036,7 +2079,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
       <button class="demo-login" id="demoLogin" type="button">
         <span class="dl-ic">⚡</span>
-        <span class="dl-t"><b>체험 로그인으로 바로 들어가기</b><span>@guest01 · 체험 전용(회원 수에 안 들어감) · 잠금이 즉시 풀립니다</span></span>
+        <span class="dl-t"><b>체험 로그인으로 바로 들어가기</b><span>@guest01 · 체험 전용 · 잠금 즉시 해제</span></span>
         <svg class="ic"><use href="#i-arrow"/></svg>
       </button>
 
@@ -2053,16 +2096,11 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         <div class="hint" id="pinHint">처음 쓰는 아이디면 이 PIN으로 바로 가입되고, 이미 있는 아이디는 가입 시 정한 PIN이 맞아야 들어갑니다.</div>
         <div class="herr" id="pinErr" hidden></div>
       </div>
-      <label class="save-row" for="saveHandle"><input type="checkbox" id="saveHandle" checked><span>아이디 저장 (다음에도 이 아이디를 바로 채워 둡니다)</span></label>
-      <div class="field">
-        <label for="refCode">추천인 코드<span class="opt">선택</span></label>
-        <input class="inp" id="refCode" maxlength="12" placeholder="예: CLAIRE100" autocomplete="off" autocapitalize="characters" spellcheck="false">
-        <div class="hint">추천인 코드를 넣으면 가입 즉시 <b>+100P</b> — 바로 <b>루키 II</b>로 승급합니다.</div>
-      </div>
+      <label class="save-row" for="saveHandle" title="다음에 로그인할 때 이 아이디를 자동으로 채워 둡니다"><input type="checkbox" id="saveHandle" checked><span>아이디 저장</span></label>
       <button class="btn btn-primary btn-block" id="handleLogin">이 아이디 + PIN으로 들어가기 (+ 잠금 해제)</button>
 
-      <div class="secure"><svg class="ic"><use href="#i-shield"/></svg>아이디와 숫자 4자리 PIN만 받습니다. 이름·전화번호·주소는 받지 않고, PIN은 해시로만 서버에 저장됩니다.</div>
-      <div class="demo-note"><svg class="ic"><use href="#i-info"/></svg>아이디는 서버에서 중복을 막습니다. 이미 누가 쓰는 아이디는 그 사람의 PIN이 맞아야 들어갈 수 있어요. 정식 오픈 시 구글·카카오 1초 로그인으로 바뀝니다.</div>
+      <div class="secure"><svg class="ic"><use href="#i-shield"/></svg>아이디와 PIN만 받습니다. PIN은 해시로만 서버에 저장돼요.</div>
+      <div class="demo-note"><svg class="ic"><use href="#i-info"/></svg>이미 누가 쓰는 아이디는 그 사람의 PIN이 맞아야 들어갑니다.</div>
     </div>
   </div>
 </div>
@@ -2885,6 +2923,63 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if(!state.me) return '';
     if(state.refCode) return state.refCode;
     return codeFromHandle(state.me.handle);
+  }
+
+  /* ---------------- 추천인 코드 (v0.8: 로그인 모달 → 로그인 후 안쪽으로 이동) ----------------
+     · ?ref=CODE 로 들어오면 refFromLink 에 저장해 두고, 로그인할 때 자동 적립한다.
+     · 규칙은 그대로: 기기당 1회, 내 코드 자전 추천 불가, 영문·숫자 4~12자. */
+  function refBoxHTML(){
+    if(!isMember()){
+      return '<div class="ref-mine">로그인하면 내 추천코드가 생기고, 친구 코드로 <b>+100P</b>를 받을 수 있어요.</div>' +
+        '<div class="ref-row"><button class="btn btn-outline btn-sm" type="button" data-needlogin>로그인 · 가입하고 받기</button></div>';
+    }
+    var my = myCode();
+    var done = !!state.refBonusClaimed;
+    var fromLink = String(load('refFromLink', '') || '').trim().toUpperCase();
+    var val = done ? String(state.refUsed || '') : (fromLink || '');
+    return '<div class="ref-mine">내 추천코드 <b class="ref-code">' + esc(my) + '</b>' +
+        '<button class="ref-copy" type="button" data-refcopy="' + esc(my) + '">복사</button></div>' +
+      '<div class="ref-row">' +
+        '<input class="inp refcode-in" maxlength="12" placeholder="친구 추천인 코드 (예: CLAIRE100)" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(val) + '"' + (done ? ' readonly' : '') + '>' +
+        '<button class="btn btn-gold btn-sm" type="button" data-refapply' + (done ? ' disabled' : '') + '>+100P 받기</button>' +
+      '</div>' +
+      '<div class="ref-msg ' + (done ? 'ok' : 'tip') + '">' +
+        (done ? '추천 보너스 적립 완료 · 한 기기에서 1회만 지급돼요'
+              : '기기당 1회 · 내 코드는 넣을 수 없어요') + '</div>';
+  }
+  function renderRefBox(){
+    var html = refBoxHTML();
+    ['refBox', 'refBoxSide'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.innerHTML = html;
+    });
+    var side = document.getElementById('refWidgetSide');
+    if(side) side.hidden = false;
+  }
+  function applyRefCode(btn){
+    var box = (btn && btn.closest) ? btn.closest('.refbox') : null;
+    if(!box) box = document.getElementById('refBox');
+    if(!isMember()){
+      openModal('modal-login');
+      toast('로그인하면 추천인 코드를 넣을 수 있어요');
+      return;
+    }
+    var inp = box ? box.querySelector('.refcode-in') : null;
+    var msg = box ? box.querySelector('.ref-msg') : null;
+    var say = function(t, cls){ if(msg){ msg.textContent = t; msg.className = 'ref-msg ' + cls; } };
+    var code = String((inp && inp.value) || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if(!/^[A-Z0-9]{4,12}$/.test(code)){ say('코드는 영문·숫자 4~12자예요', 'err'); if(inp) inp.focus(); return; }
+    if(code === myCode()){ say('내 추천코드는 넣을 수 없어요', 'err'); return; }
+    if(state.refBonusClaimed){ say('추천 보너스는 한 기기에서 1회만 지급돼요', 'err'); return; }
+    state.refBonusClaimed = true;
+    state.refUsed = code;
+    save('refBonusClaimed', true);
+    save('refUsed', code);
+    save('refFromLink', '');
+    award(100, '추천인 코드 ' + code);
+    renderRefBox();
+    var m2 = document.querySelector('#refBox .ref-msg');
+    if(m2){ m2.textContent = '추천인 코드 적립 완료 · +100P'; m2.className = 'ref-msg ok'; }
   }
 
   /* ---------------- 데이터: 자랑방 ---------------- */
@@ -4289,10 +4384,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var pinEl = document.getElementById('pin');
     if(pinEl) pinEl.value = '';          /* PIN은 화면에 남겨 두지 않는다 */
     applySpecial(h);
-    var code = '';
-    var refEl = document.getElementById('refCode');
-    code = refEl ? String(refEl.value || '').trim().toUpperCase() : '';
-    if(!code) code = String(load('refFromLink', '') || '').trim().toUpperCase();
+    /* 추천인 코드는 로그인 모달이 아니라 안쪽 박스에서 넣는다 — 링크(?ref=) 유입만 자동 적립 */
+    var code = String(load('refFromLink', '') || '').trim().toUpperCase();
     logFunnel('가입완료', '@' + h, code, how || '체험');
     var bonus = 0, refNote = '';
     if(code && /^[A-Z0-9]{4,12}$/.test(code) && state.refUsed !== code){
@@ -4394,6 +4487,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   function renderAll(){
     renderHeroStats();
     renderPoints();
+    renderRefBox();
     renderAttendance();
     renderFeed();
     renderRibbon();
@@ -4918,6 +5012,18 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     }
     if(e.target.closest('#logout')) return;
     if((t = e.target.closest('#demoLogin'))){ e.preventDefault(); doLogin('guest01', '체험', {demo: true}); return; }
+    if((t = e.target.closest('[data-refapply]'))){ e.preventDefault(); applyRefCode(t); return; }
+    if((t = e.target.closest('[data-refcopy]'))){
+      e.preventDefault();
+      var cd = t.getAttribute('data-refcopy') || myCode();
+      try{
+        if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cd);
+        else { var ta = document.createElement('textarea'); ta.value = cd; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+        toast('내 추천코드 ' + cd + ' 를 복사했어요 · 공유하면 친구가 +100P');
+      }catch(err){ toast('추천코드: ' + cd); }
+      return;
+    }
+    if((t = e.target.closest('[data-needlogin]'))){ e.preventDefault(); openModal('modal-login'); return; }
     if((t = e.target.closest('#handleLogin'))){ e.preventDefault(); submitHandle(); return; }
     if((t = e.target.closest('#vSubmit'))){ e.preventDefault(); submitVerify(); return; }
   });
@@ -5206,7 +5312,11 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var refQ = new URLSearchParams(location.search).get('ref');
     if(refQ && /^[A-Za-z0-9]{4,12}$/.test(refQ)){
       save('refFromLink', refQ.toUpperCase());
-      if(!isMember()){ var rf = document.getElementById('refCode'); if(rf) rf.value = refQ.toUpperCase(); }
+      try{
+        Array.prototype.forEach.call(document.querySelectorAll('.refcode-in'), function(rf){
+          if(!rf.readOnly) rf.value = refQ.toUpperCase();
+        });
+      }catch(e){}
     }
   }catch(e){}
   /* 확정 대기 포인트 자동 해제 */
