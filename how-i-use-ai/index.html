@@ -3544,9 +3544,16 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         : '<div class="prof-tip">100P 이상 모으면 내 블로그·SNS·홈페이지 링크 1개를 걸 수 있어요 (스팸 방지)</div>') +
       '<div class="prof-msg" id="profMsg"></div>';
   }
+  /* 칸 안에서 입력 중이면 다시 그리지 않는다 — 60초 자동 동기화가 타이핑을 지우지 않게 */
+  function setPanelHTML(el, html){
+    if(!el) return;
+    var a = document.activeElement;
+    if(a && a !== el && el.contains(a) && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA')) return;
+    el.innerHTML = html;
+  }
   function renderProfile(){
     var el = document.getElementById('profBox');
-    if(el) el.innerHTML = profBoxHTML();
+    if(el) setPanelHTML(el, profBoxHTML());
     /* 홈 첫 화면의 내 설정 카드 — 로그인 상태에서만 보인다 */
     var sec = document.getElementById('secMyHome');
     if(sec) sec.hidden = !isMember();
@@ -3626,7 +3633,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var html = refBoxHTML();
     ['refBox', 'refBoxSide'].forEach(function(id){
       var el = document.getElementById(id);
-      if(el) el.innerHTML = html;
+      if(el) setPanelHTML(el, html);
     });
     var side = document.getElementById('refWidgetSide');
     if(side) side.hidden = false;
