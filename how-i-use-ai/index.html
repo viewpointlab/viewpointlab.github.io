@@ -5897,6 +5897,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   function deletePostById(id, kind){
     var p = null;
     allPosts().forEach(function(x){ if(x.id === id) p = x; });
+    if(!p){
+      /* 주문서는 피드 목록(allPosts)에 없으므로 서버 목록에서 직접 찾는다 */
+      state.srvPosts.forEach(function(x){
+        if(x.id === id) p = {id: x.id, title: x.title, mine: srvIsMine(x.handle), kind: x.kind};
+      });
+    }
     if(!p || !p.mine) return;
     openConfirm(
       kind === 'prompt' ? '이 주문서를 내릴까요?' : '이 글을 삭제할까요?',
@@ -5923,13 +5929,20 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       apiCall('/feed?kind=all&limit=100&offset=' + state.srvPosts.length + '&handle=' + encodeURIComponent(myHandle())).then(function(res){
         var d = res.data || {};
         if(!res.ok || d.ok !== true){ setLoadMore(false, '마지막 글입니다'); return; }
+        var added = 0;
         (d.posts || []).forEach(function(p){
           var dup = false;
           state.srvPosts.forEach(function(x){ if(x.id === p.id) dup = true; });
-          if(!dup) state.srvPosts.push(p);
+          if(!dup){ state.srvPosts.push(p); added++; }
         });
         Object.keys(d.comments || {}).forEach(function(k){ state.srvComments[k] = d.comments[k]; });
         state.srvTotal = Number(d.total) || state.srvTotal;
+        /* 새 글이 더 없으면(다른 회원이 지운 경우 등) 끝으로 본다 — 계속 누르게 두지 않는다 */
+        if(!added){
+          state.srvTotal = state.srvPosts.length;
+          setLoadMore(false, '마지막 글입니다');
+          return;
+        }
         state.feedShown += PAGE_SIZE;
         renderFeed();
       }).catch(function(){ setLoadMore(false, '마지막 글입니다'); });
