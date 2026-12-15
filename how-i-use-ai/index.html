@@ -1400,6 +1400,28 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 .pr-tip{margin-top:8px;padding:9px 11px;border-radius:10px;background:#F4F8FF;border:1px solid #DCE7FA;font-size:11.5px;line-height:1.55;color:#33425B}
 .pr-tip b{display:block;font-size:10.5px;color:#2563EB;margin-bottom:2px;letter-spacing:.02em}
 .me-box .prof-edit{border:0;background:#EAF2FF;color:#1D4ED8;font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 8px;cursor:pointer;margin-left:4px;flex:none}
+/* --- v0.12: 내 글 댓글 알림 (이토랜드 방식 숫자 배지) --- */
+.me-box .noti-bell{position:relative;border:1px solid var(--line);background:#fff;color:#54657C;font-size:12px;font-weight:800;border-radius:999px;padding:3px 8px;cursor:pointer;flex:none;line-height:1.35}
+.me-box .noti-bell:hover{border-color:#C9DAF0;background:#F4F8FF}
+.me-box .noti-bell.on{background:#FFF4E5;border-color:#F3C98B;color:#8A4B00}
+.me-box .noti-bell .nb{display:inline-block;min-width:15px;margin-left:3px;padding:0 4px;border-radius:999px;background:#E5484D;color:#fff;font-size:10px;font-weight:800;line-height:15px;text-align:center;font-variant-numeric:tabular-nums}
+.noti-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.noti-head .noti-n{font-size:11px;font-weight:800;color:#8A4B00;background:#FFF1DC;border:1px solid #F3D6A8;border-radius:999px;padding:1px 8px}
+.noti-head .noti-read{margin-left:auto;font-size:11px;font-weight:800;color:#54657C;background:#fff;border:1px solid #DDE6F0;border-radius:8px;padding:4px 9px;cursor:pointer}
+.noti-head .noti-read:hover{border-color:#C9DAF0;background:#F4F8FF}
+.noti-head .noti-read:disabled{opacity:.5;cursor:default}
+.noti-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.noti-list li{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid #E6EDF5;border-radius:10px;padding:9px 10px;cursor:pointer;transition:border-color .14s,background .14s}
+.noti-list li:hover{border-color:#F3C98B;background:#FFFCF6}
+.noti-list li.unread{background:#FFFBF3;border-color:#F1DCB8}
+.noti-list .nt-dot{width:6px;height:6px;border-radius:50%;background:#E5484D;flex:none;margin-top:6px}
+.noti-list li:not(.unread) .nt-dot{background:transparent}
+.noti-list .nt-main{min-width:0;flex:1}
+.noti-list .nt-top{font-size:11px;font-weight:700;color:#8A98AB;display:flex;gap:6px;flex-wrap:wrap}
+.noti-list .nt-top b{color:#1D4ED8;font-weight:800}
+.noti-list .nt-body{font-size:12.3px;color:#28374A;font-weight:600;line-height:1.5;margin-top:2px;word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.noti-list .nt-post{font-size:11px;color:#0A8062;font-weight:800;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.noti-empty{font-size:11.5px;color:#8A98AB;font-weight:600;line-height:1.6;background:#fff;border:1px dashed #DFE8F2;border-radius:10px;padding:11px 12px}
 .nick-tip{font-size:11.5px;line-height:1.6;color:#54657C;margin-top:6px}
 .nick-tip.ok{color:#0F766E;font-weight:700}
 #loadMore.is-end{cursor:default;opacity:.72}
@@ -1592,6 +1614,17 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         </div>
 
         <div class="home-att"><div class="att-card" id="attCard"></div></div>
+
+        <!-- 내 프로필 설정 · 내 글 댓글 알림 (로그인 시 홈 첫 화면에서 바로 · v0.12) -->
+        <div class="sec myhome-sec" id="secMyHome" hidden>
+          <div class="sec-head">
+            <div>
+              <div class="sec-title"><span class="badge-ic"><svg class="ic"><use href="#i-check"/></svg></span>🙋 내 프로필 설정 · 🔔 댓글 알림</div>
+              <div class="sec-sub">닉네임·소개글·외부 링크를 바로 고치고, <b>내 글에 달린 새 댓글</b>을 여기서 확인하세요.</div>
+            </div>
+          </div>
+          <div class="profbox" id="profBox"></div>
+        </div>
 
         <div class="sec home-best-sec">
           <div class="sec-head">
@@ -1811,16 +1844,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
           <div class="shopb-grid" id="shopBoard"></div>
         </div>
 
-        <!-- 내 프로필 설정 (소개글 0P · 외부 링크 100P 이상 · v0.8) -->
-        <div class="sec" id="secProfile">
-          <div class="sec-head">
-            <div>
-              <div class="sec-title"><span class="badge-ic"><svg class="ic"><use href="#i-check"/></svg></span>🙋 내 프로필 설정</div>
-              <div class="sec-sub">소개글은 <b>누구나 0P부터</b> · 외부 링크 1개는 <b>100P 이상</b>부터 걸 수 있어요.</div>
-            </div>
-          </div>
-          <div class="profbox" id="profBox"></div>
-        </div>
+        <!-- 내 프로필 설정은 v0.12 부터 홈 첫 화면(#secMyHome)으로 옮겼다 — 장터는 상품에 집중 -->
 
         <!-- 추천인 코드 (로그인 후 안쪽에서 입력 · v0.8) -->
         <div class="sec" id="secRef">
@@ -2802,6 +2826,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       state.srvMine = d.mine || {};
       state.srvReqs = Array.isArray(d.requests) ? d.requests : [];
       state.srvShop = Array.isArray(d.shop_items) ? d.shop_items : [];
+      state.srvNoti = Array.isArray(d.my_notifications) ? d.my_notifications : [];
+      state.unreadNoti = Number(d.unread_noti_count) || 0;
       state.srvTotal = Number(d.total) || 0;
       state.srvLoaded = true;
       if(typeof d.points === 'number') applyServerPoints(d.points, true);
@@ -2884,6 +2910,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     srvShop: [],
     srvTotal: 0,
     srvLoaded: false,
+    /* v0.12 내 글 댓글 알림 */
+    srvNoti: [],
+    unreadNoti: 0,
     nick: load('nick', ''),
     feedShown: 10,
     editing: null,
@@ -2970,6 +2999,10 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     state.dailyPts = null; state.awardedKeys = {}; state.redeems = []; state.skins = []; state.equipped = null;
     state.bio = ''; state.link = '';
     state.refCode = '';
+    /* 닉네임·알림도 화면에서 지운다 — 다음 로그인 때 서버가 준 값으로 다시 채운다 */
+    state.nick = '';
+    state.srvNoti = [];
+    state.unreadNoti = 0;
     /* 로그아웃 상태에서는 이 기기 캐시에도 계정 값을 남기지 않는다 */
     try{
       localStorage.setItem(LS+'points', '0');
@@ -2983,6 +3016,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       localStorage.setItem(LS+'equipped', 'null');
       localStorage.setItem(LS+'bio', '""');
       localStorage.setItem(LS+'link', '""');
+      localStorage.setItem(LS+'nick', '""');
     }catch(e){}
   }
 
@@ -3158,6 +3192,22 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     renderPoints();
     renderShop();
     toast('+' + n + 'P 적립 · ' + label + (!myTitle() && after !== before ? ' · ' + after + '으로 승진!' : ''));
+    return true;
+  }
+
+  /* 회수 — 취소한 활동으로 받은 포인트를 돌린다 (하한 0P) */
+  function revoke(n, label){
+    if(!isMember()) return false;
+    var before = tierOf(state.points).name;
+    state.points = Math.max(0, (Number(state.points) || 0) - Math.abs(Number(n) || 0));
+    save('points', state.points);
+    state.ledger.unshift({label: label || '포인트 회수', amount: -Math.abs(Number(n) || 0), at: Date.now()});
+    if(state.ledger.length > 24) state.ledger.length = 24;
+    save('ledger', state.ledger);
+    var after = tierOf(state.points).name;
+    renderPoints();
+    renderShop();
+    toast('-' + Math.abs(Number(n) || 0) + 'P 회수 · ' + (label || '포인트 회수') + (after !== before ? ' · ' + after : ''));
     return true;
   }
 
@@ -3384,6 +3434,80 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   function safeLink(u){
     return /^https?:\/\/[^\s]+$/i.test(String(u || '').trim());
   }
+  /* ---------------- v0.12 내 글 댓글 알림 (이토랜드 방식 숫자 배지) ---------------- */
+  function notiCount(){
+    var n = Number(state.unreadNoti) || 0;
+    return n > 0 ? n : 0;
+  }
+  /* 헤더 배지·닉네임 버튼 → 홈 첫 화면의 내 설정·알림 카드로 이동 */
+  function gotoMyHome(id){
+    if(!isMember()){ needLogin('로그인하면 내 프로필 설정과 댓글 알림이 열립니다'); return; }
+    setTab('home', {silent:true});
+    var sec = document.getElementById('secMyHome');
+    if(sec) sec.hidden = false;
+    setTimeout(function(){
+      var host = document.getElementById(id) || sec;
+      try{ if(host && host.scrollIntoView) host.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){}
+      if(id === 'nickIn'){ var inp = document.getElementById('nickIn'); if(inp){ inp.focus(); try{ inp.select(); }catch(e){} } }
+    }, 90);
+  }
+  function notiHTML(){
+    var list = Array.isArray(state.srvNoti) ? state.srvNoti : [];
+    var n = notiCount();
+    var head = '<div class="noti-head">' +
+        '<span class="prof-lb" style="margin:0">🔔 내 글 댓글 알림</span>' +
+        (n ? '<span class="noti-n">새 댓글 ' + num(n) + '</span>'
+           : '<span class="noti-n" style="background:#F1F5FA;border-color:#DFE8F2;color:#6B7A8F">새 댓글 없음</span>') +
+        '<button type="button" class="noti-read" data-notiread' + (n ? '' : ' disabled') + '>모두 읽음</button>' +
+      '</div>';
+    if(!list.length){
+      return '<div class="noti-card" id="notiCard">' + head +
+        '<div class="noti-empty">아직 내 글에 달린 댓글이 없어요. 내 글에 누가 댓글을 남기면 여기와 헤더 🔔 에 숫자로 알려 드려요.</div></div>';
+    }
+    var rows = list.slice(0, 12).map(function(x){
+      var who = x.nickname
+        ? (esc(x.nickname) + ' <span style="color:#B6C2D2">@' + esc(x.handle) + '</span>')
+        : ('@' + esc(x.handle));
+      var at = pdTimeAgo(Date.parse(x.created_at) || 0);
+      return '<li class="' + (x.unread ? 'unread' : '') + '" data-notiopen="' + esc(x.post_id) + '">' +
+          '<span class="nt-dot"></span>' +
+          '<span class="nt-main">' +
+            '<span class="nt-top"><b>' + who + '</b><span>' + esc(at) + '</span></span>' +
+            '<span class="nt-body">' + esc(x.body || '') + '</span>' +
+            '<span class="nt-post">📄 ' + esc(x.post_title || '내 글') + '</span>' +
+          '</span></li>';
+    }).join('');
+    return '<div class="noti-card" id="notiCard">' + head +
+      '<ul class="noti-list">' + rows + '</ul>' +
+      (list.length > 12 ? '<div class="prof-tip">최근 12건만 보여 드려요 · ‘모두 읽음’은 내 글 전체 알림을 읽음 처리합니다.</div>' : '') +
+    '</div>';
+  }
+  function notiRead(){
+    if(!isMember()) return;
+    var btn = document.querySelector('[data-notiread]');
+    if(btn) btn.disabled = true;
+    srvWrite('/notifications/read', {}).then(function(d){
+      if(d.error){ if(btn) btn.disabled = false; toast(d.message || '읽음 처리하지 못했어요'); return; }
+      state.unreadNoti = 0;
+      state.srvNoti = (state.srvNoti || []).map(function(x){ x.unread = false; return x; });
+      renderMe();
+      renderProfile();
+      toast('알림을 모두 읽음으로 표시했어요');
+    });
+  }
+  function openNotiPost(pid){
+    if(!pid) return;
+    var p = null;
+    allPosts().forEach(function(x){ if(x.id === pid) p = x; });
+    if(p){ openPost(pid); return; }
+    syncServer(function(){
+      var q = null;
+      allPosts().forEach(function(x){ if(x.id === pid) q = x; });
+      if(q){ openPost(pid); return; }
+      toast('글을 불러오지 못했어요 · 자랑방에서 확인해 주세요');
+      setTab('feed');
+    });
+  }
   function profBoxHTML(){
     if(!isMember()){
       return '<div class="prof-note">로그인하면 내 소개글과 링크를 설정할 수 있어요.</div>' +
@@ -3394,7 +3518,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var bio = String(state.bio || '');
     var link = String(state.link || '');
     var nick = String(state.nick || '');
-    return '<label class="prof-lb" for="nickIn">닉네임 <span>2~12자 · 한글 가능 · 글·댓글에 @아이디와 함께 표시</span></label>' +
+    return notiHTML() +
+      '<div class="prof-div"></div>' +
+      '<label class="prof-lb" for="nickIn">닉네임 <span>2~12자 · 한글 가능 · 글·댓글에 @아이디와 함께 표시</span></label>' +
       '<div class="ref-row">' +
         '<input class="inp" id="nickIn" maxlength="12" placeholder="예) 영주 대표" value="' + esc(nick) + '" autocomplete="nickname">' +
         '<button class="btn btn-gold btn-sm" type="button" data-nicksave>닉네임 저장</button>' +
@@ -3421,6 +3547,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   function renderProfile(){
     var el = document.getElementById('profBox');
     if(el) el.innerHTML = profBoxHTML();
+    /* 홈 첫 화면의 내 설정 카드 — 로그인 상태에서만 보인다 */
+    var sec = document.getElementById('secMyHome');
+    if(sec) sec.hidden = !isMember();
   }
   function profSay(t, cls){
     var m = document.getElementById('profMsg');
@@ -5059,6 +5188,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     }
     state.me = {handle: '@' + h, how: how || '체험', at: Date.now()};
     save('me', state.me);
+    /* 닉네임은 계정 기록이 아니라 서버(profiles.nickname)가 기존이다.
+       로그인 응답에 실려 오면 바로 복원하고, 없으면 비워 둔 뒤 srvPing 이 채운다. */
+    if(opts.nickname !== undefined){
+      state.nick = String(opts.nickname || '');
+      save('nick', state.nick);
+    }
     loadAccount(h);   /* 이 아이디의 포인트·출석·아이템만 불러온다 (신규면 0P) */
     if(isNew){
       var acc2 = dailyAccounts();
@@ -5145,16 +5280,18 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     box.innerHTML = avatarHTML(state.me.handle, 2, null, 'sm') +
       '<b>' + esc(nm) + '</b>' +
       (state.nick ? '<span class="hd">' + esc(state.me.handle) + '</span>' : '') +
+      '<button class="out noti-bell' + (notiCount() ? ' on' : '') + '" id="notiBell" title="내 글에 달린 새 댓글 ' + notiCount() + '건">' +
+        '🔔' + (notiCount() ? '<span class="nb">' + num(notiCount()) + '</span>' : '') + '</button>' +
       '<button class="out prof-edit" id="nickBtn" title="닉네임 바꾸기">닉네임</button>' +
       '<button class="out" id="logout">나가기</button>';
     host.appendChild(box);
     var nb = document.getElementById('nickBtn');
     if(nb) nb.addEventListener('click', function(){
-      setTab('market');
-      setTimeout(function(){
-        var inp = document.getElementById('nickIn');
-        if(inp){ inp.focus(); inp.select(); }
-      }, 120);
+      gotoMyHome('nickIn');
+    });
+    var nbell = document.getElementById('notiBell');
+    if(nbell) nbell.addEventListener('click', function(){
+      gotoMyHome('notiCard');
     });
     document.getElementById('logout').addEventListener('click', function(){
       state.me = null;
@@ -5165,10 +5302,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     });
   }
 
-  /* 히어로 하단 숫자 3개 — 실제 데이터에서 계산 (사용기·투표·주문서) */
+  /* 히어로 하단 숫자 3개 — 화면에 그려지는 목록과 같은 계산을 쓴다 (서버 글 포함) */
   function renderHeroStats(){
-    var myPosts = (state && Array.isArray(state.posts)) ? state.posts.length : 0;
-    var posts = POSTS.length + myPosts;
+    var posts = allPosts().length;        /* 서버 글 + 이 기기 글 + 시드 글 */
     var votes = 0;
     for(var i = 0; i < BATTLES.length; i++){
       var b = BATTLES[i];
@@ -5176,7 +5312,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       else votes += Number(b.total) || 0;
       if(state && state.votes && state.votes[b.id]) votes += 1;   /* 내가 던진 한 표 */
     }
-    var prompts = PROMPTS.length;
+    var prompts = allPrompts().length;    /* 서버 주문서 + 시드 주문서 */
     [[document.getElementById('statPosts'), posts],
      [document.getElementById('statVotes'), votes],
      [document.getElementById('statPrompts'), prompts]].forEach(function(pair){
@@ -5314,8 +5450,18 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         var at = arr.indexOf(kind);
         if(d.on){ if(at < 0) arr.push(kind); } else if(at >= 0){ arr.splice(at, 1); }
         syncAct(kind, id, !!d.on, d.count);
+        /* 서버가 준 포인트를 그대로 따른다 (내 글 좋아요 0P · 취소 시 회수 반영) */
+        if(typeof d.points === 'number') applyServerPoints(d.points);
         renderPoints();
-        toast(kind === 'like' ? (d.on ? '좋아요를 눌렀어요' : '좋아요를 취소했어요') : '이 주문서를 내 창고에 담았어요');
+        if(kind === 'like'){
+          if(d.on && d.self) toast('좋아요를 눌렀어요 · 내 글에는 포인트가 쌓이지 않아요');
+          else if(d.on && d.awarded) toast('좋아요를 눌렀어요 · +' + num(d.amount || 10) + 'P');
+          else if(d.on) toast('좋아요를 눌렀어요');
+          else if(d.revoked) toast('좋아요를 취소했어요 · -' + num(d.amount || 10) + 'P 회수');
+          else toast('좋아요를 취소했어요');
+        } else {
+          toast('이 주문서를 내 창고에 담았어요');
+        }
       });
       return;
     }
@@ -5327,11 +5473,21 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       allPosts().forEach(function(p){ if(p.id === id) base = p.likes; });
       syncAct('like', id, liked, base + (liked ? 1 : 0));
       btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump');
-      toast(liked ? '좋아요를 눌렀어요' : '좋아요를 취소했어요');
-      /* 게시글당 1회만 적립 — 취소 후 다시 눌러도 재적립 없음 */
-      if(liked && isMember()){
-        var lkey = 'like:' + id;
+      /* 내 글(이 기기에서 쓴 글)에는 포인트를 주지 않는다. 취소하면 받은 포인트를 돌린다 */
+      var ownPost = !!(p && p.mine);
+      var lkey = 'like:' + id;
+      if(liked && isMember() && !ownPost){
         if(!awarded(lkey)){ markAwarded(lkey); award(10, '게시글 좋아요'); }
+        else toast('좋아요를 눌렀어요');
+      } else if(!liked && isMember() && !ownPost && awarded(lkey)){
+        /* 취소 = 그 좋아요로 받은 포인트 회수 (하한 0P) + 기록 삭제(다시 누르면 재적립) */
+        delete state.awardedKeys[lkey];
+        save('awardedKeys', state.awardedKeys);
+        revoke(10, '좋아요 취소');
+      } else if(liked && ownPost){
+        toast('좋아요를 눌렀어요 · 내 글에는 포인트가 쌓이지 않아요');
+      } else {
+        toast(liked ? '좋아요를 눌렀어요' : '좋아요를 취소했어요');
       }
     } else {
       var on = !state.follows[id];
@@ -5988,6 +6144,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       return;
     }
     if((t = e.target.closest('[data-nicksave]'))){ e.preventDefault(); saveNick(); return; }
+    if((t = e.target.closest('[data-notiread]'))){ e.preventDefault(); notiRead(); return; }
+    if((t = e.target.closest('[data-notiopen]'))){ e.preventDefault(); openNotiPost(t.getAttribute('data-notiopen')); return; }
     if((t = e.target.closest('[data-pcat]'))){
       e.preventDefault();
       Array.prototype.forEach.call(document.querySelectorAll('#prCatPick button'), function(b){ b.classList.remove('on'); });
@@ -6283,7 +6441,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     try{
       authJoin(v, pin, function(d){
         release();
-        doLogin(v, '아이디', {isNew: !!d.isNew, mode: d.mode, server: true, token: d.token, recovery_code: d.recovery_code});
+        doLogin(v, '아이디', {isNew: !!d.isNew, mode: d.mode, server: true, token: d.token,
+                              nickname: d.nickname, recovery_code: d.recovery_code});
       }, showErr);
     }catch(e){
       showErr('지금은 아이디 인증 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
@@ -6531,6 +6690,17 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   syncServer(function(ok){
     if(ok) return;
     if(state.srvLoaded) return;
+  });
+
+  /* 내 글 댓글 알림 — 60초에 한 번, 창을 보고 있을 때만 서버에 다시 물어본다
+     (이토랜드처럼 새 댓글이 생기면 헤더 🔔 숫자가 스스로 올라간다) */
+  setInterval(function(){
+    if(!isMember()) return;
+    if(document.visibilityState && document.visibilityState !== 'visible') return;
+    syncServer();
+  }, 60000);
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible' && isMember() && srvToken()) syncServer();
   });
 
   /* 실시간 보는 중 (오픈 베타 표시) */
