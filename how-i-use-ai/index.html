@@ -132,10 +132,12 @@ img{max-width:100%;display:block}
 .hero{position:relative;overflow:hidden;border-radius:var(--r-lg);padding:34px 34px 30px;color:#fff;
   background:linear-gradient(135deg,#0A1C34 0%,#122F52 52%,#0B2A3E 100%);
   box-shadow:0 30px 60px -40px rgba(11,31,58,.85)}
-.hero::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-260px;border-radius:50%;
+.hero::before{content:"";position:absolute;width:520px;height:520px;right:-160px;top:-260px;border-radius:50%;pointer-events:none;z-index:0;
   background:radial-gradient(circle,rgba(24,190,148,.30),rgba(24,190,148,0) 62%)}
-.hero::after{content:"";position:absolute;width:380px;height:380px;left:-140px;bottom:-230px;border-radius:50%;
+.hero::after{content:"";position:absolute;width:380px;height:380px;left:-140px;bottom:-230px;border-radius:50%;pointer-events:none;z-index:0;
   background:radial-gradient(circle,rgba(217,164,65,.22),rgba(217,164,65,0) 65%)}
+/* 장식 원이 버튼·링크를 가로막지 않게 (홈 히어로 버튼이 안 눌리던 원인) */
+.home-hero>*{position:relative;z-index:1}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:30px;align-items:center;z-index:1}
 .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#9FE3CE;background:rgba(24,190,148,.12);border:1px solid rgba(24,190,148,.3);padding:5px 10px;border-radius:999px}
 .eyebrow .ic{width:13px;height:13px}
@@ -1128,8 +1130,14 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 /* ============================================================
    v0.2.1 추가 — 인증 보드 · 실존 맛집 카드 · 추천인 코드
    ============================================================ */
-.bw-t{display:inline}
-@media (max-width:760px){.bw-t{display:none}#btnWrite{padding:9px 11px}}
+.bw-t{display:inline;font-weight:900;white-space:nowrap}
+.bw-emoji{font-size:13px;line-height:1;display:inline-block}
+/* 모바일에서도 '+' 기호 대신 '✏️ 글쓰기'로 무슨 버튼인지 보이게 — 탭 영역도 키운다 */
+@media (max-width:760px){
+  #btnWrite{padding:9px 12px;font-size:12.5px;gap:5px;min-height:36px}
+  #btnWrite .bw-t{display:inline}
+  #btnWrite .bw-emoji{font-size:13.5px}
+}
 @media (max-width:1120px){.tab{padding:8px 10px;font-size:13px}.tab .n{display:none}}
 
 /* --- 실존 맛집 캡처 목업 --- */
@@ -1167,6 +1175,19 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.6}
 .vp-head b{display:block;font-size:12px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
 .vp-head span{display:block;font-size:10px;color:var(--faint);margin-top:1px}
 .vp-ok{margin-left:auto;font-size:9.5px;font-weight:800;color:#0A8062;background:var(--emerald-soft);border:1px solid #CDEADF;border-radius:5px;padding:1px 6px;white-space:nowrap}
+.vp-ok.wait{color:#8A6100;background:var(--gold-soft);border-color:#F0DFB6}
+.vp-ok.none{color:#6B7789;background:#F2F4F7;border-color:#E3E7ED}
+.vp-rev-row{display:flex;margin:7px 0 0}
+.vp-rev{font-size:9.5px;font-weight:800;color:#7A4B12;background:#FFF7E8;border:1px solid #F1DFBC;border-radius:5px;padding:2px 7px;line-height:1.3}
+.vp-rev::before{content:'🧾 '}
+/* --- 모든 탭 공통 댓글 버튼 · 댓글 시트 (12-15) --- */
+.cmt-btn{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;color:#45566D;background:#F4F6F9;border:1px solid #E3E7ED;border-radius:8px;padding:4px 8px;cursor:pointer}
+.cmt-btn:hover{background:#EDF1F6;color:var(--navy)}
+.cmt-btn .ic{width:12px;height:12px}
+.cmt-sheet-list{display:grid;gap:12px;margin:2px 0 14px;max-height:46vh;overflow-y:auto}
+.cmt-sheet-empty{font-size:12px;color:var(--faint);padding:14px 2px;text-align:center}
+.cmt-sheet-form{display:flex;gap:7px;align-items:center}
+.cmt-sheet-form .inp{flex:1;min-width:0}
 .vpost p{font-size:11.8px;line-height:1.55;color:#45566D}
 .vpost .shot{border-radius:9px}
 .vp-foot{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:2px}
@@ -1551,7 +1572,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
     <div class="actions">
       <button class="btn btn-rules" id="btnRules" data-open="rules" aria-haspopup="dialog" aria-controls="modal-rules" aria-label="커뮤니티 이용 규칙 보기"><span aria-hidden="true">📌</span><span class="rl-lbl">이용 규칙</span></button>
-      <button class="btn btn-primary" id="btnWrite" aria-label="글 올리기"><svg class="ic"><use href="#i-plus"/></svg><span class="bw-t">글 올리기</span></button>
+      <button class="btn btn-primary" id="btnWrite" aria-label="글쓰기"><span class="bw-emoji" aria-hidden="true">✏️</span><span class="bw-t">글쓰기</span></button>
       <button class="pt-pill" id="ptPill" aria-label="내 포인트"><span class="pt-i">P</span><b>0P</b><span class="pt-t bronze">루키 III</span></button>
       <button class="btn btn-outline" id="btnLogin">로그인/가입</button>
     </div>
@@ -1733,7 +1754,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
           <div class="sec-head">
             <div>
               <div class="sec-title"><span class="badge-ic"><svg class="ic"><use href="#i-medal"/></svg></span>검증된 피클리본 맛집</div>
-              <div class="sec-sub">다녀온 사람의 영수증과 한 줄 후기로 확인한 곳만 모았습니다.</div>
+              <div class="sec-sub">다녀온 사람의 영수증과 한 줄 후기로 확인한 곳만 모았습니다. 회원이 올린 영수증 인증은 <b>검수 후</b> 이 목록에 등재됩니다.</div>
             </div>
           </div>
           <div class="feed" id="ribFeed"></div>
@@ -1765,7 +1786,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
             <p>“우리 업종에서는 어느 비서가 더 쓸 만한가” — 주제와 주문서를 보내 주시면 다음 주 대결로 올려 드립니다.</p>
           </div>
           <div class="k-cta">
-            <button class="btn btn-gold" data-open="write">주제 보내기</button>
+            <button class="btn btn-gold" data-open="battle">주제 보내기</button>
           </div>
         </div>
       </section>
@@ -1914,8 +1935,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
             <p>AI 도구·주문서·자동화, 필요한 걸 적어 주세요. 공감이 많은 요청부터 만들어 올립니다.</p>
           </div>
           <div class="ph-right">
-            <span class="pill"><svg class="ic"><use href="#i-users"/></svg>이번 주 접수 9건</span>
-            <span class="pill"><svg class="ic"><use href="#i-check"/></svg>이번 주 채택 2건</span>
+            <span class="pill"><svg class="ic"><use href="#i-users"/></svg>이번 주 접수 <b id="reqTotal">4</b>건</span>
+            <span class="pill"><svg class="ic"><use href="#i-check"/></svg>이번 주 채택 <b id="reqDone">2</b>건</span>
           </div>
         </div>
 
@@ -1947,11 +1968,11 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
           <span class="badge-ic"><svg class="ic" style="width:20px;height:20px"><use href="#i-shield"/></svg></span>
           <div>
             <h1>📢 인증하고 포인트 받기</h1>
-            <p>직접 해 본 일만 인증해 주세요. 캡처 한 장이면 심사 없이 바로 적립됩니다.</p>
+            <p>직접 해 본 일만 인증해 주세요. 캡처 한 장이면 접수되고, 포인트는 24시간 뒤 확정됩니다.</p>
           </div>
           <div class="ph-right">
             <span class="pill"><svg class="ic"><use href="#i-users"/></svg>인증 한 건 최대 +500P</span>
-            <span class="pill"><svg class="ic"><use href="#i-clock"/></svg>평균 지급 3분</span>
+            <span class="pill"><svg class="ic"><use href="#i-clock"/></svg>포인트 24시간 확정</span>
           </div>
         </div>
 
@@ -1989,7 +2010,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
             <span class="vz-reward">+200P</span>
             <button class="btn btn-outline btn-sm vz-cta" data-verify="receipt">인증 올리기</button>
           </div>
-          <p class="vz-desc">피클리본으로 다녀온 식당의 영수증을 올려 주세요. 대기 시간과 실제로 먹은 메뉴를 한 줄 남기면 다른 사람에게 그대로 도움이 됩니다.</p>
+          <p class="vz-desc">피클리본으로 다녀온 식당의 영수증을 올려 주세요. 대기 시간과 실제로 먹은 메뉴를 한 줄 남기면 다른 사람에게 그대로 도움이 됩니다. 등록한 맛집은 <b>운영진 승인 후</b> 피클리본 맛집 목록에 등재됩니다.</p>
           <div class="vposts" id="vp-receipt"></div>
         </div>
 
@@ -2483,6 +2504,38 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   </div>
 </div>
 
+<!-- ============ 다음 대결 주제 제안 모달 ============ -->
+<div class="modal" id="modal-battle" role="dialog" aria-modal="true" aria-labelledby="battleTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="dialog">
+    <div class="d-head">
+      <div>
+        <h3 id="battleTitle">다음 대결 주제 제안</h3>
+        <p>여러분 업종으로 대결을 열어 드립니다. 주제와 주문서를 보내 주세요.</p>
+      </div>
+      <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="d-body">
+      <div class="field">
+        <label for="bTitle">대결 주제<span class="req">*</span></label>
+        <input class="inp" id="bTitle" maxlength="60" placeholder="예: 분양 상담 첫 답장, 피클 vs 챗GPT">
+      </div>
+      <div class="field">
+        <label for="bBody">어떤 주문서로 붙이면 좋을까요?</label>
+        <textarea class="inp" id="bBody" maxlength="1000" placeholder="예: 자금 계획부터 물어보는 손님에게 조건·일정·다음 단계를 3줄로 답하는 주문서"></textarea>
+        <div class="hint"><span id="bBodyCount">0</span>/1,000자</div>
+      </div>
+      <div class="demo-note"><svg class="ic"><use href="#i-info"/></svg>보낸 주제는 <b>요청</b> 탭에 <b>대결 주제</b>로 접수되고, 검토 후 대결 탭에 올라갑니다. 매주 월요일 새 대결이 열립니다.</div>
+      <div class="warn-line">※ 홍보 링크·도배·허위 제안은 자동 차단됩니다</div>
+      <div class="guard-note"><b>접수 기준</b> 주제 4자 이상, 같은 주제는 30초 간격, 하루 글쓰기 포인트 10회까지. 외부 홍보 링크·연락처·금지 표현이 들어가면 접수되지 않습니다.</div>
+    </div>
+    <div class="d-foot">
+      <button class="btn btn-outline" data-close>취소</button>
+      <button class="btn btn-emerald" id="bSubmit">주제 보내기</button>
+    </div>
+  </div>
+</div>
+
 <!-- ============ 정책 모달 ============ -->
 <div class="modal" id="modal-policy" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
   <div class="modal-bg" data-close></div>
@@ -2685,6 +2738,28 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   </div>
 </div>
 
+<div class="modal" id="modal-cmts" role="dialog" aria-modal="true" aria-labelledby="cmtsTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="dialog">
+    <div class="d-head">
+      <div>
+        <h3 id="cmtsTitle">댓글</h3>
+        <p id="cmtsSub">이 글에 남긴 한 줄 의견입니다.</p>
+      </div>
+      <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="d-body">
+      <div class="cmt-sheet-list" id="cmtsList"></div>
+      <div class="cmt-sheet-form">
+        <input class="inp" id="cmtSheetInput" maxlength="120" placeholder="한 줄 의견을 남겨 주세요 (2자 이상)" autocomplete="off">
+        <button class="btn btn-emerald btn-sm" type="button" id="cmtSheetSend">등록</button>
+      </div>
+      <div class="guard-note"><b>댓글 기준</b> 2~120자 · 댓글 1건 +10P(글마다 1회 · 하루 20건) · 서버에 저장되어 다른 회원에게도 보입니다.</div>
+      <div class="warn-line">※ 홍보 링크·도배·비방은 자동 차단됩니다</div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#i-check"/></svg><span id="toastText">저장했어요</span></div>
 
 <script>
@@ -2698,7 +2773,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   var LS = 'hiuai.v2.';
   function load(k, d){ try{ var v = localStorage.getItem(LS+k); return v == null ? d : JSON.parse(v); }catch(e){ return d; } }
   /* 계정별로 분리 저장해야 하는 상태 키 (아이디가 바뀌어도 따라오면 안 되는 값) */
-  var ACCT_KEYS = {points:1, ledger:1, att:1, pendingPts:1, dailyPts:1, awardedKeys:1, redeems:1, skins:1, equipped:1, bio:1, link:1};
+  var ACCT_KEYS = {points:1, localExtra:1, ledger:1, att:1, pendingPts:1, dailyPts:1, awardedKeys:1, redeems:1, skins:1, equipped:1, bio:1, link:1};
   function save(k, v){
     try{ localStorage.setItem(LS+k, JSON.stringify(v)); }catch(e){}
     try{
@@ -2768,11 +2843,27 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   }
   function applyServerPoints(p, relax){
     if(typeof p !== 'number' || !isFinite(p)) return;
-    /* 동기화(relax)에서는 내려가지 않게 — 적립 직후 캐시가 되돌아가 보이지 않도록.
-       글·댓글·구매·출석 같은 실제 처리 응답은 그대로 따른다. */
-    if(relax && p < (Number(state.points) || 0)) return;
-    state.points = p;
-    save('points', p);
+    var before = Number(state.points) || 0;
+    var extra = Number(state.localExtra) || 0;
+    /* 동기화(relax): 서버가 모르는 이 기기 적립분은 localExtra 로 옮겨 잃지 않게 한다
+       (이전 버전에서 이 기기에만 쌓인 적립분도 여기서 보존됨) */
+    if(relax && p + extra < before){
+      state.localExtra = Math.max(0, before - p);
+      save('localExtra', state.localExtra);
+      return;
+    }
+    /* 서버가 기준: 표시 = 서버 잔액 + 이 기기 전용 적립분.
+       구매·교환처럼 서버에서 빠지는 포인트는 그대로 줄어든다. */
+    var target = p + (Number(state.localExtra) || 0);
+    state.points = target;
+    save('points', target);
+  }
+  /* 서버에 없는 이벤트(24시간 확정 인증 등)의 적립 — 이 기기 전용으로만 더한다 */
+  function awardLocal(n, label){
+    if(!isMember()) return false;
+    state.localExtra = (Number(state.localExtra) || 0) + n;
+    save('localExtra', state.localExtra);
+    return award(n, label);
   }
 
   /* 서버 글 → 카드 모양 (기존 postCard 가 그대로 읽는 형태) */
@@ -2789,7 +2880,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       nick2: p.nickname ? ('@' + p.handle) : '',
       tier: p.tier || '루키 III', av: 2, at: srvAt(p.created_at),
       ai: p.ai || '피클', key: p.key || 'pickle', streak: 0,
-      title: p.title, body: p.body, shot: p.img ? '' : 'doc', img: p.img || null,
+      title: p.title, body: p.body, shot: '', img: p.img || null,
       tags: p.tags || [], likes: rk.like || 0, follows: rk.follow || 0, cmts: cm.length,
       mine: mine, likeOn: myR.indexOf('like') >= 0, followOn: myR.indexOf('follow') >= 0
     };
@@ -2896,6 +2987,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     lastSubmitAt: load('lastSubmitAt', {}),
     recent: load('recent', {}),
     pendingPts: load('pendingPts', []),
+    /* 서버가 모르는 이 기기 전용 적립분(인증 24시간 확정 등) — 표시 포인트 = 서버 잔액 + 이 값 */
+    localExtra: load('localExtra', 0),
     rulesAck: load('rulesAck', false),
     accounts: load('accounts', {}),
     bio: load('bio', ''),
@@ -2926,7 +3019,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   }
   function newAccount(h){
     var key = String(h || '').replace(/^@/, '').toLowerCase();
-    var rec = {points: 0, ledger: [], pendingPts: [], att: {last:null, streak:0, total:0},
+    var rec = {points: 0, localExtra: 0, ledger: [], pendingPts: [], att: {last:null, streak:0, total:0},
                dailyPts: null, awardedKeys: {}, redeems: [], skins: [], equipped: null,
                joinedAt: Date.now(), refCode: codeFromHandle(key), bio: '', link: ''};
     /* @badarogan 은 최초 생성 시에만 7,850P · 연속 42일 시드 (가입 42일 경과로 기록) */
@@ -2945,6 +3038,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var rec = acc[key];
     if(!rec || typeof rec !== 'object'){ rec = newAccount(key); acc[key] = rec; }
     if(typeof rec.points !== 'number') rec.points = 0;
+    if(typeof rec.localExtra !== 'number') rec.localExtra = 0;
     if(!Array.isArray(rec.ledger)) rec.ledger = [];
     if(!Array.isArray(rec.pendingPts)) rec.pendingPts = [];
     if(!rec.att || typeof rec.att !== 'object') rec.att = {last:null, streak:0, total:0};
@@ -2970,6 +3064,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if(typeof rec.link !== 'string') rec.link = '';
     state.joinedAt = rec.joinedAt;
     state.points = rec.points;
+    state.localExtra = rec.localExtra;
     state.ledger = rec.ledger;
     state.pendingPts = rec.pendingPts;
     state.att = rec.att;
@@ -2995,7 +3090,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   }
   /* 로그아웃 시 화면에서 계정 값을 지운다(계정 기록은 accounts에 남아 있음) */
   function resetAcctView(){
-    state.points = 0; state.joinedAt = 0; state.ledger = []; state.pendingPts = []; state.att = {last:null, streak:0, total:0};
+    state.points = 0; state.localExtra = 0; state.joinedAt = 0; state.ledger = []; state.pendingPts = []; state.att = {last:null, streak:0, total:0};
     state.dailyPts = null; state.awardedKeys = {}; state.redeems = []; state.skins = []; state.equipped = null;
     state.bio = ''; state.link = '';
     state.refCode = '';
@@ -3377,12 +3472,17 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       if(!done) return 0;
       state.pendingPts = keep;
       save('pendingPts', keep);
+      /* 인증 확정 포인트는 서버에 없는 이 기기 적립분 — localExtra 에도 같이 넣어 서버 동기화에 지워지지 않게 한다 */
+      state.localExtra = (Number(state.localExtra) || 0) + done;
+      save('localExtra', state.localExtra);
       state.points += done;
       save('points', state.points);
       state.ledger.unshift({label: '확정 대기 포인트 확정', amount: done, at: now});
       if(state.ledger.length > 24) state.ledger.length = 24;
       save('ledger', state.ledger);
       if(!silent) toast('확정 대기 ' + num(done) + 'P가 사용 가능 포인트로 전환됐어요');
+      /* 인증 카드의 '⏳ 확정 대기' 배지도 확정으로 바꿔 그린다 */
+      try{ if(typeof renderVerify === 'function') renderVerify(); }catch(e){}
     }catch(e){}finally{ releasingNow = false; }
     return done;
   }
@@ -3658,7 +3758,16 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     save('refBonusClaimed', true);
     save('refUsed', code);
     save('refFromLink', '');
-    award(100, '추천인 코드 ' + code);
+    /* +100P는 서버가 적립한다 — 서버에 못 닿을 때만 이 기기에 적립 */
+    srvWrite('/points', {reason:'referral', ref:code}).then(function(d){
+      if(d.error){ awardLocal(100, '추천인 코드 ' + code); return; }
+      if(typeof d.points === 'number'){ applyServerPoints(d.points); renderPoints(); }
+      var mm = document.querySelector('#refBox .ref-msg');
+      if(mm){
+        if(d.awarded){ mm.textContent = '추천인 코드 적립 완료 · +100P'; mm.className = 'ref-msg ok'; }
+        else { mm.textContent = '추천 보너스는 이미 받으셨어요'; mm.className = 'ref-msg err'; }
+      }
+    });
     renderRefBox();
     var m2 = document.querySelector('#refBox .ref-msg');
     if(m2){ m2.textContent = '추천인 코드 적립 완료 · +100P'; m2.className = 'ref-msg ok'; }
@@ -4011,7 +4120,10 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     return '<span class="ai-chip ' + (map[ai]||'ai-gpt') + '"><i></i>' + esc(ai) + '</span>';
   }
 
-  function shotHTML(type, img, extra){
+  /* 캡처·첨부 그림 — 실제로 올린 파일(img)이 있을 때만 그린다.
+     demo는 소개용 시드 글에만 true (그때는 예시 캡처 모형을 그린다). */
+  function shotHTML(type, img, extra, demo){
+    if(!img && !demo) return '';
     if(img) {
       return '<div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span class="t">내 캡처.png</span></div>' +
              '<img class="shot-img" src="' + img + '" alt="올린 결과물 캡처"></div>';
@@ -4090,6 +4202,11 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     return h;
   }
 
+  /* 소개용 시드 글(예시 캡처가 들어 있는 글) 판별 — 회원이 올린 글은 실제 첨부가 있을 때만 캡처를 그린다 */
+  var SEED_POST_IDS = {};
+  POSTS.forEach(function(p){ SEED_POST_IDS[p.id] = 1; });
+  function isSeedPost(id){ return !!SEED_POST_IDS[id]; }
+
   function postCard(p){
     var why = blindWhy(p.id);
     if(!p.srv && why) return blindCard(p, why);
@@ -4113,7 +4230,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       '</div>' +
       '<h3><button type="button" class="post-open" data-open-post="' + p.id + '" aria-label="' + esc(p.title) + ' — 상세보기">' + esc(p.title) + '</button></h3>' +
       '<p class="body">' + esc(p.body) + '</p>' +
-      shotHTML(p.shot, p.img, p.place) +
+      shotHTML(p.shot, p.img, p.place, isSeedPost(p.id)) +
       secretHTML(p.secret) +
       (tags ? '<div class="tags">' + tags + '</div>' : '') +
       '<div class="post-foot">' +
@@ -4122,7 +4239,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         '<button class="act follow ' + (followed ? 'on' : '') + '" data-act="follow" data-id="' + p.id + '">' +
           '<svg class="ic"><use href="#i-repeat"/></svg>따라하기 <span class="n">' + num(followN) + '</span></button>' +
         '<button class="act rep' + (state.reportedPosts && state.reportedPosts[p.id] ? ' on' : '') + '" data-report="' + p.id + '" aria-label="신고"><span class="rn">🚨</span> 신고</button>' +
-        '<span class="foot-right"><svg class="ic" style="width:13px;height:13px;vertical-align:-2px;margin-right:2px"><use href="#i-chat"/></svg>' + cmtTotal(p) + '</span>' +
+        '<span class="foot-right"><svg class="ic" style="width:13px;height:13px;vertical-align:-2px;margin-right:2px"><use href="#i-chat"/></svg><b data-ccount="' + esc(p.id) + '" data-cmt-base="' + (Number(p.cmts) || 0) + '">' + num(cmtTotal(p)) + '</b></span>' +
       '</div></article>';
   }
 
@@ -4198,7 +4315,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       list = list.filter(function(p){ return p.sit === state.ribSit; });
     }
     host.innerHTML = list.length ? list.map(postCard).join('') :
-      '<div class="empty"><b>이 상황의 피클리본은 아직 없어요</b><span>다녀온 영수증으로 인증하면 +200P와 함께 여기에 올라갑니다.</span></div>';
+      '<div class="empty"><b>이 상황의 피클리본은 아직 없어요</b><span>다녀온 영수증으로 인증하면 +200P 적립 대상이 되고, 검수 후 여기에 등재됩니다.</span></div>';
   }
 
   /* ---------------- 렌더: BEST (홈 · 인기글 3장) ---------------- */
@@ -4326,12 +4443,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     state.att = {last: today, streak: streak, total: (state.att.total || 0) + 1};
     save('att', state.att);
     renderAttendance();
-    award(10, '출석체크 ' + streak + '일째');
-    /* 서버 포인트에도 반영 — 서버가 기준이므로 서버가 이미 적립된 날이면 포인트는 서버 값으로 돌린다 */
+    /* +10P는 서버가 적립한다 (POST /points attend) — 못 닿을 때만 이 기기에 적립 */
     srvWrite('/points', {reason: 'attend'}).then(function(d){
-      if(d.error) return;
+      if(d.error){ awardLocal(10, '출석체크 ' + streak + '일째'); return; }
       if(typeof d.points === 'number') applyServerPoints(d.points);
       if(!d.awarded){ toast('오늘 출석 포인트는 이미 받았어요 · 연속 ' + streak + '일 기록만 남겼습니다'); }
+      else toast('출석체크 완료 · +10P 적립 (연속 ' + streak + '일)');
       renderPoints();
     });
   }
@@ -4428,6 +4545,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       '<h3>' + esc(p.title) + '</h3>' +
       body + tip +
       '<div class="pr-foot"><span class="pr-author">글쓴이 ' + who + '</span>' +
+        cmtBtnHTML(p.id, 0, p.title) +
         '<button class="btn ' + (unlocked ? 'btn-primary' : 'btn-outline') + ' btn-sm copy-btn" data-copy="' + p.id + '">' +
         '<svg class="ic"><use href="#' + (unlocked ? 'i-copy' : 'i-lock') + '"/></svg>' + (unlocked ? '복사' : '열고 복사') + '</button></div>' +
     '</article>';
@@ -4746,7 +4864,10 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     /* 서버에 저장된 회원 요청 — 새로 올린 것이 위로 */
     var srv = state.srvReqs.map(function(r){
       var mine = !!state.reqVotes[r.id];
-      return {id:r.id, cat:'회원 요청', status:'접수', title:r.title, detail:r.body || '',
+      var raw = String(r.title || '');
+      var isBattle = raw.indexOf('[대결주제]') === 0;   /* 대결 탭에서 보낸 주제 제안 */
+      return {id:r.id, cat: isBattle ? '대결 주제' : '회원 요청', status:'접수',
+              title: (isBattle ? raw.replace('[대결주제]', '').trim() : raw), detail:r.body || '',
               by: r.nickname ? (r.nickname + ' @' + r.handle) : ('@' + r.handle),
               time: pdTimeAgo(Date.parse(r.created_at) || 0), votes:(mine ? 1 : 0), mine:mine, new:false, srv:true};
     });
@@ -4766,7 +4887,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         '<h3>' + esc(r.title) + '</h3>' +
         '<p>' + esc(r.detail) + '</p>' +
         '<div class="rq-meta"><span>' + esc(r.by) + '</span><span>공감 ' + num(r.votes) + '</span>' +
-          '<span>' + (left > 0 ? '채택까지 ' + left + '표' : '채택 기준 통과') + '</span></div>' +
+          '<span>' + (left > 0 ? '채택까지 ' + left + '표' : '채택 기준 통과') + '</span>' + cmtBtnHTML(r.id, 0, r.title) + '</div>' +
         '<div class="rq-bar"><i style="width:' + pct + '%"></i></div>' +
       '</div>' +
       '<button class="rq-vote' + (r.mine ? ' on' : '') + '" data-rvote="' + r.id + '" aria-pressed="' + r.mine + '">' +
@@ -4777,6 +4898,11 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   function renderRequests(){
     var list = reqList();
     document.getElementById('reqList').innerHTML = list.map(reqHTML).join('');
+    /* 상단 숫자는 실제 접수 건수·채택 건수를 그대로 반영한다 (고정값 아님) */
+    var tot = document.getElementById('reqTotal');
+    if(tot) tot.textContent = num(list.length);
+    var done = document.getElementById('reqDone');
+    if(done) done.textContent = num(list.filter(function(r){ return r.status === '제작 중' || r.status === '검토 중'; }).length);
 
     var side = document.getElementById('reqSide');
     if(side){
@@ -4789,21 +4915,39 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   }
 
   /* ---------------- 렌더: 인증 ---------------- */
+  /* 인증 카드의 포인트 상태 — 한도 초과로 미지급(none) / 24시간 확정 대기(wait) / 확정(done) */
+  function verifyPtsState(v){
+    if(v.pts === 0) return 'none';
+    if(v.pts > 0 && v.releaseAt && Date.now() < v.releaseAt) return 'wait';
+    return 'done';
+  }
   function verifyCard(v){
     var liked = !!state.vLikes[v.id];
     var corner = null;
     VCORNERS.forEach(function(c){ if(c.key === v.kind) corner = c; });
+    var ps = verifyPtsState(v);
+    var ptsChip = ps === 'wait'
+      ? '<span class="vp-ok wait" title="24시간 뒤 사용 가능 포인트로 확정됩니다">⏳ 확정 대기</span>'
+      : (ps === 'none' ? '<span class="vp-ok none">포인트 없음</span>' : '<span class="vp-ok">적립 완료</span>');
+    /* 피클리본 맛집은 운영진 검수 뒤에 목록에 등재된다 — 등록 즉시 맛집 목록에 올라가지 않는다 */
+    var revRow = v.kind === 'receipt'
+      ? '<div class="vp-rev-row"><span class="vp-rev">승인 대기 · 검수 후 피클리본 등재</span></div>' : '';
     return '<article class="vpost" data-vid="' + v.id + '">' +
       '<div class="vp-head">' + avatarHTML(v.nick, v.av, v.tier, 'sm') +
         '<div><b>' + esc(v.nick) + '</b><span>' + esc(v.time) + '</span></div>' +
-        '<span class="vp-ok">적립 완료</span></div>' +
+        ptsChip + '</div>' +
+      revRow +
       '<p>' + esc(v.text) + '</p>' +
-      shotHTML(v.shot, v.img, v.data) +
+      shotHTML(v.shot, v.img, v.data, isVerifySeed(v.id)) +
       '<div class="vp-foot"><button class="act' + (liked ? ' on' : '') + '" data-act="vlike" data-vid="' + v.id + '" aria-pressed="' + liked + '">' +
         '<svg class="ic"><use href="#i-thumb"/></svg>' + num((v.likes || 0) + (liked ? 1 : 0)) + '</button>' +
+        cmtBtnHTML(v.id, 0, v.text) +
         '<span class="vp-gain">+' + num(corner ? corner.reward : 0) + 'P</span></div>' +
       '</article>';
   }
+  var VERIFY_SEED_IDS = {};
+  VERIFY.forEach(function(v){ VERIFY_SEED_IDS[v.id] = 1; });
+  function isVerifySeed(id){ return !!VERIFY_SEED_IDS[id]; }
 
   function renderVerify(){
     VCORNERS.forEach(function(c){
@@ -4862,8 +5006,22 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       if(usedVerifyUrls().indexOf(verifyUrlKey(vurl)) !== -1){ toast('이미 인증에 사용한 링크예요 · 새로 공유한 링크로 인증해 주세요'); return; }
     }
     if(!guardSubmit('verify', txt, {dup: vurl})) return;
-    state.myVerify.unshift({id:'mv' + Date.now(), kind: vKind, nick: state.me.handle, av: 2, time: '방금',
-                            shot: 'doc', img: vImg, likes: 0, text: txt, mine: true, url: vurl || null});
+    /* 일일 한도 확인 → 포인트 적립분을 인증 카드에 같이 저장한다 (카드 배지가 실제 상태와 일치하도록) */
+    var d = dailyPts(), paid = 0, limitMsg = '';
+    if(vKind === 'share'){
+      if(d.share >= LIMITS.share) limitMsg = '오늘 소문내기 인증 포인트 한도(' + LIMITS.share + '회)를 다 채웠어요 · 인증은 올라갔고 포인트는 적립되지 않아요';
+      else { addDaily('share'); paid = corner.reward; }
+    } else if(vKind === 'achieve'){
+      if(d.achieve >= 1) limitMsg = '오늘 칼퇴·성과 인증 포인트는 1회까지예요 · 인증은 올라갔어요';
+      else { addDaily('achieve'); paid = corner.reward; }
+    } else {
+      if(d.receipt >= 1) limitMsg = '오늘 영수증 인증 포인트는 1회까지예요 · 인증은 올라갔어요';
+      else { addDaily('receipt'); paid = corner.reward; }
+    }
+    var vnow = Date.now();
+    state.myVerify.unshift({id:'mv' + vnow, kind: vKind, nick: state.me.handle, av: 2, time: '방금',
+                            shot: '', img: vImg, likes: 0, text: txt, mine: true, url: vurl || null,
+                            pts: paid, releaseAt: paid ? (vnow + ESCROW_MS) : 0});
     save('myVerify', state.myVerify);
     if(vurl) addUsedVerifyUrl(vurl);
     stampSubmit('verify');
@@ -4877,24 +5035,13 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     closeModals();
     setTab('verify', {silent: true});
     renderVerify();
-    /* 일일 한도 확인 → 통과하면 24시간 확정 대기로 적립 */
-    var d = dailyPts(), paid = 0, limitMsg = '';
-    if(vKind === 'share'){
-      if(d.share >= LIMITS.share) limitMsg = '오늘 소문내기 인증 포인트 한도(' + LIMITS.share + '회)를 다 채웠어요 · 인증은 올라갔고 포인트는 적립되지 않아요';
-      else { addDaily('share'); paid = corner.reward; }
-    } else if(vKind === 'achieve'){
-      if(d.achieve >= 1) limitMsg = '오늘 칼퇴·성과 인증 포인트는 1회까지예요 · 인증은 올라갔어요';
-      else { addDaily('achieve'); paid = corner.reward; }
-    } else {
-      if(d.receipt >= 1) limitMsg = '오늘 영수증 인증 포인트는 1회까지예요 · 인증은 올라갔어요';
-      else { addDaily('receipt'); paid = corner.reward; }
-    }
+    var ribNote = (vKind === 'receipt') ? ' · 승인 대기입니다 · 검수 후 피클리본에 등재됩니다' : '';
     if(paid){
       addPending(paid, corner.title + ' 인증');
       renderPoints();
-      toast('인증 올렸어요 · +' + num(paid) + 'P는 24시간 뒤 확정됩니다 (확정 대기)');
+      toast((vKind === 'receipt' ? '영수증 인증 접수' : '인증 올렸어요') + ribNote + ' · +' + num(paid) + 'P는 24시간 뒤 확정됩니다 (확정 대기)');
     } else {
-      toast(limitMsg);
+      toast(limitMsg + ribNote);
     }
   }
 
@@ -4913,7 +5060,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var key = 'cheer:' + id;
     if(awarded(key)){ toast('공감했어요 · 이 요청에서는 이미 공감 포인트를 받으셨어요'); return; }
     markAwarded(key);
-    award(10, '제작 요청 공감');
+    /* +10P는 서버가 적립한다 — 화면에서만 올리면 다음 서버 응답에 지워져 포인트가 줄어 보인다 */
+    srvWrite('/points', {reason:'cheer', ref:id}).then(function(d){
+      if(d.error){ awardLocal(10, '제작 요청 공감'); return; }   /* 서버에 못 닿을 때만 이 기기에 적립 */
+      if(typeof d.points === 'number'){ applyServerPoints(d.points); renderPoints(); }
+      toast(d.awarded ? '공감했어요 (+10P)' : '공감했어요 · 이 요청의 공감 포인트는 이미 받으셨어요');
+    });
   }
 
   function submitRequest(){
@@ -4939,14 +5091,40 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       save('myReqs', state.myReqs);
       if(typeof r.points === 'number'){ applyServerPoints(r.points); renderPoints(); }
       renderRequests();
+      /* +50P는 서버가 적립한다 — 화면에서만 올리면 다음 서버 응답에 지워져 포인트가 줄어 보인다 */
+      if(r.awarded) toast('요청을 접수했어요 (+50P) · 공감이 모이면 제작 순서가 올라갑니다');
+      else if(r.capped) toast('요청을 접수했어요 · 오늘 요청 포인트 한도를 다 채웠습니다');
+      else toast('요청을 접수했어요 · 공감이 모이면 제작 순서가 올라갑니다');
     });
     var d = dailyPts();
-    if(d.write >= LIMITS.write){
-      toast('오늘 글쓰기 포인트 한도(' + LIMITS.write + '회)를 다 채웠어요 · 요청은 올라갔고 포인트는 적립되지 않아요');
-    } else {
-      addDaily('write');
-      award(50, '제작 요청 올리기');
-    }
+    if(d.write < LIMITS.write) addDaily('write');   /* 화면 일일 한도 표시용 */
+  }
+
+  /* ---------------- 대결 주제 제안 (POST /requests · [대결주제]) ---------------- */
+  function submitBattleTopic(){
+    if(!isMember()){ needLogin('대결 주제 제안은 1초 로그인 후 보낼 수 있어요'); return; }
+    var tEl = document.getElementById('bTitle');
+    var bEl = document.getElementById('bBody');
+    var title = (tEl.value || '').trim();
+    var body = (bEl.value || '').trim();
+    if(title.length < 4){ tEl.focus(); toast('대결 주제를 한 줄 더 적어 주세요'); return; }
+    if(!guardSubmit('req', title + ' ' + body)) return;
+    stampSubmit('req');
+    var btn = document.getElementById('bSubmit');
+    if(btn) btn.disabled = true;
+    srvWrite('/requests', {title: ('[대결주제] ' + title).slice(0, 160), body: body}).then(function(r){
+      if(btn) btn.disabled = false;
+      if(r.error){ toast(r.message || '보내지 못했어요 · 잠시 후 다시 시도해 주세요'); return; }
+      state.srvReqs.unshift(r.request);
+      tEl.value = ''; bEl.value = '';
+      var c = document.getElementById('bBodyCount'); if(c) c.textContent = '0';
+      closeModals();
+      renderRequests();
+      /* +50P는 서버가 적립한다 (POST /requests) */
+      if(r.awarded) toast('대결 주제를 접수했어요 (+50P) · 검토 후 대결 탭에 올라갑니다');
+      else if(r.capped) toast('대결 주제를 접수했어요 · 오늘 요청 포인트 한도를 다 채웠습니다');
+      else toast('대결 주제를 접수했어요 · 검토 후 대결 탭에 올라갑니다');
+    });
   }
 
   /* ---------------- 공용 누적 회원 카운터 (Cloudflare Worker + D1) ---------------- */
@@ -5235,11 +5413,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         save('refBonusClaimed', true);
         save('refUsed', code);
         bonus = 100;
-        state.points += bonus;
-        save('points', state.points);
-        state.ledger.unshift({label: '추천인 코드 ' + code, amount: bonus, at: Date.now()});
-        if(state.ledger.length > 24) state.ledger.length = 24;
-        save('ledger', state.ledger);
+        /* 추천 보너스도 서버가 적립한다 (서버가 1회 중복을 센다) — 못 닿을 때만 이 기기에 적립 */
+        srvWrite('/points', {reason:'referral', ref:code}).then(function(d){
+          if(d.error){ awardLocal(100, '추천인 코드 ' + code); return; }
+          if(typeof d.points === 'number'){ applyServerPoints(d.points); renderPoints(); }
+          if(!d.awarded){ toast('추천 보너스는 이미 받으셨어요'); }
+        });
       }
     }
     var reopen = null;
@@ -5542,9 +5721,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     }
     if(isMember()){
       var vkey = 'vote:' + bid;
-      if(!awarded(vkey)){ markAwarded(vkey); award(10, '비서 대결 투표'); }
+      var vfirst = !awarded(vkey);
+      if(vfirst) markAwarded(vkey);
       srvWrite('/points', {reason: 'vote', ref: bid}).then(function(d){
-        if(!d.error && typeof d.points === 'number'){ applyServerPoints(d.points); renderPoints(); }
+        if(d.error){ if(vfirst) awardLocal(10, '비서 대결 투표'); return; }
+        if(typeof d.points === 'number'){ applyServerPoints(d.points); renderPoints(); }
+        if(vfirst && d.awarded) toast('+10P 적립 · 비서 대결 투표');
       });
     }
     else toast('투표 완료! 로그인하면 투표할 때마다 +10P');
@@ -5611,7 +5793,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var ckey = 'copy:' + pid, cd = dailyPts();
     if(awarded(ckey)) toast('복사했어요 · 이 주문서는 이미 포인트를 받았어요');
     else if(cd.copy >= LIMITS.copy) toast('복사했어요 · 오늘 주문서 복사 포인트 한도(' + LIMITS.copy + '회)를 다 채웠어요');
-    else { addDaily('copy'); markAwarded(ckey); award(5, '주문서 복사'); }
+    else { addDaily('copy'); markAwarded(ckey); if(p.srv){ srvWrite('/points', {reason:'copy', ref:pid}).then(function(d){ if(d.error){ awardLocal(5, '주문서 복사'); return; } if(typeof d.points === 'number'){ applyServerPoints(d.points); renderPoints(); } }); } else { awardLocal(5, '주문서 복사'); } }
   }
 
   /* ---------------- 글 상세보기 모달 ---------------- */
@@ -5621,8 +5803,94 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     n = String(n || '');
     return n.charAt(0) === '@' ? n : '@' + n;
   }
-  function cmtTotal(p){
-    return (p.cmts || 0) + ((state.comments[p.id] || []).length);
+  /* ---------------- 댓글 (자랑방·피클리본·주문서·요청·인증·장터 공통) ---------------- */
+  /* 댓글 수 = 서버 댓글 수(최신) 와 카드에 실린 수 중 큰 값 + 이 기기에만 있는 댓글 */
+  function cmtCountOf(id, base){
+    var srv = (state.srvComments[id] || []).length;
+    var b = Number(base) || 0;
+    if(srv > b) b = srv;
+    return b + ((state.comments[id] || []).length);
+  }
+  function cmtTotal(p){ return cmtCountOf(p.id, p.cmts); }
+  function cmtBtnHTML(id, base, title){
+    var n = Number(base) || 0;
+    return '<button class="cmt-btn" type="button" data-cmts-open="' + esc(id) + '" data-cmt-title="' + esc(String(title || '').slice(0, 60)) + '" aria-label="댓글 보기">' +
+      '<svg class="ic"><use href="#i-chat"/></svg><span data-ccount="' + esc(id) + '" data-cmt-base="' + n + '">' + num(cmtCountOf(id, n)) + '</span></button>';
+  }
+  function cmtItems(id){
+    var srv = (state.srvComments[id] || []).map(function(c){
+      return {nick: c.nickname || ('@' + c.handle), handle: '@' + c.handle, showHandle: !!c.nickname,
+              tier: c.tier || '', text: c.body, at: Date.parse(c.created_at) || 0, srv: true};
+    });
+    var loc = (state.comments[id] || []).map(function(c){
+      return {nick: c.nick, text: c.text, mine: !!c.mine, at: c.at || 0};
+    });
+    return srv.concat(SAMPLE_CMTS[id] || [], loc);
+  }
+  var csEl = null, csBase = 0;
+  function openCmts(id, title){
+    csEl = String(id || '');
+    csBase = 0;
+    var b = document.querySelector('[data-ccount="' + csEl + '"]');
+    if(b) csBase = Number(b.getAttribute('data-cmt-base')) || 0;
+    var sub = document.getElementById('cmtsSub');
+    if(sub) sub.textContent = title ? String(title).replace(/\s+/g, ' ').slice(0, 70) : '';
+    var inp = document.getElementById('cmtSheetInput');
+    if(inp) inp.value = '';
+    renderCmtsSheet();
+    openModal('modal-cmts');
+  }
+  function renderCmtsSheet(){
+    var host = document.getElementById('cmtsList');
+    if(!host || !csEl) return;
+    var t = document.getElementById('cmtsTitle');
+    if(t) t.textContent = '댓글 ' + num(cmtCountOf(csEl, csBase));
+    var list = cmtItems(csEl);
+    host.innerHTML = list.length ? list.map(pdCommentHTML).join('')
+      : '<div class="cmt-sheet-empty">아직 댓글이 없어요. 첫 번째 의견을 남겨 보세요.</div>';
+  }
+  /* 화면에 보이는 댓글 수를 한 번에 맞춘다 — 목록 카드·상세 모달·다른 탭 카드 */
+  function refreshCommentViews(id){
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ccount="' + String(id) + '"]'), function(el){
+      var base = Number(el.getAttribute('data-cmt-base')) || 0;
+      el.textContent = num(cmtCountOf(id, base));
+    });
+    refreshCmtCounts(id);
+  }
+  function submitSheetComment(){
+    if(!csEl) return;
+    if(!isMember()){ needLogin('댓글은 로그인 후 남길 수 있어요 · 등록하면 +10P'); return; }
+    var inp = document.getElementById('cmtSheetInput');
+    var txt = (inp.value || '').trim();
+    if(txt.length < LIMITS.minComment){ inp.focus(); toast('댓글은 ' + LIMITS.minComment + '자 이상 적어 주세요'); return; }
+    if(txt.length > 120) txt = txt.slice(0, 120);
+    if(!guardSubmit('cmt', txt)) return;
+    var id = csEl;
+    if(!state.comments[id]) state.comments[id] = [];
+    var mineItem = {nick: state.me.handle, text: txt, mine: true, at: Date.now()};
+    state.comments[id].push(mineItem);
+    save('comments', state.comments);
+    stampSubmit('cmt');
+    pushRecent('cmt', txt);
+    inp.value = '';
+    renderCmtsSheet();
+    refreshCommentViews(id);
+    var before = Number(state.points) || 0;
+    srvWrite('/comments', {post_id: id, body: txt, tier: rankLabel()}).then(function(d){
+      if(d.error){ toast('댓글을 이 브라우저에만 남겼어요 · ' + (d.message || '서버 저장 실패')); return; }
+      if(!state.srvComments[id]) state.srvComments[id] = [];
+      state.srvComments[id].push(d.comment);
+      var arr = state.comments[id] || [];
+      var i = arr.indexOf(mineItem);
+      if(i >= 0) arr.splice(i, 1);           /* 서버 사본으로 대체 — 두 번 보이지 않게 */
+      save('comments', state.comments);
+      if(typeof d.points === 'number'){ applyServerPoints(d.points); renderPoints(); }
+      if(id === csEl) renderCmtsSheet();
+      refreshCommentViews(id);
+      if(openPostId === id){ try{ openPost(id); }catch(e){} }
+      var up = (Number(state.points) || 0) - before;
+      toast('댓글을 남겼어요' + (up > 0 ? ' (+' + up + 'P)' : '') + ' · 다른 회원에게도 보입니다');
+    });
   }
   function pdTimeAgo(at){
     if(!at) return '방금 전';
@@ -5646,12 +5914,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       '<div class="ct">' + esc(c.text) + '</div></div></div>';
   }
   function postComments(p){
-    var mine = (state.comments[p.id] || []).map(myCommentHTML);
-    var srv = (state.srvComments[p.id] || []).map(function(c){
-      return {nick: c.nickname || ('@' + c.handle), handle: '@' + c.handle, showHandle: !!c.nickname,
-              tier: c.tier || '', text: c.body, at: Date.parse(c.created_at) || 0, srv: true};
-    });
-    return srv.concat(SAMPLE_CMTS[p.id] || [], mine.reverse());
+    return cmtItems(p.id);
   }
 
   function postDetailHTML(p){
@@ -5672,7 +5935,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       '</div>' +
       '<h2 class="pd-title" id="pdTitle">' + esc(p.title) + '</h2>' +
       '<div class="pd-text">' + nl2br(p.body) + '</div>' +
-      '<div class="pd-gap">' + shotHTML(p.shot, p.img, p.place) + '</div>' +
+      '<div class="pd-gap">' + shotHTML(p.shot, p.img, p.place, isSeedPost(p.id)) + '</div>' +
       (p.secret ? '<div class="pd-gap">' + secretHTML(p.secret) + '</div>' : '') +
       (tags ? '<div class="pd-tags">' + tags + '</div>' : '') +
       '<div class="pd-acts">' +
@@ -5735,8 +5998,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var total = cmtTotal(p), shown = postComments(p).length;
     Array.prototype.forEach.call(document.querySelectorAll('b[data-cmts="' + id + '"]'), function(el){ el.textContent = num(total); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-cmtsn="' + id + '"]'), function(el){ el.textContent = '최근 ' + shown + '개'; });
-    var card = document.querySelector('.post[data-id="' + id + '"] .foot-right');
-    if(card) card.innerHTML = '<svg class="ic" style="width:13px;height:13px;vertical-align:-2px;margin-right:2px"><use href="#i-chat"/></svg>' + total;
+    var card = document.querySelector('.post[data-id="' + id + '"] .foot-right b');
+    if(card) card.textContent = num(total);
   }
 
   function submitPostComment(form){
@@ -5760,10 +6023,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       if(empty) empty.remove();
       list.insertAdjacentHTML('beforeend', pdCommentHTML({nick: state.me.handle, text: txt, mine: true, av: 2}));
     }
-    refreshCmtCounts(pid);
-    var ckey = 'cmt:' + pid;
-    if(awarded(ckey)) toast('댓글을 남겼어요 · 이 글에서는 이미 댓글 포인트를 받으셨어요');
-    else { markAwarded(ckey); award(10, '댓글 작성'); }
+    refreshCommentViews(pid);
+    /* +10P는 서버가 적립한다 (POST /comments) — 화면에서만 올리면 다음 서버 응답에 지워져 포인트가 줄어 보인다 */
     /* 서버에도 남긴다 — 다른 회원에게 바로 보이게 */
     srvWrite('/comments', {post_id: pid, body: txt, tier: rankLabel()}).then(function(d){
       if(d.error){
@@ -5779,7 +6040,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       save('comments', state.comments);
       if(typeof d.points === 'number'){ applyServerPoints(d.points); renderPoints(); }
       if(openPostId === pid){ try{ openPost(pid); }catch(e){} } else { renderFeed(); }
-      refreshCmtCounts(pid);
+      refreshCommentViews(pid);
       toast('댓글을 남겼어요 · 이제 모든 회원에게 보입니다');
     });
   }
@@ -5804,7 +6065,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     return '<article class="' + cls + '" data-item="' + it.id + '">' +
       '<div class="sitem-top"><h4>' + esc(it.title) + '</h4><span class="sitem-price">' + num(it.price) + 'P</span>' + tools + '</div>' +
       (it.desc ? '<p class="sitem-desc">' + esc(it.desc) + '</p>' : '') +
-      '<div class="sitem-meta"><span class="sitem-cat">' + esc(it.category || '기타') + '</span><span>' + seller + '</span><span>· 판매 ' + num(it.sales_count || 0) + '회</span></div>' +
+      '<div class="sitem-meta"><span class="sitem-cat">' + esc(it.category || '기타') + '</span><span>' + seller + '</span><span>· 판매 ' + num(it.sales_count || 0) + '회</span>' + cmtBtnHTML(it.id, 0, it.title) + '</div>' +
       '<div class="sitem-buy">' + action + '</div>' +
       (bought && it.secret_content ? '<div class="sitem-secret">' + esc(it.secret_content) + '</div>' : '') +
       (bought ? '<div class="sitem-note">구매한 상품은 계속 볼 수 있어요</div>'
@@ -6188,10 +6449,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       doLogin('guest01', '체험', {demo: true});
       return;
     }
+    if((t = e.target.closest('[data-cmts-open]'))){ e.preventDefault(); openCmts(t.getAttribute('data-cmts-open'), t.getAttribute('data-cmt-title')); return; }
     if((t = e.target.closest('[data-open]'))){
       e.preventDefault();
       var what = t.getAttribute('data-open');
       if(what === 'write' && !isMember()){ needLogin('자랑을 올리려면 1초 로그인이 필요합니다'); return; }
+      if(what === 'battle' && !isMember()){ needLogin('대결 주제 제안은 1초 로그인 후 보낼 수 있어요'); return; }
       openModal('modal-' + what);
       return;
     }
@@ -6478,7 +6741,15 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var bkey = 'cmt:' + bid;
     if(!isMember()){ toast('댓글을 남겼어요 · 로그인하면 +10P'); }
     else if(awarded(bkey)){ toast('댓글을 남겼어요 · 이 대결에서는 이미 댓글 포인트를 받으셨어요'); }
-    else { markAwarded(bkey); award(10, '대결 댓글'); }
+    else {
+      markAwarded(bkey);
+      /* +10P는 서버 적립 (POST /points battle) */
+      srvWrite('/points', {reason:'battle', ref:bid}).then(function(d){
+        if(d.error){ awardLocal(10, '대결 댓글'); return; }
+        if(typeof d.points === 'number'){ applyServerPoints(d.points); renderPoints(); }
+        toast(d.awarded ? '의견을 남겼어요 (+10P)' : '의견을 남겼어요');
+      });
+    }
   });
 
   var stripClose = document.getElementById('stripClose');
@@ -6538,15 +6809,23 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     closeModals();
     if(f) try{ f(); }catch(err){}
   });
-  ['prText', 'shSecret', 'wBody'].forEach(function(id){
+  ['prText', 'shSecret', 'wBody', 'bBody'].forEach(function(id){
     var el = document.getElementById(id);
     if(!el) return;
     el.addEventListener('input', function(){
-      var c = document.getElementById(id === 'wBody' ? 'bodyCount' : (id === 'prText' ? 'prTextCount' : 'shSecretCount'));
+      var c = document.getElementById(id === 'wBody' ? 'bodyCount' : (id === 'prText' ? 'prTextCount' : (id === 'bBody' ? 'bBodyCount' : 'shSecretCount')));
       if(c) c.textContent = String(this.value || '').length;
     });
   });
+  var cmtSendEl = document.getElementById('cmtSheetSend');
+  if(cmtSendEl) cmtSendEl.addEventListener('click', submitSheetComment);
+  var cmtInpEl = document.getElementById('cmtSheetInput');
+  if(cmtInpEl) cmtInpEl.addEventListener('keydown', function(ev){
+    if(ev.key === 'Enter'){ ev.preventDefault(); submitSheetComment(); }
+  });
   document.getElementById('reqSubmit').addEventListener('click', submitRequest);
+  var bSubmitEl = document.getElementById('bSubmit');
+  if(bSubmitEl) bSubmitEl.addEventListener('click', submitBattleTopic);
   document.getElementById('vFile').addEventListener('change', function(e){
     var f = e.target.files && e.target.files[0];
     if(!f) return;
@@ -6671,7 +6950,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       id: 'my' + Date.now(), nick: state.me.handle, tier: rankLabel(), av: 2, at: Date.now(),
       streak: state.att.streak || 0, ai: pickedAi, key: keyMap[pickedAi] || 'pickle',
       title: title, body: body || '한 줄 노하우는 아직 안 적었어요.',
-      shot: 'doc', tags: tags, img: uploadedImg, likes: 0, follows: 0
+      shot: '', tags: tags, img: uploadedImg, likes: 0, follows: 0
     };
     state.posts.unshift(post);
     try{ save('posts', state.posts); }catch(err){ toast('저장 공간이 부족해 이미지를 줄여 주세요'); }
