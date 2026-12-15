@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>관심고객 관리 · 산곡역자이 힐스테이트&amp;하늘채</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --navy-900:#050c18;--navy-800:#0a1526;--navy-700:#0f2038;--navy-600:#16294a;
+  --gold:#c9a45c;--gold-2:#e4ca94;--gold-3:#a8843f;
+  --cream:#f6f3ec;--cream-2:#ebe5d8;--ink:#141c2a;--ink-2:#3c4657;--muted:#77808f;--line:#e2dccd;
+  --red:#b4443c;--red-bg:#fdeceb;--green:#2f7a52;--green-bg:#e8f4ec;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);font-size:15px;line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;word-break:keep-all}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold-3);outline-offset:2px}
+
+/* ── 로그인 ── */
+.login{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 18px;
+  background:radial-gradient(120% 90% at 50% 0%,#16294a 0%,#0a1526 45%,#050c18 100%)}
+.login__box{width:100%;max-width:380px;background:#fff;border-radius:14px;padding:30px 24px 26px;
+  box-shadow:0 18px 48px rgba(0,0,0,.42)}
+.login__eyebrow{font-size:11px;letter-spacing:.22em;color:var(--gold-3);font-weight:700;text-transform:uppercase}
+.login__h{font-size:21px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.login__sub{font-size:13px;color:var(--ink-2);margin-top:6px}
+.login form{margin-top:22px}
+.login label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:7px}
+.pin{width:100%;height:54px;border:1px solid var(--line);border-radius:10px;background:var(--cream);
+  text-align:center;font-size:26px;letter-spacing:.5em;padding-left:.5em;font-weight:700;color:var(--ink)}
+.pin:focus{background:#fff;border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+.login__btn{width:100%;height:52px;margin-top:12px;border-radius:10px;background:var(--navy-800);color:#fff;
+  font-weight:700;font-size:15px;transition:background .18s,opacity .18s}
+.login__btn:hover{background:var(--navy-700)}
+.login__btn[disabled]{opacity:.6;cursor:default}
+.msg{margin-top:12px;font-size:13px;line-height:1.5;min-height:1.2em}
+.msg--err{color:var(--red)}
+.login__foot{margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+.login__foot a{color:var(--gold-3);font-weight:600}
+
+/* ── 대시보드 ── */
+.dash{display:none}
+.dash.is-on{display:block}
+.top{background:var(--navy-900);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(5,12,24,.25)}
+.top__in{max-width:960px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.top__t{flex:1;min-width:0}
+.top__t b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top__t span{display:block;font-size:11px;color:rgba(255,255,255,.6);margin-top:1px}
+.tbtn{height:34px;padding:0 12px;border-radius:8px;font-size:12.5px;font-weight:700;border:1px solid rgba(255,255,255,.28);color:#fff;white-space:nowrap}
+.tbtn:hover{background:rgba(255,255,255,.12)}
+.tbtn--gold{background:var(--gold);border-color:var(--gold);color:#1a1206}
+.tbtn--gold:hover{background:var(--gold-2)}
+
+.main{max-width:960px;margin:0 auto;padding:16px 16px 60px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px}
+.stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:11.5px;color:var(--muted);margin-top:4px;font-weight:600}
+.stat--wait b{color:var(--gold-3)}
+.stat--done b{color:var(--green)}
+
+.bar{display:flex;align-items:center;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex:1}
+.chip{height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#fff;
+  font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.chip.is-on{background:var(--navy-800);border-color:var(--navy-800);color:#fff}
+.xl{height:36px;padding:0 14px;border-radius:9px;background:var(--green);color:#fff;font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;gap:6px}
+.xl:hover{filter:brightness(1.07)}
+.xl[disabled]{opacity:.62;cursor:default}
+
+.list{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.thead,.row{display:grid;grid-template-columns:132px 84px 128px 96px 92px 48px;gap:8px;align-items:center}
+.thead{padding:11px 14px;background:var(--cream-2);font-size:11.5px;font-weight:800;color:var(--ink-2);letter-spacing:.02em}
+.row{padding:11px 14px;border-top:1px solid var(--line);font-size:13.5px}
+.row:hover{background:#fbf9f4}
+.c-date{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.35}
+.c-date i{display:block;font-style:normal;font-size:11px;opacity:.85}
+.c-name{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-tel a{font-weight:700;color:var(--navy-600);font-variant-numeric:tabular-nums;border-bottom:1px solid rgba(22,41,74,.25)}
+.c-tel a:hover{color:var(--gold-3);border-color:var(--gold-3)}
+.c-type{font-size:12.5px;color:var(--ink-2)}
+.tag{display:inline-flex;align-items:center;height:27px;padding:0 11px;border-radius:999px;font-size:11.5px;font-weight:800;border:1px solid}
+.tag--wait{background:#fdf6e7;border-color:#eadcbb;color:#8a6a24}
+.tag--done{background:var(--green-bg);border-color:#c7e3d2;color:var(--green)}
+.tag:hover{filter:brightness(.97)}
+.del{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);color:var(--muted);font-size:15px;line-height:1}
+.del:hover{border-color:#e8c3c0;background:var(--red-bg);color:var(--red)}
+.empty{padding:46px 20px;text-align:center;color:var(--muted);font-size:13.5px}
+.empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+.errbar{margin:10px 0 0;padding:10px 12px;border-radius:9px;background:var(--red-bg);color:var(--red);font-size:13px;font-weight:600;display:none}
+.errbar.is-on{display:block}
+.note{margin-top:16px;font-size:11.5px;color:var(--muted);line-height:1.65}
+.hide-sm{display:inline}
+@media(max-width:430px){
+  .hide-sm{display:none}
+  .top__in{padding:10px 12px;gap:6px}
+  .tbtn{padding:0 10px;font-size:12px}
+}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px 16px;background:rgba(5,12,24,.62)}
+.modal.is-on{display:flex}
+.modal__box{width:100%;max-width:360px;background:#fff;border-radius:14px;padding:22px 20px 20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.modal__h{font-size:17px;font-weight:800;letter-spacing:-.03em}
+.modal__p{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.55}
+.field{margin-top:13px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:6px}
+.field input{width:100%;height:46px;border:1px solid var(--line);border-radius:9px;background:var(--cream);
+  padding:0 13px;font-size:16px;letter-spacing:.16em;font-weight:700;color:var(--ink)}
+.field input:focus{background:#fff;border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(201,164,92,.18)}
+.modal__act{display:flex;gap:8px;margin-top:18px}
+.modal__act button{flex:1;height:46px;border-radius:9px;font-size:14px;font-weight:700}
+.mbtn--ghost{border:1px solid var(--line);color:var(--ink-2)}
+.mbtn--ghost:hover{background:var(--cream-2)}
+.mbtn--main{background:var(--navy-800);color:#fff}
+.mbtn--main:hover{background:var(--navy-700)}
+.mbtn--main[disabled]{opacity:.6}
+.modal .msg{margin-top:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);background:rgba(5,12,24,.94);color:#fff;
+  padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100% - 32px)}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* 좁은 화면: 표 → 카드 */
+@media(max-width:719px){
+  .thead{display:none}
+  .row{grid-template-columns:1fr auto;grid-template-areas:"date del" "name name" "tel type" "state state";
+    gap:6px 8px;padding:13px 14px}
+  .c-date{grid-area:date}
+  .c-name{grid-area:name;font-size:15.5px}
+  .c-tel{grid-area:tel;font-size:14px}
+  .c-type{grid-area:type;text-align:right}
+  .row .tag{grid-area:state;justify-self:start}
+  .del{grid-area:del;justify-self:end}
+  .stats b{font-size:22px}
+  .bar{gap:6px}
+  .chips{order:2;width:100%;flex:none}
+  .xl{margin-left:auto}
+}
+@media(max-width:380px){ .stat b{font-size:20px} }
+</style>
+</head>
+<body>
+
+<!-- ══ 로그인 ══ -->
+<div class="login" id="loginView">
+  <div class="login__box">
+    <p class="login__eyebrow">Sangok Xi · Admin</p>
+    <h1 class="login__h">관심고객 관리</h1>
+    <p class="login__sub">산곡역자이 힐스테이트&amp;하늘채 분양상담실 전용입니다.</p>
+    <form id="loginForm" autocomplete="off">
+      <label for="pin">관리자 비밀번호 (숫자 4~8자리)</label>
+      <input class="pin" id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8"
+             autocomplete="off" placeholder="••••" required aria-describedby="loginErr">
+      <button class="login__btn" id="loginBtn" type="submit">들어가기</button>
+      <p class="msg msg--err" id="loginErr" role="alert"></p>
+    </form>
+    <p class="login__foot">
+      이 화면은 검색에 노출되지 않습니다. 비밀번호를 15분 안에 10번 틀리면 15분 동안 잠깁니다.<br>
+      비밀번호는 로그인 후 상단 <b>비밀번호 변경</b>에서 직접 바꿀 수 있습니다.<br>
+      <a href="./">← 홈페이지로</a>
+    </p>
+  </div>
+</div>
+
+<!-- ══ 대시보드 ══ -->
+<div class="dash" id="dashView">
+  <header class="top">
+    <div class="top__in">
+      <div class="top__t">
+        <b>관심고객 관리</b>
+        <span id="updatedAt">산곡역자이 힐스테이트&amp;하늘채</span>
+      </div>
+      <button class="tbtn" type="button" id="pinBtn">비밀번호<span class="hide-sm"> 변경</span></button>
+      <button class="tbtn" type="button" id="reloadBtn">새로고침</button>
+      <button class="tbtn" type="button" id="logoutBtn">나가기</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="stats">
+      <div class="stat"><b id="stTotal">0</b><span>총 접수</span></div>
+      <div class="stat stat--wait"><b id="stWait">0</b><span>상담 대기</span></div>
+      <div class="stat stat--done"><b id="stDone">0</b><span>상담 완료</span></div>
+    </div>
+
+    <div class="bar">
+      <div class="chips" id="chips">
+        <button class="chip is-on" type="button" data-filter="all">전체</button>
+        <button class="chip" type="button" data-filter="대기">대기</button>
+        <button class="chip" type="button" data-filter="상담완료">완료</button>
+      </div>
+      <button class="xl" id="xlsxBtn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></svg>
+        엑셀 다운로드
+      </button>
+    </div>
+
+    <p class="errbar" id="errBar" role="alert"></p>
+
+    <div class="list" id="listBox">
+      <div class="thead">
+        <div>접수일시</div><div>성함</div><div>연락처</div><div>관심 타입</div><div>상태</div><div></div>
+      </div>
+      <div id="rows"></div>
+    </div>
+
+    <p class="note">
+      · 연락처를 누르면 바로 전화가 걸립니다. 상태 버튼을 누르면 ‘대기 ↔ 상담완료’가 바뀝니다.<br>
+      · 엑셀 파일은 지금 화면의 명단 전체(필터와 무관)로 저장됩니다. 개인정보이므로 외부 공유에 주의해 주세요.
+    </p>
+  </main>
+</div>
+
+<!-- ══ 비밀번호 변경 모달 ══ -->
+<div class="modal" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalH" aria-hidden="true">
+  <div class="modal__box">
+    <h2 class="modal__h" id="pinModalH">비밀번호 변경</h2>
+    <p class="modal__p">새 비밀번호는 숫자 4~8자리로 정해 주세요. 바꾸면 이 화면에서만 바로 적용되고, 다른 기기에서는 새 비밀번호로 다시 들어와야 합니다.</p>
+    <form id="pinForm" autocomplete="off">
+      <div class="field">
+        <label for="curPin">현재 비밀번호</label>
+        <input id="curPin" name="cur" type="password" inputmode="numeric" maxlength="8" placeholder="••••" required>
+      </div>
+      <div class="field">
+        <label for="newPin">새 비밀번호</label>
+        <input id="newPin" name="new" type="password" inputmode="numeric" maxlength="8" placeholder="••••" required>
+      </div>
+      <div class="field">
+        <label for="newPin2">새 비밀번호 확인</label>
+        <input id="newPin2" name="new2" type="password" inputmode="numeric" maxlength="8" placeholder="••••" required>
+      </div>
+      <p class="msg msg--err" id="pinErr" role="alert"></p>
+      <div class="modal__act">
+        <button class="mbtn--ghost" type="button" id="pinCancel">취소</button>
+        <button class="mbtn--main" type="submit" id="pinSave">변경하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://hiuai-counter.badarogan33.workers.dev/sangok-leads';
+  var PIN_KEY = 'sangokAdminPin';
+  var STATE = { pin: '', leads: [], stats: { total: 0, wait: 0, done: 0 }, filter: 'all', loading: false };
+
+  var loginView = document.getElementById('loginView');
+  var dashView = document.getElementById('dashView');
+  var pinInput = document.getElementById('pin');
+  var loginForm = document.getElementById('loginForm');
+  var loginBtn = document.getElementById('loginBtn');
+  var loginErr = document.getElementById('loginErr');
+  var rowsBox = document.getElementById('rows');
+  var errBar = document.getElementById('errBar');
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 2600);
+  }
+  function showErr(msg) {
+    if (!msg) { errBar.classList.remove('is-on'); errBar.textContent = ''; return; }
+    errBar.textContent = msg;
+    errBar.classList.add('is-on');
+  }
+  function kstDate(d) {
+    return new Date(d.getTime() + 9 * 3600 * 1000);
+  }
+  function ymd(date) {
+    var d = kstDate(date || new Date());
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return '' + d.getUTCFullYear() + p(d.getUTCMonth() + 1) + p(d.getUTCDate());
+  }
+  function fmtTel(t) {
+    var d = String(t || '').replace(/[^0-9]/g, '');
+    if (d.length === 11) return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+    if (d.length === 10) return d.slice(0, 2) === '02'
+      ? d.slice(0, 2) + '-' + d.slice(2, 6) + '-' + d.slice(6)
+      : d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d;
+  }
+  function stampOf(r) {
+    if (r.created_kst) return String(r.created_kst);
+    var d = new Date(r.created_at);
+    if (isNaN(d)) return String(r.created_at || '');
+    return kstDate(d).toISOString().slice(0, 16).replace('T', ' ');
+  }
+
+  /* ── 서버 호출 ── */
+  function api(path, payload) {
+    return fetch(API + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      cache: 'no-store'
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        return { http: res.status, data: data || {} };
+      }, function () { return { http: res.status, data: {} }; });
+    });
+  }
+
+  /* ── 로그인 ── */
+  function enterDashboard(pin) {
+    STATE.pin = pin;
+    try { sessionStorage.setItem(PIN_KEY, pin); } catch (e) {}
+    loginView.style.display = 'none';
+    dashView.classList.add('is-on');
+    preloadXLSX();
+    loadLeads();
+  }
+  function leaveDashboard(message) {
+    STATE.pin = '';
+    STATE.leads = [];
+    try { sessionStorage.removeItem(PIN_KEY); } catch (e) {}
+    dashView.classList.remove('is-on');
+    loginView.style.display = 'flex';
+    pinInput.value = '';
+    if (message) loginErr.textContent = message;
+    try { pinInput.focus(); } catch (e) {}
+  }
+
+  loginForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pin = String(pinInput.value || '').replace(/[^0-9]/g, '');
+    loginErr.textContent = '';
+    if (pin.length < 4 || pin.length > 8) { loginErr.textContent = '숫자 4~8자리를 입력해 주세요.'; pinInput.focus(); return; }
+    loginBtn.disabled = true;
+    loginBtn.textContent = '확인 중…';
+    api('/list', { pin: pin }).then(function (r) {
+      loginBtn.disabled = false;
+      loginBtn.textContent = '들어가기';
+      if (r.http === 200 && r.data.ok) {
+        STATE.leads = r.data.leads || [];
+        STATE.stats = r.data.stats || { total: 0, wait: 0, done: 0 };
+        enterDashboard(pin);
+        render();
+        return;
+      }
+      if (r.http === 429) { loginErr.textContent = r.data.message || '잠시 후 다시 시도해 주세요.'; return; }
+      loginErr.textContent = r.http === 401 ? '비밀번호가 맞지 않아요.' : (r.data.message || '지금은 확인이 어려워요. 잠시 후 다시 시도해 주세요.');
+      pinInput.select();
+    }, function () {
+      loginBtn.disabled = false;
+      loginBtn.textContent = '들어가기';
+      loginErr.textContent = '연결이 불안정해요. 잠시 후 다시 시도해 주세요.';
+    });
+  });
+
+  /* ── 명단 불러오기 ── */
+  function loadLeads(silent) {
+    if (!STATE.pin || STATE.loading) return;
+    STATE.loading = true;
+    if (!silent) showErr('');
+    api('/list', { pin: STATE.pin }).then(function (r) {
+      STATE.loading = false;
+      if (r.http === 401 || r.http === 429) {
+        leaveDashboard(r.data.message || '다시 로그인해 주세요.');
+        return;
+      }
+      if (r.http !== 200 || !r.data.ok) {
+        showErr('명단을 불러오지 못했어요. 새로고침을 눌러 주세요.');
+        return;
+      }
+      STATE.leads = r.data.leads || [];
+      STATE.stats = r.data.stats || { total: 0, wait: 0, done: 0 };
+      render();
+    }, function () {
+      STATE.loading = false;
+      showErr('연결이 불안정해 명단을 불러오지 못했어요. 새로고침을 눌러 주세요.');
+    });
+  }
+
+  /* ── 화면 ── */
+  function render() {
+    document.getElementById('stTotal').textContent = STATE.stats.total;
+    document.getElementById('stWait').textContent = STATE.stats.wait;
+    document.getElementById('stDone').textContent = STATE.stats.done;
+    document.getElementById('updatedAt').textContent =
+      '산곡역자이 힐스테이트&하늘채 · ' + stampOf({ created_at: new Date().toISOString() }) + ' 기준';
+
+    var list = STATE.leads.filter(function (r) {
+      return STATE.filter === 'all' || r.status === STATE.filter;
+    });
+    rowsBox.textContent = '';
+
+    if (!list.length) {
+      var empty = document.createElement('div');
+      empty.className = 'empty';
+      if (!STATE.leads.length) {
+        empty.innerHTML = '<b>아직 접수된 관심고객이 없습니다</b>홈페이지에서 등록되면 이곳에 바로 표시됩니다.';
+      } else {
+        empty.innerHTML = '<b>해당 상태의 접수가 없습니다</b>다른 상태를 눌러 확인해 보세요.';
+      }
+      rowsBox.appendChild(empty);
+      return;
+    }
+
+    list.forEach(function (r) {
+      var row = document.createElement('div');
+      row.className = 'row';
+
+      var date = document.createElement('div');
+      date.className = 'c-date';
+      var stamp = stampOf(r);
+      var parts = stamp.split(' ');
+      date.innerHTML = '<i>' + (parts[0] || '') + '</i>' + (parts[1] || '');
+
+      var name = document.createElement('div');
+      name.className = 'c-name';
+      name.textContent = r.name || '(이름없음)';
+      name.title = r.name || '';
+
+      var tel = document.createElement('div');
+      tel.className = 'c-tel';
+      var a = document.createElement('a');
+      a.href = 'tel:' + String(r.tel || '').replace(/[^0-9+]/g, '');
+      a.textContent = fmtTel(r.tel);
+      tel.appendChild(a);
+
+      var type = document.createElement('div');
+      type.className = 'c-type';
+      type.textContent = r.unit_type || '미정';
+
+      var stateCell = document.createElement('div');
+      var tag = document.createElement('button');
+      tag.type = 'button';
+      tag.className = 'tag ' + (r.status === '상담완료' ? 'tag--done' : 'tag--wait');
+      tag.textContent = r.status === '상담완료' ? '상담완료' : '대기';
+      tag.title = '눌러서 상태 바꾸기';
+      tag.addEventListener('click', function () { toggleStatus(r, tag); });
+      stateCell.appendChild(tag);
+
+      var delCell = document.createElement('div');
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'del';
+      del.setAttribute('aria-label', (r.name || '') + ' 접수 삭제');
+      del.innerHTML = '×';
+      del.addEventListener('click', function () { removeLead(r); });
+      delCell.appendChild(del);
+
+      row.appendChild(date);
+      row.appendChild(name);
+      row.appendChild(tel);
+      row.appendChild(type);
+      row.appendChild(stateCell);
+      row.appendChild(delCell);
+      rowsBox.appendChild(row);
+    });
+  }
+
+  /* ── 상태 변경 ── */
+  function toggleStatus(r, btn) {
+    var next = r.status === '상담완료' ? '대기' : '상담완료';
+    btn.disabled = true;
+    api('/status', { pin: STATE.pin, id: r.id, status: next }).then(function (res) {
+      btn.disabled = false;
+      if (res.http === 401 || res.http === 429) { leaveDashboard(res.data.message || '다시 로그인해 주세요.'); return; }
+      if (res.http !== 200 || !res.data.ok) { toast('상태를 바꾸지 못했어요.'); return; }
+      r.status = next;
+      recalc();
+      render();
+      toast('‘' + r.name + '’ 님 → ' + next);
+    }, function () {
+      btn.disabled = false;
+      toast('연결이 불안정해 상태를 바꾸지 못했어요.');
+    });
+  }
+  function recalc() {
+    var total = STATE.leads.length;
+    var done = STATE.leads.filter(function (r) { return r.status === '상담완료'; }).length;
+    STATE.stats = { total: total, wait: total - done, done: done };
+  }
+
+  /* ── 삭제 ── */
+  function removeLead(r) {
+    var msg = (r.name || '이 접수') + ' 님(' + fmtTel(r.tel) + ') 접수를 삭제할까요?\n삭제한 기록은 되돌릴 수 없습니다.';
+    if (!window.confirm(msg)) return;
+    api('/delete', { pin: STATE.pin, id: r.id }).then(function (res) {
+      if (res.http === 401 || res.http === 429) { leaveDashboard(res.data.message || '다시 로그인해 주세요.'); return; }
+      if (res.http !== 200 || !res.data.ok) { toast('삭제하지 못했어요. 새로고침 후 다시 시도해 주세요.'); return; }
+      STATE.leads = STATE.leads.filter(function (x) { return x.id !== r.id; });
+      recalc();
+      render();
+      toast('삭제했습니다.');
+    }, function () {
+      toast('연결이 불안정해 삭제하지 못했어요.');
+    });
+  }
+
+  /* ── 필터 ── */
+  document.getElementById('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-filter]');
+    if (!b) return;
+    STATE.filter = b.getAttribute('data-filter');
+    [].forEach.call(document.querySelectorAll('.chip'), function (c) {
+      c.classList.toggle('is-on', c === b);
+    });
+    render();
+  });
+
+  document.getElementById('reloadBtn').addEventListener('click', function () { loadLeads(); });
+  document.getElementById('logoutBtn').addEventListener('click', function () { leaveDashboard(''); });
+
+  /* ── 비밀번호 변경 ── */
+  var pinModal = document.getElementById('pinModal');
+  var pinForm = document.getElementById('pinForm');
+  var pinErr = document.getElementById('pinErr');
+  var pinSave = document.getElementById('pinSave');
+  var curPin = document.getElementById('curPin');
+  var newPin = document.getElementById('newPin');
+  var newPin2 = document.getElementById('newPin2');
+
+  function openPinModal() {
+    pinForm.reset();
+    pinErr.textContent = '';
+    pinModal.classList.add('is-on');
+    pinModal.setAttribute('aria-hidden', 'false');
+    setTimeout(function () { try { curPin.focus(); } catch (e) {} }, 30);
+  }
+  function closePinModal() {
+    pinModal.classList.remove('is-on');
+    pinModal.setAttribute('aria-hidden', 'true');
+  }
+  document.getElementById('pinBtn').addEventListener('click', openPinModal);
+  document.getElementById('pinCancel').addEventListener('click', closePinModal);
+  pinModal.addEventListener('click', function (e) { if (e.target === pinModal) closePinModal(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && pinModal.classList.contains('is-on')) closePinModal();
+  });
+
+  pinForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    pinErr.textContent = '';
+    var cur = String(curPin.value || '').replace(/[^0-9]/g, '');
+    var np = String(newPin.value || '').replace(/[^0-9]/g, '');
+    var np2 = String(newPin2.value || '').replace(/[^0-9]/g, '');
+    if (cur.length < 4 || cur.length > 8) { pinErr.textContent = '현재 비밀번호를 정확히 입력해 주세요.'; curPin.focus(); return; }
+    if (np.length < 4 || np.length > 8) { pinErr.textContent = '새 비밀번호는 숫자 4~8자리로 정해 주세요.'; newPin.focus(); return; }
+    if (np !== np2) { pinErr.textContent = '새 비밀번호가 서로 같지 않습니다.'; newPin2.focus(); return; }
+    pinSave.disabled = true;
+    pinSave.textContent = '변경 중…';
+    api('/change-pin', { pin: cur, new_pin: np }).then(function (r) {
+      pinSave.disabled = false;
+      pinSave.textContent = '변경하기';
+      if (r.http === 200 && r.data.ok) {
+        STATE.pin = np;
+        try { sessionStorage.setItem(PIN_KEY, np); } catch (e2) {}
+        closePinModal();
+        toast('비밀번호를 바꿨습니다. 다음부터 새 비밀번호로 들어오세요.');
+        return;
+      }
+      if (r.http === 401) { pinErr.textContent = '현재 비밀번호가 맞지 않아요.'; curPin.select(); return; }
+      if (r.http === 429) { pinErr.textContent = r.data.message || '잠시 후 다시 시도해 주세요.'; return; }
+      pinErr.textContent = r.data.message || '비밀번호를 바꾸지 못했어요. 잠시 후 다시 시도해 주세요.';
+    }, function () {
+      pinSave.disabled = false;
+      pinSave.textContent = '변경하기';
+      pinErr.textContent = '연결이 불안정해 바꾸지 못했어요.';
+    });
+  });
+
+  /* ══ 엑셀(.xlsx) 다운로드 ══
+     SheetJS 로 실제 .xlsx 를 만든다. CDN 이 막힌 환경을 위해 대체 CDN 을 차례로 시도한다. */
+  var SHEETJS_SRC = [
+    'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js',
+    'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+    'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'
+  ];
+  var xlsxLoading = null;
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(true); };
+      s.onerror = function () { reject(new Error('load_failed')); };
+      document.head.appendChild(s);
+    });
+  }
+  function ensureXLSX() {
+    if (window.XLSX) return Promise.resolve(window.XLSX);
+    if (xlsxLoading) return xlsxLoading;
+    var chain = Promise.reject(new Error('start'));
+    SHEETJS_SRC.forEach(function (src) {
+      chain = chain.catch(function () { return loadScript(src); });
+    });
+    xlsxLoading = chain.then(function () {
+      if (!window.XLSX) throw new Error('missing');
+      return window.XLSX;
+    }, function (err) {
+      xlsxLoading = null;
+      throw err;
+    });
+    return xlsxLoading;
+  }
+  function preloadXLSX() {
+    try { ensureXLSX().catch(function () {}); } catch (e) {}
+  }
+
+  var xlsxBtn = document.getElementById('xlsxBtn');
+  xlsxBtn.addEventListener('click', function () {
+    if (!STATE.leads.length) { toast('저장할 접수가 없습니다.'); return; }
+    var label = xlsxBtn.innerHTML;
+    xlsxBtn.disabled = true;
+    xlsxBtn.textContent = '엑셀 준비 중…';
+    ensureXLSX().then(function (XLSX) {
+      var head = ['접수일시', '성함', '연락처', '관심 타입', '상태'];
+      var aoa = [head];
+      STATE.leads.forEach(function (r) {
+        aoa.push([stampOf(r), r.name || '', fmtTel(r.tel), r.unit_type || '미정', r.status || '대기']);
+      });
+      var ws = XLSX.utils.aoa_to_sheet(aoa);
+      ws['!cols'] = [{ wch: 18 }, { wch: 14 }, { wch: 17 }, { wch: 15 }, { wch: 11 }];
+      if (ws['!ref']) {
+        var range = XLSX.utils.decode_range(ws['!ref']);
+        for (var C = range.s.c; C <= range.e.c; C++) {
+          var addr = XLSX.utils.encode_cell({ r: 0, c: C });
+          if (ws[addr]) ws[addr].s = { font: { bold: true } };
+        }
+      }
+      var wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, '관심고객');
+      var name = '산곡역자이_관심고객_' + ymd(new Date()) + '.xlsx';
+      XLSX.writeFile(wb, name, { bookType: 'xlsx', compression: true });
+      xlsxBtn.disabled = false;
+      xlsxBtn.innerHTML = label;
+      toast(name + ' 저장을 시작했습니다.');
+    }).catch(function () {
+      xlsxBtn.disabled = false;
+      xlsxBtn.innerHTML = label;
+      showErr('엑셀 파일을 만드는 모듈을 불러오지 못했어요. 인터넷 연결을 확인한 뒤 새로고침하고 다시 시도해 주세요.');
+    });
+  });
+
+  /* ── 세션 복원 ── */
+  var saved = '';
+  try { saved = sessionStorage.getItem(PIN_KEY) || ''; } catch (e) {}
+  if (/^\d{4,8}$/.test(saved)) {
+    api('/list', { pin: saved }).then(function (r) {
+      if (r.http === 200 && r.data.ok) {
+        STATE.leads = r.data.leads || [];
+        STATE.stats = r.data.stats || { total: 0, wait: 0, done: 0 };
+        enterDashboard(saved);
+        render();
+      } else {
+        leaveDashboard('');
+      }
+    }, function () { leaveDashboard(''); });
+  } else {
+    try { pinInput.focus(); } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

@@ -660,11 +660,11 @@
           </div>
           <label class="form__agree">
             <input type="checkbox" id="fAgree" required>
-            <span>개인정보 수집·이용에 동의합니다. <em>(상담 목적, 상담 완료 시 파기)</em></span>
+            <span>개인정보 수집·이용에 동의합니다. <em>(수집 항목: 성함·연락처·관심 타입 / 목적: 분양 상담 / 보관: 상담 완료 시 파기)</em></span>
           </label>
           <p class="form__err" id="formErr" role="alert"></p>
           <button class="btn btn--gold btn--lg btn--full" type="submit">등록하기</button>
-          <p class="form__fine">※ 이 페이지는 예시용으로, 입력하신 내용은 서버로 전송·저장되지 않습니다.</p>
+          <p class="form__fine">※ 입력하신 성함·연락처는 분양 상담 목적으로만 저장되며, 상담 완료 시 파기합니다.</p>
         </form>
       </div>
     </div>
@@ -761,7 +761,7 @@
       </div>
       <label class="rform__agree">
         <input type="checkbox" id="jAgree" required>
-        <span>개인정보 수집·이용에 동의합니다. <em>(상담 목적, 상담 완료 시 파기)</em></span>
+        <span>개인정보 수집·이용에 동의합니다. <em>(수집 항목: 성함·연락처·관심 타입 / 목적: 분양 상담 / 보관: 상담 완료 시 파기)</em></span>
       </label>
       <p class="rform__err" id="joinErr" role="alert"></p>
       <button class="btn btn--gold btn--lg btn--full" type="submit">관심고객 등록하기</button>
@@ -819,7 +819,7 @@
     <p class="modal__ico" aria-hidden="true">✓</p>
     <h3 id="regDoneH">입력하신 내용을 확인했습니다</h3>
     <p class="modal__p" id="regDoneP">감사합니다.</p>
-    <p class="modal__p modal__p--sm">이 페이지는 예시용으로, 남겨주신 내용은 화면에서만 확인됩니다.<br>실제 접수는 담당자 직통번호로 연결되도록 설정할 수 있습니다.</p>
+    <p class="modal__p modal__p--sm">남겨주신 성함·연락처는 분양 상담 목적으로만 저장되며,<br>상담 완료 시 파기합니다.</p>
     <button class="btn btn--gold btn--lg" type="button" data-chat-open>AI 상담으로 이어서 묻기</button>
     <button class="modal__close" type="button" data-modal-close>닫기</button>
   </div>
@@ -838,6 +838,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="qa.js?v=1"></script>
-<script src="app.js?v=1"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

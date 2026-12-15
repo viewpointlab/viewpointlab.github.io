@@ -311,12 +311,38 @@
   });
 
   /* ---------------- forms ---------------- */
-  function validTel(v) { return digits(v).length >= 9; }
+  function validTel(v) { return digits(v).length >= 9 && digits(v).length <= 11; }
+
+  /* 관심고객 등록은 산곡역자이 전용 Worker(Cloudflare + D1)로 저장합니다. */
+  var LEAD_API = 'https://hiuai-counter.badarogan33.workers.dev/sangok-leads';
+  var LEAD_TIMEOUT = 12000;
+
+  function postLead(name, tel, type) {
+    return new Promise(function (resolve, reject) {
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, LEAD_TIMEOUT);
+      var done = function (r) { clearTimeout(timer); resolve(r); };
+      fetch(LEAD_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name, tel: tel, unit_type: type }),
+        signal: ctrl ? ctrl.signal : undefined,
+        cache: 'no-store'
+      }).then(function (res) {
+        res.json().then(function (data) { done({ http: res.status, data: data || {} }); }, function () {
+          done({ http: res.status, data: {} });
+        });
+      }, function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+
   function bindForm(formId, errId, doneFn) {
     var f = $('#' + formId), err = $('#' + errId);
     if (!f) return;
+    var busy = false;
     f.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (busy) return; /* 중복 제출 방지 — 응답이 올 때까지 버튼 잠급 */
       var name = f.querySelector('input[name="name"]');
       var tel = f.querySelector('input[name="tel"]');
       var agree = f.querySelector('input[type="checkbox"]');
@@ -324,13 +350,48 @@
       if (!name.value.trim()) { err.textContent = '성함을 입력해 주세요.'; name.focus(); return; }
       if (!validTel(tel.value)) { err.textContent = '연락처를 정확히 입력해 주세요. (예: 010-0000-0000)'; tel.focus(); return; }
       if (agree && !agree.checked) { err.textContent = '개인정보 수집·이용에 동의해 주세요.'; agree.focus(); return; }
+
       var type = f.querySelector('select');
-      doneFn(name.value.trim(), type ? type.value : '');
+      var typeVal = type ? type.value : '';
+      var btn = f.querySelector('button[type="submit"]');
+      var label = btn ? btn.textContent : '';
+      busy = true;
+      f.setAttribute('aria-busy', 'true');
+      if (btn) { btn.disabled = true; btn.textContent = '등록 중…'; }
+
+      var settle = function () {
+        busy = false;
+        f.removeAttribute('aria-busy');
+        if (btn) { btn.disabled = false; btn.textContent = label; }
+      };
+
+      postLead(name.value.trim(), tel.value.trim(), typeVal).then(function (r) {
+        settle();
+        var d = r.data || {};
+        if (r.http >= 200 && r.http < 300 && d.ok) {
+          var nm = name.value.trim();
+          f.reset();
+          doneFn(nm, typeVal);
+          return;
+        }
+        if (r.http === 400) {
+          err.textContent = d.message || '입력하신 내용을 다시 확인해 주세요.';
+          return;
+        }
+        err.textContent = '지금은 등록이 잠시 어려워요. 잠시 후 다시 시도하시거나 담당자 번호로 연락 주세요.';
+      }, function () {
+        settle();
+        err.textContent = '연결이 불안정해 등록하지 못했어요. 잠시 후 다시 시도하시거나 담당자 번호로 연락 주세요.';
+      });
     });
   }
   function doneModal(name, type) {
     var p = $('#regDoneP');
-    if (p) p.innerHTML = '<b>' + name + '</b>님' + (type ? ' · ' + type : '') + ' 관심고객으로 확인했습니다.';
+    if (p) {
+      p.innerHTML =
+        '<b>' + esc(name) + '</b>님' + (type ? ' · ' + esc(type) : '') +
+        ' 관심고객으로 접수했습니다.<br>담당자가 순서대로 연락드립니다.';
+    }
     openModal($('#modalReg'));
   }
   bindForm('regForm', 'formErr', doneModal);
