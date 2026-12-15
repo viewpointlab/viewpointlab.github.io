@@ -1389,6 +1389,56 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   .home-hero .hero-cta .btn{font-size:12px;padding:9px 6px;gap:5px}
 }
 
+/* ===== v0.11 커뮤니티 서버 연동 UI ===== */
+.hd{font-size:10.5px;font-weight:600;color:var(--faint);margin-left:4px;letter-spacing:0}
+.owntools{margin-left:auto;display:flex;gap:5px;flex:none}
+.owntool{border:1px solid var(--line,#E3E8EF);background:#fff;color:#44546A;font-size:11px;font-weight:700;
+  padding:4px 9px;border-radius:999px;cursor:pointer;line-height:1.2}
+.owntool:hover{border-color:#0F766E;color:#0F766E}
+.owntool.del{color:#B42318}
+.owntool.del:hover{border-color:#B42318;background:#FFF5F4}
+.pr-tip{margin-top:8px;padding:9px 11px;border-radius:10px;background:#F4F8FF;border:1px solid #DCE7FA;font-size:11.5px;line-height:1.55;color:#33425B}
+.pr-tip b{display:block;font-size:10.5px;color:#2563EB;margin-bottom:2px;letter-spacing:.02em}
+.me-box .prof-edit{border:0;background:#EAF2FF;color:#1D4ED8;font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 8px;cursor:pointer;margin-left:4px;flex:none}
+.nick-tip{font-size:11.5px;line-height:1.6;color:#54657C;margin-top:6px}
+.nick-tip.ok{color:#0F766E;font-weight:700}
+#loadMore.is-end{cursor:default;opacity:.72}
+#loadMore:disabled{cursor:default}
+.lnk-rec{display:block;width:100%;margin-top:10px;background:none;border:0;color:#1D4ED8;font-size:12px;font-weight:700;cursor:pointer;text-decoration:underline;padding:4px}
+.rec-box{margin-top:10px;padding:12px;border:1px dashed #C9D7EE;border-radius:12px;background:#F8FAFF}
+.rec-box .field{margin-bottom:8px}
+.rec-box p{font-size:11.5px;line-height:1.6;color:#54657C;margin:0 0 8px}
+.rec-msg{font-size:11.5px;font-weight:700;margin-top:6px;min-height:14px}
+.rec-msg.ok{color:#0F766E}.rec-msg.err{color:#B42318}
+.rec-code{display:flex;align-items:center;gap:10px;justify-content:center;margin:12px 0 4px}
+.rec-code b{font-size:26px;letter-spacing:.16em;font-weight:900;color:#0B1F3A;font-family:'JetBrains Mono',ui-monospace,monospace}
+.rec-warn{font-size:11.5px;line-height:1.6;color:#A15C00;background:#FFF8E8;border:1px solid #FFE6A8;border-radius:10px;padding:9px 11px;margin-top:8px}
+.shopb-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px;flex-wrap:wrap}
+.shopb-head h3{font-size:13.5px;font-weight:900;color:var(--ink,#0F1B2D);display:flex;align-items:center;gap:7px;margin:0}
+.shopb-head p{font-size:11.5px;color:var(--faint);margin:2px 0 0}
+.shopb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.sitem{border:1px solid var(--line,#E3E8EF);border-radius:14px;padding:13px 14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.sitem-top{display:flex;align-items:flex-start;gap:8px}
+.sitem-top h4{font-size:13px;font-weight:800;color:#0F1B2D;margin:0;line-height:1.4;flex:1}
+.sitem-price{font-size:12.5px;font-weight:900;color:#B4842A;white-space:nowrap}
+.sitem-desc{font-size:11.5px;line-height:1.6;color:#54657C;margin:0}
+.sitem-meta{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--faint);flex-wrap:wrap}
+.sitem-cat{background:#EEF4FF;color:#2C5CC5;font-weight:800;border-radius:999px;padding:2px 8px}
+.sitem-buy{display:flex;gap:6px;margin-top:auto}
+.sitem-buy .btn{flex:1}
+.sitem.bought{border-color:#BFE6D8;background:#FAFFFD}
+.sitem.mine{border-color:#FFE0B2;background:#FFFDF7}
+.sitem-secret{font-size:11.5px;line-height:1.65;white-space:pre-wrap;background:#F7F9FC;border:1px solid #E3E8EF;border-radius:10px;padding:10px;max-height:220px;overflow:auto}
+.sitem-note{font-size:10.5px;color:var(--faint)}
+.cf-note{font-size:12px;line-height:1.7;color:#54657C;white-space:pre-line}
+.price-in{display:flex;align-items:center;gap:6px}
+.price-in .inp{text-align:right;font-weight:800}
+.price-in span{font-size:12px;font-weight:800;color:var(--faint)}
+@media (max-width:520px){
+  .shopb-grid{grid-template-columns:1fr}
+  .shopb-head{align-items:flex-start}
+}
+
 </style>
 </head>
 <body>
@@ -1696,8 +1746,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
             <p>잘 쓰는 사람의 문장을 그대로 가져다 쓰세요. 복사 → 붙여넣기 → 끝.</p>
           </div>
           <div class="ph-right">
-            <span class="pill"><svg class="ic"><use href="#i-copy"/></svg>복사 누적 181회</span>
+            <span class="pill"><svg class="ic"><use href="#i-copy"/></svg>주문서 <b id="prCount">12</b>개</span>
             <span class="pill"><svg class="ic"><use href="#i-check"/></svg>전부 무료</span>
+            <button class="btn btn-gold" id="btnPromptWrite"><svg class="ic"><use href="#i-plus"/></svg>주문서 올리기</button>
           </div>
         </div>
 
@@ -1747,6 +1798,18 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         </div>
 
         <div class="mypts" id="myPts"></div>
+
+        <!-- 5-0. 회원 장터 (v0.11) : 회원이 직접 올린 상품을 포인트로 사고판다. 공식 상품은 아래 · 맨 밑 -->
+        <div class="sec" id="secShopBoard">
+          <div class="shopb-head">
+            <div>
+              <h3><svg class="ic" style="width:15px;height:15px;color:#B4842A"><use href="#i-shop"/></svg>회원 장터</h3>
+              <p>회원이 직접 올린 주문서·노하우를 포인트로 삽니다. 판매 수익은 판매자 포인트로 바로 들어갑니다.</p>
+            </div>
+            <button class="btn btn-gold btn-sm" id="btnShopSell"><svg class="ic"><use href="#i-plus"/></svg>내 상품 올리기</button>
+          </div>
+          <div class="shopb-grid" id="shopBoard"></div>
+        </div>
 
         <!-- 내 프로필 설정 (소개글 0P · 외부 링크 100P 이상 · v0.8) -->
         <div class="sec" id="secProfile">
@@ -1799,7 +1862,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
           <div class="sec-head">
             <div>
               <div class="sec-title"><span class="badge-ic"><svg class="ic"><use href="#i-gift"/></svg></span>🎁 실용 보상·사주</div>
-              <div class="sec-sub">글 +50P · 투표 +10P · 주문서 복사 +5P · 출석 +10P 로 쌓입니다.</div>
+              <div class="sec-sub">주문서·자랑 복붙은 <b>무료</b>입니다. 여기서는 꾸미기·노출·사주만 교환해요.</div>
             </div>
           </div>
           <div class="shop" id="shop"></div>
@@ -2016,8 +2079,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         <div class="widget">
           <div class="w-head"><svg class="ic"><use href="#i-fire"/></svg><h4>이번 주 인기 교환</h4></div>
           <ul class="rank">
-            <li><span class="rk">1</span><div><span class="rk-name">🎟️ 주문서 열람권</span><span class="rk-desc">30P · 46회 교환</span></div><span class="rk-val">1위</span></li>
-            <li><span class="rk">2</span><div><span class="rk-name">📦 고수 주문서 팩</span><span class="rk-desc">200P · 23회 교환</span></div><span class="rk-val">2위</span></li>
+            <li><span class="rk">1</span><div><span class="rk-name">🔮 사주 요약 간단판</span><span class="rk-desc">200P · 46회 교환</span></div><span class="rk-val">1위</span></li>
+            <li><span class="rk">2</span><div><span class="rk-name">🎨 피드 상단 노출권</span><span class="rk-desc">300P · 23회 교환</span></div><span class="rk-val">2위</span></li>
             <li><span class="rk">3</span><div><span class="rk-name">🏷️ 실전 키트 할인권</span><span class="rk-desc">500P · 12회 교환</span></div><span class="rk-val">3위</span></li>
           </ul>
           <div class="w-note">교환은 회원만 가능합니다.</div>
@@ -2135,6 +2198,202 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
       <div class="secure"><svg class="ic"><use href="#i-shield"/></svg>아이디와 PIN만 받습니다. PIN은 해시로만 서버에 저장돼요.</div>
       <div class="demo-note"><svg class="ic"><use href="#i-info"/></svg>이미 누가 쓰는 아이디는 그 사람의 PIN이 맞아야 들어갑니다.</div>
+
+      <button class="lnk-rec" id="recToggle" type="button">PIN을 잊었어요 · 복구 코드로 다시 정하기</button>
+      <div class="rec-box" id="recoverBox" hidden>
+        <p><b>가입할 때 받은 6자리 복구 코드</b>로 새 PIN을 정합니다. 코드가 없으면 이 아이디는 다시 들어올 수 없어요.</p>
+        <div class="field">
+          <label for="recHandle">아이디</label>
+          <input class="inp" id="recHandle" maxlength="15" placeholder="user_hong" autocomplete="username" autocapitalize="none" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="recCode">복구 코드 (숫자 6자리)</label>
+          <input class="inp" id="recCode" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code">
+        </div>
+        <div class="field">
+          <label for="recNewPin">새 PIN (숫자 4자리)</label>
+          <input class="inp pin" id="recNewPin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="new-password">
+        </div>
+        <button class="btn btn-emerald btn-block" id="recSubmit" type="button">PIN 다시 정하기</button>
+        <div class="rec-msg" id="recMsg"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 복구 코드 안내 모달 ============ -->
+<div class="modal" id="modal-reccode" role="dialog" aria-modal="true" aria-labelledby="recCodeTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="dialog">
+    <div class="d-head">
+      <div>
+        <h3 id="recCodeTitle">복구 코드가 발급됐어요</h3>
+        <p>PIN을 잊었을 때 이 6자리로 다시 정할 수 있습니다.</p>
+      </div>
+      <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="d-body">
+      <div class="rec-code"><b id="recCodeVal">000000</b><button class="btn btn-outline btn-sm" id="recCodeCopy" type="button">복사</button></div>
+      <div class="rec-warn"><b>지금만 보여 줍니다.</b> 메모·카톡 ‘나에게 보내기’ 등에 남겨 두세요. 이 코드를 잃으면 PIN을 다시 정할 수 없습니다.</div>
+      <div class="demo-note"><svg class="ic"><use href="#i-info"/></svg>나중에 PIN을 잊으면 로그인 창의 <b>PIN 분실 복구</b>에 이 코드를 넣으면 됩니다.</div>
+    </div>
+    <div class="d-foot"><button class="btn btn-primary" data-close>저장했어요</button></div>
+  </div>
+</div>
+
+<!-- ============ 키트 알림 신청 모달 (kitCta) ============ -->
+<div class="modal" id="modal-wait" role="dialog" aria-modal="true" aria-labelledby="waitTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="dialog">
+    <div class="d-head">
+      <div>
+        <h3 id="waitTitle">오픈하면 먼저 알려 드릴게요</h3>
+        <p>《사장님 AI 실전 키트》가 열리면 이 연락처로 한 번만 보내 드립니다.</p>
+      </div>
+      <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="d-body">
+      <div class="field">
+        <label for="waitContact">이메일 또는 휴대폰 번호<span class="req">*</span></label>
+        <input class="inp" id="waitContact" maxlength="60" placeholder="hong@example.com 또는 010-0000-0000" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false">
+        <div class="hint" id="waitHint">광고·뉴스레터는 보내지 않습니다. 키트 오픈 안내 한 번만 갑니다.</div>
+        <div class="herr" id="waitErr" hidden></div>
+      </div>
+      <button class="btn btn-gold btn-block" id="waitBtn" type="button">알림 신청하기</button>
+      <div class="demo-note"><svg class="ic"><use href="#i-info"/></svg>기다리지 않고 먼저 보시려면 <a href="https://viewpointlab.github.io/kit/" target="_blank" rel="noopener noreferrer">키트 페이지</a>를 열어 보세요.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 주문서 등록·수정 모달 ============ -->
+<div class="modal" id="modal-prompt" role="dialog" aria-modal="true" aria-labelledby="prModalTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="dialog wide">
+    <div class="d-head">
+      <div>
+        <h3 id="prModalTitle">주문서 올리기</h3>
+        <p>내가 쓰는 주문서를 그대로 공유하세요. 다른 회원이 복사하면 +5P.</p>
+      </div>
+      <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="d-body">
+      <div class="field">
+        <label for="prTitle">주문서 이름<span class="req">*</span></label>
+        <input class="inp" id="prTitle" maxlength="80" placeholder="예: 고객 상담 답변, 카톡 말투로">
+      </div>
+      <div class="field">
+        <label>분류</label>
+        <div class="pick-ai" id="prCatPick">
+          <button type="button" class="on" data-pcat="마케팅·영업">마케팅·영업</button>
+          <button type="button" data-pcat="보고서·문서">보고서·문서</button>
+          <button type="button" data-pcat="콘텐츠">콘텐츠</button>
+          <button type="button" data-pcat="고객응대">고객응대</button>
+          <button type="button" data-pcat="계약·법률">계약·법률</button>
+          <button type="button" data-pcat="업무자동화">업무자동화</button>
+          <button type="button" data-pcat="이미지">이미지</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="prText">주문서 본문<span class="req">*</span> <span style="font-weight:600;color:var(--faint)">최대 2,000자</span></label>
+        <textarea class="inp" id="prText" maxlength="2000" placeholder="그대로 복사해 쓸 문장을 적어 주세요. 역할·조건·금지사항·출력 형식을 넣으면 좋아요."></textarea>
+        <div class="hint"><span id="prTextCount">0</span>/2,000자</div>
+      </div>
+      <div class="field">
+        <label for="prTipIn">사용 팁</label>
+        <input class="inp" id="prTipIn" maxlength="120" placeholder="예: 표를 붙여 넣을 때 숫자만 남기면 더 정확합니다">
+      </div>
+      <div class="warn-line">※ 남의 유료 자료를 그대로 올리거나 홍보 링크를 넣으면 내려갑니다.</div>
+    </div>
+    <div class="d-foot">
+      <button class="btn btn-outline" data-close>취소</button>
+      <button class="btn btn-emerald" id="prSubmit">주문서 올리기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 장터 상품 등록·수정 모달 ============ -->
+<div class="modal" id="modal-shop" role="dialog" aria-modal="true" aria-labelledby="shopModalTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="dialog wide">
+    <div class="d-head">
+      <div>
+        <h3 id="shopModalTitle">내 상품 올리기</h3>
+        <p>내가 만든 주문서·노하우를 포인트로 팔 수 있어요. 판매되면 포인트가 바로 들어옵니다.</p>
+      </div>
+      <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="d-body">
+      <div class="field">
+        <label for="shTitle">상품 이름<span class="req">*</span></label>
+        <input class="inp" id="shTitle" maxlength="60" placeholder="예: 부동산 상담 답변 주문서 3종">
+      </div>
+      <div class="field">
+        <label for="shDesc">한 줄 설명</label>
+        <input class="inp" id="shDesc" maxlength="120" placeholder="예: 현장에서 쓰는 상담 답변 문장 그대로">
+      </div>
+      <div class="field">
+        <label>분류</label>
+        <div class="pick-ai" id="shCatPick">
+          <button type="button" class="on" data-scat="주문서">주문서</button>
+          <button type="button" data-scat="노하우">노하우</button>
+          <button type="button" data-scat="템플릿">템플릿</button>
+          <button type="button" data-scat="디자인">디자인</button>
+          <button type="button" data-scat="기타">기타</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="shPrice">가격<span class="req">*</span></label>
+        <div class="price-in"><input class="inp" id="shPrice" inputmode="numeric" maxlength="5" placeholder="500"><span>P</span></div>
+        <div class="hint">10P ~ 50,000P · 내 포인트로는 살 수 없습니다.</div>
+      </div>
+      <div class="field">
+        <label for="shSecret">구매자에게 공개할 실제 내용<span class="req">*</span></label>
+        <textarea class="inp" id="shSecret" maxlength="4000" placeholder="주문서 원문·노하우를 그대로 적어 주세요. 구매한 사람만 볼 수 있습니다."></textarea>
+        <div class="hint"><span id="shSecretCount">0</span>/4,000자</div>
+      </div>
+      <div class="warn-line">※ 남의 유료 자료·개인정보가 담긴 내용을 올리면 내려가고 포인트가 회수됩니다.</div>
+    </div>
+    <div class="d-foot">
+      <button class="btn btn-outline" data-close>취소</button>
+      <button class="btn btn-emerald" id="shSubmit">올리기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 장터 상품 내용 보기 모달 ============ -->
+<div class="modal" id="modal-shopview" role="dialog" aria-modal="true" aria-labelledby="shvTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="dialog">
+    <div class="d-head">
+      <div>
+        <h3 id="shvTitle">상품 내용</h3>
+        <p id="shvMeta"></p>
+      </div>
+      <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="d-body"><div class="sitem-secret" id="shvBody"></div></div>
+    <div class="d-foot">
+      <button class="btn btn-outline" id="shvCopy">전체 복사</button>
+      <button class="btn btn-primary" data-close>닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 확인 모달 (삭제·구매) ============ -->
+<div class="modal" id="modal-confirm" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="dialog">
+    <div class="d-head">
+      <div>
+        <h3 id="cfTitle">확인</h3>
+        <p id="cfSub"></p>
+      </div>
+      <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="d-body"><p class="cf-note" id="cfText"></p></div>
+    <div class="d-foot">
+      <button class="btn btn-outline" data-close>취소</button>
+      <button class="btn btn-emerald" id="cfYes">확인</button>
     </div>
   </div>
 </div>
@@ -2167,8 +2426,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       </div>
       <div class="field">
         <label for="wBody">어떻게 시켰고, 뭐가 나왔나요?</label>
-        <textarea class="inp" id="wBody" maxlength="400" placeholder="주문서에 뭘 넣었는지, 결과는 어땠는지 한두 줄로 적어 주세요."></textarea>
-        <div class="hint"><span id="bodyCount">0</span>/400자</div>
+        <textarea class="inp" id="wBody" maxlength="2000" placeholder="주문서에 뭘 넣었는지, 결과는 어땠는지 적어 주세요. 최대 2,000자까지 쓸 수 있습니다."></textarea>
+        <div class="hint"><span id="bodyCount">0</span>/2,000자</div>
       </div>
       <div class="row2">
         <div class="field">
@@ -2189,7 +2448,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         </label>
         <div class="hint">캡처가 있으면 피드에서 눈에 훨씬 잘 띕니다.</div>
       </div>
-      <div class="demo-note"><svg class="ic"><use href="#i-info"/></svg>오픈 베타라 글이 이 브라우저에만 저장됩니다. 새로고침해도 남아 있어요.</div>
+      <div class="demo-note"><svg class="ic"><use href="#i-info"/></svg>글은 서버에 저장되어 다른 기기·다른 회원에게도 바로 보입니다. 내 글은 카드에서 수정·삭제할 수 있어요.</div>
       <div class="warn-line">※ 홍보 링크·도배·허위 캡처 등록 시 자동 차단됩니다</div>
       <div class="guard-note"><b>등록 기준</b> 본문 20자 이상, 같은 글 30초 간격, 하루 글쓰기 포인트 10회까지. 외부 홍보 링크·연락처·금지 표현이 들어가면 등록되지 않습니다.</div>
     </div>
@@ -2439,6 +2698,137 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   function dayKey(d){ d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); }
   function initials(h){ var s = String(h || '?').replace(/^@/, '').trim(); return (s.charAt(0) || '?').toUpperCase(); }
 
+  /* =========================================================
+     v0.11 커뮤니티 서버 연동 (Cloudflare Worker + D1)
+     · 글·주문서·댓글·좋아요·요청·장터는 서버(D1)가 기준이다.
+     · 로그인 때 받은 세션 토큰으로 쓰고, 서버에 못 닿으면 예전처럼 이 브라우저에만 저장한다.
+     · 포인트도 서버(profiles.points)가 기준이다. 서버가 준 값이 오면 그 값을 쓴다.
+     ========================================================= */
+  var SRV = 'https://hiuai-counter.badarogan33.workers.dev';
+  var PAGE_SIZE = 10;
+  var srvSeq = 0;
+
+  /* 서버 호출 — 응답이 오면 {status, ok, data}, 네트워크가 끊기면 reject */
+  function apiCall(path, body, method){
+    return new Promise(function(resolve, reject){
+      var opt = {method: method || (body ? 'POST' : 'GET'), cache: 'no-store', mode: 'cors'};
+      if(body){ opt.headers = {'Content-Type': 'application/json;charset=UTF-8'}; opt.body = JSON.stringify(body); }
+      var ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var timer = null;
+      if(ctrl){ opt.signal = ctrl.signal; timer = setTimeout(function(){ try{ ctrl.abort(); }catch(e){} }, 9000); }
+      fetch(SRV + path, opt).then(function(r){
+        if(timer) clearTimeout(timer);
+        return r.json().catch(function(){ return {}; }).then(function(d){ resolve({status: r.status, ok: r.ok, data: d || {}}); });
+      }).catch(function(e){ if(timer) clearTimeout(timer); reject(e); });
+    });
+  }
+  function srvToken(){ return String(load('token', '') || ''); }
+  function setToken(t){ save('token', t || ''); }
+  function myHandle(){ return state.me ? String(state.me.handle).replace(/^@/, '').toLowerCase() : ''; }
+  /* 쓰기 공통 본문 — 아이디 + 세션 토큰 */
+  function authBody(extra){
+    var b = {handle: myHandle(), token: srvToken()};
+    if(extra) Object.keys(extra).forEach(function(k){ if(extra[k] !== undefined) b[k] = extra[k]; });
+    return b;
+  }
+  /* 쓰기 요청 — 성공하면 data, 실패하면 {error} 객체를 돌려준다 (예외는 던지지 않는다) */
+  function srvWrite(path, extra, method){
+    return apiCall(path, authBody(extra), method || 'POST').then(function(res){
+      var d = res.data || {};
+      if(res.ok && d.ok !== false){ if(typeof d.points === 'number') applyServerPoints(d.points); return d; }
+      if(d.error === 'session'){ setToken(''); }
+      return {error: d.error || 'http_' + res.status, message: d.message || '저장하지 못했어요.', data: d};
+    }).catch(function(){
+      return {error: 'offline', message: '서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.'};
+    });
+  }
+  function applyServerPoints(p, relax){
+    if(typeof p !== 'number' || !isFinite(p)) return;
+    /* 동기화(relax)에서는 내려가지 않게 — 적립 직후 캐시가 되돌아가 보이지 않도록.
+       글·댓글·구매·출석 같은 실제 처리 응답은 그대로 따른다. */
+    if(relax && p < (Number(state.points) || 0)) return;
+    state.points = p;
+    save('points', p);
+  }
+
+  /* 서버 글 → 카드 모양 (기존 postCard 가 그대로 읽는 형태) */
+  function srvAt(iso){ var t = Date.parse(iso || ''); return isFinite(t) ? t : Date.now(); }
+  function srvIsMine(h){ return !!myHandle() && String(h || '').toLowerCase() === myHandle(); }
+  function srvPostCard(p){
+    var mine = srvIsMine(p.handle);
+    var myR = state.srvMine[p.id] || [];
+    var cm = state.srvComments[p.id] || [];
+    var rk = state.srvReacts[p.id] || {};
+    return {
+      id: p.id, srv: true, kind: 'post', handle: String(p.handle || ''),
+      nick: p.nickname || ('@' + p.handle),
+      nick2: p.nickname ? ('@' + p.handle) : '',
+      tier: p.tier || '루키 III', av: 2, at: srvAt(p.created_at),
+      ai: p.ai || '피클', key: p.key || 'pickle', streak: 0,
+      title: p.title, body: p.body, shot: p.img ? '' : 'doc', img: p.img || null,
+      tags: p.tags || [], likes: rk.like || 0, follows: rk.follow || 0, cmts: cm.length,
+      mine: mine, likeOn: myR.indexOf('like') >= 0, followOn: myR.indexOf('follow') >= 0
+    };
+  }
+  function srvPromptCard(p){
+    return {
+      id: p.id, srv: true, cat: p.category || '기타', title: p.title,
+      author: p.nickname || ('@' + p.handle), authorHandle: p.nickname ? ('@' + p.handle) : '',
+      uses: p.copies || 0, text: p.prompt_body || '', tip: p.body || '',
+      mine: srvIsMine(p.handle)
+    };
+  }
+  function allPrompts(){
+    var srv = state.srvPosts.filter(function(p){ return p.kind === 'prompt'; }).map(srvPromptCard);
+    return srv.concat(PROMPTS);
+  }
+  function findPrompt(id){
+    var hit = null;
+    allPrompts().forEach(function(p){ if(p.id === id) hit = p; });
+    return hit;
+  }
+
+  /* 서버 목록 받아오기 — 앱이 열릴 때 · 로그인 직후 · 글이 바뀔 때 */
+  function syncServer(cb){
+    var seq = ++srvSeq;
+    var q = '/feed?kind=all&limit=100&handle=' + encodeURIComponent(myHandle());
+    apiCall(q).then(function(res){
+      if(seq !== srvSeq) return;
+      var d = res.data || {};
+      if(!res.ok || d.ok !== true) throw new Error('bad');
+      state.srvPosts = Array.isArray(d.posts) ? d.posts : [];
+      state.srvComments = d.comments || {};
+      state.srvReacts = d.reactions || {};
+      state.srvMine = d.mine || {};
+      state.srvReqs = Array.isArray(d.requests) ? d.requests : [];
+      state.srvShop = Array.isArray(d.shop_items) ? d.shop_items : [];
+      state.srvTotal = Number(d.total) || 0;
+      state.srvLoaded = true;
+      if(typeof d.points === 'number') applyServerPoints(d.points, true);
+      renderAll();
+      renderBattles();
+      if(cb) cb(true);
+    }).catch(function(){
+      if(seq !== srvSeq) return;
+      state.srvLoaded = false;
+      if(cb) cb(false);
+    });
+  }
+  function srvPing(){
+    if(!state.me) return;
+    apiCall('/profile?handle=' + encodeURIComponent(myHandle())).then(function(res){
+      var d = res.data || {};
+      if(res.ok && d.ok){
+        if(d.nickname){ state.nick = d.nickname; save('nick', d.nickname); }
+        if(typeof d.points === 'number' && d.points > 0) applyServerPoints(d.points, true);
+        renderAll();
+      }
+    }).catch(function(){});
+  }
+
+  /* 본문 줄바꿈 살리기 (글 상세·장터 내용) */
+  function nl2br(s){ return esc(s).replace(/\n/g, '<br>'); }
+
   var state = {
     filter: 'all',
     sort: 'new',
@@ -2484,7 +2874,20 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     accounts: load('accounts', {}),
     bio: load('bio', ''),
     link: load('link', ''),
-    refCode: ''
+    refCode: '',
+    /* v0.11 커뮤니티 서버 연동 */
+    srvPosts: [],
+    srvComments: {},
+    srvReacts: {},
+    srvMine: {},
+    srvReqs: [],
+    srvShop: [],
+    srvTotal: 0,
+    srvLoaded: false,
+    nick: load('nick', ''),
+    feedShown: 10,
+    editing: null,
+    editingShop: null
   };
 
   /* ---------------- 계정별 상태 분리 ---------------- */
@@ -2990,7 +3393,17 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var open = p >= 100;
     var bio = String(state.bio || '');
     var link = String(state.link || '');
-    return '<label class="prof-lb" for="bioIn">내 소개글 <span>최대 120자 · 0P부터</span></label>' +
+    var nick = String(state.nick || '');
+    return '<label class="prof-lb" for="nickIn">닉네임 <span>2~12자 · 한글 가능 · 글·댓글에 @아이디와 함께 표시</span></label>' +
+      '<div class="ref-row">' +
+        '<input class="inp" id="nickIn" maxlength="12" placeholder="예) 영주 대표" value="' + esc(nick) + '" autocomplete="nickname">' +
+        '<button class="btn btn-gold btn-sm" type="button" data-nicksave>닉네임 저장</button>' +
+      '</div>' +
+      '<div class="nick-tip' + (nick ? ' ok' : '') + '">' +
+        (nick ? '지금 표시: <b>' + esc(nick) + '</b> <span class="hd">' + esc(state.me.handle) + '</span>' : '정하지 않으면 @아이디로 표시됩니다.') +
+      '</div>' +
+      '<div class="prof-div"></div>' +
+      '<label class="prof-lb" for="bioIn">내 소개글 <span>최대 120자 · 0P부터</span></label>' +
       '<textarea class="inp prof-ta" id="bioIn" maxlength="120" placeholder="예) 분양 현장 12년 · AI로 상담·홍보 자동화하는 중입니다.">' + esc(bio) + '</textarea>' +
       '<div class="prof-row"><span class="prof-cnt"><b id="bioCount">' + bio.length + '</b>/120</span>' +
         '<button class="btn btn-gold btn-sm" type="button" data-biosave>소개글 저장</button></div>' +
@@ -3013,6 +3426,23 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var m = document.getElementById('profMsg');
     if(m){ m.textContent = t; m.className = 'prof-msg ' + (cls || 'ok'); }
   }
+  function saveNick(){
+    if(!isMember()){ openModal('modal-login'); return; }
+    var inp = document.getElementById('nickIn');
+    var v = String(inp ? inp.value : '').replace(/\s+/g, ' ').trim().slice(0, 12);
+    if(v.length < 2 || v.length > 12){ if(inp) inp.focus(); profSay('닉네임은 2~12자로 정해 주세요', 'err'); return; }
+    if(/(https?:\/\/|www\.)/i.test(v)){ profSay('닉네임에는 주소·링크를 넣을 수 없어요', 'err'); return; }
+    state.nick = v;
+    save('nick', v);
+    renderMe();
+    profSay('닉네임을 저장했어요 · 내 글·댓글에 바로 표시됩니다');
+    toast('닉네임을 ' + v + '(으)로 바꿨어요');
+    srvWrite('/profile', {nickname: v}).then(function(d){
+      if(d.error){ profSay('서버에는 저장하지 못했어요 · ' + (d.message || ''), 'err'); return; }
+      syncServer();
+    });
+  }
+
   function saveBio(){
     if(!isMember()){ openModal('modal-login'); return; }
     var ta = document.getElementById('bioIn');
@@ -3357,9 +3787,10 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   ];
 
   /* ---------------- 데이터: 포인트 장터 ---------------- */
+  /* ---------------- 데이터: 포인트 장터 (공식 상품) ----------------
+     · 주문서·자랑방 복붙은 티켓 없이 무료다 (2026-12-15 지시로 복사권·주문서팩 삭제)
+     · 여기 남는 것은 꾸미기·노출·사주 같은 실용 보상뿐이다. */
   var SHOP = [
-    {id:'s1', emoji:'🎟️', name:'주문서 열람권 1장', cost:30, desc:'잠긴 주문서 1종을 바로 열람', stock:'월 40장'},
-    {id:'s2', emoji:'📦', name:'고수 주문서 팩 (10종)', cost:200, desc:'가장 많이 복사된 주문서 10종 묶음', stock:'월 20팩'},
     {id:'s6', emoji:'🔮', name:'2027년 핵심 사주 요약 (간단판)', cost:200, desc:'생년월일시 입력 시 2027년 재물·사업운 핵심 1장 요약 제공', stock:'월 15명'},
     {id:'s3', emoji:'🎨', name:'피드 상단 노출권', cost:300, desc:'내 자랑글 24시간 상단 고정', stock:'주 8명'},
     {id:'s4', emoji:'🏷️', name:'실전 키트 할인권 30%', cost:500, desc:'《사장님 AI 실전 키트》 결제 시 사용', stock:'월 10장'},
@@ -3525,19 +3956,24 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
   function postCard(p){
     var why = blindWhy(p.id);
-    if(why) return blindCard(p, why);
-    var liked = !!state.likes[p.id];
-    var followed = !!state.follows[p.id];
-    var likeN = (p.likes||0) + (liked ? 1 : 0);
-    var followN = (p.follows||0) + (followed ? 1 : 0);
+    if(!p.srv && why) return blindCard(p, why);
+    var liked = p.srv ? !!p.likeOn : !!state.likes[p.id];
+    var followed = p.srv ? !!p.followOn : !!state.follows[p.id];
+    var likeN = (p.likes||0) + (p.srv ? 0 : (liked ? 1 : 0));
+    var followN = (p.follows||0) + (p.srv ? 0 : (followed ? 1 : 0));
     var tags = (p.tags || []).map(tagHTML).join('');
     var streak = p.streak ? '<span class="streak" title="연속 출석 ' + p.streak + '일"><svg class="ic"><use href="#i-fire"/></svg>' + p.streak + '일 출석</span>' : '';
+    var owns = p.mine && p.srv;
+    var nickLine = esc(p.nick) + (p.nick2 ? '<span class="hd">' + esc(p.nick2) + '</span>' : '');
+    var tools = owns ? '<span class="owntools">' +
+        '<button type="button" class="owntool" data-editpost="' + p.id + '">수정</button>' +
+        '<button type="button" class="owntool del" data-delpost="' + p.id + '">삭제</button></span>' : '';
     return '<article class="post" data-id="' + p.id + '">' +
       '<div class="post-head">' +
-        avatarHTML(p.nick, p.av, p.tier) +
-        '<div class="who"><div class="who-top"><span class="nick">' + esc(p.nick) + '</span>' +
+        avatarHTML(p.srv ? '@' + p.handle : p.nick, p.av, p.tier) +
+        '<div class="who"><div class="who-top"><span class="nick">' + nickLine + '</span>' +
           (p.mine ? tierBadge(rankLabel()) + ' <span class="tier mine">내 글</span>' : tierBadge(p.tier || '루키 III')) + postBadges(p) + streak +
-        '</div><div class="meta">' + aiChip(p.ai) + '</div></div>' +
+        '</div><div class="meta">' + aiChip(p.ai) + '</div></div>' + tools +
       '</div>' +
       '<h3><button type="button" class="post-open" data-open-post="' + p.id + '" aria-label="' + esc(p.title) + ' — 상세보기">' + esc(p.title) + '</button></h3>' +
       '<p class="body">' + esc(p.body) + '</p>' +
@@ -3555,11 +3991,21 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   }
 
   function allPosts(){
-    return state.posts.map(function(p){
+    var local = state.posts.map(function(p){
       return {id:p.id, nick:p.nick, tier:p.tier, av:p.av, at:p.at, time:p.time, ai:p.ai, key:p.key, sit:p.sit,
               title:p.title, body:p.body, shot:p.shot, tags:p.tags, likes:p.likes||0,
               follows:p.follows||0, cmts:0, img:p.img, mine:true, streak:p.streak};
     }).concat(POSTS);
+    var srv = state.srvPosts.filter(function(p){ return p.kind === 'post'; }).map(srvPostCard);
+    return srv.concat(local).sort(function(a, b){ return (b.at || 0) - (a.at || 0); });
+  }
+
+  /* 필터·정렬된 피드 목록 (화면·더 보기가 같은 순서를 쓰도록 한곳에서) */
+  function feedList(){
+    var list = allPosts();
+    if(state.filter !== 'all') list = list.filter(function(p){ return p.key === state.filter; });
+    if(state.sort === 'hot') list = list.slice().sort(function(a,b){ return (b.likes||0) - (a.likes||0); });
+    return list;
   }
 
   /* ---------------- 렌더: 피드 ---------------- */
@@ -3576,19 +4022,29 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   }
   function renderFeed(){
     updateFilterCounts();
-    var list = allPosts();
-    if(state.filter !== 'all'){
-      list = list.filter(function(p){ return p.key === state.filter; });
-    }
-    if(state.sort === 'hot'){
-      list = list.slice().sort(function(a,b){ return (b.likes||0) - (a.likes||0); });
-    }
+    var list = feedList();
     var host = document.getElementById('feed');
     if(!list.length){
       host.innerHTML = '<div class="empty"><b>아직 이 분류에 글이 없어요</b><span>첫 번째 자랑을 올려 주세요. 캡처 한 장이면 충분합니다.</span></div>';
+      setLoadMore(false, '아직 이 분류에 글이 없어요');
       return;
     }
-    host.innerHTML = list.map(postCard).join('');
+    if(list.length < state.feedShown) state.feedShown = Math.max(PAGE_SIZE, list.length);
+    var shown = list.slice(0, state.feedShown);
+    host.innerHTML = shown.map(postCard).join('');
+    var moreLocal = list.length > shown.length;
+    var moreServer = state.srvTotal > state.srvPosts.length;
+    if(moreLocal || moreServer) setLoadMore(true, '사용기 더 보기 (' + num(list.length - shown.length + Math.max(0, state.srvTotal - state.srvPosts.length)) + '개 남음)');
+    else setLoadMore(false, '마지막 글입니다');
+  }
+
+  /* 더 보기 버튼 상태 — 남은 글이 없으면 '마지막 글입니다'로 바뀐다 */
+  function setLoadMore(enabled, label){
+    var btn = document.getElementById('loadMore');
+    if(!btn) return;
+    btn.disabled = !enabled;
+    btn.classList.toggle('is-end', !enabled);
+    btn.innerHTML = '<svg class="ic"><use href="#' + (enabled ? 'i-plus' : 'i-check') + '"/></svg>' + (label || (enabled ? '사용기 더 보기' : '마지막 글입니다'));
   }
 
   /* ---------------- 렌더: 피클리본 ---------------- */
@@ -3735,6 +4191,13 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     save('att', state.att);
     renderAttendance();
     award(10, '출석체크 ' + streak + '일째');
+    /* 서버 포인트에도 반영 — 서버가 기준이므로 서버가 이미 적립된 날이면 포인트는 서버 값으로 돌린다 */
+    srvWrite('/points', {reason: 'attend'}).then(function(d){
+      if(d.error) return;
+      if(typeof d.points === 'number') applyServerPoints(d.points);
+      if(!d.awarded){ toast('오늘 출석 포인트는 이미 받았어요 · 연속 ' + streak + '일 기록만 남겼습니다'); }
+      renderPoints();
+    });
   }
 
   /* ---------------- 렌더: 대결 ---------------- */
@@ -3805,8 +4268,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
   /* ---------------- 렌더: 주문서 ---------------- */
   function promptHTML(p){
-    var used = p.uses + (state.promptUses[p.id] || 0);
-    var lines = p.text.split('\n');
+    var used = (p.uses || 0) + (state.promptUses[p.id] || 0);
+    var lines = String(p.text || '').split('\n');
     var unlocked = isMember();
     var body;
     if(unlocked){
@@ -3818,20 +4281,29 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
           '<div class="lock-cover"><button class="lock-btn" data-lock><svg class="ic"><use href="#i-lock"/></svg>1초 로그인하고 열기</button></div>' +
         '</div></div>';
     }
+    var tools = p.mine ? '<span class="owntools">' +
+        '<button type="button" class="owntool" data-editprompt="' + p.id + '">수정</button>' +
+        '<button type="button" class="owntool del" data-delprompt="' + p.id + '">삭제</button></span>' : '';
+    var tip = p.tip ? '<div class="pr-tip"><b>사용 팁</b><span>' + esc(p.tip) + '</span></div>' : '';
+    var who = esc(p.author) + (p.authorHandle ? '<span class="hd">' + esc(p.authorHandle) + '</span>' : '');
     return '<article class="prompt" data-pid="' + p.id + '">' +
       '<div class="pr-top"><span class="pr-cat">' + esc(p.cat) + '</span>' +
-        '<span class="pr-use"><svg class="ic"><use href="#i-copy"/></svg><span data-uses>' + num(used) + '</span>회 복사</span></div>' +
+        '<span class="pr-use"><svg class="ic"><use href="#i-copy"/></svg><span data-uses>' + num(used) + '</span>회 복사</span>' + tools + '</div>' +
       '<h3>' + esc(p.title) + '</h3>' +
-      body +
-      '<div class="pr-foot"><span class="pr-author">글쓴이 ' + esc(p.author) + '</span>' +
+      body + tip +
+      '<div class="pr-foot"><span class="pr-author">글쓴이 ' + who + '</span>' +
         '<button class="btn ' + (unlocked ? 'btn-primary' : 'btn-outline') + ' btn-sm copy-btn" data-copy="' + p.id + '">' +
         '<svg class="ic"><use href="#' + (unlocked ? 'i-copy' : 'i-lock') + '"/></svg>' + (unlocked ? '복사' : '열고 복사') + '</button></div>' +
     '</article>';
   }
 
   function renderPrompts(){
-    var list = PROMPTS.filter(function(p){ return state.cat === 'all' || p.cat === state.cat; });
-    document.getElementById('prompts').innerHTML = list.map(promptHTML).join('');
+    var all = allPrompts();
+    var list = all.filter(function(p){ return state.cat === 'all' || p.cat === state.cat; });
+    document.getElementById('prompts').innerHTML = list.length ? list.map(promptHTML).join('') :
+      '<div class="empty"><b>이 분류에는 아직 주문서가 없어요</b><span>+ 주문서 올리기로 첫 번째 주문서를 올려 주세요.</span></div>';
+    var cnt = document.getElementById('prCount');
+    if(cnt) cnt.textContent = num(all.length);
   }
 
   function renderRank(){
@@ -3846,7 +4318,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if(rankList) rankList.innerHTML = rows(RANK);
     var rankHome = document.getElementById('rankHome');
     if(rankHome) rankHome.innerHTML = rows(RANK.slice(0, 3));
-    var top = PROMPTS.slice().sort(function(a,b){ return b.uses - a.uses; }).slice(0,4);
+    var top = allPrompts().slice().sort(function(a,b){ return (b.uses - a.uses); }).slice(0,4);
     document.getElementById('rankPrompts').innerHTML = top.map(function(p, i){
       return '<li><span class="rk">' + (i+1) + '</span><div><span class="rk-name">' + esc(p.title) + '</span>' +
              '<span class="rk-desc">' + esc(p.cat) + '</span></div>' +
@@ -4130,11 +4602,19 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
   /* ---------------- 렌더: 만들어주세요 ---------------- */
   function reqList(){
-    return REQUESTS.concat(state.myReqs).map(function(r){
+    var base = REQUESTS.concat(state.myReqs).map(function(r){
       var mine = !!state.reqVotes[r.id];
       return {id:r.id, cat:r.cat, status:r.status, title:r.title, detail:r.detail, by:r.by,
               time:r.time, votes:(r.votes||0) + (mine ? 1 : 0), mine:mine, new:!!r.new};
-    }).sort(function(a,b){ return b.votes - a.votes; });
+    });
+    /* 서버에 저장된 회원 요청 — 새로 올린 것이 위로 */
+    var srv = state.srvReqs.map(function(r){
+      var mine = !!state.reqVotes[r.id];
+      return {id:r.id, cat:'회원 요청', status:'접수', title:r.title, detail:r.body || '',
+              by: r.nickname ? (r.nickname + ' @' + r.handle) : ('@' + r.handle),
+              time: pdTimeAgo(Date.parse(r.created_at) || 0), votes:(mine ? 1 : 0), mine:mine, new:false, srv:true};
+    });
+    return srv.concat(base).sort(function(a,b){ return b.votes - a.votes; });
   }
 
   function reqHTML(r, i){
@@ -4314,6 +4794,16 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     pushRecent('req', txt);
     el.value = '';
     renderRequests();
+    /* 서버에도 남긴다 — 다른 회원에게 바로 보이게 */
+    srvWrite('/requests', {title: txt.slice(0, 160), body: ''}).then(function(r){
+      if(r.error){ toast('요청을 이 브라우저에만 남겼어요 · ' + (r.message || '')); return; }
+      state.srvReqs.unshift(r.request);
+      var mine = state.myReqs.indexOf(state.myReqs[0]);
+      if(mine >= 0) state.myReqs.splice(0, 1);   /* 서버 사본으로 대체 (두 번 보이지 않게) */
+      save('myReqs', state.myReqs);
+      if(typeof r.points === 'number'){ applyServerPoints(r.points); renderPoints(); }
+      renderRequests();
+    });
     var d = dailyPts();
     if(d.write >= LIMITS.write){
       toast('오늘 글쓰기 포인트 한도(' + LIMITS.write + '회)를 다 채웠어요 · 요청은 올라갔고 포인트는 적립되지 않아요');
@@ -4587,6 +5077,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var pinEl = document.getElementById('pin');
     if(pinEl) pinEl.value = '';          /* PIN은 화면에 남겨 두지 않는다 */
     applySpecial(h);
+    /* 서버 세션 토큰 — 이걸로 글·댓글·장터를 PIN 없이 저장한다 */
+    if(opts.token) setToken(opts.token);
+    if(!demo){ srvPing(); syncServer(); }
     /* 추천인 코드는 로그인 모달이 아니라 안쪽 박스에서 넣는다 — 링크(?ref=) 유입만 자동 적립 */
     var code = String(load('refFromLink', '') || '').trim().toUpperCase();
     logFunnel('가입완료', '@' + h, code, how || '체험');
@@ -4623,8 +5116,10 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var sp = specialOf(h);
     if(sp && sp.name) msg = '@' + h + ' 님 환영합니다 · ' + sp.name + ' 전용 세팅 적용 · ' + num(state.points) + 'P';
     toast(msg);
-    /* 가입·로그인 직후 이용 규칙 1회 안내 */
-    if(!state.rulesAck){
+    /* 가입 직후 받은 6자리 복구 코드는 한 번만 보여 주고 저장하게 한다 */
+    if(opts.recovery_code) showRecoveryCode(opts.recovery_code, h);
+    /* 가입·로그인 직후 이용 규칙 1회 안내 (복구 코드 안내 중에는 양보) */
+    if(!state.rulesAck && !opts.recovery_code){
       setTimeout(function(){
         try{ openModal('modal-rules'); }catch(e){}
       }, 520);
@@ -4643,12 +5138,24 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       return;
     }
     btn.style.display = 'none';
+    var nm = state.nick || state.me.handle;
     var box = document.createElement('div');
     box.className = 'me-box';
     box.id = 'meBox';
-    box.innerHTML = avatarHTML(state.me.handle, 2, null, 'sm') + '<b>' + esc(state.me.handle) + '</b>' +
+    box.innerHTML = avatarHTML(state.me.handle, 2, null, 'sm') +
+      '<b>' + esc(nm) + '</b>' +
+      (state.nick ? '<span class="hd">' + esc(state.me.handle) + '</span>' : '') +
+      '<button class="out prof-edit" id="nickBtn" title="닉네임 바꾸기">닉네임</button>' +
       '<button class="out" id="logout">나가기</button>';
     host.appendChild(box);
+    var nb = document.getElementById('nickBtn');
+    if(nb) nb.addEventListener('click', function(){
+      setTab('market');
+      setTimeout(function(){
+        var inp = document.getElementById('nickIn');
+        if(inp){ inp.focus(); inp.select(); }
+      }, 120);
+    });
     document.getElementById('logout').addEventListener('click', function(){
       state.me = null;
       save('me', null);
@@ -4698,6 +5205,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     renderPrompts();
     renderRank();
     renderShop();
+    renderShopBoard();
     renderDeco();
     renderRequests();
     renderVerify();
@@ -4786,6 +5294,31 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
   function toggleAct(btn, kind){
     var id = btn.getAttribute('data-id');
+    var p = null;
+    allPosts().forEach(function(x){ if(x.id === id) p = x; });
+    /* 서버에 있는 글·주문서는 서버에 저장한다 (다른 회원에게도 반영) */
+    if(p && p.srv){
+      if(!isMember()){ needLogin('로그인하면 좋아요·따라하기가 모든 회원에게 보입니다'); return; }
+      var sOn = kind === 'like' ? !p.likeOn : !p.followOn;
+      var sBase = kind === 'like' ? (p.likes || 0) : (p.follows || 0);
+      syncAct(kind, id, sOn, Math.max(0, sBase + (sOn ? 1 : -1)));
+      srvWrite('/react', {post_id: id, kind: kind}).then(function(d){
+        if(d.error){
+          syncAct(kind, id, !sOn, sBase);
+          toast(d.message || '반응을 저장하지 못했어요');
+          return;
+        }
+        var rk = state.srvReacts[id] || (state.srvReacts[id] = {like:0, follow:0, copy:0});
+        rk[kind] = d.count;
+        var arr = state.srvMine[id] || (state.srvMine[id] = []);
+        var at = arr.indexOf(kind);
+        if(d.on){ if(at < 0) arr.push(kind); } else if(at >= 0){ arr.splice(at, 1); }
+        syncAct(kind, id, !!d.on, d.count);
+        renderPoints();
+        toast(kind === 'like' ? (d.on ? '좋아요를 눌렀어요' : '좋아요를 취소했어요') : '이 주문서를 내 창고에 담았어요');
+      });
+      return;
+    }
     if(kind === 'like'){
       var liked = !state.likes[id];
       if(liked) state.likes[id] = true; else delete state.likes[id];
@@ -4847,6 +5380,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if(isMember()){
       var vkey = 'vote:' + bid;
       if(!awarded(vkey)){ markAwarded(vkey); award(10, '비서 대결 투표'); }
+      srvWrite('/points', {reason: 'vote', ref: bid}).then(function(d){
+        if(!d.error && typeof d.points === 'number'){ applyServerPoints(d.points); renderPoints(); }
+      });
     }
     else toast('투표 완료! 로그인하면 투표할 때마다 +10P');
     renderHeroStats();
@@ -4883,8 +5419,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   function copyPrompt(btn){
     if(!isMember()){ needLogin('1초 로그인하면 주문서 원문을 그대로 복사할 수 있어요'); return; }
     var pid = btn.getAttribute('data-copy');
-    var p = null;
-    PROMPTS.forEach(function(x){ if(x.id === pid) p = x; });
+    var p = findPrompt(pid);
     if(!p) return;
     copyText(p.text);
     state.promptUses[pid] = (state.promptUses[pid] || 0) + 1;
@@ -4892,7 +5427,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var card = btn.closest('.prompt');
     if(card){
       var u = card.querySelector('[data-uses]');
-      if(u) u.textContent = num(p.uses + state.promptUses[pid]);
+      if(u) u.textContent = num((p.uses || 0) + state.promptUses[pid]);
     }
     btn.classList.add('done');
     btn.innerHTML = '<svg class="ic"><use href="#i-check"/></svg>복사됨!';
@@ -4900,6 +5435,15 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       btn.classList.remove('done');
       btn.innerHTML = '<svg class="ic"><use href="#i-copy"/></svg>복사';
     }, 1900);
+    /* 주문서 복사 횟수도 서버에 남긴다 (한 사람이 같은 주문서는 1회만 카운트) */
+    if(p.srv){
+      srvWrite('/react', {post_id: pid, kind: 'copy'}).then(function(d){
+        if(d.error) return;
+        var rk = state.srvReacts[pid] || (state.srvReacts[pid] = {like:0, follow:0, copy:0});
+        rk.copy = d.count;
+        renderPoints();
+      });
+    }
     /* 주문서당 1회 + 하루 3회까지 적립 */
     var ckey = 'copy:' + pid, cd = dailyPts();
     if(awarded(ckey)) toast('복사했어요 · 이 주문서는 이미 포인트를 받았어요');
@@ -4931,15 +5475,20 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   }
   function pdCommentHTML(c){
     return '<div class="pd-cmt' + (c.mine ? ' mine' : '') + '">' +
-      avatarHTML(c.nick, c.av, c.tier, 'sm') +
+      avatarHTML(pdNick(c.nick), c.av, c.tier, 'sm') +
       '<div class="cb"><div class="ch"><b>' + esc(pdNick(c.nick)) + '</b>' +
+        (c.showHandle ? '<span class="hd">' + esc(c.handle) + '</span>' : '') +
         (c.mine ? tierBadge(c.tier || rankLabel()) + '<span class="pd-cbadge">내 댓글</span>' : (c.tier ? tierBadge(c.tier) : '')) +
         '</div>' +
       '<div class="ct">' + esc(c.text) + '</div></div></div>';
   }
   function postComments(p){
     var mine = (state.comments[p.id] || []).map(myCommentHTML);
-    return mine.reverse().concat(SAMPLE_CMTS[p.id] || []);
+    var srv = (state.srvComments[p.id] || []).map(function(c){
+      return {nick: c.nickname || ('@' + c.handle), handle: '@' + c.handle, showHandle: !!c.nickname,
+              tier: c.tier || '', text: c.body, at: Date.parse(c.created_at) || 0, srv: true};
+    });
+    return srv.concat(SAMPLE_CMTS[p.id] || [], mine.reverse());
   }
 
   function postDetailHTML(p){
@@ -4953,13 +5502,13 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     return '' +
       (p.id === BEST.id ? '<div class="pd-best"><svg class="ic"><use href="#i-trophy"/></svg>금주의 BEST 선정글 · 보너스 +' + BEST.bonus + 'P</div>' : '') +
       '<div class="pd-who">' +
-        avatarHTML(p.nick, p.av, p.mine ? null : p.tier, 'md') +
-        '<div class="who"><div class="who-top"><span class="nick">' + esc(pdNick(p.nick)) + '</span>' +
+        avatarHTML(p.srv ? '@' + p.handle : p.nick, p.av, p.mine ? null : p.tier, 'md') +
+        '<div class="who"><div class="who-top"><span class="nick">' + esc(pdNick(p.nick)) + (p.nick2 ? '<span class="hd">' + esc(p.nick2) + '</span>' : '') + '</span>' +
           (p.mine ? tierBadge(rankLabel()) + ' <span class="tier mine">내 글</span>' : tierBadge(p.tier || '루키 III')) + postBadges(p) + streak +
         '</div><div class="pd-meta">' + aiChip(p.ai) + '</div></div>' +
       '</div>' +
       '<h2 class="pd-title" id="pdTitle">' + esc(p.title) + '</h2>' +
-      '<div class="pd-text">' + esc(p.body) + '</div>' +
+      '<div class="pd-text">' + nl2br(p.body) + '</div>' +
       '<div class="pd-gap">' + shotHTML(p.shot, p.img, p.place) + '</div>' +
       (p.secret ? '<div class="pd-gap">' + secretHTML(p.secret) + '</div>' : '') +
       (tags ? '<div class="pd-tags">' + tags + '</div>' : '') +
@@ -5036,7 +5585,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if(txt.length > 120) txt = txt.slice(0, 120);
     if(!guardSubmit('cmt', txt)) return;
     if(!state.comments[pid]) state.comments[pid] = [];
-    state.comments[pid].push({nick: state.me.handle, text: txt, mine: true, at: Date.now()});
+    var mineItem = {nick: state.me.handle, text: txt, mine: true, at: Date.now()};
+    state.comments[pid].push(mineItem);
     save('comments', state.comments);
     stampSubmit('cmt');
     pushRecent('cmt', txt);
@@ -5045,12 +5595,30 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if(list){
       var empty = list.querySelector('.pd-empty');
       if(empty) empty.remove();
-      list.insertAdjacentHTML('afterbegin', pdCommentHTML({nick: state.me.handle, text: txt, mine: true, av: 2}));
+      list.insertAdjacentHTML('beforeend', pdCommentHTML({nick: state.me.handle, text: txt, mine: true, av: 2}));
     }
     refreshCmtCounts(pid);
     var ckey = 'cmt:' + pid;
     if(awarded(ckey)) toast('댓글을 남겼어요 · 이 글에서는 이미 댓글 포인트를 받으셨어요');
     else { markAwarded(ckey); award(10, '댓글 작성'); }
+    /* 서버에도 남긴다 — 다른 회원에게 바로 보이게 */
+    srvWrite('/comments', {post_id: pid, body: txt, tier: rankLabel()}).then(function(d){
+      if(d.error){
+        toast('댓글을 이 브라우저에만 남겼어요 · ' + (d.message || '서버 저장 실패'));
+        return;
+      }
+      if(!state.srvComments[pid]) state.srvComments[pid] = [];
+      state.srvComments[pid].push(d.comment);
+      /* 서버에 저장됐으니 이 브라우저 사본은 뺀다 (두 번 보이지 않게) */
+      var arr = state.comments[pid] || [];
+      var i = arr.indexOf(mineItem);
+      if(i >= 0) arr.splice(i, 1);
+      save('comments', state.comments);
+      if(typeof d.points === 'number'){ applyServerPoints(d.points); renderPoints(); }
+      if(openPostId === pid){ try{ openPost(pid); }catch(e){} } else { renderFeed(); }
+      refreshCmtCounts(pid);
+      toast('댓글을 남겼어요 · 이제 모든 회원에게 보입니다');
+    });
   }
 
   /* ---------------- BEST 카드 → 글 보기 ---------------- */
@@ -5058,11 +5626,368 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     openPost(BEST.id);
   }
 
+  /* ---------------- 회원 장터 (v0.11) 후원 화면 ---------------- */
+  function shopCardHTML(it){
+    var mine = !!it.mine, bought = !!it.bought;
+    var cls = 'sitem' + (mine ? ' mine' : '') + (bought ? ' bought' : '');
+    var seller = esc(it.nickname || ('@' + it.handle)) + (it.nickname ? '<span class="hd">@' + esc(it.handle) + '</span>' : '');
+    var tools = mine ? '<span class="owntools">' +
+      '<button type="button" class="owntool" data-editshop="' + it.id + '">수정</button>' +
+      '<button type="button" class="owntool del" data-delshop="' + it.id + '">삭제</button></span>' : '';
+    var action;
+    if(mine) action = '<button class="btn btn-outline btn-sm" type="button" data-viewshop="' + it.id + '">내 상품 내용 보기</button>';
+    else if(bought) action = '<button class="btn btn-primary btn-sm" type="button" data-viewshop="' + it.id + '">구매 완료 · 내용 열기</button>';
+    else action = '<button class="btn btn-gold btn-sm" type="button" data-buyshop="' + it.id + '">' + num(it.price) + 'P로 구매하기</button>';
+    return '<article class="' + cls + '" data-item="' + it.id + '">' +
+      '<div class="sitem-top"><h4>' + esc(it.title) + '</h4><span class="sitem-price">' + num(it.price) + 'P</span>' + tools + '</div>' +
+      (it.desc ? '<p class="sitem-desc">' + esc(it.desc) + '</p>' : '') +
+      '<div class="sitem-meta"><span class="sitem-cat">' + esc(it.category || '기타') + '</span><span>' + seller + '</span><span>· 판매 ' + num(it.sales_count || 0) + '회</span></div>' +
+      '<div class="sitem-buy">' + action + '</div>' +
+      (bought && it.secret_content ? '<div class="sitem-secret">' + esc(it.secret_content) + '</div>' : '') +
+      (bought ? '<div class="sitem-note">구매한 상품은 계속 볼 수 있어요</div>'
+              : (mine ? '<div class="sitem-note">내가 올린 상품 · 판매되면 포인트가 들어옵니다</div>'
+                      : '<div class="sitem-note">구매하면 실제 내용이 바로 열립니다 · 한 번 구매로 계속 열람</div>')) +
+      '</article>';
+  }
+  function renderShopBoard(){
+    var host = document.getElementById('shopBoard');
+    if(!host) return;
+    var list = state.srvShop || [];
+    if(!list.length){
+      host.innerHTML = '<div class="empty"><b>아직 회원이 올린 상품이 없어요</b><span>내 주문서·노하우를 올려 첫 판매자가 되어 보세요.</span></div>';
+      return;
+    }
+    host.innerHTML = list.map(shopCardHTML).join('');
+  }
+  function findShop(id){
+    var hit = null;
+    (state.srvShop || []).forEach(function(x){ if(x.id === id) hit = x; });
+    return hit;
+  }
+  function replaceSrvShop(it){
+    if(!it || !it.id) return;
+    var idx = -1;
+    state.srvShop.forEach(function(x, i){ if(x.id === it.id) idx = i; });
+    if(idx >= 0) state.srvShop[idx] = it; else state.srvShop.unshift(it);
+  }
+
+  /* 화면 안 확인 창 — mini-app 샌드박스에서는 confirm() 이 항상 "아니오" 라 직접 만든다 */
+  var cfAction = null;
+  function openConfirm(title, text, onYes, sub){
+    cfAction = onYes || null;
+    var t = document.getElementById('cfTitle'); if(t) t.textContent = title || '확인';
+    var s = document.getElementById('cfSub'); if(s) s.textContent = sub || '';
+    var b = document.getElementById('cfText'); if(b) b.textContent = text || '';
+    openModal('modal-confirm');
+  }
+
+  /* 복구 코드 안내 */
+  function showRecoveryCode(code, handle){
+    var el = document.getElementById('recCodeVal');
+    if(el) el.textContent = code || '------';
+    var h = document.getElementById('recHandle');
+    if(h && handle) h.value = handle;
+    openModal('modal-reccode');
+  }
+  function submitRecover(){
+    var msg = document.getElementById('recMsg');
+    var say = function(t, ok){ if(msg){ msg.textContent = t; msg.className = 'rec-msg ' + (ok ? 'ok' : 'err'); } };
+    var hEl = document.getElementById('recHandle'), cEl = document.getElementById('recCode'), nEl = document.getElementById('recNewPin');
+    var handle = String((hEl && hEl.value) || '').replace(/^@/, '').trim().toLowerCase();
+    var code = String((cEl && cEl.value) || '').replace(/[^0-9]/g, '');
+    var npin = String((nEl && nEl.value) || '').replace(/[^0-9]/g, '');
+    if(!HANDLE_RE.test(handle)){ say('아이디를 정확히 적어 주세요'); if(hEl) hEl.focus(); return; }
+    if(code.length !== 6){ say('복구 코드 6자리를 적어 주세요'); if(cEl) cEl.focus(); return; }
+    if(!/^\d{4}$/.test(npin)){ say('새 PIN은 숫자 4자리로 정해 주세요'); if(nEl) nEl.focus(); return; }
+    say('확인 중…', true);
+    apiCall('/recover', {handle: handle, recovery_code: code, new_pin: npin}).then(function(res){
+      var d = res.data || {};
+      if(!res.ok || d.ok !== true){ say(d.message || '복구하지 못했어요. 코드를 확인해 주세요.'); return; }
+      say('PIN을 다시 정했어요 · 이제 새 PIN으로 로그인하세요', true);
+      if(cEl) cEl.value = '';
+      if(nEl) nEl.value = '';
+      showRecoveryCode(d.new_recovery_code, handle);
+    }).catch(function(){ say('서버에 연결하지 못했어요 · 잠시 뒤 다시 시도해 주세요'); });
+  }
+
+  /* 키트 오픈 알림 — 로그인 여부와 상관없이 연락처를 받아 서버에 저장한다 */
+  function submitWait(){
+    var inp = document.getElementById('waitContact');
+    var err = document.getElementById('waitErr');
+    var v = String((inp && inp.value) || '').trim();
+    var bad = function(m){ if(err){ err.textContent = m; err.hidden = false; } if(inp) inp.focus(); };
+    if(!v){ bad('이메일 또는 휴대폰 번호를 적어 주세요'); return; }
+    var isMail = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(v);
+    var digits = v.replace(/[^0-9]/g, '');
+    if(!isMail && !(digits.length >= 9 && digits.length <= 11)){ bad('이메일 또는 휴대폰 번호 형식을 확인해 주세요'); return; }
+    if(err) err.hidden = true;
+    var btn = document.getElementById('waitBtn');
+    if(btn){ btn.disabled = true; btn.textContent = '신청 중…'; }
+    apiCall('/waitlist', {handle: myHandle(), contact: v}).then(function(res){
+      var d = res.data || {};
+      if(btn){ btn.disabled = false; btn.textContent = '알림 신청하기'; }
+      if(!res.ok || d.ok !== true){ toast(d.message || '신청을 저장하지 못했어요'); return; }
+      closeModals();
+      toast(d.duplicate ? '이미 신청돼 있어요 · 오픈하면 알려 드릴게요' : '알림 신청 완료 · 오픈하면 가장 먼저 알려 드릴게요');
+    }).catch(function(){
+      if(btn){ btn.disabled = false; btn.textContent = '알림 신청하기'; }
+      toast('서버에 연결하지 못했어요 · 잠시 뒤 다시 시도해 주세요');
+    });
+  }
+
+  /* 주문서 등록·수정 */
+  var promptEdit = null;
+  function openPromptModal(p){
+    if(!isMember()){ needLogin('주문서를 올리려면 로그인이 필요해요'); return; }
+    promptEdit = p || null;
+    var t = document.getElementById('prModalTitle');
+    if(t) t.textContent = p ? '주문서 수정' : '주문서 올리기';
+    document.getElementById('prTitle').value = p ? p.title : '';
+    document.getElementById('prText').value = p ? p.text : '';
+    document.getElementById('prTipIn').value = p ? (p.tip || '') : '';
+    document.getElementById('prTextCount').textContent = String(p ? (p.text || '').length : 0);
+    var cur = p ? p.cat : '마케팅·영업';
+    Array.prototype.forEach.call(document.querySelectorAll('#prCatPick button'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-pcat') === cur);
+    });
+    document.getElementById('prSubmit').textContent = p ? '수정 저장' : '주문서 올리기';
+    openModal('modal-prompt');
+  }
+  function submitPrompt(){
+    if(!isMember()){ closeModals(); needLogin('주문서를 올리려면 로그인이 필요해요'); return; }
+    var title = String((document.getElementById('prTitle').value) || '').trim();
+    var text = String((document.getElementById('prText').value) || '').trim();
+    var tip = String((document.getElementById('prTipIn').value) || '').trim().slice(0, 120);
+    var cat = '마케팅·영업';
+    var on = document.querySelector('#prCatPick button.on');
+    if(on) cat = on.getAttribute('data-pcat');
+    if(title.length < 4){ toast('주문서 이름을 4자 이상 적어 주세요'); return; }
+    if(text.length < 10){ toast('주문서 본문을 10자 이상 적어 주세요'); return; }
+    var btn = document.getElementById('prSubmit');
+    if(btn) btn.disabled = true;
+    var rel = function(){ if(btn) btn.disabled = false; };
+    var editing = promptEdit;
+    var payload = {title: title, prompt_body: text, body: tip, category: cat, kind: 'prompt', tier: rankLabel()};
+    var req = editing
+      ? srvWrite('/posts/' + editing.id, payload, 'PUT')
+      : srvWrite('/posts', payload);
+    req.then(function(d){
+      rel();
+      if(d.error){
+        if(d.error === 'session'){ closeModals(); needLogin('로그인이 풀렸어요 · 다시 로그인하면 주문서를 올릴 수 있어요'); return; }
+        toast(d.message || '주문서를 저장하지 못했어요');
+        return;
+      }
+      replaceSrvPost(d.post);
+      if(typeof d.points === 'number') applyServerPoints(d.points);
+      promptEdit = null;
+      closeModals();
+      renderAll();
+      setTab('prompts', {silent: true});
+      toast(editing ? '주문서를 수정했어요' : '주문서를 올렸어요 · 이제 모든 회원이 볼 수 있어요' + (d.awarded ? ' (+50P)' : ''));
+    });
+  }
+
+  /* 장터 상품 등록·수정 */
+  var shopEdit = null;
+  function openShopModal(it){
+    if(!isMember()){ needLogin('장터는 로그인 후 이용할 수 있어요'); return; }
+    shopEdit = it || null;
+    document.getElementById('shopModalTitle').textContent = it ? '상품 수정' : '내 상품 올리기';
+    document.getElementById('shTitle').value = it ? it.title : '';
+    document.getElementById('shDesc').value = it ? (it.desc || '') : '';
+    document.getElementById('shPrice').value = it ? String(it.price) : '';
+    document.getElementById('shSecret').value = it ? (it.secret_content || '') : '';
+    document.getElementById('shSecretCount').textContent = String(it ? (it.secret_content || '').length : 0);
+    var cur = it ? it.category : '주문서';
+    Array.prototype.forEach.call(document.querySelectorAll('#shCatPick button'), function(b){
+      b.classList.toggle('on', b.getAttribute('data-scat') === cur);
+    });
+    document.getElementById('shSubmit').textContent = it ? '수정 저장' : '올리기';
+    openModal('modal-shop');
+  }
+  function submitShop(){
+    if(!isMember()){ closeModals(); needLogin('장터는 로그인 후 이용할 수 있어요'); return; }
+    var title = String((document.getElementById('shTitle').value) || '').trim();
+    var desc = String((document.getElementById('shDesc').value) || '').trim();
+    var secret = String((document.getElementById('shSecret').value) || '').trim();
+    var price = Number(String((document.getElementById('shPrice').value) || '').replace(/[^0-9]/g, ''));
+    var cat = '주문서';
+    var on = document.querySelector('#shCatPick button.on');
+    if(on) cat = on.getAttribute('data-scat');
+    if(title.length < 2){ toast('상품 이름을 2자 이상 적어 주세요'); return; }
+    if(!isFinite(price) || price < 10 || price > 50000){ toast('가격은 10P ~ 50,000P로 정해 주세요'); return; }
+    if(secret.length < 10){ toast('구매자에게 공개할 내용을 10자 이상 적어 주세요'); return; }
+    var btn = document.getElementById('shSubmit');
+    if(btn) btn.disabled = true;
+    var rel = function(){ if(btn) btn.disabled = false; };
+    var payload = {title: title, desc: desc, category: cat, price: price, secret_content: secret};
+    var req = shopEdit ? srvWrite('/shop/' + shopEdit.id, payload, 'PUT') : srvWrite('/shop', payload);
+    req.then(function(d){
+      rel();
+      if(d.error){
+        if(d.error === 'session'){ closeModals(); needLogin('로그인이 풀렸어요 · 다시 로그인해 주세요'); return; }
+        toast(d.message || '상품을 저장하지 못했어요');
+        return;
+      }
+      replaceSrvShop(d.item);
+      shopEdit = null;
+      closeModals();
+      renderShopBoard();
+      toast('상품을 올렸어요 · 판매되면 포인트가 바로 들어옵니다');
+    });
+  }
+  function openShopView(it){
+    if(!it) return;
+    document.getElementById('shvTitle').textContent = it.title;
+    document.getElementById('shvMeta').textContent =
+      (it.nickname ? it.nickname + ' @' + it.handle : '@' + it.handle) + ' · ' + num(it.price) + 'P · ' + (it.mine ? '내 상품' : '구매 완료');
+    document.getElementById('shvBody').textContent = it.secret_content || '내용이 없습니다.';
+    document.getElementById('shvCopy').setAttribute('data-copytext', it.secret_content || '');
+    openModal('modal-shopview');
+  }
+  function buyShop(it){
+    if(!it) return;
+    if(!isMember()){ needLogin('장터는 로그인 후 이용할 수 있어요'); return; }
+    if(!srvToken()){ needLogin('다시 로그인하면 구매할 수 있어요 · 로그인이 만료됐어요'); return; }
+    var have = Number(state.points) || 0;
+    if(have < it.price){ toast('포인트가 ' + num(it.price - have) + 'P 부족해요 · 글·댓글로 모을 수 있어요'); return; }
+    openConfirm(
+      num(it.price) + 'P로 구매할까요?',
+      '내 포인트 ' + num(have) + 'P → 구매 후 ' + num(have - it.price) + 'P\n판매자에게는 ' + num(it.price) + 'P가 바로 들어갑니다.',
+      function(){
+        srvWrite('/shop/buy', {item_id: it.id}).then(function(d){
+          if(d.error){
+            toast((d.data && d.data.message) || d.message || '구매하지 못했어요');
+            return;
+          }
+          replaceSrvShop(d.item);
+          if(typeof d.points === 'number') applyServerPoints(d.points);
+          renderShopBoard();
+          renderPoints();
+          toast('구매 완료 · 내 포인트 ' + num(d.points) + 'P');
+          openShopView(d.item);
+        });
+      },
+      it.title
+    );
+  }
+
+  /* 본인 글·주문서 수정·삭제 */
+  function replaceSrvPost(post){
+    if(!post || !post.id) return;
+    var idx = -1;
+    state.srvPosts.forEach(function(p, i){ if(p.id === post.id) idx = i; });
+    if(idx >= 0) state.srvPosts[idx] = post; else state.srvPosts.unshift(post);
+  }
+  function editPostById(id){
+    var p = null;
+    allPosts().forEach(function(x){ if(x.id === id) p = x; });
+    if(!p || !p.mine) return;
+    state.editing = p;
+    document.getElementById('writeTitle').textContent = '내 글 수정';
+    document.getElementById('wTitle').value = p.title || '';
+    document.getElementById('wBody').value = p.body || '';
+    document.getElementById('bodyCount').textContent = String((p.body || '').length);
+    document.getElementById('wTime').value = '';
+    document.getElementById('wMoney').value = '';
+    document.getElementById('submitPost').textContent = '수정 저장';
+    openModal('modal-write');
+  }
+  function deletePostById(id, kind){
+    var p = null;
+    allPosts().forEach(function(x){ if(x.id === id) p = x; });
+    if(!p || !p.mine) return;
+    openConfirm(
+      kind === 'prompt' ? '이 주문서를 내릴까요?' : '이 글을 삭제할까요?',
+      '삭제하면 피드·주문서 창고에서 바로 사라집니다. 잘못 지웠을 때는 운영자에게 알려 주세요.',
+      function(){
+        srvWrite('/posts/' + id, {}, 'DELETE').then(function(d){
+          if(d.error){ toast(d.message || '삭제하지 못했어요'); return; }
+          state.srvPosts = state.srvPosts.filter(function(x){ return x.id !== id; });
+          state.posts = state.posts.filter(function(x){ return String(x.id) !== String(id); });
+          save('posts', state.posts);
+          renderAll();
+          toast('삭제했어요');
+        });
+      },
+      p.title
+    );
+  }
+
+  /* 더 보기 — 남은 글이 있으면 더 그리고, 서버에 더 있으면 받아 온다 */
+  function doLoadMore(){
+    var list = feedList();
+    if(state.feedShown < list.length){ state.feedShown += PAGE_SIZE; renderFeed(); return; }
+    if(state.srvTotal > state.srvPosts.length){
+      apiCall('/feed?kind=all&limit=100&offset=' + state.srvPosts.length + '&handle=' + encodeURIComponent(myHandle())).then(function(res){
+        var d = res.data || {};
+        if(!res.ok || d.ok !== true){ setLoadMore(false, '마지막 글입니다'); return; }
+        (d.posts || []).forEach(function(p){
+          var dup = false;
+          state.srvPosts.forEach(function(x){ if(x.id === p.id) dup = true; });
+          if(!dup) state.srvPosts.push(p);
+        });
+        Object.keys(d.comments || {}).forEach(function(k){ state.srvComments[k] = d.comments[k]; });
+        state.srvTotal = Number(d.total) || state.srvTotal;
+        state.feedShown += PAGE_SIZE;
+        renderFeed();
+      }).catch(function(){ setLoadMore(false, '마지막 글입니다'); });
+      return;
+    }
+    setLoadMore(false, '마지막 글입니다');
+  }
+
   /* ---------------- 이벤트 ---------------- */
   document.addEventListener('click', function(e){
     var t;
 
-    if((t = e.target.closest('[data-close]'))){ closeModals(); return; }
+    if((t = e.target.closest('[data-close]'))){
+      var _m = e.target.closest('.modal');
+      closeModals();
+      /* 복구 코드 안내를 닫으면 이용 규칙을 이어서 보여 준다 */
+      if(_m && _m.id === 'modal-reccode' && !state.rulesAck){
+        setTimeout(function(){ try{ openModal('modal-rules'); }catch(err){} }, 320);
+      }
+      return;
+    }
+
+    /* ---- v0.11 커뮤니티: 수정·삭제·장터·복구 ---- */
+    if((t = e.target.closest('[data-editpost]'))){ e.preventDefault(); editPostById(t.getAttribute('data-editpost')); return; }
+    if((t = e.target.closest('[data-delpost]'))){ e.preventDefault(); deletePostById(t.getAttribute('data-delpost'), 'post'); return; }
+    if((t = e.target.closest('[data-editprompt]'))){ e.preventDefault(); var _ep = findPrompt(t.getAttribute('data-editprompt')); openPromptModal(_ep); return; }
+    if((t = e.target.closest('[data-delprompt]'))){ e.preventDefault(); deletePostById(t.getAttribute('data-delprompt'), 'prompt'); return; }
+    if((t = e.target.closest('[data-buyshop]'))){ e.preventDefault(); buyShop(findShop(t.getAttribute('data-buyshop'))); return; }
+    if((t = e.target.closest('[data-viewshop]'))){ e.preventDefault(); openShopView(findShop(t.getAttribute('data-viewshop'))); return; }
+    if((t = e.target.closest('[data-editshop]'))){ e.preventDefault(); openShopModal(findShop(t.getAttribute('data-editshop'))); return; }
+    if((t = e.target.closest('[data-delshop]'))){
+      e.preventDefault();
+      var _si = findShop(t.getAttribute('data-delshop'));
+      if(!_si) return;
+      openConfirm('이 상품을 내릴까요?', '장터 목록에서 바로 사라집니다. 이미 산 사람은 내용을 계속 볼 수 있어요.', function(){
+        srvWrite('/shop/' + _si.id, {}, 'DELETE').then(function(r){
+          if(r.error){ toast(r.message || '내리지 못했어요'); return; }
+          state.srvShop = state.srvShop.filter(function(x){ return x.id !== _si.id; });
+          renderShopBoard();
+          toast('상품을 내렸어요');
+        });
+      }, _si.title);
+      return;
+    }
+    if((t = e.target.closest('[data-nicksave]'))){ e.preventDefault(); saveNick(); return; }
+    if((t = e.target.closest('[data-pcat]'))){
+      e.preventDefault();
+      Array.prototype.forEach.call(document.querySelectorAll('#prCatPick button'), function(b){ b.classList.remove('on'); });
+      t.classList.add('on');
+      return;
+    }
+    if((t = e.target.closest('[data-scat]'))){
+      e.preventDefault();
+      Array.prototype.forEach.call(document.querySelectorAll('#shCatPick button'), function(b){ b.classList.remove('on'); });
+      t.classList.add('on');
+      return;
+    }
+    if((t = e.target.closest('[data-copytext]'))){ e.preventDefault(); copyText(t.getAttribute('data-copytext') || ''); toast('복사했어요'); return; }
 
     if((t = e.target.closest('[data-tab]'))){
       e.preventDefault();
@@ -5345,7 +6270,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     try{
       authJoin(v, pin, function(d){
         release();
-        doLogin(v, '아이디', {isNew: !!d.isNew, mode: d.mode, server: true});
+        doLogin(v, '아이디', {isNew: !!d.isNew, mode: d.mode, server: true, token: d.token, recovery_code: d.recovery_code});
       }, showErr);
     }catch(e){
       showErr('지금은 아이디 인증 서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
@@ -5387,12 +6312,60 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if(stripEl) stripEl.style.display = 'none';
   }
 
-  document.getElementById('loadMore').addEventListener('click', function(){
-    toast('지금은 오픈 베타라 샘플 글까지만 보여 드립니다');
-  });
+  document.getElementById('loadMore').addEventListener('click', doLoadMore);
   document.getElementById('kitCta').addEventListener('click', function(){
-    openModal('modal-login');
-    toast('오픈하면 가장 먼저 알려 드릴게요');
+    /* 로그인 상태라고 해서 다시 로그인 창을 띄우지 않는다 — 연락처를 받아 실제로 저장한다 */
+    var hint = document.getElementById('waitHint');
+    if(hint) hint.textContent = '광고·뉴스레터는 보내지 않습니다. 키트 오픈 안내 한 번만 갑니다.';
+    var err = document.getElementById('waitErr');
+    if(err) err.hidden = true;
+    openModal('modal-wait');
+  });
+  var btnPromptWrite = document.getElementById('btnPromptWrite');
+  if(btnPromptWrite) btnPromptWrite.addEventListener('click', function(){ openPromptModal(null); });
+  var btnShopSell = document.getElementById('btnShopSell');
+  if(btnShopSell) btnShopSell.addEventListener('click', function(){ openShopModal(null); });
+  var prSubmitBtn = document.getElementById('prSubmit');
+  if(prSubmitBtn) prSubmitBtn.addEventListener('click', submitPrompt);
+  var shSubmitBtn = document.getElementById('shSubmit');
+  if(shSubmitBtn) shSubmitBtn.addEventListener('click', submitShop);
+  var waitBtn = document.getElementById('waitBtn');
+  if(waitBtn) waitBtn.addEventListener('click', submitWait);
+  var recSubmitBtn = document.getElementById('recSubmit');
+  if(recSubmitBtn) recSubmitBtn.addEventListener('click', submitRecover);
+  var recToggle = document.getElementById('recToggle');
+  if(recToggle) recToggle.addEventListener('click', function(){
+    var box = document.getElementById('recoverBox');
+    if(!box) return;
+    box.hidden = !box.hidden;
+    if(!box.hidden){
+      var rh = document.getElementById('recHandle');
+      var hEl = document.getElementById('handle');
+      if(rh && hEl && !rh.value) rh.value = hEl.value || '';
+      var rc = document.getElementById('recCode');
+      if(rc) rc.focus();
+    }
+  });
+  var recCodeCopy = document.getElementById('recCodeCopy');
+  if(recCodeCopy) recCodeCopy.addEventListener('click', function(){
+    var v = String((document.getElementById('recCodeVal') || {}).textContent || '');
+    copyText(v);
+    toast('복구 코드를 복사했어요 · 꼭 저장해 두세요');
+  });
+  var cfYes = document.getElementById('cfYes');
+  if(cfYes) cfYes.addEventListener('click', function(){
+    var f = cfAction;
+    cfAction = null;
+    closeModals();
+    if(f) try{ f(); }catch(err){}
+  });
+  ['prText', 'shSecret', 'wBody'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    el.addEventListener('input', function(){
+      var c = document.getElementById(id === 'wBody' ? 'bodyCount' : (id === 'prText' ? 'prTextCount' : 'shSecretCount'));
+      if(c) c.textContent = String(this.value || '').length;
+    });
   });
   document.getElementById('reqSubmit').addEventListener('click', submitRequest);
   document.getElementById('vFile').addEventListener('change', function(e){
@@ -5414,6 +6387,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   });
   document.getElementById('btnWrite').addEventListener('click', function(){
     if(!isMember()){ needLogin('자랑을 올리려면 1초 로그인이 필요합니다'); return; }
+    state.editing = null;
+    var wt = document.getElementById('writeTitle'); if(wt) wt.textContent = '내 비서 자랑하기';
+    var sb = document.getElementById('submitPost'); if(sb) sb.textContent = '자랑 올리기';
+    document.getElementById('wTitle').value = '';
+    document.getElementById('wBody').value = '';
+    document.getElementById('bodyCount').textContent = '0';
     openModal('modal-write');
   });
   document.getElementById('btnLogin').addEventListener('click', function(){ openModal('modal-login'); });
@@ -5465,44 +6444,67 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if(t) tags.push(['clock', t + ' 절약']);
     if(m) tags.push(['won', m]);
     var keyMap = {'피클':'pickle','뮤즈':'muse','챗GPT':'gpt','클로드':'gpt','업무자동화':'auto'};
+    var editing = state.editing;
+    var btn = document.getElementById('submitPost');
+    if(btn) btn.disabled = true;
+    var rel = function(){ if(btn) btn.disabled = false; };
+
+    /* 서버 저장 → 모든 기기·회원에게 보임. 오프라인이면 예전처럼 이 브라우저에만 */
+    var payload = {kind:'post', title:title, body:body, tags:tags,
+                   ai:pickedAi, key:(keyMap[pickedAi] || 'pickle'), tier: rankLabel(),
+                   img_data: uploadedImg || ''};
+    var req = editing ? srvWrite('/posts/' + editing.id, {title:title, body:body, tags:tags, ai:pickedAi, img_data: uploadedImg || ''}, 'PUT')
+                      : srvWrite('/posts', payload);
+    req.then(function(d){
+      rel();
+      if(d.error && d.error !== 'offline' && d.error !== 'session'){
+        toast(d.message || '글을 저장하지 못했어요');
+        return;
+      }
+      if(d.error){ saveLocalPost(title, body, tags, keyMap); return; }
+      replaceSrvPost(d.post);
+      if(typeof d.points === 'number') applyServerPoints(d.points);
+      uploadedImg = null;
+      ['wTitle','wBody','wTime','wMoney'].forEach(function(id){ var el = document.getElementById(id); if(el) el.value = ''; });
+      document.getElementById('bodyCount').textContent = '0';
+      document.getElementById('upText').innerHTML = '<b>이미지 올리기</b><span>PNG·JPG · 1장 · 1.2MB 이하</span>';
+      var im = document.getElementById('upBox').querySelector('img');
+      if(im) im.remove();
+      state.editing = null;
+      var sb = document.getElementById('submitPost'); if(sb) sb.textContent = '자랑 올리기';
+      state.filter = 'all'; state.sort = 'new';
+      state.feedShown = Math.max(state.feedShown, PAGE_SIZE);
+      Array.prototype.forEach.call(document.querySelectorAll('#filters .chip'), function(c, i){ c.classList.toggle('on', i === 0); });
+      Array.prototype.forEach.call(document.querySelectorAll('.sort button'), function(b){ b.classList.toggle('on', b.getAttribute('data-sort') === 'new'); });
+      closeModals();
+      renderAll();
+      setTab('feed', {silent: true});
+      var first = document.querySelector('.post');
+      if(first){ first.classList.add('is-new'); first.scrollIntoView({behavior: 'smooth', block: 'center'}); }
+      if(editing) toast('글을 수정했어요');
+      else toast('글이 올라갔어요 · 이제 모든 회원에게 보입니다' + (d.awarded ? ' (+50P)' : ''));
+    });
+  });
+
+  /* 서버에 못 닿을 때(미니앱 샌드박스·오프라인)만 이 브라우저에 저장한다 */
+  function saveLocalPost(title, body, tags, keyMap){
     var post = {
-      id: 'my' + Date.now(),
-      nick: state.me.handle,
-      tier: rankLabel(), av: 2, at: Date.now(), streak: state.att.streak || 0,
-      ai: pickedAi, key: keyMap[pickedAi] || 'pickle',
+      id: 'my' + Date.now(), nick: state.me.handle, tier: rankLabel(), av: 2, at: Date.now(),
+      streak: state.att.streak || 0, ai: pickedAi, key: keyMap[pickedAi] || 'pickle',
       title: title, body: body || '한 줄 노하우는 아직 안 적었어요.',
       shot: 'doc', tags: tags, img: uploadedImg, likes: 0, follows: 0
     };
     state.posts.unshift(post);
     try{ save('posts', state.posts); }catch(err){ toast('저장 공간이 부족해 이미지를 줄여 주세요'); }
-    stampSubmit('post');
-    pushRecent('post', title + ' ' + body);
     uploadedImg = null;
-    document.getElementById('wTitle').value = '';
-    document.getElementById('wBody').value = '';
-    document.getElementById('wTime').value = '';
-    document.getElementById('wMoney').value = '';
+    ['wTitle','wBody','wTime','wMoney'].forEach(function(id){ var el = document.getElementById(id); if(el) el.value = ''; });
     document.getElementById('bodyCount').textContent = '0';
-    document.getElementById('upText').innerHTML = '<b>이미지 올리기</b><span>PNG·JPG · 1장 · 1.2MB 이하</span>';
-    var im = document.getElementById('upBox').querySelector('img');
-    if(im) im.remove();
-    state.filter = 'all'; state.sort = 'new';
-    Array.prototype.forEach.call(document.querySelectorAll('#filters .chip'), function(c, i){ c.classList.toggle('on', i === 0); });
-    Array.prototype.forEach.call(document.querySelectorAll('.sort button'), function(b){ b.classList.toggle('on', b.getAttribute('data-sort') === 'new'); });
-    renderFeed();
-    renderHeroStats();   /* 홈·피드 숫자(내 글이 늘면 전체·오늘 카운트도 같이) */
     closeModals();
+    state.feedShown = Math.max(state.feedShown, PAGE_SIZE);
+    renderAll();
     setTab('feed', {silent: true});
-    var first = document.querySelector('.post');
-    if(first){ first.classList.add('is-new'); first.scrollIntoView({behavior: 'smooth', block: 'center'}); }
-    var wd = dailyPts();
-    if(wd.write >= LIMITS.write){
-      toast('오늘 글쓰기 포인트 한도(' + LIMITS.write + '회)를 다 채웠어요 · 글은 올라갔고 포인트는 적립되지 않아요');
-    } else {
-      addDaily('write');
-      award(50, '자랑 올리기');
-    }
-  });
+    toast('서버에 연결하지 못해 이 브라우저에만 저장했어요');
+  }
 
   /* ---------------- 첫 렌더 ---------------- */
   if(state.refUsed && !state.refBonusClaimed){ state.refBonusClaimed = true; save('refBonusClaimed', true); }
@@ -5512,6 +6514,11 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   renderAll();
   renderBattles();
   updateMini();
+  /* 서버에 저장된 글·주문서·댓글·장터를 받아 온다 (실패하면 이 브라우저 저장분만 보인다) */
+  syncServer(function(ok){
+    if(ok) return;
+    if(state.srvLoaded) return;
+  });
 
   /* 실시간 보는 중 (오픈 베타 표시) */
   setInterval(function(){
@@ -5532,7 +6539,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     counterSync(true);
     /* 탭으로 돌아왔을 때 최신 값으로 갱신 */
     document.addEventListener('visibilitychange', function(){
-      if(document.visibilityState === 'visible') counterSync(false);
+      if(document.visibilityState === 'visible'){ counterSync(false); syncServer(); }
     });
   })();
 
