@@ -2238,10 +2238,10 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
     </div>
     <div class="d-body">
-      <a class="inq-item" href="mailto:i_fmc@naver.com?subject=%5B%EB%82%98%EB%8A%94%20AI%20%EC%9D%B4%EB%A0%87%EA%B2%8C%20%EC%93%B4%EB%8B%A4%5D%20%EB%AC%B8%EC%9D%98">
+      <button type="button" class="inq-item" data-copy-email="i_fmc@naver.com" style="width:100%;text-align:left;cursor:pointer">
         <span class="inq-ic" aria-hidden="true">✉️</span>
-        <span class="inq-t"><b>이메일</b><span>i_fmc@naver.com</span></span>
-      </a>
+        <span class="inq-t"><b>이메일 (탭하면 복사)</b><span>i_fmc@naver.com</span></span>
+      </button>
       <a class="inq-item" href="tel:+821094693234">
         <span class="inq-ic" aria-hidden="true">📞</span>
         <span class="inq-t"><b>전화</b><span>010-9469-3234 · 평일 10:00~18:00</span></span>
@@ -3123,6 +3123,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
      body:'행사 명단이 세 개 파일로 흩어져 있어서 이름·연락처 중복을 매번 눈으로 찾았습니다. 하이픈 통일, 같은 이름은 번호까지 같을 때만 중복, 동명이인은 따로 표시 — 이 세 줄을 규칙으로 만들어 달라고 했더니 쓸 수식과 적용 순서까지 정리해 주더라고요. 한 시간 걸리던 정리가 15분으로 줄었습니다.',
      shot:'table', tags:[['clock','45분 절약'],['spark','수식 3개']], likes:6, follows:2, cmts:0},
 
+    /* --- 12.15 3차(18:00) 추가 --- */
+    {id:'p13', nick:'@donghyun_w', tier:'프롬프터 III', av:1, at:ago(0.3), ai:'클로드', key:'gpt', streak:17,
+     title:'한 주 동안 적어 둔 메모, 주간 보고서 초안으로 10분 만에 바꿨습니다',
+     body:'금요일마다 주간 보고를 쓰는데, 한 주치 메모를 다시 읽느라 30분이 걸렸습니다. 한 일·막힌 일·다음 주 할 일 세 칸으로 정리해 달라고 했더니, 막힌 일에는 제가 못 적어 둔 원인까지 짚어 줍니다. 숫자는 원문에서 제가 확인해서 고치는 게 안전하더라고요.',
+     shot:'doc', tags:[['clock','20분 절약'],['spark','3단 구조']], likes:7, follows:3, cmts:0},
+
     {id:'p14', nick:'@seoul_noodle', tier:'프롬프터 II', av:5, at:ago(2.4), ai:'피클', key:'ribbon', sit:'solo', streak:11,
      title:'평일 오후 을지로, 2층이 쉬는 시간에도 1층은 열려 있습니다',
      body:'을지로에서 혼자 냉면 먹을 곳으로 우래옥을 골랐는데, 가기 전에 제일 궁금한 게 브레이크타임이었습니다. 평일 2~5시는 2층만 쉬고 1층은 정상 운영이라 대기 없이 바로 앉았어요. 을지로4가역 4번 출구에서 걸어 1분이라 천천히 나가도 시간 맞춰 들어갑니다.',
@@ -3130,6 +3136,14 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
      place:{badge:'노포 · 평양냉면', name:'우래옥 · 을지로', stars:'12.15 확인', meta:['월요일 휴무','화~일 11:30~21:00','평일 2층만 14~17시 브레이크'], rate:95, foot:'1946년 개업 · 미쉐린 가이드 · 평양냉면 18,000원'},
      secret:{tip:'월요일 휴무 · 평일 14~17시는 2층만 브레이크이고 1층은 정상 운영'},
      tags:[['medal','피클리본'],['users','혼밥 가능'],['won','냉면 1.8만원']], likes:9, follows:4, cmts:0},
+
+    {id:'p15', nick:'@busan_trip', tier:'루키 I', av:6, at:ago(0.3), ai:'피클', key:'ribbon', sit:'family', streak:6,
+     title:'부산 갈비집, 생갈비는 점심에 끝납니다 — 대기부터 걸어 두세요',
+     body:'가족 여행 마지막 날에 들렀는데, 생갈비는 오후에 가면 없는 날이 있다고 해서 캐치테이블로 현장 대기를 먼저 걸고 움직였습니다. 생갈비를 먹고 남은 양념에 감자사리를 볶아 마무리하니 아이들도 다 먹더라고요. 대기 걸어 두고 바다 한 바퀴 돌고 오면 시간이 딱 맞습니다.',
+     shot:'place',
+     place:{badge:'노포 · 한우갈비', name:'해운대 암소갈비집 · 중동', stars:'12.15 확인', meta:['연중무휴','11:30~22:00 (B.T 15~17시)','점심 L.O 14:00'], rate:92, foot:'1964년 개업 · 미쉐린 가이드 · 생갈비 63,000원 / 감자사리 3,000원'},
+     secret:{tip:'연중무휴 · 점심 라스트오더 14:00 · 15~17시 브레이크타임'},
+     tags:[['medal','피클리본'],['users','가족·단체'],['won','생갈비 6.3만원']], likes:5, follows:2, cmts:0},
 
     /* --- NEW 3개: 2시간 · 5시간 · 8시간 --- */
     {id:'p1', nick:'@alex_k', tier:'설계자 III', av:1, at:ago(2), ai:'피클', key:'pickle', streak:12,
@@ -3336,7 +3350,10 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
      text:'너는 임원 보고용 요약을 맡은 기획 담당이다. 아래 보고서를 1페이지로 요약해라.\n- 맨 위에 핵심 결론 3줄, 그 아래 근거·수치 5개 이내\n- 반대 의견과 리스크는 따로 묶어 “검토 필요”로 표시\n- 숫자·고유명사는 원문 그대로 쓰고, 원문에 없는 수치는 만들지 말 것\n- 감정·형용사 빼고 사실만, 전체 600자 이내\n[보고서 원문] ...'},
 
     {id:'pr11', cat:'마케팅·영업', title:'단골 고객 재방문 안부 문자 3종', author:'@taeho_shop', uses:2,
-     text:'너는 단골 고객과 오래 거래해 온 매장 담당자다. 아래 고객에게 보낼 안부 문자 3종을 써라.\n- 2~3문장, 80자 안팎으로 짧게\n- 할인·이벤트·광고 문구 금지, 판매 목적 없이 안부만\n- 1종 근황 안부 / 2종 지난 방문 감사 / 3종 계절 인사\n- 셋 다 마지막은 부담 없는 질문 한 줄로 끝내고, 답장을 재촉하지 말 것\n[고객 정보] 이름 / 마지막 방문 시기 / 자주 찾은 메뉴나 서비스'}
+     text:'너는 단골 고객과 오래 거래해 온 매장 담당자다. 아래 고객에게 보낼 안부 문자 3종을 써라.\n- 2~3문장, 80자 안팎으로 짧게\n- 할인·이벤트·광고 문구 금지, 판매 목적 없이 안부만\n- 1종 근황 안부 / 2종 지난 방문 감사 / 3종 계절 인사\n- 셋 다 마지막은 부담 없는 질문 한 줄로 끝내고, 답장을 재촉하지 말 것\n[고객 정보] 이름 / 마지막 방문 시기 / 자주 찾은 메뉴나 서비스'},
+
+    {id:'pr12', cat:'고객응대', title:'가격 인상, 정중하게 알리는 안내문', author:'@minji_b', uses:2,
+     text:'너는 10년 넘게 단골과 거래해 온 매장 운영자다. 아래 조건으로 가격 인상 안내 문자를 써라.\\n- 첫 문장에 인상 사실과 적용일을 분명히\\n- 사유는 한 줄로 짧게, 실제 사유만 쓰고 과한 사과·반복 사과는 금지\\n- 기존 고객에게 그대로 유지되는 혜택을 구체적으로 명시\\n- 마지막에 문의처, 200자 이내로 3가지 버전\\n[인상 품목] / [기존 가격] / [새 가격] / [적용일]'}
   ];
 
   /* ---------------- 데이터: 포인트 장터 ---------------- */
@@ -4836,14 +4853,31 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   }
 
   /* ---------------- 복사 ---------------- */
-  function copyText(txt){
+  function fallbackCopy(txt){
     try{
       var ta = document.createElement('textarea');
-      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select();
-      document.execCommand('copy');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '-9999px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      if(ta.setSelectionRange) ta.setSelectionRange(0, txt.length);
+      var ok = document.execCommand('copy');
       document.body.removeChild(ta);
-    }catch(e){}
+      return ok;
+    }catch(e){ return false; }
+  }
+  function copyText(txt, onDone){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){
+        if(onDone) onDone(true);
+      }).catch(function(){
+        var ok = fallbackCopy(txt);
+        if(onDone) onDone(ok);
+      });
+      return;
+    }
+    var ok = fallbackCopy(txt);
+    if(onDone) onDone(ok);
   }
 
   function copyPrompt(btn){
@@ -5202,14 +5236,18 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     if((t = e.target.closest('[data-refapply]'))){ e.preventDefault(); applyRefCode(t); return; }
     if((t = e.target.closest('[data-biosave]'))){ e.preventDefault(); saveBio(); return; }
     if((t = e.target.closest('[data-linksave]'))){ e.preventDefault(); saveLink(); return; }
+    if((t = e.target.closest('[data-copy-email]'))){
+      e.preventDefault();
+      var em = t.getAttribute('data-copy-email') || 'i_fmc@naver.com';
+      copyText(em, function(){ toast('문의 이메일 ' + em + ' 을(를) 복사했어요'); });
+      return;
+    }
     if((t = e.target.closest('[data-refcopy]'))){
       e.preventDefault();
       var cd = t.getAttribute('data-refcopy') || myCode();
-      try{
-        if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(cd);
-        else { var ta = document.createElement('textarea'); ta.value = cd; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
-        toast('내 추천코드 ' + cd + ' 를 복사했어요 · 공유하면 친구가 +100P');
-      }catch(err){ toast('추천코드: ' + cd); }
+      copyText(cd, function(ok){
+        toast(ok ? ('내 추천코드 ' + cd + ' 를 복사했어요 · 공유하면 친구가 +100P') : ('추천코드: ' + cd));
+      });
       return;
     }
     if((t = e.target.closest('[data-needlogin]'))){ e.preventDefault(); openModal('modal-login'); return; }
