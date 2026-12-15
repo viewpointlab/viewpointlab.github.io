@@ -2414,7 +2414,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       <div class="field">
         <label for="shPrice">가격<span class="req">*</span></label>
         <div class="price-in"><input class="inp" id="shPrice" inputmode="numeric" maxlength="5" placeholder="500"><span>P</span></div>
-        <div class="hint">10P ~ 50,000P · 내 포인트로는 살 수 없습니다.</div>
+        <div class="hint">1P ~ 50,000P · 내 포인트로는 살 수 없습니다.</div>
       </div>
       <div class="field">
         <label for="shSecret">구매자에게 공개할 실제 내용<span class="req">*</span></label>
@@ -6272,7 +6272,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var on = document.querySelector('#shCatPick button.on');
     if(on) cat = on.getAttribute('data-scat');
     if(title.length < 2){ toast('상품 이름을 2자 이상 적어 주세요'); return; }
-    if(!isFinite(price) || price < 10 || price > 50000){ toast('가격은 10P ~ 50,000P로 정해 주세요'); return; }
+    if(!isFinite(price) || price < 1 || price > 50000){ toast('가격은 1P ~ 50,000P로 정해 주세요'); return; }
     if(secret.length < 10){ toast('구매자에게 공개할 내용을 10자 이상 적어 주세요'); return; }
     var btn = document.getElementById('shSubmit');
     if(btn) btn.disabled = true;
