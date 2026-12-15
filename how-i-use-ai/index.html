@@ -1280,6 +1280,14 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 .nb-txt b{color:#B03A1E;font-weight:900}
 .nb-txt b:first-child{color:#8A6100}
 .nb-go{flex:none;font-size:11.5px;font-weight:900;color:#0A8062;white-space:nowrap}
+/* --- 초기 단계 · 버그제보·의견 500P 공지 바 --- */
+.notice-bar.beta-bar{margin:0 0 8px;align-items:flex-start;background:linear-gradient(135deg,#F1FAF6 0%,#E7F5EF 100%);border-color:#C8E6DA;color:#224F41}
+.notice-bar.beta-bar:hover{border-color:#A9D8C8;box-shadow:0 2px 10px rgba(15,163,123,.14)}
+.beta-bar .nb-pin{display:grid;place-items:center;width:21px;height:21px;margin-top:1px;border-radius:7px;background:#fff;border:1px solid #C8E6DA;font-size:11.5px}
+.beta-bar .nb-txt{white-space:normal;overflow:visible;text-overflow:clip;color:#224F41;font-weight:600;line-height:1.55}
+.beta-bar .nb-txt b{color:#0A8062;font-weight:900;font-variant-numeric:tabular-nums}
+.beta-bar .nb-txt b.tag{display:inline-block;margin-right:5px;padding:0 7px;border-radius:999px;background:#CFEADF;color:#0A6B52;font-size:10.5px;line-height:1.65;letter-spacing:0;vertical-align:1px}
+.beta-bar .nb-go{display:inline-flex;align-items:center;gap:2px;align-self:flex-end;margin-bottom:1px;color:#0A8062}
 .warn-line{font-size:11px;font-weight:800;color:#B45309;background:#FFF7E8;border:1px solid #F3DDB2;border-radius:9px;padding:7px 10px;margin-top:10px;line-height:1.5;letter-spacing:-.01em}
 @media (max-width:1520px){
   .tab{padding:8px 9px}
@@ -1289,6 +1297,14 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
   .btn-rules .rl-lbl{display:inline}
   .notice-bar{padding:8px 10px;font-size:11.4px;gap:6px}
   .nb-go{font-size:10.5px}
+  .notice-bar.beta-bar{padding:9px 10px;gap:7px}
+  .beta-bar .nb-txt{font-size:11.4px;line-height:1.55}
+  .beta-bar .nb-go{font-size:10.5px}
+}
+@media (max-width:560px){
+  .notice-bar.beta-bar{flex-wrap:wrap;row-gap:4px}
+  .beta-bar .nb-txt{flex:1 1 auto;padding-right:2px}
+  .beta-bar .nb-go{flex:0 0 100%;justify-content:flex-end;padding-top:0;margin-bottom:0}
 }
 
 /* ============================================================
@@ -1583,6 +1599,12 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 <main class="main">
   <div class="wrap layout">
     <div class="content">
+
+      <button type="button" class="notice-bar beta-bar" data-req-open aria-label="버그 제보·의견 보내기 — 요청 탭으로 이동">
+        <span class="nb-pin" aria-hidden="true">🛠️</span>
+        <span class="nb-txt"><b class="tag">공지</b> 아직 초기 단계라 고칠 곳이 많습니다. 버그 제보 시 <b>500P</b>, 의견 제보 반영 시 <b>500P</b>를 지급하니 많은 의견 부탁드립니다.</span>
+        <span class="nb-go">제보하기 →</span>
+      </button>
 
       <button type="button" class="notice-bar" data-open="rules" aria-haspopup="dialog" aria-controls="modal-rules">
         <span class="nb-pin" aria-hidden="true">📌</span>
@@ -1932,8 +1954,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         <div class="page-head">
           <span class="badge-ic violet"><svg class="ic" style="width:20px;height:20px"><use href="#i-wrench"/></svg></span>
           <div>
-            <h1>🛠️ 만들어주세요</h1>
-            <p>AI 도구·주문서·자동화, 필요한 걸 적어 주세요. 공감이 많은 요청부터 만들어 올립니다.</p>
+            <h1>🛠️ 만들어주세요 · 버그 제보</h1>
+            <p>AI 도구·주문서 요청은 물론, 사이트에서 불편했던 점·깨진 화면도 여기로 적어 주세요. 버그 제보와 의견 반영에는 500P를 드리고, 공감이 많은 요청부터 만들어 올립니다.</p>
           </div>
           <div class="ph-right">
             <span class="pill"><svg class="ic"><use href="#i-users"/></svg>이번 주 접수 <b id="reqTotal">4</b>건</span>
@@ -1943,25 +1965,26 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
         <div class="rq-compose">
           <div class="rc-head">무엇을 만들어 드릴까요?</div>
-          <div class="rc-sub">한 줄이면 충분합니다. 공감을 받으면 제작 순서가 올라가고, 완성본은 주문서 창고에 무료로 올라갑니다.</div>
+          <div class="rc-sub">한 줄이면 충분합니다. 버그·불편한 점은 확인 후 500P, 요청은 공감을 받으면 제작 순서가 올라가고 완성본은 주문서 창고에 무료로 올라갑니다.</div>
           <div class="pick-ai" id="reqCat">
+            <button type="button" data-rcat="버그·의견">버그·의견</button>
             <button type="button" class="on" data-rcat="고객응대">고객응대</button>
             <button type="button" data-rcat="엑셀·자동화">엑셀·자동화</button>
             <button type="button" data-rcat="콘텐츠">콘텐츠</button>
             <button type="button" data-rcat="보고서·문서">보고서·문서</button>
             <button type="button" data-rcat="기타">기타</button>
           </div>
-          <textarea class="inp" id="reqText" maxlength="160" placeholder="예: 미용실 노쇼 방지 리마인드 카톡 자동 문구 만들어 주세요"></textarea>
+          <textarea class="inp" id="reqText" maxlength="160" placeholder="예: 미용실 노쇼 방지 카톡 문구 만들어 주세요 / 모바일에서 공감 버튼이 안 눌러요"></textarea>
           <div class="warn-line">※ 홍보 링크·도배·허위 캡처 등록 시 자동 차단됩니다</div>
           <div class="rc-foot">
-            <span class="rc-reward">요청 1건 +50P · 공감 1회 +10P</span>
+            <span class="rc-reward">요청 1건 +50P · 공감 1회 +10P · 버그·의견 채택 시 +500P</span>
             <button class="btn btn-emerald btn-sm" id="reqSubmit">요청 올리기</button>
           </div>
         </div>
 
         <div class="rq-list" id="reqList"></div>
 
-        <div class="notice"><svg class="ic"><use href="#i-shield"/></svg><span>채택된 요청은 주문서 창고에 무료로 공개됩니다. <b>고객 이름·연락처·회사 기밀</b>이 담긴 내용은 올리지 마세요. 공감은 1인 1회, 마감 전까지 취소할 수 있습니다.</span></div>
+        <div class="notice"><svg class="ic"><use href="#i-shield"/></svg><span>버그 제보는 원인을 확인한 뒤, 의견은 실제로 반영된 뒤 <b>500P</b>를 더 드립니다. 채택된 요청은 주문서 창고에 무료로 공개됩니다. <b>고객 이름·연락처·회사 기밀</b>이 담긴 내용은 올리지 마세요. 공감은 1인 1회, 마감 전까지 취소할 수 있습니다.</span></div>
       </section>
       <!-- ============ 7. 인증 ============ -->
       <section id="panel-verify" role="tabpanel" aria-labelledby="tab-verify" hidden>
@@ -2142,8 +2165,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
         <div class="widget">
           <div class="w-head"><svg class="ic"><use href="#i-info"/></svg><h4>요청 규칙</h4></div>
           <ul class="sc-list" style="font-size:11.8px;color:#5A687E">
-            <li>AI 도구·주문서·자동화라면 무엇이든 좋아요.</li>
+            <li>AI 도구·주문서 요청, 사이트 버그·불편한 점 모두 받습니다.</li>
             <li>요청 1건 +50P, 공감 1회 +10P (회원).</li>
+            <li>버그 제보 확인 시 +500P, 의견이 반영되면 +500P.</li>
             <li>개인정보·회사 기밀이 담긴 요청은 올리지 마세요.</li>
           </ul>
         </div>
@@ -2630,7 +2654,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
           <span class="rl-num">4</span>
           <div>
             <b>활동 포인트 운영 원칙</b>
-            <p>포인트는 글·댓글·인증 같은 활동 기여에 대한 보상입니다. <b>현금 충전·현금 환전은 없고</b>, 회원 간 거래도 인정되지 않습니다.</p>
+            <p>포인트는 글·댓글·인증·제보 같은 활동 기여에 대한 보상입니다. <b>버그 제보가 확인되거나 의견이 반영되면 500P</b>를 더 드립니다. <b>현금 충전·현금 환전은 없고</b>, 회원 간 거래도 인정되지 않습니다.</p>
           </div>
         </li>
       </ol>
@@ -4871,8 +4895,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       var mine = !!state.reqVotes[r.id];
       var raw = String(r.title || '');
       var isBattle = raw.indexOf('[대결주제]') === 0;   /* 대결 탭에서 보낸 주제 제안 */
-      return {id:r.id, cat: isBattle ? '대결 주제' : '회원 요청', status:'접수',
-              title: (isBattle ? raw.replace('[대결주제]', '').trim() : raw), detail:r.body || '',
+      var isBug = raw.indexOf('[버그·의견]') === 0;     /* 요청 탭에서 보낸 버그·의견 제보 */
+      return {id:r.id, cat: isBattle ? '대결 주제' : (isBug ? '버그·의견' : '회원 요청'), status:'접수',
+              title: (isBattle ? raw.replace('[대결주제]', '').trim() : (isBug ? raw.replace('[버그·의견]', '').trim() : raw)), detail:r.body || '',
               by: r.nickname ? (r.nickname + ' @' + r.handle) : ('@' + r.handle),
               time: pdTimeAgo(Date.parse(r.created_at) || 0), votes:(mine ? 1 : 0), mine:mine, new:false, srv:true};
     });
@@ -5079,8 +5104,10 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var txt = (el.value || '').trim();
     if(txt.length < 8){ el.focus(); toast('무엇이 필요한지 한 줄 더 적어 주세요'); return; }
     if(!guardSubmit('req', txt)) return;
+    var isBug = state.reqCat === '버그·의견';   /* 버그·의견 제보는 서버 제목에 표시를 달아 구분한다 */
     var id = 'my' + Date.now();
-    state.myReqs.unshift({id:id, cat: state.reqCat, status:'대기', title: txt.slice(0, 60), detail:'내가 올린 요청입니다. 공감이 모이면 제작 순서가 올라갑니다.',
+    state.myReqs.unshift({id:id, cat: state.reqCat, status:'대기', title: txt.slice(0, 60),
+                          detail: isBug ? '내가 올린 버그·의견 제보입니다. 확인되면 500P를 받습니다.' : '내가 올린 요청입니다. 공감이 모이면 제작 순서가 올라갑니다.',
                           by: state.me.handle, time:'방금', votes:0, new:true});
     save('myReqs', state.myReqs);
     stampSubmit('req');
@@ -5088,8 +5115,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     el.value = '';
     renderRequests();
     /* 서버에도 남긴다 — 다른 회원에게 바로 보이게 */
-    srvWrite('/requests', {title: txt.slice(0, 160), body: ''}).then(function(r){
-      if(r.error){ toast('요청을 이 브라우저에만 남겼어요 · ' + (r.message || '')); return; }
+    srvWrite('/requests', {title: ((isBug ? '[버그·의견] ' : '') + txt).slice(0, 160), body: ''}).then(function(r){
+      if(r.error){ toast('제보를 이 브라우저에만 남겼어요 · ' + (r.message || '')); return; }
       state.srvReqs.unshift(r.request);
       var mine = state.myReqs.indexOf(state.myReqs[0]);
       if(mine >= 0) state.myReqs.splice(0, 1);   /* 서버 사본으로 대체 (두 번 보이지 않게) */
@@ -5097,9 +5124,9 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       if(typeof r.points === 'number'){ applyServerPoints(r.points); renderPoints(); }
       renderRequests();
       /* +50P는 서버가 적립한다 — 화면에서만 올리면 다음 서버 응답에 지워져 포인트가 줄어 보인다 */
-      if(r.awarded) toast('요청을 접수했어요 (+50P) · 공감이 모이면 제작 순서가 올라갑니다');
-      else if(r.capped) toast('요청을 접수했어요 · 오늘 요청 포인트 한도를 다 채웠습니다');
-      else toast('요청을 접수했어요 · 공감이 모이면 제작 순서가 올라갑니다');
+      if(r.awarded) toast(isBug ? '제보를 접수했어요 (+50P) · 확인되면 500P 더 드려요' : '요청을 접수했어요 (+50P) · 공감이 모이면 제작 순서가 올라갑니다');
+      else if(r.capped) toast('제보를 접수했어요 · 오늘 요청 포인트 한도를 다 채웠습니다');
+      else toast(isBug ? '제보를 접수했어요 · 확인되면 500P 더 드려요' : '요청을 접수했어요 · 공감이 모이면 제작 순서가 올라갑니다');
     });
     var d = dailyPts();
     if(d.write < LIMITS.write) addDaily('write');   /* 화면 일일 한도 표시용 */
@@ -6433,6 +6460,17 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     }
     if((t = e.target.closest('[data-copytext]'))){ e.preventDefault(); copyText(t.getAttribute('data-copytext') || ''); toast('복사했어요'); return; }
 
+    if((t = e.target.closest('[data-req-open]'))){
+      e.preventDefault();
+      setTab('req');
+      state.reqCat = '버그·의견';
+      Array.prototype.forEach.call(document.querySelectorAll('#reqCat button'), function(c){
+        c.classList.toggle('on', c.getAttribute('data-rcat') === '버그·의견');
+      });
+      var _rq = document.getElementById('reqText');
+      if(_rq){ try{ _rq.focus(); }catch(err){} }
+      return;
+    }
     if((t = e.target.closest('[data-tab]'))){
       e.preventDefault();
       setTab(t.getAttribute('data-tab'));
