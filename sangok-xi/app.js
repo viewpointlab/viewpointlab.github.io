@@ -96,7 +96,7 @@
 
   /* ---------------- reveal ---------------- */
   if ('IntersectionObserver' in window) {
-    var targets = $$('.sec__head, .shot, .prem, .facts, .com, .unit, .tabs, .zlist, .faclist, .lu, .callband, .scardwrap, .contact, .nums, .qnav, .mapcard, .tblwrap');
+    var targets = $$('.sec__head, .shot, .prem, .facts, .com, .unit, .tabs, .zlist, .faclist, .lu, .callband, .scardwrap, .nums, .qnav, .mapcard, .tblwrap');
     targets.forEach(function (el) { el.classList.add('rv'); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
