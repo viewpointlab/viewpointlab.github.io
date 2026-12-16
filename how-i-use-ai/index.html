@@ -1324,6 +1324,31 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 .home-stats{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:14px;font-size:11.5px;color:#9FB2CB}
 .home-stats span{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap}
 .home-stats b{font-size:14px;font-weight:800;color:#FFDE7A;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+
+/* ---------- v0.14 — 2027 간단 사주 체험 스트립 · 가입 100P 한 줄 ---------- */
+.saju-strip{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:11px 13px;border-radius:14px;text-align:left;border:1px solid rgba(255,214,122,.42);background:linear-gradient(115deg,#101A38 0%,#221C4C 58%,#3A2A5E 100%);box-shadow:0 14px 30px -22px rgba(18,12,44,.95);transition:border-color .16s,transform .16s}
+.saju-strip:hover{border-color:rgba(255,214,122,.8);transform:translateY(-1px)}
+.saju-strip .ss-ic{flex:none;font-size:17px;line-height:1}
+.saju-strip .ss-t{flex:1;min-width:0;font-size:12.3px;font-weight:600;line-height:1.45;color:#D8D3EE}
+.saju-strip .ss-t b{color:#FFD979;font-weight:900}
+.saju-strip .ss-go{flex:none;padding:6px 11px;border-radius:999px;background:#FFD979;color:#1B1436;font-size:11.6px;font-weight:900;white-space:nowrap}
+.home-hero .join-bonus{margin-top:9px;font-size:12.4px;line-height:1.5;color:#D7E3F3}
+.home-hero .join-bonus b{color:#FFD979;font-size:13.2px;font-weight:900}
+.join-bonus.inline{margin:0 0 12px;padding:9px 11px;border-radius:11px;background:linear-gradient(135deg,#FFF6E4,#FFEECB);border:1px solid #EFD5A2;color:#6B4A0B;font-size:12.3px;font-weight:800;line-height:1.45;text-align:center}
+.join-bonus.inline b{color:#B03A1E;font-size:13.2px;font-weight:900}
+.saju-modal-lead{margin:0 0 12px;font-size:13px;line-height:1.62;color:#3D4A5E}
+.saju-modal-lead b{color:#1B2A44}
+.saju-list{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:7px}
+.saju-list li{position:relative;padding-left:16px;font-size:12.6px;line-height:1.55;color:#43516A}
+.saju-list li::before{content:"";position:absolute;left:3px;top:6px;width:5px;height:5px;border-radius:50%;background:#B4842A}
+.saju-list li b{color:#1B2A44;font-weight:800}
+.saju-cta{width:100%;text-decoration:none;text-align:center;line-height:1.4;white-space:normal}
+.saju-note{margin-top:10px;font-size:11.4px;line-height:1.55;color:#7C8AA0;text-align:center}
+@media(max-width:560px){
+  .saju-strip{padding:10px 11px;gap:8px}
+  .saju-strip .ss-t{font-size:11.4px}
+  .saju-strip .ss-go{font-size:10.6px;padding:5px 9px}
+}
 .home-short{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .hs-card{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 10px 9px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#EAF2FA;text-align:left;transition:.16s;min-width:0}
 .hs-card:hover{background:rgba(255,255,255,.13);border-color:rgba(111,227,190,.5);transform:translateY(-1px)}
@@ -1614,11 +1639,18 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 
       <!-- ============ 0. 홈 ============ -->
       <section id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+        <button type="button" class="saju-strip" data-open="saju" aria-haspopup="dialog" aria-controls="modal-saju">
+          <span class="ss-ic" aria-hidden="true">🔮</span>
+          <span class="ss-t"><b>2027 간단 사주 체험</b> — 생년월일로 보는 2027년 재물·사업운, 포인트 없이 바로</span>
+          <span class="ss-go">체험하기 →</span>
+        </button>
+
         <div class="hero home-hero">
           <div class="hh-main">
             <span class="eyebrow"><svg class="ic"><use href="#i-spark"/></svg>AI 비서 사용기 커뮤니티</span>
             <h1>내 비서는, <em>이렇게</em> 일한다.</h1>
             <p class="hero-sub">피클·뮤즈·GPT, 잘 부리는 사람의 <b>사용기</b>를 살펴보고 내 <b>주문서</b>는 자랑하세요. 가입 1초, 서버비 0원.</p>
+            <p class="join-bonus">🎁 무료 가입 즉시 <b>100P</b> 지급 — 주문서 무료 복사 + 장터 실전 자료(10P~) 체험</p>
             <div class="home-stats">
               <span><b data-count="14" id="statPosts">14</b>오늘 올라온 사용기</span>
               <span><b data-count="89" id="statVotes">89</b>이번 주 대결 투표</span>
@@ -2228,6 +2260,30 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
 </div>
 
 <!-- ============ 로그인 모달 ============ -->
+<!-- ============ 2027 간단 사주 체험 안내 모달 (v0.14) ============ -->
+<div class="modal" id="modal-saju" role="dialog" aria-modal="true" aria-labelledby="sajuTitle">
+  <div class="modal-bg" data-close></div>
+  <div class="dialog">
+    <div class="d-head">
+      <div>
+        <h3 id="sajuTitle">🔮 2027 간단 사주 체험</h3>
+        <p>포인트도 가입도 없이, 2027 정미년 재물·사업운부터</p>
+      </div>
+      <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="d-body">
+      <p class="saju-modal-lead">생년월일(태어난 시간은 몰라도 됩니다)로 사주 여덟 글자를 계산해, 2027년 <b>돈이 들어오는 달</b>과 <b>조심할 달</b>만 골라 정리합니다.</p>
+      <ul class="saju-list">
+        <li>구성과 샘플 <b>10쪽을 무료로</b> 먼저 봅니다</li>
+        <li>회원은 포인트 장터에서 <b>200P</b>로 1장 요약본을 신청합니다</li>
+        <li>질문이 딱 하나면 <b>질문 1개 원포인트 5,900원</b></li>
+      </ul>
+      <a class="btn btn-gold saju-cta" href="https://viewpointlab.github.io/saju/" target="_blank" rel="noopener noreferrer">더 깊은 10쪽 리포트 · 질문 1개 원포인트 사주 보기 →</a>
+      <div class="saju-note">새 창에서 사주 페이지가 열립니다 · 결제는 신청 안내를 받은 뒤 진행</div>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="modal-login" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div class="modal-bg" data-close></div>
   <div class="dialog">
@@ -2239,6 +2295,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       <button class="d-x" data-close aria-label="닫기"><svg class="ic"><use href="#i-x"/></svg></button>
     </div>
     <div class="d-body">
+      <div class="join-bonus inline">🎁 무료 가입 즉시 <b>100P</b> 지급 — 주문서 무료 복사 + 장터 실전 자료(10P~) 체험</div>
       <div class="oauth-row">
         <button class="oauth-btn g" type="button" data-oauth="google"><span class="ob-ic" aria-hidden="true">G</span>구글 1초 로그인</button>
         <button class="oauth-btn k" type="button" data-oauth="kakao"><span class="ob-ic" aria-hidden="true">K</span>카카오 1초 로그인</button>
@@ -2414,8 +2471,8 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
       </div>
       <div class="field">
         <label for="shPrice">가격<span class="req">*</span></label>
-        <div class="price-in"><input class="inp" id="shPrice" inputmode="numeric" maxlength="5" placeholder="500"><span>P</span></div>
-        <div class="hint">1P ~ 50,000P · 내 포인트로는 살 수 없습니다.</div>
+        <div class="price-in"><input class="inp" id="shPrice" inputmode="numeric" min="10" maxlength="5" placeholder="500"><span>P</span></div>
+        <div class="hint">10P ~ 50,000P · 내 포인트로는 살 수 없습니다.</div>
       </div>
       <div class="field">
         <label for="shSecret">구매자에게 공개할 실제 내용<span class="req">*</span></label>
@@ -6327,7 +6384,7 @@ input, textarea, select, [contenteditable="true"], .prompt, .prompt code, .promp
     var on = document.querySelector('#shCatPick button.on');
     if(on) cat = on.getAttribute('data-scat');
     if(title.length < 2){ toast('상품 이름을 2자 이상 적어 주세요'); return; }
-    if(!isFinite(price) || price < 1 || price > 50000){ toast('가격은 1P ~ 50,000P로 정해 주세요'); return; }
+    if(!isFinite(price) || price < 10 || price > 50000){ toast('가격은 10P ~ 50,000P로 정해 주세요'); return; }
     if(secret.length < 10){ toast('구매자에게 공개할 내용을 10자 이상 적어 주세요'); return; }
     var btn = document.getElementById('shSubmit');
     if(btn) btn.disabled = true;
