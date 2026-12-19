@@ -335,22 +335,20 @@
           <input type="number" id="years" value="30" min="1" max="50" step="1" inputmode="numeric" oninput="calcAll()" />
         </div>
       </div>
-      <div class="two-col">
-        <div class="field">
-          <label for="method">상환 방식</label>
-          <select id="method" onchange="calcAll()">
-            <option value="equal" selected>원리금균등</option>
-            <option value="principal">원금균등</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="region">지역(스트레스 DSR)</label>
-          <select id="region" onchange="onRegion()">
-            <option value="3" selected>수도권·규제지역 +3%p</option>
-            <option value="0.75">지방·비수도권 +0.75%p</option>
-            <option value="custom">직접 입력</option>
-          </select>
-        </div>
+      <div class="field">
+        <label for="method">상환 방식</label>
+        <select id="method" onchange="calcAll()">
+          <option value="equal" selected>원리금균등 — 매달 같은 금액</option>
+          <option value="principal">원금균등 — 첫 12개월 기준</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="region">지역 · 스트레스 DSR 가산금리</label>
+        <select id="region" onchange="onRegion()">
+          <option value="3" selected>수도권·규제지역 — 3.0%p (3단계 100%)</option>
+          <option value="0.75">지방·비수도권 — 0.75%p (2단계 50%)</option>
+          <option value="custom">직접 입력</option>
+        </select>
       </div>
       <div class="field" id="stress-wrap" style="display:none;">
         <label for="stress">스트레스 가산금리 (%p) <span class="opt">0 ~ 5.0</span></label>
