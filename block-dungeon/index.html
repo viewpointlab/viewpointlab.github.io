@@ -1055,7 +1055,7 @@
     <div class="stage-list" id="solo-stages"></div>
     <button class="focus-toggle" id="focus-solo" type="button" aria-pressed="false">
       <span class="ft-ic">EN</span>
-      <span class="ft-tx"><b>영어 집중</b><i>켜면 영단어·영문장 위주로 출제</i></span>
+      <span class="ft-tx"><b>영단어 숲 집중</b><i>영단어 던전 전용 · 켜면 빈칸 문장이 더 많이 나와요</i></span>
       <span class="ft-sw"><s></s></span>
     </button>
     <p class="foot-note">한 판 = 15문제 완주형(약 4분 30초).<br>4던전 × 하루 5판 = 약 1시간 30분 코스 · 매일 18:00에 충전!<br>틀리면 하트가 하나 줄고, 다 잃으면 끝이에요.</p>
@@ -1069,7 +1069,7 @@
     <div class="stage-list" id="vs-stages"></div>
     <button class="focus-toggle" id="focus-vs" type="button" aria-pressed="false">
       <span class="ft-ic">EN</span>
-      <span class="ft-tx"><b>영어 집중</b><i>켜면 영단어·영문장 위주로 출제</i></span>
+      <span class="ft-tx"><b>영단어 숲 집중</b><i>영단어 던전 전용 · 켜면 빈칸 문장이 더 많이 나와요</i></span>
       <span class="ft-sw"><s></s></span>
     </button>
     <div class="vs-two">
@@ -1565,9 +1565,8 @@ function focusOn(){ return lsGet(VK.focus, 'off') === 'on'; }
 /* =========================================================
    3-3. 영단어 문제 만들기 (영→한 · 한→영 · 빈칸 문장)
    ========================================================= */
-var EN_SHARE = 0.28;         /* 일반 모드 영어 비중 28% (25~30%) */
-var EN_FOCUS_SHARE = 0.85;   /* 🔤 영어 집중 모드 */
-var BOSS_SENT_SHARE = 0.60;  /* 보스전 빈칸 문장 비중 */
+var WORD_FOCUS_SENT_SHARE = 0.50; /* 🔤 영단어 숲 집중 모드: 영단어 던전 빈칸 문장 비중 */
+var BOSS_SENT_SHARE = 0.60;       /* 영단어 던전 보스전 빈칸 문장 비중 */
 var vocabLastEn = '';
 
 function vocabPool(level){
@@ -3154,22 +3153,19 @@ var STAGES = {
 var STAGE_KEYS = ['math','word','quiz','crea'];
 
 var lastQText = '';
-function serveVocab(stage){
-  if(stage === 'word') return true;
-  if(focusOn()) return Math.random() < EN_FOCUS_SHARE;
-  if(vqDue() && Math.random() < 0.7) return true;   /* 틀린 단어 복습은 먼저 */
-  return Math.random() < EN_SHARE;
-}
+/* v6: 던전별 문제 완전 분리 — 영단어 로직은 영단어 숲(word) 안에서만 돈다.
+   암산(math)=수학만 · 역사(quiz)=역사·인문학만 · 창의력(crea)=추리·퀴즈만. */
 function makeQuestion(stage, level){
   var boss = !!(state.mode === 'solo' && state.run && state.run.boss);
   var q = null, tries = 0;
   while(tries < 8){
-    if(boss && Math.random() < (focusOn() ? 0.85 : BOSS_SENT_SHARE)){
-      q = qVocabBoss(level);
-    }else if(stage === 'word'){
-      q = qVocab(level, { sentShare: focusOn() ? 0.5 : (level === 'g5' ? 0.30 : 0.12) });
-    }else if(serveVocab(stage)){
-      q = qVocab(level, { sentShare: focusOn() ? 0.45 : 0.15 });
+    if(stage === 'word'){
+      /* 영단어 숲: 일반(영→한·한→영) · 오답 복습 · 빈칸 문장 · 보스전 빈칸 문장 */
+      if(boss && Math.random() < (focusOn() ? 0.85 : BOSS_SENT_SHARE)){
+        q = qVocabBoss(level);
+      }else{
+        q = qVocab(level, { sentShare: focusOn() ? WORD_FOCUS_SENT_SHARE : (level === 'g5' ? 0.30 : 0.12) });
+      }
     }else if(stage === 'math'){
       q = qMath(level);
     }else if(stage === 'crea'){
@@ -3182,7 +3178,7 @@ function makeQuestion(stage, level){
   }
   lastQText = q.q;
   if(q.tip === undefined) q.tip = '';
-  vqBump();
+  if(stage === 'word') vqBump();   /* 복습 큐 문제 번호는 영단어 문제에서만 진행 */
   return q;
 }
 /* =========================================================
@@ -4223,7 +4219,7 @@ function toggleFocus(){
   lsSet(VK.focus, focusOn() ? 'off' : 'on');
   paintFocus();
   SFX.tick();
-  toast(focusOn() ? '영어 집중 ON · 영단어와 문장이 계속 나와요' : '영어 집중 OFF · 영어 28%로 돌아왔어요');
+  toast(focusOn() ? '🔤 영단어 숲 집중 ON · 영단어 던전에서 빈칸 문장이 더 많이 나와요' : '영단어 숲 집중 OFF · 영단어 던전이 기본 비율로 돌아왔어요');
 }
 function toggleSound(){
   muted = !muted;
@@ -4471,7 +4467,7 @@ function init(){
   var slime = $('#slime');
   if(slime) slime.innerHTML = slimeSVG(34);
 
-  // 영어 집중 토글
+  // 영단어 숲 집중 토글 (영단어 던전 전용)
   ['focus-solo', 'focus-vs'].forEach(function(id){
     var el = $('#' + id);
     if(el) el.addEventListener('click', toggleFocus);
