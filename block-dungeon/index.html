@@ -1605,6 +1605,26 @@ function vocabFake(w, pool, keyFn){
   take(other);
   return out;
 }
+/* 빈칸 문장 한국어 해석: 빈칸 ___ 자리에 정답 단어의 한국어 뜻을 받침에 맞는 조사와 함께 채워요 */
+function sentHintKo(w){
+  var ko = (w && w.ko) || '';
+  var sh = (w && w.sh) || '';
+  if(!ko) return sh.replace(/___/g, '');
+  var c = ko.charCodeAt(ko.length - 1);
+  var hangul = (c >= 0xAC00 && c <= 0xD7A3);
+  var jong = hangul ? (c - 0xAC00) % 28 : 0;
+  var batchim = hangul && jong !== 0;
+  var rieul = hangul && jong === 8;
+  return sh
+    .replace(/___은\(는\)/g, ko + (batchim ? '은' : '는'))
+    .replace(/___이\(가\)/g, ko + (batchim ? '이' : '가'))
+    .replace(/___을\(를\)/g, ko + (batchim ? '을' : '를'))
+    .replace(/___과\(와\)/g, ko + (batchim ? '과' : '와'))
+    .replace(/___으로/g, ko + ((batchim && !rieul) ? '으로' : '로'))
+    .replace(/___이었어요/g, ko + (batchim ? '이었어요' : '였어요'))
+    .replace(/___이에요/g, ko + (batchim ? '이에요' : '예요'))
+    .replace(/___/g, ko);
+}
 function qVocab(level, opts){
   opts = opts || {};
   var pool = vocabPool(level);
@@ -1632,7 +1652,7 @@ function qVocab(level, opts){
   if(type === 'sent'){
     q.tag = '영어 문장';
     q.q = '<span class="vq-sent">' + w.s.replace('___', '<b class="blank">___</b>') + '</span>' +
-          '<span class="vq-hint">' + w.sh + '</span>' +
+          '<span class="vq-hint">' + sentHintKo(w) + '</span>' +
           sayButton(w.s.replace('___', 'blank'), '문장 듣기');
     q.a = w.en;
     q.options = shuffle([w.en].concat(vocabFake(w, pool, function(x){ return x.en; }).map(function(x){ return x.en; })));
