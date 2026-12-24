@@ -221,6 +221,7 @@
   /* 상품 선택 카드 */
   .plans{display:grid;gap:10px;grid-template-columns:1fr}
   @media (min-width:520px){.plans{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:520px){.plans > label.plan:last-child{grid-column:1 / -1}}
   @media (min-width:980px){.plans.wide{grid-template-columns:repeat(2,1fr)}}
   .plan-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;
     letter-spacing:.02em;color:#231803;background:linear-gradient(180deg,#D9BC8A,#B99154);vertical-align:2px}
